@@ -13,7 +13,7 @@ export default function TeachingTile({ label, note, moreLabel = "more", onClick 
         <div className="teaching-tile__thumb" aria-hidden="true">
           <img
             className="teaching-tile__bleed"
-            src="/t-teaching.jpg"
+            src="/t-teaching.webp"
             alt=""
             loading="lazy"
             decoding="async"

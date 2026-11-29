@@ -161,15 +161,15 @@ const TEACHING_COPY_EN = {
             ],
             gallery: [
               {
-                src: "/t-teaching.jpg",
+                src: "/t-teaching.webp",
                 alt: "A student steps through an interactive projection-mapped floor in the design studio",
               },
               {
-                src: "/t-course1.png",
+                src: "/t-course1.webp",
                 alt: "Student AR project: a visual-novel ghost story set at Hayes Hall",
               },
               {
-                src: "/t-course2.png",
+                src: "/t-course2.webp",
                 alt: "Student AR project: storyboard and screens for a Department of Design tour",
               },
             ],
@@ -201,7 +201,7 @@ const TEACHING_COPY_EN = {
         // Course number not confirmed — intentionally omitted.
         number: null,
         term: "Spring 2025",
-        thumbnail: "/teaching/design-fundamentals.png",
+        thumbnail: "/teaching/design-fundamentals.webp",
         focus:
           "Foundational design principles, visual language, composition, and iterative process.",
         role: [

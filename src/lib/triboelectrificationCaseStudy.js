@@ -75,7 +75,7 @@ export const TRIBO_DETAIL_SECTIONS = [
           "The visualization had two jobs: show how much (size, distance, brightness) and show what kind of motion (orbiting, impact, attraction and release). The design combines both.",
         ],
         image: {
-          src: `${BASE}/output-sketch.png`,
+          src: `${BASE}/output-sketch.webp`,
           alt: "Mind map: visualization splits into quantitative properties and form, combined in the final design",
           caption: "What the visualization needs to show.",
         },
@@ -126,7 +126,7 @@ export const TRIBO_DETAIL_SECTIONS = [
       "Arduino reads the sensor and sends the speed to a p5.js sketch, which draws the flow field on screen.",
     ],
     image: {
-      src: `${BASE}/setup.png`,
+      src: `${BASE}/setup.webp`,
       alt: "Building the turntable, the sensor mount, and the enclosure",
       caption: "Building the turntable, sensor mount, and enclosure.",
     },
@@ -135,7 +135,7 @@ export const TRIBO_DETAIL_SECTIONS = [
         title: "Testing",
         paragraphs: ["I checked the sensor readings against the visualization while turning the disc."],
         image: {
-          src: `${BASE}/coding-test.png`,
+          src: `${BASE}/coding-test.webp`,
           alt: "Turning the disc beside the sensor, live sensor readings, and the Arduino code",
           caption: "Sensor readings and code during testing.",
         },
@@ -146,7 +146,7 @@ export const TRIBO_DETAIL_SECTIONS = [
           "Turning the disc by hand drives a fiery, flowing field on the screen in real time.",
         ],
         image: {
-          src: `${BASE}/outcome.png`,
+          src: `${BASE}/outcome.webp`,
           alt: "A person turning the disc by hand while the screen shows a glowing, swirling flow",
           caption: "The installation in use.",
         },
@@ -205,7 +205,7 @@ export const TRIBO_DETAIL_SECTIONS_ZH = [
           "可视化要做两件事：表现多少（大小、距离、亮度），和表现怎样运动（环绕、冲击、吸附与脱离）。最终设计把两者结合起来。",
         ],
         image: {
-          src: `${BASE}/output-sketch.png`,
+          src: `${BASE}/output-sketch.webp`,
           alt: "思维导图：可视化分为数量属性和形态，最终两者结合",
           caption: "可视化要表现什么。",
         },
@@ -254,7 +254,7 @@ export const TRIBO_DETAIL_SECTIONS_ZH = [
     label: "实现",
     paragraphs: ["Arduino 读取传感器，把转速传给 p5.js，p5.js 在屏幕上画出流场。"],
     image: {
-      src: `${BASE}/setup.png`,
+      src: `${BASE}/setup.webp`,
       alt: "搭建转盘、传感器支架和外壳",
       caption: "搭建转盘、传感器支架和外壳。",
     },
@@ -263,7 +263,7 @@ export const TRIBO_DETAIL_SECTIONS_ZH = [
         title: "测试",
         paragraphs: ["一边转动圆盘，一边对照传感器读数和画面。"],
         image: {
-          src: `${BASE}/coding-test.png`,
+          src: `${BASE}/coding-test.webp`,
           alt: "在传感器旁转动圆盘、实时传感器读数，以及 Arduino 代码",
           caption: "测试中的传感器读数和代码。",
         },
@@ -272,7 +272,7 @@ export const TRIBO_DETAIL_SECTIONS_ZH = [
         title: "成果",
         paragraphs: ["用手转动圆盘，屏幕上实时出现火焰般流动的画面。"],
         image: {
-          src: `${BASE}/outcome.png`,
+          src: `${BASE}/outcome.webp`,
           alt: "一个人用手转动圆盘，屏幕上出现发光、旋转的流动",
           caption: "装置使用中。",
         },

@@ -130,11 +130,11 @@ export const RBC_DETAIL_SECTIONS = [
     screens: [
       { src: `${BASE}/countdown.png`, alt: "Animation frame with a countdown before the switch to VR", caption: "A countdown before switching from animation to VR." },
       { src: `${BASE}/cue-arrows.png`, alt: "VR view with arrow cues", caption: "Arrows show where to look first." },
-      { src: `${BASE}/first-person.png`, alt: "First-person view inside the right ventricle with No.505 and a location indicator", caption: "First person in the right ventricle; location in the corner." },
-      { src: `${BASE}/teleport.png`, alt: "View after teleporting to the valve", caption: "Click the valve to teleport; the camera refocuses on it." },
-      { src: `${BASE}/region-color.png`, alt: "New heart region with a different background color", caption: "Each region has its own background color." },
-      { src: `${BASE}/gas-exchange.png`, alt: "Dragging carbon dioxide away in the lungs while No.505 is bright red", caption: "Drag CO₂ away; No.505 is already bright red." },
-      { src: `${BASE}/color-shift.png`, alt: "The learner’s cell turned bright red after the exchange", caption: "When done, the learner’s cell turns bright red too." },
+      { src: `${BASE}/first-person.webp`, alt: "First-person view inside the right ventricle with No.505 and a location indicator", caption: "First person in the right ventricle; location in the corner." },
+      { src: `${BASE}/teleport.webp`, alt: "View after teleporting to the valve", caption: "Click the valve to teleport; the camera refocuses on it." },
+      { src: `${BASE}/region-color.webp`, alt: "New heart region with a different background color", caption: "Each region has its own background color." },
+      { src: `${BASE}/gas-exchange.webp`, alt: "Dragging carbon dioxide away in the lungs while No.505 is bright red", caption: "Drag CO₂ away; No.505 is already bright red." },
+      { src: `${BASE}/color-shift.webp`, alt: "The learner’s cell turned bright red after the exchange", caption: "When done, the learner’s cell turns bright red too." },
     ],
   },
   {
@@ -160,7 +160,7 @@ export const RBC_DETAIL_SECTIONS = [
     screensLayout: "wide",
     screens: [
       { src: `${BASE}/audio-animation.png`, alt: "No.505 speaking in the right ventricle, with an A button prompt on the dialogue panel", caption: "Press A to continue — no laser aiming." },
-      { src: `${BASE}/a-button.png`, alt: "Dialogue beside No.505, with a Valve label marking the next stop", caption: "A label marks the valve, the next stop." },
+      { src: `${BASE}/a-button.webp`, alt: "Dialogue beside No.505, with a Valve label marking the next stop", caption: "A label marks the valve, the next stop." },
       { src: `${BASE}/press-idle.png`, alt: "Button in its idle state", caption: "Button: idle." },
       { src: `${BASE}/press-down.png`, alt: "Button in its pressed state", caption: "Button: pressed." },
       { src: `${BASE}/press-release.png`, alt: "Button in its released state", caption: "Button: released." },
@@ -278,11 +278,11 @@ export const RBC_DETAIL_SECTIONS_ZH = [
     screens: [
       { src: `${BASE}/countdown.png`, alt: "切换到 VR 前带倒计时的动画画面", caption: "从动画切到 VR 前的倒计时。" },
       { src: `${BASE}/cue-arrows.png`, alt: "带箭头提示的 VR 画面", caption: "箭头指出先看哪里。" },
-      { src: `${BASE}/first-person.png`, alt: "右心室里的第一人称视角，有 No.505 和位置提示", caption: "右心室里的第一人称，角落显示位置。" },
-      { src: `${BASE}/teleport.png`, alt: "传送到瓣膜后的画面", caption: "点击瓣膜即传送，镜头重新对准它。" },
-      { src: `${BASE}/region-color.png`, alt: "换了背景色的新心脏区域", caption: "每个区域有自己的背景色。" },
-      { src: `${BASE}/gas-exchange.png`, alt: "在肺部拖走二氧化碳，No.505 已是鲜红色", caption: "拖走 CO₂；No.505 已经是鲜红色。" },
-      { src: `${BASE}/color-shift.png`, alt: "交换后学习者的细胞变成鲜红", caption: "完成后，学习者的细胞也变成鲜红。" },
+      { src: `${BASE}/first-person.webp`, alt: "右心室里的第一人称视角，有 No.505 和位置提示", caption: "右心室里的第一人称，角落显示位置。" },
+      { src: `${BASE}/teleport.webp`, alt: "传送到瓣膜后的画面", caption: "点击瓣膜即传送，镜头重新对准它。" },
+      { src: `${BASE}/region-color.webp`, alt: "换了背景色的新心脏区域", caption: "每个区域有自己的背景色。" },
+      { src: `${BASE}/gas-exchange.webp`, alt: "在肺部拖走二氧化碳，No.505 已是鲜红色", caption: "拖走 CO₂；No.505 已经是鲜红色。" },
+      { src: `${BASE}/color-shift.webp`, alt: "交换后学习者的细胞变成鲜红", caption: "完成后，学习者的细胞也变成鲜红。" },
     ],
   },
   {
@@ -308,7 +308,7 @@ export const RBC_DETAIL_SECTIONS_ZH = [
     screensLayout: "wide",
     screens: [
       { src: `${BASE}/audio-animation.png`, alt: "右心室里 No.505 在说话，对话框上有 A 键提示", caption: "按 A 继续，不用激光对准。" },
-      { src: `${BASE}/a-button.png`, alt: "No.505 旁的对话框，Valve 标签标出下一站", caption: "标签标出下一站：瓣膜。" },
+      { src: `${BASE}/a-button.webp`, alt: "No.505 旁的对话框，Valve 标签标出下一站", caption: "标签标出下一站：瓣膜。" },
       { src: `${BASE}/press-idle.png`, alt: "按钮未按下的状态", caption: "按钮：未按。" },
       { src: `${BASE}/press-down.png`, alt: "按钮按下的状态", caption: "按钮：按下。" },
       { src: `${BASE}/press-release.png`, alt: "按钮松开的状态", caption: "按钮：松开。" },

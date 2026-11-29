@@ -124,7 +124,7 @@ export const HOME_BENTO_COPY = {
         id: "hiking",
         title: "Hiking",
         note: "Time outdoors",
-        sticker: "/hobbies/hiking.png",
+        sticker: "/hobbies/hiking.webp",
         tilt: -3,
       },
       {
@@ -254,7 +254,7 @@ export const HOME_BENTO_COPY = {
         id: "hiking",
         title: "徒步",
         note: "出去走走",
-        sticker: "/hobbies/hiking.png",
+        sticker: "/hobbies/hiking.webp",
         tilt: -3,
       },
       {

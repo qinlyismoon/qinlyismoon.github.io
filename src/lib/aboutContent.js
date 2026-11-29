@@ -1,16 +1,16 @@
-import sketch from "../assets/about/about-sketch.jpg";
-import research from "../assets/about/about-research.jpg";
+import sketch from "../assets/about/about-sketch.webp";
+import research from "../assets/about/about-research.webp";
 import coding from "../assets/about/about-coding.jpg";
 import travel from "../assets/about/about-travel.jpg";
-import swim from "../assets/about/about-swim.jpg";
+import swim from "../assets/about/about-swim.webp";
 import vr from "../assets/about/about-vr.jpg";
 import product from "../assets/about/about-product.jpg";
 import teaching from "../assets/about/about-teaching.jpg";
 import { PORTFOLIO_LINKS } from "./links";
 
 export const ABOUT_IMAGES = {
-  portrait: "/Collage%20Portrait.png",
-  mountain: "/Collage%20-%20mountain.png",
+  portrait: "/Collage%20Portrait.webp",
+  mountain: "/Collage%20-%20mountain.webp",
   snowboard: "/Collage%20-%20snowboard.png",
   ticket: "/Collage%20-%20ticket.png",
   film: "/Collage%20-%20film.png",
@@ -375,14 +375,14 @@ export const JOURNEY_STAGES = [
         },
         images: [
           {
-            src: "/t2-1.png",
+            src: "/t2-1.webp",
             alt: "Design research workshop",
             rotate: -1.8,
             artifact: true,
             compact: true,
           },
           {
-            src: "/t2-2.JPG",
+            src: "/t2-2.webp",
             alt: "Design research session",
             rotate: 1.6,
             artifact: true,
@@ -543,31 +543,31 @@ export const JOURNEY_STAGES = [
         },
         images: [
           {
-            src: "/t-project1.png",
+            src: "/t-project1.webp",
             alt: "Exploration across design mediums",
             rotate: -1.8,
             strip: true,
           },
           {
-            src: "/t-project2.png",
+            src: "/t-project2.webp",
             alt: "Interactive and spatial design exploration",
             rotate: 1.4,
             strip: true,
           },
           {
-            src: "/t-project3.png",
+            src: "/t-project3.webp",
             alt: "Computational and multimodal design exploration",
             rotate: -1.1,
             strip: true,
           },
           {
-            src: "/t-project4.png",
+            src: "/t-project4.webp",
             alt: "Physical and interactive media exploration",
             rotate: 1.7,
             strip: true,
           },
           {
-            src: "/t-project5.png",
+            src: "/t-project5.webp",
             alt: "Human–AI interaction exploration",
             rotate: -1.3,
             strip: true,
@@ -635,7 +635,7 @@ export const JOURNEY_STAGES = [
         },
         images: [
           {
-            src: "/t-thesis1.png",
+            src: "/t-thesis1.webp",
             alt: "Thesis research framework",
             rotate: -1.2,
             sheet: true,
@@ -738,12 +738,12 @@ export const JOURNEY_STAGES = [
           text: "I guided projects including an AR tour of the Design Department building and a projection-mapping experience that transformed physical exercise into playful, interactive movement.",
           images: [
             {
-              src: "/t-course1.png",
+              src: "/t-course1.webp",
               alt: "Student project documentation for an AR tour concept",
               rotate: -1.6,
             },
             {
-              src: "/t-course2.png",
+              src: "/t-course2.webp",
               alt: "Student project process materials for an interactive AR experience",
               rotate: 1.8,
             },
@@ -753,7 +753,7 @@ export const JOURNEY_STAGES = [
           type: "teach-moment",
           text: "Working closely with students also taught me to listen more carefully, adapt feedback to different ways of thinking, and create space for experimentation. Through teaching, design became a shared process of questioning, making, and learning from one another.",
           image: {
-            src: "/t-teaching.jpg",
+            src: "/t-teaching.webp",
             alt: "Teaching moment with an interactive floor projection in the studio",
             rotate: -1.4,
             taped: true,
@@ -768,12 +768,12 @@ export const JOURNEY_STAGES = [
           text: "我带过的项目里，有设计学院大楼的 AR 导览，也有把身体运动变成可玩互动的投影映射作品。",
           images: [
             {
-              src: "/t-course1.png",
+              src: "/t-course1.webp",
               alt: "学生 AR 导览项目概念文档",
               rotate: -1.6,
             },
             {
-              src: "/t-course2.png",
+              src: "/t-course2.webp",
               alt: "学生交互 AR 项目过程材料",
               rotate: 1.8,
             },
@@ -783,7 +783,7 @@ export const JOURNEY_STAGES = [
           type: "teach-moment",
           text: "和学生挨着做，也让我学会听得更细，按不同的思维方式给反馈，并为试错留一点空。教学里，设计变成一起提问、一起做、互相学的过程。",
           image: {
-            src: "/t-teaching.jpg",
+            src: "/t-teaching.webp",
             alt: "工作室里带地面投影的教学现场",
             rotate: -1.4,
             taped: true,

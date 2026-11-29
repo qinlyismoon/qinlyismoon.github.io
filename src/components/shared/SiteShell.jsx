@@ -52,10 +52,11 @@ const WorkspacePage = lazy(loadWorkspace);
 // for Projects, the cover images. A page turn waits for this (briefly),
 // so the new page never arrives empty and fills in afterwards.
 const decoded = new Map();
-function preloadImage(src) {
+function preloadImage(src, priority = "auto") {
   if (!src || decoded.has(src)) return decoded.get(src);
   const img = new Image();
   img.decoding = "async";
+  img.fetchPriority = priority;
   img.src = src;
   const done = (img.decode ? img.decode() : Promise.resolve()).catch(() => {});
   decoded.set(src, done);
@@ -223,17 +224,28 @@ export default function SiteShell() {
     [location.pathname, navigate, playSound, viewState],
   );
 
-  // After the first paint, quietly fetch the other pages and the project
-  // covers, so most page turns don't need to wait at all.
+  // After the first paint, quietly fetch the other pages' code, then the
+  // project covers ONE AT A TIME at low priority — never all at once, so
+  // the background fetch can't slow down the images already on screen.
   useEffect(() => {
+    let cancelled = false;
     const idle =
       window.requestIdleCallback ?? ((fn) => window.setTimeout(fn, 1200));
-    const handle = idle(() => {
-      Object.keys(VIEW_PRELOAD).forEach((view) => {
-        VIEW_PRELOAD[view]().catch(() => {});
-      });
+    const handle = idle(async () => {
+      await Promise.all(
+        [loadLibrary, loadAbout, loadTeaching, loadWorkspace].map((load) =>
+          load().catch(() => {}),
+        ),
+      );
+      for (const project of getAllProjects()) {
+        if (cancelled) return;
+        await preloadImage(project.cardPoster || project.thumbnail, "low");
+      }
     });
-    return () => (window.cancelIdleCallback ?? window.clearTimeout)(handle);
+    return () => {
+      cancelled = true;
+      (window.cancelIdleCallback ?? window.clearTimeout)(handle);
+    };
   }, []);
 
   const navigateToHome = useCallback(

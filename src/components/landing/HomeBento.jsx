@@ -136,7 +136,7 @@ export default function HomeBento() {
             <BentoSquareTile
               label={bento.furinLabel}
               title={bento.furinCta}
-              image="/onomichi-furin-thumb.gif"
+              image="/onomichi-furin-thumb.webp"
               onClick={openFurinLive}
               external
               desaturate

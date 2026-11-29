@@ -64,7 +64,7 @@ export const WHOSE_DREAMS_DETAIL_SECTIONS = [
       },
     ],
     image: {
-      src: `${BASE}/hero-workshop.jpg`,
+      src: `${BASE}/hero-workshop.webp`,
       alt: "Easel pads labeled Sustainability and Connection with sticky notes",
       caption: "Boards from the theme debate.",
     },
@@ -111,7 +111,7 @@ export const WHOSE_DREAMS_DETAIL_SECTIONS = [
       "Find one theme to focus on for 2050.",
     ],
     image: {
-      src: `${BASE}/workshop1-bts.jpg`,
+      src: `${BASE}/workshop1-bts.webp`,
       alt: "Students and facilitator during Workshop 1",
       caption: "Workshop 1.",
     },
@@ -146,7 +146,7 @@ export const WHOSE_DREAMS_DETAIL_SECTIONS = [
           "Connection: talking and working with people elsewhere, so ideas can actually travel.",
         ],
         image: {
-          src: `${BASE}/workshop1-hive-map.jpg`,
+          src: `${BASE}/workshop1-hive-map.webp`,
           alt: "Theme map from clustering",
           caption: "Sorting themes.",
         },
@@ -196,7 +196,7 @@ export const WHOSE_DREAMS_DETAIL_SECTIONS = [
     ],
     images: [
       {
-        src: `${BASE}/workshop2-bts.jpg`,
+        src: `${BASE}/workshop2-bts.webp`,
         alt: "Students building with LEGO",
         caption: "Workshop 2.",
       },
@@ -224,7 +224,7 @@ export const WHOSE_DREAMS_DETAIL_SECTIONS = [
           "Look forward from today: consumer habits, climate, what governments might do. They mentioned EVs and zero-waste towns, pushback from culture, and starting local as a way to grow.",
         ],
         image: {
-          src: `${BASE}/workshop2-universes.jpg`,
+          src: `${BASE}/workshop2-universes.webp`,
           alt: "Board of other possible futures",
           caption: "Other futures next to the main story.",
         },
@@ -235,7 +235,7 @@ export const WHOSE_DREAMS_DETAIL_SECTIONS = [
           "We set out LEGO, Play-Doh, puppets, and more. This robotics group went straight to LEGO. They built Sustaintown—waste-to-energy, greener schools and transit—and filmed a tiny town with a puppet walking the viewer through it.",
         ],
         image: {
-          src: `${BASE}/workshop2-present.jpg`,
+          src: `${BASE}/workshop2-present.webp`,
           alt: "Students presenting before filming",
           caption: "Sharing before the film.",
         },
@@ -363,7 +363,7 @@ export const WHOSE_DREAMS_DETAIL_SECTIONS_ZH = [
       },
     ],
     image: {
-      src: `${BASE}/hero-workshop.jpg`,
+      src: `${BASE}/hero-workshop.webp`,
       alt: "写着 Sustainability 和 Connection 的挂纸",
       caption: "定主题时的挂纸。",
     },
@@ -410,7 +410,7 @@ export const WHOSE_DREAMS_DETAIL_SECTIONS_ZH = [
       "先为 2050 定一个要抓住的主题。",
     ],
     image: {
-      src: `${BASE}/workshop1-bts.jpg`,
+      src: `${BASE}/workshop1-bts.webp`,
       alt: "工作坊 1 现场",
       caption: "工作坊 1。",
     },
@@ -445,7 +445,7 @@ export const WHOSE_DREAMS_DETAIL_SECTIONS_ZH = [
           "连接：跟别处的人说话、协作，好让想法真的传得开。",
         ],
         image: {
-          src: `${BASE}/workshop1-hive-map.jpg`,
+          src: `${BASE}/workshop1-hive-map.webp`,
           alt: "主题归类图",
           caption: "主题归类。",
         },
@@ -495,7 +495,7 @@ export const WHOSE_DREAMS_DETAIL_SECTIONS_ZH = [
     ],
     images: [
       {
-        src: `${BASE}/workshop2-bts.jpg`,
+        src: `${BASE}/workshop2-bts.webp`,
         alt: "学生用乐高搭建",
         caption: "工作坊 2。",
       },
@@ -523,7 +523,7 @@ export const WHOSE_DREAMS_DETAIL_SECTIONS_ZH = [
           "顺着今天的趋势往下想：消费习惯、气候、政府可能怎么做。提到电动车、零废城镇，也提到文化上的抵触，以及从身边做起再慢慢变大。",
         ],
         image: {
-          src: `${BASE}/workshop2-universes.jpg`,
+          src: `${BASE}/workshop2-universes.webp`,
           alt: "其他可能未来的板",
           caption: "主线旁边的别的未来。",
         },
@@ -534,7 +534,7 @@ export const WHOSE_DREAMS_DETAIL_SECTIONS_ZH = [
           "桌上放了乐高、橡皮泥、木偶等。这组机器人社几乎全用乐高。他们搭了 Sustaintown——废物发电、更绿的学校和出行——再用木偶带着人在模型里走一圈，拍成短片。",
         ],
         image: {
-          src: `${BASE}/workshop2-present.jpg`,
+          src: `${BASE}/workshop2-present.webp`,
           alt: "拍片前学生在讲",
           caption: "拍之前先讲一遍。",
         },

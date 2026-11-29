@@ -3,7 +3,7 @@
  * status + More share the footer row.
  * Hover swaps the headshot for a wink — same crop, expression only.
  */
-import headshot from "../../assets/about/professional-headshot.jpg";
+import headshot from "../../assets/about/professional-headshot.webp";
 import headshotWink from "../../assets/about/professional-headshot-wink.jpg";
 import SiteOrgLink from "../shared/SiteOrgLink";
 

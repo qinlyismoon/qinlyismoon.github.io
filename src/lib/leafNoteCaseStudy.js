@@ -198,7 +198,7 @@ export const LEAF_NOTE_DETAIL_SECTIONS = [
     ],
     images: [
       {
-        src: "/work/leaf-note/research-everyday.png",
+        src: "/work/leaf-note/research-everyday.webp",
         alt: "Journey map of everyday plant care: noticing, deciding, watering, and the mental load in between",
         caption: "1. Everyday care — examining my own routine",
       },
@@ -370,7 +370,7 @@ export const LEAF_NOTE_DETAIL_SECTIONS = [
     id: "system",
     label: "Design system",
     image: {
-      src: "/work/leaf-note/design-system.png",
+      src: "/work/leaf-note/design-system.webp",
       alt: "Leaf Note design system: type, color, components, and status patterns",
     },
   },
@@ -403,7 +403,7 @@ export const LEAF_NOTE_DETAIL_SECTIONS_ZH = [
     ],
     images: [
       {
-        src: "/work/leaf-note/research-everyday.png",
+        src: "/work/leaf-note/research-everyday.webp",
         alt: "日常植物照料旅程图：察觉、决定、浇水，以及其间的心理负担",
         caption: "1. 日常照料——审视自己的习惯",
       },
@@ -574,7 +574,7 @@ export const LEAF_NOTE_DETAIL_SECTIONS_ZH = [
     id: "system",
     label: "设计系统",
     image: {
-      src: "/work/leaf-note/design-system.png",
+      src: "/work/leaf-note/design-system.webp",
       alt: "Leaf Note 设计系统：字体、色彩、组件与状态模式",
     },
   },

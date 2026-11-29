@@ -93,7 +93,7 @@ export const VIBE_PROJECTS = [
     liveUrl: "https://qinlyismoon.github.io/onomichi-furin/",
     thumbnail: "/onomichi-furin-thumb.jpg",
     // Plays on the open book in the Projects shelf (still when closed).
-    animatedCover: "/onomichi-furin-thumb.gif",
+    animatedCover: "/onomichi-furin-thumb.webp",
     // Contents-bar crop: just below the top — chime tops and strings
     // against the gold sky. Calm, no UI, no strip text, still
     // unmistakably the furin wall.
@@ -113,7 +113,7 @@ export const VIBE_PROJECTS = [
         quote:
           "How do you bring the feel of a place into an interactive screen — without rebuilding the landscape?",
         image: {
-          src: "/onomichi/memory.jpg",
+          src: "/onomichi/memory.webp",
           alt: "Glass wind chimes with paper wish strips hanging above Onomichi, looking down over the sea and the hillside town",
           caption:
             "The memory the wall is built from: furin above the Seto Inland Sea.",
@@ -186,7 +186,7 @@ export const VIBE_PROJECTS = [
               "After: Square edges on the card and CTA, quieter rounding on inputs. It reads as paper in the scene, not as a floating form.",
             ],
             image: {
-              src: "/onomichi/wish-modal.jpg",
+              src: "/onomichi/wish-modal.webp",
               alt: "The wish modal over the chime wall: a paper card with a wish written down the strip, illustrated glass chimes to pick a color, and a share-with-visitors checkbox",
             },
           },
@@ -262,7 +262,7 @@ export const VIBE_PROJECTS = [
         ],
         quote: "怎样把一个地方的感觉带到屏幕上——又不用把风景重建一遍？",
         image: {
-          src: "/onomichi/memory.jpg",
+          src: "/onomichi/memory.webp",
           alt: "挂满纸愿望的玻璃风铃，下方是尾道的海与山间小镇",
           caption: "这面墙的来源：濑户内海之上的风铃。",
         },
@@ -334,7 +334,7 @@ export const VIBE_PROJECTS = [
               "之后：卡片和 CTA 用直角，输入框圆角收一点。读起来是场景里的纸，不是飘着的表单。",
             ],
             image: {
-              src: "/onomichi/wish-modal.jpg",
+              src: "/onomichi/wish-modal.webp",
               alt: "风铃墙之上的许愿弹窗：纸卡上写着愿望，用插画玻璃风铃选颜色，带一个与访客分享的勾选框",
             },
           },
@@ -427,7 +427,7 @@ export const SELECTED_PROJECTS = [
     tags: ["Product Design", "AI Interaction", "0 → 1"],
     // Same light warm gray as the cover ground.
     panelBackground: "#f3f1ee",
-    thumbnail: "/work/color-analysis/cover.jpg",
+    thumbnail: "/work/color-analysis/cover.webp",
     // Home card: three screens sit across the middle of the cover.
     cardObjectPosition: "50% 50%",
     cardZoom: "1.08",
@@ -472,8 +472,8 @@ export const SELECTED_PROJECTS = [
     panelBackground: "#eef2e9",
     liveUrl: "https://qinlyismoon.github.io/leaf-note/",
     // Detail / contents-bar still; home card uses the video first frame.
-    thumbnail: "/work/leaf-note/cover.png",
-    cardPoster: "/work/leaf-note/cover-poster.jpg",
+    thumbnail: "/work/leaf-note/cover.webp",
+    cardPoster: "/work/leaf-note/cover-poster.webp",
     // Home card: handoff timeline readable — don’t over-zoom the board.
     cardObjectPosition: "42% 45%",
     cardZoom: "1.1",
@@ -515,7 +515,7 @@ export const SELECTED_PROJECTS = [
     // Screen recording of the live sample garden: ambient motion plus
     // hovering flowers to reveal each moment's feeling, time and duration.
     // The animated GIF is both the detail hero and the card cover.
-    thumbnail: "/emotion-garden-thumb.gif",
+    thumbnail: "/emotion-garden-thumb.webp",
     // Contents-bar crop: the flower rows — the project's subject.
     // Mid-height, right end: flower heads over their stems, above the
     // busy timeline text at the bottom. The sun was rejected: it is
@@ -560,7 +560,7 @@ export const SELECTED_PROJECTS = [
     panelBackground: "#eef0f2",
     // Native detail (personas → HMW → three priorities → prototype clips
     // → usability plan) — see moneyMapCaseStudy.js.
-    thumbnail: "/money-map/cover.png",
+    thumbnail: "/money-map/cover.webp",
     // Home card: phone UI readable, light crop only.
     cardObjectPosition: "62% 40%",
     cardZoom: "1.1",
@@ -607,7 +607,7 @@ export const SELECTED_PROJECTS = [
     liveUrl: "https://www.youtube.com/watch?v=OFN8XVHJ8wQ",
     liveLabel: "Watch the video introduction",
     liveLabelZh: "观看视频介绍",
-    thumbnail: "/swim-balance/cover.png",
+    thumbnail: "/swim-balance/cover.webp",
     // Contents-bar crop: only the cover's sky, so no phone ever leaks
     // into the bar. Sized by height (not width) so the slice stays in
     // the top sky band at any bar width, phones included in the cover
@@ -641,17 +641,17 @@ export const SELECTED_PROJECTS = [
         // PDF exports at 2× — sharper than the compressed screen recordings.
         images: [
           {
-            src: "/swim-balance/plan.png",
+            src: "/swim-balance/plan.webp",
             alt: "Plan: set strokes, goals, time, and days for the week",
             caption: "Plan",
           },
           {
-            src: "/swim-balance/follow.png",
+            src: "/swim-balance/follow.webp",
             alt: "Follow: swim the session with the plan on screen",
             caption: "Follow and swim",
           },
           {
-            src: "/swim-balance/reflect.png",
+            src: "/swim-balance/reflect.webp",
             alt: "Reflect: review the swim and choose a next action",
             caption: "Reflect and Action",
           },
@@ -661,7 +661,7 @@ export const SELECTED_PROJECTS = [
         heading: "The process",
         lead: "How I built it with AI.",
         image: {
-          src: "/swim-balance/process.png",
+          src: "/swim-balance/process.webp",
           alt: "Three-hour timeline: frame the problem (20 minutes with ChatGPT), build the foundation (15 minutes in Cursor), then refine through iteration (2.5 hours across Claude Code and ChatGPT)",
           caption:
             "From personal friction to a working iOS app in about three hours — framing, foundation, then iteration.",
@@ -678,7 +678,7 @@ export const SELECTED_PROJECTS = [
               "So each past swim now opens with a short takeaway and one specific suggestion. Two quick questions — how tiring it felt, and why I stopped early — shape that suggestion. If I ran out of time, the app suggests a shorter session. If my form fell apart, it holds off on adding distance.",
             ],
             image: {
-              src: "/swim-balance/decision-1.png",
+              src: "/swim-balance/decision-1.webp",
               alt: "Before, after, and with feedback: a workout summary that listed goals met becomes a one-line takeaway with one concrete next step, then a feedback step that shapes the next recommendation",
             },
           },
@@ -690,7 +690,7 @@ export const SELECTED_PROJECTS = [
               "Now the current week is compared with the same days of last week, weeks always run Sunday to Sunday, and each bar shows its target as an outline, so it’s clear what “enough” looks like.",
             ],
             image: {
-              src: "/swim-balance/decision-2.png",
+              src: "/swim-balance/decision-2.webp",
               alt: "Before and after: a barely-started week compared against a whole week becomes full weeks shown against their own target outlines",
             },
           },
@@ -724,17 +724,17 @@ export const SELECTED_PROJECTS = [
         loop: "计划 → 游泳 → 反思与调整",
         images: [
           {
-            src: "/swim-balance/plan.png",
+            src: "/swim-balance/plan.webp",
             alt: "计划：设定泳姿、目标、时间和训练日",
             caption: "计划",
           },
           {
-            src: "/swim-balance/follow.png",
+            src: "/swim-balance/follow.webp",
             alt: "跟着游：按计划完成这一次训练",
             caption: "跟着游",
           },
           {
-            src: "/swim-balance/reflect.png",
+            src: "/swim-balance/reflect.webp",
             alt: "反思：回看这次游泳并选择下一步",
             caption: "反思与行动",
           },
@@ -744,7 +744,7 @@ export const SELECTED_PROJECTS = [
         heading: "过程",
         lead: "我如何与 AI 一起做。",
         image: {
-          src: "/swim-balance/process.png",
+          src: "/swim-balance/process.webp",
           alt: "三小时时间线：用 ChatGPT 用 20 分钟框定问题，在 Cursor 里用 15 分钟搭好基础，再用 Claude Code 与 ChatGPT 迭代打磨两个半小时",
           caption: "从个人的小摩擦到能用的 iOS 应用，大约三小时——框定、搭基础、迭代。",
         },
@@ -760,7 +760,7 @@ export const SELECTED_PROJECTS = [
               "所以现在每一次过去的游泳打开，先是一句简短的小结和一条具体的建议。两个快速问题——感觉有多累、为什么提前停——会塑造这条建议。如果是没时间了，建议下次缩短；如果动作散了，就先不加距离。",
             ],
             image: {
-              src: "/swim-balance/decision-1.png",
+              src: "/swim-balance/decision-1.webp",
               alt: "改动前、改动后与加入反馈后：训练总结从罗列达成目标，变成一句小结加一条具体下一步，再由反馈塑造下一次建议",
             },
           },
@@ -772,7 +772,7 @@ export const SELECTED_PROJECTS = [
               "现在，本周和上周相同的那几天比，周从周日到周日，每根柱子把目标画成轮廓，「够了」长什么样一眼就清楚。",
             ],
             image: {
-              src: "/swim-balance/decision-2.png",
+              src: "/swim-balance/decision-2.webp",
               alt: "改动前后：刚开始的一周和整周对比，变成完整周对照各自的目标轮廓",
             },
           },
@@ -804,7 +804,7 @@ export const RESEARCH_PROJECTS = [
       "和机器人队做的两场共创工作坊，以及他们拍的短片 Sustaintown。",
     tags: ["Co-design", "Workshop", "Design Research"],
     // Still cover — workshop affinity boards (research feel); film lives in the detail.
-    thumbnail: "/research-craft/whose-dreams/cover.jpg",
+    thumbnail: "/research-craft/whose-dreams/cover.webp",
     navArtPosition: "42% 48%",
     navArtSize: "auto 36rem",
     footerArtPosition: "55% 52%",
@@ -829,7 +829,7 @@ export const RESEARCH_PROJECTS = [
     descriptionZh:
       "两个睡眠看板方案的 A/B 测试——一个时段的完整展示 vs. 相邻两段时间的对比——以及结果怎样影响了下一版设计。",
     tags: ["A/B Testing", "Research Through Design", "Data Visualization"],
-    thumbnail: "/research-craft/sleep-dashboard/cover.png",
+    thumbnail: "/research-craft/sleep-dashboard/cover.webp",
     navArtPosition: "50% 40%",
     navArtSize: "auto 36rem",
     footerArtPosition: "50% 45%",
@@ -1326,7 +1326,7 @@ export const THREE_D_PROJECTS = [
     descriptionZh:
       "一个 VR 学习原型：你变成红细胞，亲手完成一次气体交换——直接在头显里做原型，把空间细节做准。",
     tags: ["VR", "Spatial UX", "Learning Design"],
-    thumbnail: "/research-craft/rbc-505/cover.png",
+    thumbnail: "/research-craft/rbc-505/cover.webp",
     navArtPosition: "50% 45%",
     navArtSize: "auto 32rem",
     footerArtPosition: "50% 50%",
@@ -1357,7 +1357,7 @@ export const THREE_D_PROJECTS = [
     descriptionZh:
       "用手转动圆盘，电子的转移就在屏幕上流动起来。",
     tags: ["Physical Computing", "Data Visualization"],
-    thumbnail: "/research-craft/triboelectrification/cover.jpg",
+    thumbnail: "/research-craft/triboelectrification/cover.webp",
     // Home card: the glowing screen and the hand on the disc.
     cardObjectPosition: "45% 40%",
     navArtPosition: "70% 50%",

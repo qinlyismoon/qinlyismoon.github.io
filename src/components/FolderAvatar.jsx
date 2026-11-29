@@ -2,7 +2,7 @@ import { useRef, useState, useEffect, useCallback, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import avatarImg from "../assets/profile-photo.jpg";
-import folderImg from "../assets/folder.png";
+import folderImg from "../assets/folder.webp";
 import emailIcon from "../assets/email.png";
 import linkedinIcon from "../assets/linkedin.png";
 import instagramIcon from "../assets/instagram.png";

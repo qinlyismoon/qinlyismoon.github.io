@@ -73,7 +73,7 @@ export const SLEEP_DETAIL_SECTIONS = [
           "Select a day or a week and every metric expands, each shown next to the user’s average.",
         ],
         image: {
-          src: `${BASE}/version-a-wide.png`,
+          src: `${BASE}/version-a-wide.webp`,
           alt: "Version A, one long screen shown in three columns: time asleep, sleep duration, heart rate, respiratory rate, wrist temperature, macronutrients, water and caffeine, exercise, move and steps, and environment",
           caption: "Version A, one screen split into three columns.",
         },
@@ -120,7 +120,7 @@ export const SLEEP_DETAIL_SECTIONS = [
       },
     ],
     image: {
-      src: `${BASE}/test-session.png`,
+      src: `${BASE}/test-session.webp`,
       alt: "Participants reviewing the paper prototypes at a table",
       caption: "A test session.",
     },
@@ -172,12 +172,12 @@ export const SLEEP_DETAIL_SECTIONS = [
         ],
         images: [
           {
-            src: `${BASE}/phase2-info-1.png`,
+            src: `${BASE}/phase2-info-1.webp`,
             alt: "Sleep information page with selectable sections",
             caption: "Choose which sections to show.",
           },
           {
-            src: `${BASE}/phase2-info-2.png`,
+            src: `${BASE}/phase2-info-2.webp`,
             alt: "Active section in color, other sections in gray",
             caption: "Color marks the active section.",
           },
@@ -256,7 +256,7 @@ export const SLEEP_DETAIL_SECTIONS_ZH = [
         title: "版本 A——一个时段，所有指标",
         paragraphs: ["选一天或一周，所有指标展开，每项旁边是个人平均值。"],
         image: {
-          src: `${BASE}/version-a-wide.png`,
+          src: `${BASE}/version-a-wide.webp`,
           alt: "版本 A，一屏长图分成三栏：睡眠时长、心率、呼吸、手腕温度、营养、喝水和咖啡因、运动、步数和环境",
           caption: "版本 A，同一屏分成三栏展示。",
         },
@@ -301,7 +301,7 @@ export const SLEEP_DETAIL_SECTIONS_ZH = [
       },
     ],
     image: {
-      src: `${BASE}/test-session.png`,
+      src: `${BASE}/test-session.webp`,
       alt: "参与者围坐在桌边看纸面原型",
       caption: "测试现场。",
     },
@@ -351,12 +351,12 @@ export const SLEEP_DETAIL_SECTIONS_ZH = [
         paragraphs: ["用户自己选显示哪些板块。当前板块保留颜色，其余变灰。"],
         images: [
           {
-            src: `${BASE}/phase2-info-1.png`,
+            src: `${BASE}/phase2-info-1.webp`,
             alt: "可选择板块的睡眠信息页",
             caption: "自选显示哪些板块。",
           },
           {
-            src: `${BASE}/phase2-info-2.png`,
+            src: `${BASE}/phase2-info-2.webp`,
             alt: "当前板块有颜色，其余为灰色",
             caption: "颜色标出当前板块。",
           },

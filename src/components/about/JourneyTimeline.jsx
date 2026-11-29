@@ -15,10 +15,10 @@ import LinkPreview from "./LinkPreview";
 import JourneyReflection from "./JourneyReflection";
 
 const LINK_PREVIEWS = {
-  "luo-tao": "/t2-luo.png",
-  "xiao-ruowei": "/t2-xiao.png",
+  "luo-tao": "/t2-luo.webp",
+  "xiao-ruowei": "/t2-xiao.webp",
   "handbook-first-edition": "/t2-book.jpg",
-  "cs-energy": "/t2-csenergy.png",
+  "cs-energy": "/t2-csenergy.webp",
   "matthew-lewis": "/t3-lewis.jpg",
   "maria-palazzi": "/t3-palazzi.png",
   "gaetan-robillard": "/t3-robillard.jpg",
