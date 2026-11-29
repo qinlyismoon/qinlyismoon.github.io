@@ -2001,3 +2001,104 @@ a.about-experience__org {
 .garden__shelves--fit .garden__spot--photo {
   --spot-w: min(calc(var(--row-h) * 0.92), 5rem);
 }
+
+/* Learning + follow-through: a pair after Making, before honesty. */
+.about-tile--learning,
+.about-tile--through {
+  grid-column: span 6;
+}
+
+/* Experience strips: when there's room, the three share the row evenly
+   (same width each, filling the board edge to edge); when there isn't,
+   each keeps its natural width and the row scrolls. The old
+   max(max-content, …) width was invalid, so strips just hugged their
+   text — Chinese, being shorter, left a gap at the end. */
+.about-roles__list {
+  padding-right: 0;
+}
+
+.about-roles__list > li {
+  flex: 1 1 0;
+  min-width: max-content;
+  width: auto;
+}
+
+/* ════════ Six traits, six blocks, one lighthouse ════════ */
+
+/* Tones and labels follow the block's shape, not its name. */
+.toy-block--red {
+  color: #fff;
+}
+
+.toy-block--white {
+  color: #2b2a27;
+}
+
+.toy-block--socket .toy-block__label {
+  translate: 0 calc(var(--u) * -3.5);
+}
+
+.toy-block--learning .toy-block__label,
+.toy-block--doubt .toy-block__label {
+  translate: none;
+}
+
+/* Every trait tile keeps a header row tall enough for its block, so
+   picking it up never shifts the text. */
+.about-tile--learning .about-tile__kicker,
+.about-tile--through .about-tile__kicker,
+.about-tile--true .about-tile__kicker {
+  min-height: 2.3rem;
+}
+
+/* Tower: six rows; loose blocks wait in a tighter tray. */
+.about-bricks__stage {
+  grid-template-rows: 2.3rem repeat(6, var(--block-h)) 0.4rem;
+}
+
+.toy-block-wrap.is-loose {
+  top: calc((var(--tray) - 2.5) * 0.35rem);
+  z-index: calc(6 - var(--tray));
+}
+
+.toy-block-wrap.is-placed {
+  grid-row: calc(7 - var(--level));
+  z-index: calc(12 - var(--level));
+}
+
+.toy-slot {
+  grid-row: calc(7 - var(--level));
+}
+
+.toy-ground {
+  grid-row: 8;
+}
+
+/* Layout, in reading order:
+   learning + the lighthouse   (what I bring now, and where the blocks go)
+   follow-through · questions · possibilities   (three short tiles)
+   making + my workflow
+   volunteering + honesty */
+.about-tile--learning {
+  grid-column: span 5;
+}
+
+.about-tile--through,
+.about-tile--doubt,
+.about-tile--possibilities {
+  grid-column: span 4;
+}
+
+/* The tower's answer runs to three lines; reserve them so the tile
+   doesn't grow when the light comes on. */
+.about-bricks__hint {
+  min-height: 3lh;
+}
+
+/* Volunteering: honesty got shorter, and the garden (which fits itself
+   to its tile) shrank with it. Give the row a floor so the pieces read
+   at a real size. */
+.about-tile--garden.is-stacked,
+.about-tile--true {
+  min-height: 22rem;
+}

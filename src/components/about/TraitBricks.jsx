@@ -10,33 +10,37 @@ import { motion, useReducedMotion } from "framer-motion";
  * lights, a soft sky fills the tile, and clouds drift in — only after the
  * last block has finished gliding into place.
  */
-const IDS = ["doubt", "possibilities", "making"];
+// One block per trait, bottom → top in the page's reading order: what I
+// bring now (learning, follow-through) is the base; how I think and make
+// rises from it; honesty sits right under the light.
+const IDS = ["learning", "through", "doubt", "possibilities", "making", "true"];
 // One shared, readable glide for every hop (tile → tray, tray → tower, back).
 const MOVE_MS = 1400;
 const MOVE = { layout: { duration: MOVE_MS / 1000, ease: [0.45, 0, 0.2, 1] } };
 const COPY = {
   en: {
-    labels: ["Questions", "Possibilities", "Making"],
+    labels: ["Learning", "Ownership", "Questions", "Possibilities", "Making", "Honesty"],
     kicker: "put together",
     title: "What kind of builder am I?",
     collect: "Pick up",
     place: "Place",
     lift: "Lift",
-    hintEmpty: "Find the three blocks on this page and pick them up.",
+    hintEmpty: "Each part of this page holds a block. Pick them up.",
     hintBuild: "Now stack them.",
+    // The answer reads the tower bottom → top.
     complete:
-      "I design interactive systems that help people understand complexity and act with confidence.",
+      "One who keeps learning and sees things through; who questions, weighs, and makes until it’s clear; and who stays honest all the way.",
   },
   zh: {
-    labels: ["提问", "可能性", "动手做"],
+    labels: ["学习", "负责", "提问", "可能性", "动手做", "诚实"],
     kicker: "合在一起",
     title: "我是怎样的创造者？",
     collect: "拿起",
     place: "放上",
     lift: "取下",
-    hintEmpty: "在页面上找到三块积木，把它们拿起来。",
+    hintEmpty: "页面上每个部分都藏着一块积木，把它们拿起来。",
     hintBuild: "把它们搭起来。",
-    complete: "我设计交互系统，帮助人们理解复杂事物，并更有信心地采取行动。",
+    complete: "一个持续学习、接手就做完的人；提问、权衡、动手，直到想清楚；一路上，对自己诚实。",
   },
 };
 
@@ -54,11 +58,20 @@ const TAB_H = 9;
 const TAB_W = 26;
 const R = 4; // body corner radius
 const TR = 3; // tab corner radius
-const SHAPE = {
-  doubt: { tab: 18, tone: "red" },
-  possibilities: { socket: 18, tab: 66, tone: "white" },
-  making: { socket: 66, tone: "red" },
-};
+// Each block's tab (top) sits in the socket (bottom) of the block above;
+// tabs alternate left / right, tones alternate red / white — the stripes
+// of a lighthouse.
+const TAB_X = [18, 66];
+const SHAPE = Object.fromEntries(
+  IDS.map((id, i) => [
+    id,
+    {
+      tab: i < IDS.length - 1 ? TAB_X[i % 2] : undefined,
+      socket: i > 0 ? TAB_X[(i - 1) % 2] : undefined,
+      tone: i % 2 === 0 ? "red" : "white",
+    },
+  ]),
+);
 const TONE = {
   red: { face: "#cd6a5e", edge: "#b8584d" },
   white: { face: "#f6f2e9", edge: "#e3ddce" },
@@ -177,7 +190,11 @@ function FlatCloud({ className }) {
 
 function Block({ id, label }) {
   return (
-    <span className={`toy-block toy-block--${id}`}>
+    <span
+      className={`toy-block toy-block--${id} toy-block--${SHAPE[id].tone}${
+        SHAPE[id].socket !== undefined ? " toy-block--socket" : ""
+      }`}
+    >
       <FlatBlock id={id} />
       <span className="toy-block__label">{label}</span>
     </span>
@@ -263,7 +280,7 @@ export function TraitBricks({ language, bricks, onPlace }) {
       </div>
 
       <div className="about-bricks__stage">
-        {/* Where the tower goes: three outlined places and the lamp. */}
+        {/* Where the tower goes: an outlined place per block, and the lamp. */}
         <span className="toy-lamp" aria-hidden="true">
           <span className="toy-lamp__beam toy-lamp__beam--left" />
           <span className="toy-lamp__beam toy-lamp__beam--right" />

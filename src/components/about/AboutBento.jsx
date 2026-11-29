@@ -15,6 +15,8 @@ const KICKERS = {
     doubt: "questions",
     possibilities: "possibilities",
     making: "making",
+    learning: "learning",
+    through: "ownership",
     true: "honesty",
     loop: "my workflow",
   },
@@ -22,6 +24,8 @@ const KICKERS = {
     doubt: "提问",
     possibilities: "可能",
     making: "动手",
+    learning: "学习",
+    through: "负责",
     true: "诚实",
     loop: "我的工作流程",
   },
@@ -223,7 +227,7 @@ export default function AboutBento({ copy, language, experience }) {
                 kicker={kickers[section.id] ?? section.id}
                 brick={<BrickSource id={section.id} language={language} collected={Boolean(bricks[section.id])} onCollect={collect} />}
               />
-              {section.id === "doubt" && (
+              {section.id === essay.sections[0].id && (
                 <TraitBricks language={language} bricks={bricks} onPlace={togglePlacement} />
               )}
               {section.diagram ? (

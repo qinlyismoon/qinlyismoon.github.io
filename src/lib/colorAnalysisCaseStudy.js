@@ -114,6 +114,7 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
       {
         title: "Keeping each card in view",
         split: true,
+        mediaLeft: true,
         paragraphs: [
           "Throughout the flow, whenever a new task card arrives, the chat moves it up once so it rests just above the input bar. The next step stays in view, so the user never has to scroll to find it.",
           "That matters most on natural features: hair, eye, skin, and density cards are different heights — a dense swatch grid versus a shorter choice — and the same docking still parks each one above the input.",
@@ -222,10 +223,10 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
     label: "My role",
     list: [
       "Built the framework: the overall flow, the order of the attributes, and which steps stay in the chat and which open full screen.",
+      "Built the prototype myself with Cursor and Claude Code; every version ran, so reviews happened on a real flow.",
       "Worked with the color expert on the decision points, the drape colors, and the report.",
       "Aligned with the PMs on positioning and on how the result feeds recommendations.",
-      "Worked out with the full-stack engineer how photo analysis and the live drape connect to the APIs, and explored where AI holds up so we could draw the line between model output and what the user enters.",
-      "Built each version as a working prototype with Cursor and Claude Code, so reviews happened on a real flow.",
+      "When connecting the AI, worked with the full-stack engineer on how photo analysis and the live drape call the APIs, and on how far the model could go, which set the line between model output and what the user enters.",
     ],
   },
   {
@@ -311,6 +312,7 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
       {
         title: "让每张卡片停在视线里",
         split: true,
+        mediaLeft: true,
         paragraphs: [
           "在整个流程中，每当新的任务卡片出现，对话都会把它向上推一次，正好停在输入框上方。下一步始终在视线里，用户不需要滑动去找。",
           "这一点在填写原生特征时最明显：发色、瞳色、肤色、发量每张卡片高度不同——密集色板和更短的选项卡不一样——同一套停靠规则仍能把它们停在输入框上方。",
@@ -418,10 +420,10 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
     label: "我的角色",
     list: [
       "搭建框架：整体流程、属性的顺序，以及哪些步骤留在对话里、哪些打开全屏界面。",
+      "原型由我用 Cursor 和 Claude Code 自己搭建，每一版都能运行，评审都在真实流程上进行。",
       "和色彩专家一起确定判断点、色布颜色和报告内容。",
       "和产品经理对齐功能定位，以及结果怎样服务推荐。",
-      "和全栈工程师一起确定照片分析和实时色布怎样接入 API，并一起探索 AI 实现的边界，从而划清模型输出与用户填写的界线。",
-      "用 Cursor 和 Claude Code 把每一版做成可运行的原型，评审都在真实流程上进行。",
+      "接入 AI 时，和全栈工程师一起确定照片分析和实时色布怎样调用 API，并探索模型能做到哪一步，以此划清模型输出与用户填写的界线。",
     ],
   },
   {

@@ -44,6 +44,9 @@ const ABOUT_PAGE_COPY = {
     hero: {
       greeting: "Hi, I’m Phoebe.",
       kicker: "Design engineer · product designer",
+      // Reading order follows the positioning line: how I learn, how I
+      // follow through (what I bring now) → how I think and make → who I
+      // am underneath. The blocks stack in the same order, bottom up.
       // About shows who I am: how I think, how I decide, how I find
       // answers, and who I am underneath. Each section leads with a
       // trait; examples are light anchors, never the point. quote +
@@ -54,24 +57,37 @@ const ABOUT_PAGE_COPY = {
           original: "Dubito, ergo cogito, ergo sum.",
           translation: "I doubt, therefore I think, therefore I am.",
         },
+        // Positioning: stage and attitude, not a title. No "early-career"
+        // label — the traits below imply it.
         roadmap:
-          "This line is closest to how I work: questions start my thinking; laying out the possibilities, edge cases included, deepens the choice; making turns it into something real.",
+          "I learn fastest by being handed something real, and once it’s mine, I see it through. I know what draws me — interaction design, and building it in code — and I’m open to where it leads.",
         sections: [
+          {
+            id: "learning",
+            title: "There’s always more to learn",
+            paragraphs: [
+              "Every new project brings something new to learn: Unity for an AR picture book, Houdini for a motion study, code to make prototypes real. I get a rough version working, find where I’m stuck, and ask early. Moving from a research lab to a startup’s pace, I did the same: listen first, ship in small steps.",
+            ],
+          },
+          {
+            id: "through",
+            title: "Once it’s mine, I see it through",
+            paragraphs: [
+              "I own the work down to the last detail, and keep the people around me in the loop along the way. I’m not attached to my own solution: I take feedback and test results seriously, work out what’s behind them, then decide what to change.",
+            ],
+          },
           {
             id: "doubt",
             title: "I start with questions",
             paragraphs: [
-              "I like to ask why. When a brief arrives, when I meet a familiar design pattern, or when I have a first idea of my own, I get curious about where it came from, who it is for, and what might happen if we tried another way. I ask my own work the most questions of all.",
-              "Asking early and honestly helps me think a problem through. It also often surfaces options that the people I’m working with hadn’t seen yet.",
+              "I like to ask why: where a brief came from, who it’s for, what happens if we try another way. I ask my own work the most questions of all.",
             ],
           },
           {
             id: "possibilities",
-            title: "I lay out the possibilities before I choose",
+            title: "I lay out the options before I choose",
             paragraphs: [
-              "Intuition and taste matter in design—I trust them. But I also try to think a decision through with some structure: name the options, see how they relate, then choose. Sometimes that means sorting cases into a matrix, or walking a set of conditions one by one, so fewer paths stay invisible.",
-              "I also go looking for the edge cases: the empty state, the extreme value, the moment something goes wrong, the person the usual flow forgets. A design that only holds on the happy path hasn’t really been decided yet.",
-              "Even when I land on the same choice my first instinct pointed to, the path is different. Having walked the field, I know what I turned down and why. That depth is what I want the decision to rest on.",
+              "I trust intuition, but I map the options first and look for the edge cases: the empty state, the moment something breaks. Then I know what I turned down, and why.",
             ],
           },
           {
@@ -80,17 +96,17 @@ const ABOUT_PAGE_COPY = {
             paragraphs: [
               [
                 {
-                  t: "When I have an idea, I start making right away: a sketch, an interactive prototype, a rough build in code. That is where my questions get answered. ",
+                  t: "I answer my questions by building: a sketch, a prototype, rough code. ",
                 },
                 {
                   t: "Emotion Garden",
                   href: PORTFOLIO_LINKS.emotionGarden,
                 },
                 {
-                  t: "—one project within my thesis research—went through more than a hundred versions before its visual language settled, and each version showed me what the next should change.",
+                  t: " went through more than a hundred versions before its visual language settled.",
                 },
               ],
-              "Working with AI speeds up the scaffolding — but only if I’m very clear about what I need. That bar is higher than it sounds: it asks more of how I communicate, how I research, and how tightly I hold the brief. Start unclear, and you go way off fast. Get clear first, and the frame goes up quickly; the detail still takes time. I’m the kind of person who stays with those details — I’ll spend the extra hours until the polish holds.",
+              "AI puts the frame up fast, but only if I’m clear about what I need. The detail still takes time.",
               "Put together, it becomes a loop:",
             ],
             diagram: true,
@@ -99,8 +115,7 @@ const ABOUT_PAGE_COPY = {
             id: "true",
             title: "Staying true to myself",
             paragraphs: [
-              "Being honest with myself is harder than it sounds. Sometimes I think I care about something, or that a direction feels right, and only later realize it wasn’t what I truly felt. Telling the two apart takes practice; for me that practice is doing concrete work—once I’m making something, it becomes clear whether I’m absorbed or forcing it, curious or only feeling I should be.",
-              "Knowing myself is also what lets me understand other people. It is hard to take someone else’s standpoint while I’m unclear about my own. I’m always learning and changing, and this honesty is what I want to hold onto through all of it.",
+              "Doing real work is how I tell what I care about from what I only think I should. Knowing myself is also how I come to understand others. Through all the learning and changing, this is what I want to hold onto.",
             ],
           },
         ],
@@ -154,23 +169,34 @@ const ABOUT_PAGE_COPY = {
           translation: "我怀疑，故我思；我思，故我在。",
         },
         roadmap:
-          "这句话最贴近我做事的方式：提问让我开始思考；把可能摆清楚，连极端情况也算进去，让选择更深；动手去做，才把它变成真实的东西。",
+          "我学得最快的时候，是接手一件真实的事；接手了，就把它做完。我知道自己被什么吸引——交互设计，以及用代码把它做出来——也愿意让它把我带去没想过的地方。",
         sections: [
+          {
+            id: "learning",
+            title: "学无止境",
+            paragraphs: [
+              "每个新项目，都会带来新的东西要学：AR 绘本里的 Unity，动态研究里的 Houdini，让原型真的能用的代码。我先让粗糙的版本跑起来，找准卡在哪里，早点问。从研究实验室到创业公司的节奏，我也这样适应：先听，再小步交付。",
+            ],
+          },
+          {
+            id: "through",
+            title: "接手了，就做完",
+            paragraphs: [
+              "交到我手上的事，我会负责到最后一个细节，过程中也让身边的人随时知道进展。我不执着于自己的方案：认真对待每一条反馈和测试结果，想清楚背后的原因，再决定怎么改。",
+            ],
+          },
           {
             id: "doubt",
             title: "我从提问开始",
             paragraphs: [
-              "我习惯先问一句「为什么」。拿到一份需求、遇上一个常见的设计模式，或者自己刚冒出一个想法时，我会好奇：它从哪里来，为谁而做，如果换一种方式会怎样。问得最多的，往往是我自己的作品。",
-              "问题早点、坦诚地提出来，能帮我把一件事想透，也常让一起工作的人看见更多可能。",
+              "我习惯先问「为什么」：这个需求从哪里来，为谁而做，换一种方式会怎样。问得最多的，是我自己的作品。",
             ],
           },
           {
             id: "possibilities",
-            title: "先把可能摆清楚，再做决定",
+            title: "先把选项摆清楚，再做决定",
             paragraphs: [
-              "直觉和审美对设计很重要，我也信它们。但我也会试着用更有结构的方式把决定想一遍：把可能的情况列出来，看清它们怎么彼此牵连，再选择。有时像把选项排进一张矩阵，有时像顺着一组条件往下推，好少留一些看不见的路。",
-              "我也会主动去找极端情况：空状态、极端的数值、出错的那一刻、常规流程里被忘掉的那个人。只在顺利路径上成立的设计，其实还没有真正想定。",
-              "就算最后选的，和第一眼觉得对的那条一样，走过的路径也不一样。把整片可能走过一遍，我才清楚自己放下了什么、为什么放下。我想让决定落在这种深度上。",
+              "我信直觉，但会先把选项摆出来，再去找极端情况：空状态、出错的那一刻。这样我清楚自己放下了什么、为什么放下。",
             ],
           },
           {
@@ -179,17 +205,17 @@ const ABOUT_PAGE_COPY = {
             paragraphs: [
               [
                 {
-                  t: "有了想法，我会马上动手：一张草图、一个可交互的原型、一个用代码搭的粗糙版本。疑问常常是在做的过程中才有答案。",
+                  t: "我用做来回答问题：一张草图、一个原型、一段粗糙的代码。",
                 },
                 {
                   t: "Emotion Garden",
                   href: PORTFOLIO_LINKS.emotionGarden,
                 },
                 {
-                  t: "——论文研究里的一个项目——改了一百多个版本，才找到自己的视觉语言，每一版都告诉我下一版该改什么。",
+                  t: " 改了一百多个版本，才找到自己的视觉语言。",
                 },
               ],
-              "和 AI 一起工作，能更快搭起基础框架——但前提是你非常清楚自己要什么。这个要求其实更严：对沟通、表达、调研，以及对问题本身的把握，都不能含糊。一开始不清楚，就很容易越走越偏；先弄清楚，框架会很快立起来，细节却仍要继续扣。我就是那种会在细节上多花时间的人——打磨到站得住为止。",
+              "AI 能很快把框架搭起来，前提是我清楚自己要什么。细节仍然要花时间。",
               "把这些放在一起，就是一个循环：",
             ],
             diagram: true,
@@ -198,8 +224,7 @@ const ABOUT_PAGE_COPY = {
             id: "true",
             title: "对自己诚实",
             paragraphs: [
-              "对自己诚实，比听起来难。有时我以为自己在乎某件事、某个方向是对的，后来才发现，那并不是我真正的感受。分辨这两者需要练习；对我来说，最好的练习就是去做具体的事——一件事真正做下去，我是投入还是勉强，是好奇还是只觉得「应该」，都会慢慢清楚。",
-              "认识自己，也是理解别人的前提。连自己站在哪里都看不清，就很难真正进入别人的立场。我一直在学习、在改变，这份诚实，是我想一路守住的。",
+              "做具体的事，是我分辨「真正在乎」和「觉得应该在乎」的方式。认识自己，也是理解别人的前提。一路学习、一路改变，这是我想守住的。",
             ],
           },
         ],

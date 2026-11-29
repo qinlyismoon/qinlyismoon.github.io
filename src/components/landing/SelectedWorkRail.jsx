@@ -154,6 +154,7 @@ export default function SelectedWorkRail({
   frameLabel,
   allLabel,
   onOpenAll,
+  compact = false,
 }) {
   const { language } = useAppSettings();
   const isZh = language === "zh";
@@ -181,7 +182,9 @@ export default function SelectedWorkRail({
 
   return (
     <section
-      className="selected-rail home-bento__chapter"
+      className={`selected-rail home-bento__chapter${
+        compact ? " selected-rail--compact" : ""
+      }`}
       aria-label={label}
     >
       {/* One header, read top-down: what this section is (a real section
@@ -189,23 +192,13 @@ export default function SelectedWorkRail({
           the way to everything else. Before, a body-size sentence starting
           "Selected work…" came first and read as the end of About, with
           the label tucked under it in the page's faintest type. */}
+      {/* Title, then the lead at full width; "All" sits on its own line
+          under the cards, so every chapter's text has the same measure. */}
       <header className="selected-rail__head">
-        <div className="selected-rail__heading">
+        <div className="selected-rail__title-row">
           <h2 className="selected-rail__title">{label}</h2>
-          {bridge ? <p className="selected-rail__note">{bridge}</p> : null}
         </div>
-        {onOpenAll ? (
-          <button
-            type="button"
-            className="home-about-tile__more selected-rail__all"
-            onClick={onOpenAll}
-          >
-            {allLabel || (isZh ? "全部作品" : "All projects")}
-            <span className="home-about-tile__more-arrow" aria-hidden="true">
-              →
-            </span>
-          </button>
-        ) : null}
+        {bridge ? <p className="selected-rail__note">{bridge}</p> : null}
       </header>
 
       <div
@@ -224,6 +217,20 @@ export default function SelectedWorkRail({
           ))}
         </div>
       </div>
+      {onOpenAll ? (
+        <div className="selected-rail__foot">
+            <button
+              type="button"
+              className="home-about-tile__more selected-rail__all"
+              onClick={onOpenAll}
+            >
+              {allLabel || (isZh ? "全部作品" : "All projects")}
+              <span className="home-about-tile__more-arrow" aria-hidden="true">
+                →
+              </span>
+            </button>
+        </div>
+      ) : null}
     </section>
   );
 }

@@ -17,6 +17,7 @@ import { PORTFOLIO_LINKS } from "../../lib/links";
 import {
   HOME_VIBE_FOLDER_IDS,
   HOME_SELECTED_PROJECTS,
+  HOME_SPATIAL_PROJECTS,
   getProjectById,
 } from "../../lib/caseStudies";
 import { ABOUT_PATH, LIBRARY_PATH } from "../../lib/routes";
@@ -52,6 +53,16 @@ export default function HomeBento() {
   const openFurinLive = () => {
     if (!furin?.liveUrl) return;
     window.open(furin.liveUrl, "_blank", "noopener,noreferrer");
+  };
+
+  const openSpatialCatalogue = () => {
+    navigateToLibrary({ silent: true });
+    window.setTimeout(() => {
+      document.getElementById("three-d")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 420);
   };
 
   const openVibeCatalogue = () => {
@@ -149,6 +160,15 @@ export default function HomeBento() {
           frameLabel={bento.selectedWorkLabel}
           allLabel={bento.selectedWorkAll}
           onOpenAll={() => navigateToLibrary()}
+        />
+        <SelectedWorkRail
+          projects={HOME_SPATIAL_PROJECTS}
+          onOpen={handleOpen}
+          bridge={bento.spatialBridge}
+          frameLabel={bento.spatialLabel}
+          allLabel={bento.spatialAll}
+          onOpenAll={openSpatialCatalogue}
+          compact
         />
 
         <div className="home-bento__chapter">

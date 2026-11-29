@@ -758,8 +758,8 @@ function DetailSection({ section, index }) {
         <dd className="case-study__screens-wrap">
           <FlowMediaRail
             className={`flow-media-rail--screens${
-              section.screensLayout === "wide" ? " flow-media-rail--wide" : ""
-            }`}
+              section.screensLayout?.startsWith("wide") ? " flow-media-rail--wide" : ""
+            }${section.screensLayout === "wide-even" ? " flow-media-rail--even" : ""}`}
             fit={section.screensLayout === "fit"}
             label={
               section.screensLayout === "fit"
@@ -827,7 +827,11 @@ function DetailSection({ section, index }) {
           key={item.title}
           className={`case-study__decision${
             item.split ? " case-study__decision--split" : ""
-          }${item.mediaFirst ? " case-study__decision--media-first" : ""}`}
+          }${item.mediaFirst ? " case-study__decision--media-first" : ""}${
+            item.split && item.mediaLeft
+              ? " case-study__decision--media-left"
+              : ""
+          }`}
         >
           <h4>{item.title}</h4>
           {item.lead ? <p className="vibe-detail__lead">{item.lead}</p> : null}

@@ -60,6 +60,15 @@ import {
   SLEEP_SUMMARY_ZH,
 } from "./sleepDashboardCaseStudy";
 import {
+  TRIBO_DETAIL_CHAPTERS,
+  TRIBO_DETAIL_SECTIONS,
+  TRIBO_DETAIL_SECTIONS_ZH,
+  TRIBO_FACTS,
+  TRIBO_FACTS_ZH,
+  TRIBO_SUMMARY,
+  TRIBO_SUMMARY_ZH,
+} from "./triboelectrificationCaseStudy";
+import {
   WHOSE_DREAMS_DETAIL_CHAPTERS,
   WHOSE_DREAMS_DETAIL_SECTIONS,
   WHOSE_DREAMS_DETAIL_SECTIONS_ZH,
@@ -1335,6 +1344,37 @@ export const THREE_D_PROJECTS = [
     detailSections: RBC_DETAIL_SECTIONS,
     detailSectionsZh: RBC_DETAIL_SECTIONS_ZH,
   },
+  {
+    // Physical installation (2023, solo) — see triboelectrificationCaseStudy.js.
+    id: "triboelectrification",
+    title: "Visualization of Triboelectrification",
+    shelfTitle: "Triboelectrification",
+    subtitle: "Physical Installation · Arduino + p5.js",
+    tagline: "Turn a disc by hand, and watch charge move on screen.",
+    taglineZh: "用手转动圆盘，看电荷在屏幕上流动。",
+    description:
+      "Turn a disc by hand, and electron transfer flows across the screen.",
+    descriptionZh:
+      "用手转动圆盘，电子的转移就在屏幕上流动起来。",
+    tags: ["Physical Computing", "Data Visualization"],
+    thumbnail: "/research-craft/triboelectrification/cover.jpg",
+    // Home card: the glowing screen and the hand on the disc.
+    cardObjectPosition: "45% 40%",
+    navArtPosition: "70% 50%",
+    navArtSize: "auto 30rem",
+    footerArtPosition: "70% 50%",
+    footerArtSize: "auto 55rem",
+    role: "Designer & Developer",
+    roleZh: "设计与开发",
+    timeline: "2023",
+    summary: TRIBO_SUMMARY,
+    summaryZh: TRIBO_SUMMARY_ZH,
+    facts: TRIBO_FACTS,
+    factsZh: TRIBO_FACTS_ZH,
+    detailChapters: TRIBO_DETAIL_CHAPTERS,
+    detailSections: TRIBO_DETAIL_SECTIONS,
+    detailSectionsZh: TRIBO_DETAIL_SECTIONS_ZH,
+  },
 ];
 
 /** @deprecated Prefer RESEARCH_PROJECTS + THREE_D_PROJECTS. */
@@ -1357,8 +1397,22 @@ export const HOME_SELECTED_IDS = [
   "color-analysis",
   "leaf-note-case",
   "money-map",
-  "oscar-ar",
 ];
+
+/**
+ * Home "Spatial & physical" chapter — its own list, kept apart from
+ * Selected work. The thesis (physical objects + AR) goes first once its
+ * page exists; Arduino work joins here too.
+ */
+export const HOME_SPATIAL_IDS = ["oscar-ar", "triboelectrification"];
+
+export const HOME_SPATIAL_PROJECTS = HOME_SPATIAL_IDS.map(getProjectByIdLazy).filter(Boolean);
+
+function getProjectByIdLazy(id) {
+  return [...SELECTED_PROJECTS, ...THREE_D_PROJECTS, ...RESEARCH_PROJECTS, ...VIBE_PROJECTS].find(
+    (project) => project.id === id,
+  );
+}
 
 export const HOME_SELECTED_PROJECTS = HOME_SELECTED_IDS.map((id) =>
   [

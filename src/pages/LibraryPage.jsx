@@ -130,10 +130,10 @@ const LABELS = {
     caseStudiesNote:
       "Internship and 0→1 product work—flows you can poke at.",
     research: "Design research",
-    researchNote: "Co-design with people—workshops that leave a film, a town, a question.",
-    threeD: "3D & spatial",
+    researchNote: "Research with people—co-design workshops, and an A/B test that shaped a design.",
+    threeD: "Spatial & physical",
     threeDNote:
-      "Spatial work: AR that opens on a printed page, a VR lesson from inside the body, and motion built from rules in Houdini.",
+      "Beyond the flat screen: AR on a printed page, a VR lesson from inside the body, motion built from rules in Houdini, and an installation you turn by hand.",
     playground: "Playground",
     playgroundNote:
       "Quick experiments with AI coding tools—start curious, end with something you can play with.",
@@ -148,9 +148,9 @@ const LABELS = {
     caseStudies: "数字产品设计",
     caseStudiesNote: "实习与 0→1 产品：能上手戳的流程。",
     research: "设计研究",
-    researchNote: "和人一起共创——工作坊留下的短片、小镇，和一个问题。",
-    threeD: "3D 与空间",
-    threeDNote: "空间与 3D：在纸页上展开的 AR、从身体内部学习的 VR，以及在 Houdini 里用规则做出来的运动。",
+    researchNote: "和人一起做研究——共创工作坊，以及一次影响设计的 A/B 测试。",
+    threeD: "空间与实体",
+    threeDNote: "走出平面屏幕：在纸页上展开的 AR、从身体内部学习的 VR、在 Houdini 里用规则做出来的运动，以及一个用手转动的装置。",
     playground: "Playground",
     playgroundNote: "和 AI 编程工具一起快速试——先好奇，再做出能玩的东西。",
   },

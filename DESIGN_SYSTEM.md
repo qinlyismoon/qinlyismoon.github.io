@@ -1190,6 +1190,8 @@ Media rules:
   Use a real screen recording trimmed to one moment (not stitched
   screenshots), cropped to the phone frame; if its ratio differs from
   590/1280, pass `video.ratio` (e.g. "600 / 1152") so nothing is cropped.
+  Put the recording on the left (`mediaLeft: true`) so readers watch
+  it first and read the copy beside it; narrow screens still stack.
 - One topic, one section: keep related steps (e.g. how the drape
   works and why results come per attribute) in one section so its
   screens form one continuous set; split only when each part has its

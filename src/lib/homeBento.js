@@ -16,7 +16,7 @@ export const HOME_BENTO_COPY = {
     aboutMore: "more about me",
     aboutLead: [
       {
-        t: "I make complex problems clear and actionable — then build them into something people can try.",
+        t: "I make complex or invisible things clear — then build them, by hand, into something people can try.",
         strong: true,
       },
     ],
@@ -34,7 +34,7 @@ export const HOME_BENTO_COPY = {
         },
         { t: ". I " },
         {
-          t: "design and build interactive products for messy problems",
+          t: "design and build interactive products, and physical–digital experiences",
           strong: true,
         },
         { t: ", and this year I’ve also been a product design intern at " },
@@ -80,8 +80,12 @@ export const HOME_BENTO_COPY = {
     // One line under the section title — what's inside, not "selected
     // work" again.
     workBridge:
-      "AI fashion flows, shared-care handoffs, money goals that stay clear when plans change, and AR on the printed page.",
+      "AI fashion flows, shared-care handoffs, and money goals that stay clear when plans change.",
     selectedWorkAll: "All projects",
+    spatialLabel: "Spatial & physical",
+    spatialBridge:
+      "Where physical and digital meet: a printed page that opens into AR, a disc you turn to watch electrons move. My thesis takes this further — physical objects and AR that represent emotions and the relationships between them.",
+    spatialAll: "All spatial work",
     vibeBridge:
       "One thing I’ve learned building with AI: it moves fast, but not always the right way. If the product goal or the core interaction isn’t clear, a small misunderstanding turns into rounds of changes that don’t fix the problem. I don’t need everything figured out first—some things only show up once I’m building—and AI is good for trying approaches quickly. So I stay clear on what I’m trying to achieve, flexible on how: test what it builds, question it, and adjust as I learn.",
     teachingBridge:
@@ -148,7 +152,7 @@ export const HOME_BENTO_COPY = {
     aboutMore: "了解更多",
     aboutLead: [
       {
-        t: "让复杂变得清晰、可行动，再做成别人能上手试的东西。",
+        t: "先把复杂或看不见的东西弄清楚，再亲手做成别人能上手试的东西。",
         strong: true,
       },
     ],
@@ -165,7 +169,7 @@ export const HOME_BENTO_COPY = {
         },
         { t: "读 MFA。" },
         {
-          t: "做交互产品，对付乱七八糟的真问题",
+          t: "做交互产品，也做实体与数字结合的体验",
           strong: true,
         },
         { t: "；今年也在 " },
@@ -207,8 +211,12 @@ export const HOME_BENTO_COPY = {
     workTitle: "数字产品设计",
     selectedWorkLabel: "精选作品",
     workBridge:
-      "AI 时尚流程、共享照料交接、计划一变仍能看懂的存钱目标，还有落在纸页上的 AR。",
+      "AI 时尚流程、共享照料交接，以及计划一变仍能看懂的存钱目标。",
     selectedWorkAll: "全部作品",
+    spatialLabel: "空间与实体",
+    spatialBridge:
+      "实体与数字交汇的地方：在纸页上展开的 AR、转动圆盘就能看见电子流动。我的毕业研究往前走了一步——用实体物品和 AR 来表征情绪，以及情绪之间的关系。",
+    spatialAll: "全部空间作品",
     vibeBridge:
       "和 AI 一起做，我学到一件事：它能跑得很快，但不一定跑对方向。产品目标和核心交互不清楚，一个小误解就会变成好几轮改来改去、却没真正解决问题。我也并不觉得一切都要事先想完——有些边界和交互，只有动手做了才看得清；AI 很适合快速试几种做法。所以我对要达成什么保持清楚，对怎么走到那里保持灵活：测它做出来的东西，多问一句，再跟着学到的往前调。",
     teachingBridge:

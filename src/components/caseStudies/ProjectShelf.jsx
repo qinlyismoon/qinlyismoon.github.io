@@ -48,6 +48,9 @@ export const SHELF_FOCUS = {
   "whose-dreams": { spine: ["38%", "50%"], open: ["45%", "50%"] }, // sticky notes
   "emotion-garden": { spine: ["68%", "50%"], open: ["65%", "50%"] }, // flowers
   "onomichi-furin": { spine: ["45%", "50%"], open: ["50%", "50%"] }, // bells
+  "rbc-505": { spine: ["48%", "60%"], open: ["55%", "50%"] }, // No.505 on the iPad
+  "sleep-dashboard": { spine: ["82%", "22%"], open: ["80%", "45%"] }, // poster title
+  triboelectrification: { spine: ["58%", "40%"], open: ["62%", "35%"] }, // glowing screen
 };
 
 function focusStyle(project) {
@@ -138,7 +141,12 @@ function Book({ project, open, index, onPull, onOpen, onHover, coarse }) {
   const itemRef = useRef(null);
   const { language } = useAppSettings();
   const isZh = language === "zh";
-  const title = (isZh && project.titleZh) || project.title;
+  // A long title can name a shorter shelf label (shelfTitle) so the open
+  // book keeps the same rhythm as its neighbours.
+  const title =
+    (isZh && (project.shelfTitleZh || project.titleZh)) ||
+    project.shelfTitle ||
+    project.title;
   const description =
     (isZh && project.descriptionZh) || project.description;
   const tint = project.panelBackground;

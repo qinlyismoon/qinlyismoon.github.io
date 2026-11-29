@@ -9210,6 +9210,14 @@ a.site-org-link:focus-visible {
   border-radius: 0.75rem;
 }
 
+/* Mixed-shape images (sketches): one shared frame, each image fitted
+   inside it, so every caption starts at the same height. */
+.flow-media-rail--even .case-study__screen img {
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  background: #fff;
+}
+
 /* Short sets that fit in one view — no peek, no edge fade, no scroll. */
 .flow-media-rail--fit .flow-media-rail__scroller {
   overflow-x: hidden;
@@ -9376,6 +9384,25 @@ a.site-org-link:focus-visible {
 
 .case-study__decision--split h4 {
   grid-column: 1 / -1;
+}
+
+/* mediaLeft: the phone leads on the left and the copy reads beside
+   it — for demos people should watch before reading. Wide screens
+   only; narrow screens keep the usual copy-then-media stack. */
+@media (min-width: 721px) {
+  .case-study__decision--media-left {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .case-study__decision--media-left > .case-study__figure {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .case-study__decision--media-left > .case-study__split-text {
+    grid-column: 2;
+    grid-row: 2;
+  }
 }
 
 /* A rules table under a split item spans both columns. */
