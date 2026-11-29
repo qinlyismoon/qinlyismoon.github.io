@@ -903,3 +903,12 @@
 .projects-page:not(.is-ring):not(.is-switching) .projects-page__note {
   animation-fill-mode: backwards;
 }
+
+/* Arrival motions belong to the Shelf ↔ Ring switch only. Opening the
+   Projects page from the dock already runs the site's page-turn; if the
+   shelves also rose in, the page showed, vanished and rose again. */
+.projects-page.projects-page:not(.is-arriving) > .project-shelf,
+.projects-page.projects-page.projects-page:not(.is-arriving) .projects-page__title,
+.projects-page.projects-page.projects-page:not(.is-arriving) .projects-page__note {
+  animation: none;
+}

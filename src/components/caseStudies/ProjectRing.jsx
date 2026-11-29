@@ -29,10 +29,6 @@ const DRAG_PER_SLICE = 0.9;
 const DRAG_SLOP = 6;
 /** Cards are drawn out to this angle either side of the front. */
 const VISIBLE_DEG = 105;
-/** How much of the ring must be visible before the wall forms. */
-const REVEAL_AT = 0.35;
-/** At or below this much visible, the wall clears, ready to form again. */
-const RESET_AT = 0.15;
 /** Swing-in length incl. the last card's delay (matches the CSS). */
 const ENTER_MS = 1400;
 
@@ -65,6 +61,7 @@ function focusOf(project) {
 }
 
 export default function ProjectRing({
+  animateIn = false,
   id = "ring",
   label,
   groups,
@@ -185,33 +182,19 @@ export default function ProjectRing({
     return () => window.removeEventListener("hashchange", toHash);
   }, [items, count]);
 
-  // The wall assembles every time it scrolls into view, and clears again
-  // once it has left — so arriving always brings it in.
-  const [entered, setEntered] = useState(false);
-  const [entering, setEntering] = useState(false);
+  // The wall is there from the first frame when the page opens (the
+  // route's page-turn brings it in). It swings in along the arc only after
+  // a Shelf → Ring switch. (It used to also re-form whenever it scrolled
+  // into view; on a page turn the observer saw the hidden layer first and
+  // replayed the swing after the page had arrived — a second flash.)
+  const entered = true;
+  const [entering, setEntering] = useState(animateIn);
   useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return undefined;
-    if (typeof IntersectionObserver === "undefined") {
-      setEntered(true);
-      return undefined;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.intersectionRatio >= REVEAL_AT) setEntered(true);
-        else if (entry.intersectionRatio <= RESET_AT) setEntered(false);
-      },
-      { threshold: [0, 0.05, 0.1, RESET_AT, 0.25, REVEAL_AT, 0.5] },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-  useEffect(() => {
-    if (!entered) return undefined;
+    if (!animateIn) return undefined;
     setEntering(true);
     const timer = window.setTimeout(() => setEntering(false), ENTER_MS);
     return () => window.clearTimeout(timer);
-  }, [entered]);
+  }, [animateIn]);
 
   useEffect(() => () => window.clearTimeout(wheelRef.current.timer), []);
 

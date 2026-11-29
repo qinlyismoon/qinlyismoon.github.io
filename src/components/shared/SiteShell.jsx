@@ -14,6 +14,7 @@ import { useSound } from "../../hooks/useSound";
 import { getThemeColors } from "../../lib/theme";
 import { getDeskPalette } from "../../lib/deskPalette";
 import { getPageContext } from "../../lib/pageContext";
+import { getAllProjects } from "../../lib/caseStudies";
 import useDeskEnvironment from "../../hooks/useDeskEnvironment";
 import {
   ABOUT_PATH,
@@ -38,10 +39,47 @@ import { SidebarOverrideContext } from "../../context/SidebarOverrideContext";
 
 // Home is the first paint; other routes load on demand so About media,
 // Desk scene, and Teaching content stay out of the initial JS graph.
-const AboutPage = lazy(() => import("../../pages/AboutPage"));
-const LibraryPage = lazy(() => import("../../pages/LibraryPage"));
-const TeachingPage = lazy(() => import("../../pages/TeachingPage"));
-const WorkspacePage = lazy(() => import("../../pages/WorkspacePage"));
+const loadAbout = () => import("../../pages/AboutPage");
+const loadLibrary = () => import("../../pages/LibraryPage");
+const loadTeaching = () => import("../../pages/TeachingPage");
+const loadWorkspace = () => import("../../pages/WorkspacePage");
+const AboutPage = lazy(loadAbout);
+const LibraryPage = lazy(loadLibrary);
+const TeachingPage = lazy(loadTeaching);
+const WorkspacePage = lazy(loadWorkspace);
+
+// Everything a page needs before it can be revealed whole: its code and,
+// for Projects, the cover images. A page turn waits for this (briefly),
+// so the new page never arrives empty and fills in afterwards.
+const decoded = new Map();
+function preloadImage(src) {
+  if (!src || decoded.has(src)) return decoded.get(src);
+  const img = new Image();
+  img.decoding = "async";
+  img.src = src;
+  const done = (img.decode ? img.decode() : Promise.resolve()).catch(() => {});
+  decoded.set(src, done);
+  return done;
+}
+function preloadCovers() {
+  return Promise.all(
+    getAllProjects().map((project) =>
+      preloadImage(project.cardPoster || project.thumbnail),
+    ),
+  );
+}
+const VIEW_PRELOAD = {
+  landing: () => Promise.resolve(),
+  library: () => Promise.all([loadLibrary(), preloadCovers()]),
+  workspace: loadWorkspace,
+  about: loadAbout,
+  teaching: loadTeaching,
+};
+/** Resolves when the view is ready, or after `ms` — never hold a click long. */
+function prepareView(view, ms = 600) {
+  const ready = (VIEW_PRELOAD[view] ?? (() => Promise.resolve()))().catch(() => {});
+  return Promise.race([ready, new Promise((r) => window.setTimeout(r, ms))]);
+}
 
 function viewStateFromPath(pathname) {
   if (isAboutPath(pathname)) return "about";
@@ -122,7 +160,13 @@ export default function SiteShell() {
       // "landing"/"library" — still allow dock chrome to leave the detail.
       if (nextView === viewState && location.pathname === targetPath) return;
       if (!options.silent) playSound(clickSoundRef);
+      routeTransitionRef.current = true;
+      prepareView(nextView).then(() => {
+        routeTransitionRef.current = false;
+        run();
+      });
 
+      function run() {
       const commit = () => {
         flushSync(() => {
           navigate(targetPath);
@@ -174,9 +218,23 @@ export default function SiteShell() {
       }
 
       commit();
+      }
     },
     [location.pathname, navigate, playSound, viewState],
   );
+
+  // After the first paint, quietly fetch the other pages and the project
+  // covers, so most page turns don't need to wait at all.
+  useEffect(() => {
+    const idle =
+      window.requestIdleCallback ?? ((fn) => window.setTimeout(fn, 1200));
+    const handle = idle(() => {
+      Object.keys(VIEW_PRELOAD).forEach((view) => {
+        VIEW_PRELOAD[view]().catch(() => {});
+      });
+    });
+    return () => (window.cancelIdleCallback ?? window.clearTimeout)(handle);
+  }, []);
 
   const navigateToHome = useCallback(
     (options = {}) => transitionTo("landing", options),

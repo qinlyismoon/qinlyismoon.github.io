@@ -321,7 +321,15 @@ export default function LibraryPage({ embedded = false }) {
   // walls swing in along the arc).
   const [switching, setSwitching] = useState(false);
   const switchTimer = useRef(null);
-  useEffect(() => () => window.clearTimeout(switchTimer.current), []);
+  const [arriving, setArriving] = useState(false);
+  const arriveTimer = useRef(null);
+  useEffect(
+    () => () => {
+      window.clearTimeout(switchTimer.current);
+      window.clearTimeout(arriveTimer.current);
+    },
+    [],
+  );
   const chooseView = (value) => {
     if (value === view || switching) return;
     setSwitching(true);
@@ -334,6 +342,13 @@ export default function LibraryPage({ embedded = false }) {
         /* private mode: the choice just isn't remembered */
       }
       setSwitching(false);
+      // The incoming view plays its arrival (shelves rise, the wall
+      // swings in) only after a Shelf ↔ Ring switch — never when the
+      // page itself is opened from the dock, where the page-turn already
+      // brought it in. Replaying it there made the page flash twice.
+      setArriving(true);
+      window.clearTimeout(arriveTimer.current);
+      arriveTimer.current = window.setTimeout(() => setArriving(false), 1500);
       // Each view starts at its top: the ring fills the screen from the
       // first frame instead of opening below the page intro.
       const scroller = getScroller();
@@ -378,7 +393,7 @@ export default function LibraryPage({ embedded = false }) {
           ? "home-work"
           : `projects-page${view === "ring" ? " is-ring" : ""}${
               switching ? " is-switching" : ""
-            }`
+            }${arriving ? " is-arriving" : ""}`
       }
     >
       {!embedded ? (
@@ -417,6 +432,7 @@ export default function LibraryPage({ embedded = false }) {
           (categories stand together; the front card's category is named). */}
       {view === "ring" ? (
         <ProjectRing
+          animateIn={arriving}
           label={labels.pageTitle}
           groups={sections}
           onOpen={handleCardOpen}
