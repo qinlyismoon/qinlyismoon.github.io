@@ -11,12 +11,14 @@ import FlowMediaRail from "./FlowMediaRail";
 import { LEAF_NOTE_WIDGETS } from "./leafnote";
 import { MONEY_MAP_WIDGETS } from "./moneymap";
 import { EMOTION_GARDEN_WIDGETS } from "./emotiongarden";
+import { THESIS_WIDGETS } from "./thesis";
 
 // Interactive blocks a case-study section can embed by name.
 const CASE_STUDY_WIDGETS = {
   ...MONEY_MAP_WIDGETS,
   ...LEAF_NOTE_WIDGETS,
   ...EMOTION_GARDEN_WIDGETS,
+  ...THESIS_WIDGETS,
 };
 
 /** Same org-mark fAIshion link as the home About block (system pattern). */
@@ -799,7 +801,26 @@ function DetailSection({ section, index }) {
             section.videos.some((video) => video.aspect === "landscape")
               ? " case-study__videos--stack"
               : ""
+          }${
+            section.videos.every((video) => video.ratio)
+              ? " case-study__videos--natural"
+              : ""
           }`}
+          // When every clip declares its ratio, each column is as wide
+          // as its clip's ratio, so mixed phone / iPad clips share one
+          // height.
+          style={
+            section.videos.every((video) => video.ratio)
+              ? {
+                  "--natural-cols": section.videos
+                    .map((video) => {
+                      const [w, h] = video.ratio.split("/").map(Number);
+                      return `minmax(0, ${(w / h).toFixed(3)}fr)`;
+                    })
+                    .join(" "),
+                }
+              : undefined
+          }
         >
           {section.videos.map((video) => (
             <figure
@@ -808,7 +829,11 @@ function DetailSection({ section, index }) {
                 video.aspect === "landscape"
                   ? " case-study__video--landscape"
                   : ""
-              }`}
+              }${video.ratio ? " case-study__video--natural" : ""}`}
+              // `ratio` ("w / h"): the holder takes the clip's own
+              // shape instead of the fixed 3:4 crop (mixed phone /
+              // iPad recordings, e.g. the thesis build clips).
+              style={video.ratio ? { "--clip-ratio": video.ratio } : undefined}
             >
               <CaseStudyVideo
                 src={video.src}
@@ -831,6 +856,11 @@ function DetailSection({ section, index }) {
             item.split && item.mediaLeft
               ? " case-study__decision--media-left"
               : ""
+          }${
+            // splitTop: copy starts level with the top of a tall clip
+            // (and the clip gets a larger stage), instead of floating
+            // at its middle.
+            item.split && item.splitTop ? " case-study__decision--split-top" : ""
           }`}
         >
           <h4>{item.title}</h4>
@@ -894,8 +924,11 @@ function DetailSection({ section, index }) {
                     : ""
                 }`}
                 style={
-                  item.video.ratio
-                    ? { aspectRatio: item.video.ratio }
+                  item.video.ratio || item.video.maxWidth
+                    ? {
+                        aspectRatio: item.video.ratio,
+                        maxWidth: item.video.maxWidth,
+                      }
                     : undefined
                 }
               >

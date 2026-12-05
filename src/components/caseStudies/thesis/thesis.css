@@ -1,0 +1,146 @@
+/* ------------------------------------------------------------------
+   Making Feelings Tangible — native blocks for the thesis case study.
+   Built from site primitives (surface, divider, type voices, 8pt
+   spacing). Quadrant colors are the prototype's own; they are tints,
+   so they sit on both light and dark surfaces.
+   ------------------------------------------------------------------ */
+.vibe-detail__main .th-grid {
+  --th-hu: 220, 120, 104; /* high energy · unpleasant */
+  --th-hp: 222, 178, 72; /* high energy · pleasant */
+  --th-lu: 112, 150, 196; /* low energy · unpleasant */
+  --th-lp: 104, 160, 128; /* low energy · pleasant */
+  margin: 0;
+  padding: var(--space-4) var(--space-3);
+  font-family: var(--font-ui);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-radius: 16px;
+}
+
+.vibe-detail__main .th-grid__frame {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto;
+  align-items: center;
+  column-gap: var(--space-2);
+  row-gap: var(--space-1);
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.vibe-detail__main .th-grid__axis {
+  font-size: 0.75rem;
+  letter-spacing: 0.01em;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.vibe-detail__main .th-grid__axis--top,
+.vibe-detail__main .th-grid__axis--bottom {
+  grid-column: 2;
+  justify-self: center;
+}
+
+.vibe-detail__main .th-grid__axis--top { grid-row: 1; }
+.vibe-detail__main .th-grid__axis--bottom { grid-row: 3; }
+.vibe-detail__main .th-grid__axis--left { grid-column: 1; grid-row: 2; }
+.vibe-detail__main .th-grid__axis--right { grid-column: 3; grid-row: 2; }
+
+/* 4 × 4, with a wider gutter on the two axes so the quadrants read. */
+.vibe-detail__main .th-grid__cells {
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 4px;
+}
+
+.vibe-detail__main .th-grid__cell:nth-child(4n + 3) {
+  margin-left: 8px;
+}
+
+.vibe-detail__main .th-grid__cell:nth-child(n + 9):nth-child(-n + 12) {
+  margin-top: 8px;
+}
+
+.vibe-detail__main .th-grid__cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2px;
+  min-height: 3.5rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 8px;
+  background: rgba(var(--th-rgb), 0.12);
+}
+
+.vibe-detail__main .th-grid__cell--hu { --th-rgb: var(--th-hu); }
+.vibe-detail__main .th-grid__cell--hp { --th-rgb: var(--th-hp); }
+.vibe-detail__main .th-grid__cell--lu { --th-rgb: var(--th-lu); }
+.vibe-detail__main .th-grid__cell--lp { --th-rgb: var(--th-lp); }
+
+.vibe-detail__main .th-grid__cell.is-formed {
+  background: rgba(var(--th-rgb), 0.5);
+}
+
+.vibe-detail__main .th-grid__name {
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.vibe-detail__main .th-grid__cell.is-formed .th-grid__name {
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+}
+
+.vibe-detail__main .th-grid__shape {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-text);
+  opacity: 0.75;
+}
+
+.vibe-detail__main .th-grid__legend {
+  max-width: 40rem;
+  margin: var(--space-2) auto 0;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .vibe-detail__main .th-grid {
+    padding: var(--space-3) var(--space-2);
+  }
+
+  /* Side labels move above / below so the 4 × 4 keeps its width. */
+  .vibe-detail__main .th-grid__frame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vibe-detail__main .th-grid__axis--left,
+  .vibe-detail__main .th-grid__axis--right {
+    display: none;
+  }
+
+  .vibe-detail__main .th-grid__axis--top,
+  .vibe-detail__main .th-grid__axis--bottom,
+  .vibe-detail__main .th-grid__cells {
+    grid-column: 1;
+  }
+
+  .vibe-detail__main .th-grid__cell {
+    min-height: 3rem;
+    padding: 0.375rem 0.3125rem;
+  }
+
+  /* Long English names (Disappointment) break at a hyphen, never
+     mid-syllable without one. */
+  .vibe-detail__main .th-grid__name {
+    font-size: 0.625rem;
+    overflow-wrap: normal;
+    hyphens: auto;
+  }
+}

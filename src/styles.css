@@ -9019,6 +9019,19 @@ a.site-org-link:focus-visible {
   background: rgba(255, 255, 255, 0.45);
 }
 
+/* Clips that declare their own ratio keep their shape (no crop),
+   so a row can mix phone and iPad recordings; rows align at the top. */
+.case-study__videos--natural {
+  grid-template-columns: var(--natural-cols);
+  align-items: start;
+}
+
+.case-study__video--natural video {
+  aspect-ratio: var(--clip-ratio);
+  object-fit: contain;
+  border-radius: 1.25rem;
+}
+
 /* Leaf Note (and similar) screen recordings are 1920 × 1440. */
 .case-study__video--landscape video {
   aspect-ratio: 4 / 3;
@@ -9405,6 +9418,33 @@ a.site-org-link:focus-visible {
   }
 }
 
+/* splitTop: a tall walkthrough beside short copy — copy aligns to the
+   clip's top edge, and the clip gets a larger stage than a phone demo. */
+.case-study__decision--split-top {
+  align-items: start;
+}
+
+.case-study__decision--split.case-study__decision--split-top
+  .case-study__embed--portrait {
+  width: min(24rem, 44vw);
+  max-width: 24rem;
+}
+
+.case-study__decision--split.case-study__decision--split-top
+  .case-study__figure--video
+  figcaption {
+  max-width: 24rem;
+}
+
+/* Narrow screens stack copy over the clip; give it the full measure. */
+@media (max-width: 720px) {
+  .case-study__decision--split.case-study__decision--split-top
+    .case-study__embed--portrait {
+    width: 100%;
+    max-width: 20rem;
+  }
+}
+
 /* A rules table under a split item spans both columns. */
 .case-study__decision--split .case-study__table-wrap--item {
   grid-column: 1 / -1;
@@ -9525,6 +9565,11 @@ a.site-org-link:focus-visible {
     grid-template-columns: 1fr;
     max-width: 17rem;
     margin-inline: auto;
+  }
+
+  /* Ratio-sized clips (thesis build): one per row on phones. */
+  .case-study__videos--natural {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   /* Landscape stack (Leaf Note): keep the wider reading measure. */
@@ -12144,4 +12189,25 @@ body:not([data-page="home"]) .editorial-thread {
 
 .vibe-detail__main .mm-moves__result .mm-moves__does dd {
   color: var(--color-text);
+}
+
+/* Titled items in a hand-written .case-study__section (Swim Balance)
+   had no beat between them at all, so a decision's title sat right on
+   the previous decision's image. Same item beat as everywhere else… */
+.case-study__section .case-study__decision + .case-study__decision {
+  margin-top: var(--space-5);
+}
+
+/* …and when the previous item ends in media, a longer beat than
+   copy → media (--space-6), so the next title reads as the start of a
+   new item, closer to its own text than to the image above it. */
+.case-study__decision:has(
+    > .case-study__figure:last-child,
+    > .case-study__figures:last-child,
+    > .case-study__screens-wrap:last-child,
+    > .flow-media-rail:last-child,
+    > .case-study__videos:last-child
+  )
+  + .case-study__decision {
+  margin-top: var(--space-8);
 }

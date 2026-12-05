@@ -12,6 +12,15 @@ import {
   COLOR_ANALYSIS_SUMMARY_ZH,
 } from "./colorAnalysisCaseStudy";
 import {
+  THESIS_DETAIL_CHAPTERS,
+  THESIS_DETAIL_SECTIONS,
+  THESIS_DETAIL_SECTIONS_ZH,
+  THESIS_FACTS,
+  THESIS_FACTS_ZH,
+  THESIS_SUMMARY,
+  THESIS_SUMMARY_ZH,
+} from "./thesisCaseStudy";
+import {
   EMOTION_GARDEN_DETAIL_CHAPTERS,
   EMOTION_GARDEN_DETAIL_SECTIONS,
   EMOTION_GARDEN_DETAIL_SECTIONS_ZH,
@@ -1289,6 +1298,45 @@ export const THREE_D_PROJECTS = [
     ],
   },
   {
+    // MFA thesis, in progress — first simple version (Dec 2026).
+    // See thesisCaseStudy.js. Physical objects + AR: second on the
+    // Spatial & physical shelf, after Oscar.
+    id: "making-feelings-tangible",
+    title: "Making Feelings Tangible",
+    shelfTitle: "Making Feelings Tangible",
+    subtitle: "MFA Thesis · Tangible Interaction + AR",
+    tagline: "Two feelings, two objects. Move them to explore how feelings relate.",
+    taglineZh: "两种情绪，两个物件。移动它们，探索情绪之间的关系。",
+    description:
+      "My MFA thesis, in progress: an AR prototype that puts two feelings on two physical objects, so people can explore how feelings relate by moving the objects.",
+    descriptionZh:
+      "我的 MFA 毕业论文（进行中）：一个 AR 原型，把两种情绪放到两个实体物件上，让人通过移动物件探索情绪之间的关系。",
+    tags: ["MFA Thesis", "AR", "Research Through Design"],
+    thumbnail: "/thesis/cover.webp",
+    cardPoster: "/thesis/cover-poster.jpg",
+    // Portrait iPad recording in a landscape card: center on the
+    // toy + cup with their feelings, below the window.
+    cardObjectPosition: "50% 62%",
+    cardZoom: "1",
+    cardZoomHover: "1",
+    heroVideo: "/thesis/cover.mp4",
+    navArtPosition: "50% 60%",
+    navArtSize: "auto 30rem",
+    footerArtPosition: "50% 60%",
+    footerArtSize: "auto 55rem",
+    role: "Designer & Developer",
+    roleZh: "设计与开发",
+    // Single year, like the other cards (full span is in the facts row).
+    timeline: "2026",
+    summary: THESIS_SUMMARY,
+    summaryZh: THESIS_SUMMARY_ZH,
+    facts: THESIS_FACTS,
+    factsZh: THESIS_FACTS_ZH,
+    detailChapters: THESIS_DETAIL_CHAPTERS,
+    detailSections: THESIS_DETAIL_SECTIONS,
+    detailSectionsZh: THESIS_DETAIL_SECTIONS_ZH,
+  },
+  {
     id: "procedural-animation",
     title: "Procedural Animation",
     subtitle: "Houdini · Node-Based Motion",
@@ -1401,10 +1449,10 @@ export const HOME_SELECTED_IDS = [
 
 /**
  * Home "Spatial & physical" chapter — its own list, kept apart from
- * Selected work. The thesis (physical objects + AR) goes first once its
- * page exists; Arduino work joins here too.
+ * Selected work. The thesis (physical objects + AR) sits second, after
+ * Oscar; Arduino work joins here too.
  */
-export const HOME_SPATIAL_IDS = ["oscar-ar", "triboelectrification"];
+export const HOME_SPATIAL_IDS = ["oscar-ar", "making-feelings-tangible", "triboelectrification"];
 
 export const HOME_SPATIAL_PROJECTS = HOME_SPATIAL_IDS.map(getProjectByIdLazy).filter(Boolean);
 
