@@ -6,6 +6,59 @@
     <title>Longyue Qin</title>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <script>
+      (function () {
+        if (
+          navigator.globalPrivacyControl === true ||
+          navigator.doNotTrack === "1" ||
+          window.doNotTrack === "1"
+        ) return;
+
+        var measurementId = "G-8J9Z5JC8X9";
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag("consent", "default", {
+          analytics_storage: "denied",
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+        });
+        window.gtag("set", "ads_data_redaction", true);
+        window.gtag("js", new Date());
+        window.gtag("config", measurementId, {
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+        });
+
+        var script = document.createElement("script");
+        script.async = true;
+        script.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
+        document.head.appendChild(script);
+      })();
+    </script>
+    <script>
+      (function () {
+        if (
+          navigator.globalPrivacyControl === true ||
+          navigator.doNotTrack === "1" ||
+          window.doNotTrack === "1"
+        ) return;
+
+        window.clarity = window.clarity || function () {
+          (window.clarity.q = window.clarity.q || []).push(arguments);
+        };
+        // Keep storage disabled. This site does not collect consent grants.
+        window.clarity("consentv2", {
+          analytics_Storage: "denied",
+          ad_Storage: "denied",
+        });
+
+        var script = document.createElement("script");
+        script.async = true;
+        script.src = "https://www.clarity.ms/tag/zonyjv2frm";
+        document.head.appendChild(script);
+      })();
+    </script>
+    <script>
       /* Apply saved mode + accent before the loader paints — same
          vocabulary as src/lib/settings.js (themeMode, accent page grounds). */
       (function () {

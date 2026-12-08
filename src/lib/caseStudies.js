@@ -21,7 +21,6 @@ import {
   THESIS_SUMMARY_ZH,
 } from "./thesisCaseStudy";
 import {
-  EMOTION_GARDEN_DETAIL_CHAPTERS,
   EMOTION_GARDEN_DETAIL_SECTIONS,
   EMOTION_GARDEN_DETAIL_SECTIONS_ZH,
   EMOTION_GARDEN_FACTS,
@@ -534,8 +533,8 @@ export const SELECTED_PROJECTS = [
     roleZh: "数据可视化设计 & 工程实现",
     timeline: "2026",
     tagline:
-      "Feelings over time, grown as a garden — designed and built with AI over 135+ versions.",
-    taglineZh: "把一段时间的情绪种成一座花园——和 AI 一起设计、搭建，迭代了 135 个以上的版本。",
+      "Feelings over time, grown as a garden.",
+    taglineZh: "把一段时间的情绪种成一座花园。",
     duration: "135+ versions",
     durationZh: "135+ 个版本",
     // Fixed header slot: summary + facts before chapter 01.
@@ -543,10 +542,9 @@ export const SELECTED_PROJECTS = [
     summaryZh: EMOTION_GARDEN_SUMMARY_ZH,
     facts: EMOTION_GARDEN_FACTS,
     factsZh: EMOTION_GARDEN_FACTS_ZH,
-    // How it works (usage guide + live flower lab) → why so many versions
-    // (AI loop + version log) → what it solved → reflection.
-    // See emotionGardenCaseStudy.js and components/caseStudies/emotiongarden.
-    detailChapters: EMOTION_GARDEN_DETAIL_CHAPTERS,
+    // Results, not process (v3.3): one flat run of sections, each a
+    // large screen recording with one line of copy — see
+    // emotionGardenCaseStudy.js and emotiongarden/EgShowcase.jsx.
     detailSections: EMOTION_GARDEN_DETAIL_SECTIONS,
     detailSectionsZh: EMOTION_GARDEN_DETAIL_SECTIONS_ZH,
   },

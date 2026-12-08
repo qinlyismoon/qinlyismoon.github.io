@@ -16,7 +16,7 @@ export const HOME_BENTO_COPY = {
     aboutMore: "more about me",
     aboutLead: [
       {
-        t: "I make complex or invisible things clear — then build them, by hand, into something people can try.",
+        t: "I turn complex things into flows that are clear, efficient, and easy to act on — then build them so people can try.",
         strong: true,
       },
     ],
@@ -24,7 +24,7 @@ export const HOME_BENTO_COPY = {
       [
         { t: "I come from an " },
         { t: "engineering background", strong: true },
-        { t: ". Currently an MFA student in " },
+        { t: " and am now an MFA student in " },
         { t: "Design", strong: true },
         { t: " at " },
         {
@@ -32,18 +32,13 @@ export const HOME_BENTO_COPY = {
           href: "https://design.osu.edu/",
           org: "osu",
         },
-        { t: ". I " },
-        {
-          t: "design and build interactive products, and physical–digital experiences",
-          strong: true,
-        },
-        { t: ", and this year I’ve also been a product design intern at " },
-        { t: "fAIshion", href: "https://faishion.ai/en", org: "faishion" },
-        { t: "." },
+        { t: ". I’ve worked on products at " },
+        { t: "startups", strong: true },
+        { t: " and in HCI research, and I teach as a Graduate Teaching Associate." },
       ],
       [
         {
-          t: "Before that I worked in HCI research and other product internships. I also teach as a Graduate Teaching Associate — listening, taking another person’s standpoint, and figuring out how to explain.",
+          t: "Teaching taught me to listen, take another person’s standpoint, and figure out how to explain.",
         },
       ],
     ],
@@ -54,7 +49,7 @@ export const HOME_BENTO_COPY = {
       "I’m also drawn to where physical and digital meet — XR interaction, and research along that edge. Spatial complexity opens a lot of interesting ground: how bodies, places, and screens talk to each other.",
     experience: [
       {
-        period: "2026 —",
+        period: "2026",
         role: "Product Design Intern",
         org: "fAIshion",
         icon: "/experience/faishion.png",
@@ -152,7 +147,7 @@ export const HOME_BENTO_COPY = {
     aboutMore: "了解更多",
     aboutLead: [
       {
-        t: "先把复杂或看不见的东西弄清楚，再亲手做成别人能上手试的东西。",
+        t: "我把复杂的东西，变成清楚、高效、拿来就能行动的流程——再亲手做出来，让人能上手试。",
         strong: true,
       },
     ],
@@ -160,25 +155,20 @@ export const HOME_BENTO_COPY = {
       [
         { t: "我是" },
         { t: "工程背景", strong: true },
-        { t: "。目前在俄亥俄州立大学" },
+        { t: "，目前在俄亥俄州立大学" },
         {
           t: "设计系",
           href: "https://design.osu.edu/",
           org: "osu",
           strong: true,
         },
-        { t: "读 MFA。" },
-        {
-          t: "做交互产品，也做实体与数字结合的体验",
-          strong: true,
-        },
-        { t: "；今年也在 " },
-        { t: "fAIshion", href: "https://faishion.ai/en", org: "faishion" },
-        { t: " 做产品设计实习。" },
+        { t: "读 MFA。我在" },
+        { t: "创业公司", strong: true },
+        { t: "做过产品，也做过 HCI 研究，现在也当研究生助教。" },
       ],
       [
         {
-          t: "以前做过 HCI 研究和产品实习，现在也当研究生助教——学会听、换位想，也学会怎么讲清楚。",
+          t: "教学让我学会听、换位想，也学会怎么讲清楚。",
         },
       ],
     ],
@@ -187,7 +177,7 @@ export const HOME_BENTO_COPY = {
       "我也对物理与数字交界的交互感兴趣，做过一些 XR 交互和研究。空间一复杂，就多出很多有趣的地带——身体、场所和屏幕怎样互相说话。",
     experience: [
       {
-        period: "2026 —",
+        period: "2026",
         role: "产品设计实习生",
         org: "fAIshion",
         icon: "/experience/faishion.png",

@@ -11,6 +11,7 @@ import FlowMediaRail from "./FlowMediaRail";
 import { LEAF_NOTE_WIDGETS } from "./leafnote";
 import { MONEY_MAP_WIDGETS } from "./moneymap";
 import { EMOTION_GARDEN_WIDGETS } from "./emotiongarden";
+import EgShowcase from "./emotiongarden/EgShowcase";
 import { THESIS_WIDGETS } from "./thesis";
 
 // Interactive blocks a case-study section can embed by name.
@@ -613,6 +614,8 @@ function DetailSection({ section, index }) {
         <dd className="vibe-detail__quote">{section.quote}</dd>
       ) : null}
       {section.interactive ? <SectionWidget name={section.interactive} /> : null}
+      {/* Results gallery: large recordings + stills (Emotion Garden). */}
+      {section.showcase?.length ? <EgShowcase items={section.showcase} /> : null}
       {/* Project facts (role, context, deliverables, timeline) as a
           compact grid under the overview copy. */}
       {section.facts?.length ? (
