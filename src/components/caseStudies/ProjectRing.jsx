@@ -21,8 +21,10 @@ const MIN_STEP_DEG = 24;
 const MAX_STEP_DEG = 60;
 /** Extra space between categories, as a share of one slice. */
 const GROUP_GAP = 0.45;
-/** Gap between neighbouring cards, as a share of a slice. */
-const GAP_SHARE = 0.08;
+/** Gap between neighbouring cards, as a share of a slice.
+ *  Tight enough that light covers don't flash dark seams; loose
+ *  enough that 3D cards don't stack their rounded corners. */
+const GAP_SHARE = 0.04;
 /** Px of drag that turns the ring by one slice, relative to card width. */
 const DRAG_PER_SLICE = 0.9;
 /** Movement (px) before a press counts as a drag rather than a click. */
@@ -133,15 +135,13 @@ export default function ProjectRing({
   const current = items[active];
   const go = (nextPos) => setPos(Math.round(nextPos));
 
-  // Which way the ring last turned (+1 → cards moved left), so the new
-  // category's light can arrive from the side the ring turned toward.
+  // Which way the ring last turned (+1 → cards moved left), for title drift.
   const lastPos = useRef(pos);
   const [turnDir, setTurnDir] = useState(1);
   useEffect(() => {
     if (pos !== lastPos.current) setTurnDir(pos > lastPos.current ? 1 : -1);
     lastPos.current = pos;
   }, [pos]);
-  const visibleGroups = groups.filter((group) => group.projects.length);
 
   // Remember the category being left, for the title crossfade.
   const shownGroup = useRef(null);
@@ -299,25 +299,6 @@ export default function ProjectRing({
         "--step": `${geo.stepDeg}deg`,
       }}
     >
-      {/* Ambient light, one tint per category. Turning into another
-          category cross-fades the room's light, drifting in from the side
-          the ring turned toward. */}
-      <div
-        className="project-ring__ambient"
-        aria-hidden="true"
-        style={{ "--drift": turnDir }}
-      >
-        {visibleGroups.map((group) => (
-          <span
-            key={group.id}
-            data-group={group.id}
-            className={`project-ring__glow${
-              group.id === current.group.id ? " is-active" : ""
-            }`}
-          />
-        ))}
-      </div>
-
       {/* Which category the front card belongs to; changes as it turns. */}
       <h2 className="project-ring__group" aria-live="polite">
         {/* The old name lingers and dissolves while the new one settles

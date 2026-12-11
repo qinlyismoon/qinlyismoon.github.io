@@ -10,33 +10,35 @@
  * data-theme="light"; dark grounds set BOTH background and surface so an
  * accent never leaves a light panel under light type (white-on-white).
  * Values mirror ACCENTS in src/lib/settings.js — change both together.
- * Forest is the default and already lives on :root in styles.css. */
+ * Graphite (id: forest) is the default and lives on :root in styles.css. */
 :root[data-theme="light"][data-accent="forest"] {
-  --color-background: #fafafa;
-  --color-surface: #efefef;
+  --color-accent: #3f3f3d;
+  --color-background: #fcfcfc;
+  --color-surface: #f5f5f5;
 }
 :root[data-theme="light"][data-accent="ink"] {
   --color-accent: #4c6178;
-  --color-background: #fafafa;
-  --color-surface: #efefef;
+  --color-background: #fcfcfc;
+  --color-surface: #f5f5f5;
 }
 :root[data-theme="light"][data-accent="clay"] {
   --color-accent: #94584a;
-  --color-background: #fafafa;
-  --color-surface: #efefef;
+  --color-background: #fcfcfc;
+  --color-surface: #f5f5f5;
 }
 :root[data-theme="light"][data-accent="plum"] {
   --color-accent: #6b5a75;
-  --color-background: #fafafa;
-  --color-surface: #efefef;
+  --color-background: #fcfcfc;
+  --color-surface: #f5f5f5;
 }
 :root[data-theme="light"][data-accent="ochre"] {
   --color-accent: #80652e;
-  --color-background: #fafafa;
-  --color-surface: #efefef;
+  --color-background: #fcfcfc;
+  --color-surface: #f5f5f5;
 }
 
 :root[data-theme="dark"][data-accent="forest"] {
+  --color-accent: #c8c8c4;
   --color-background: #161816;
   --color-surface: #222422;
 }
@@ -87,12 +89,10 @@ html.accent-shifting *::after {
 }
 
 /* --- One underline voice ------------------------------------------------------
- * Every underline in the interface is the accent: links rest on a 50%
- * accent rule and deepen to the full accent on hover; moving indicators
- * (tabs, Inline Choice) are the full accent. No divider-grey or hardcoded
- * green underlines remain. */
+ * Highlights are neutral (black / white / gray), same as the home board —
+ * darken on hover, never the old sage-green accent wash. */
 :root {
-  --link-underline: color-mix(in srgb, var(--color-accent) 50%, transparent);
+  --link-underline: color-mix(in srgb, var(--color-text) 28%, transparent);
 }
 
 .ds-link,
@@ -109,7 +109,7 @@ html.accent-shifting *::after {
 .home-contact__links a:focus-visible,
 .about-link-preview__anchor:hover,
 .about-link-preview__anchor:focus-visible {
-  color: var(--color-accent);
+  color: var(--color-text);
   text-decoration-color: currentColor;
 }
 
@@ -119,7 +119,7 @@ html.accent-shifting *::after {
 
 .case-studies__view-all:hover,
 .case-studies__view-all:focus-visible {
-  border-bottom-color: var(--color-accent);
+  border-bottom-color: var(--color-text);
 }
 
 .about-aka__name {
@@ -180,7 +180,7 @@ html.accent-shifting *::after {
 }
 
 .ds-choice__option:hover {
-  color: var(--color-accent);
+  color: var(--color-text);
 }
 
 .ds-choice__option[aria-checked="true"] {
@@ -199,13 +199,13 @@ html.accent-shifting *::after {
   right: 100%;
   bottom: 0;
   height: 1px;
-  background: var(--color-accent);
+  background: var(--color-text);
   pointer-events: none;
   opacity: 0;
 }
 
 .ds-choice__option:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-text);
   outline-offset: 3px;
 }
 

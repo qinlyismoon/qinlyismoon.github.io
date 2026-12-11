@@ -13,31 +13,57 @@ function HoverCardMedia({
   zoom,
   zoomHover,
   active,
+  autoplay = false,
 }) {
   const videoRef = useRef(null);
+  const mediaRef = useRef(null);
   const [shouldLoad, setShouldLoad] = useState(false);
+  const [inView, setInView] = useState(false);
 
+  // Autoplay cards load when near the viewport; hover cards wait for intent.
   useEffect(() => {
-    if (!active || !video) return;
-    setShouldLoad(true);
-  }, [active, video]);
+    if (!video) return undefined;
+    if (!autoplay) {
+      if (active) setShouldLoad(true);
+      return undefined;
+    }
+    const node = mediaRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setShouldLoad(true);
+      setInView(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setShouldLoad(true);
+        setInView(entry.isIntersecting);
+      },
+      { rootMargin: "120px 0px", threshold: 0.2 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [active, autoplay, video]);
+
+  const playing = autoplay ? inView : active;
 
   useEffect(() => {
     if (!shouldLoad || !video) return undefined;
     const el = videoRef.current;
     if (!el) return undefined;
-    if (active) {
+    if (playing) {
       el.play().catch(() => {});
     } else {
       el.pause();
-      try {
-        el.currentTime = 0;
-      } catch {
-        /* ignore seek before metadata */
+      if (!autoplay) {
+        try {
+          el.currentTime = 0;
+        } catch {
+          /* ignore seek before metadata */
+        }
       }
     }
     return undefined;
-  }, [active, shouldLoad, video]);
+  }, [autoplay, playing, shouldLoad, video]);
 
   if (!video && !poster) {
     return (
@@ -60,7 +86,8 @@ function HoverCardMedia({
 
   return (
     <div
-      className={`selected-rail__media${active ? " is-playing" : ""}`}
+      ref={mediaRef}
+      className={`selected-rail__media${playing ? " is-playing" : ""}`}
       style={mediaStyle}
     >
       {poster ? (
@@ -81,35 +108,48 @@ function HoverCardMedia({
           muted
           loop
           playsInline
-          preload="metadata"
+          preload={autoplay ? "auto" : "metadata"}
         />
       ) : null}
     </div>
   );
 }
 
-function SelectedWorkCard({ project, onOpen, isZh }) {
+function SelectedWorkCard({ project, onOpen, isZh, autoplay = false }) {
   const [active, setActive] = useState(false);
-  const reduceMotion = useRef(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
   // Touch / coarse pointers: ignore hover. Sticky :hover on phones was
   // zooming the still and dropping the shade without opening the project.
   const fineHover = useRef(false);
 
   useEffect(() => {
-    reduceMotion.current = window.matchMedia(
+    const motionQuery = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
-    ).matches;
-    fineHover.current = window.matchMedia(
+    );
+    const hoverQuery = window.matchMedia(
       "(hover: hover) and (pointer: fine)",
-    ).matches;
+    );
+    const sync = () => {
+      setReduceMotion(motionQuery.matches);
+      fineHover.current = hoverQuery.matches;
+    };
+    sync();
+    motionQuery.addEventListener?.("change", sync);
+    hoverQuery.addEventListener?.("change", sync);
+    return () => {
+      motionQuery.removeEventListener?.("change", sync);
+      hoverQuery.removeEventListener?.("change", sync);
+    };
   }, []);
 
   const video = project.heroVideo || null;
   const poster = project.cardPoster || project.thumbnail || null;
   const subtitle = project.subtitle;
+  // Autoplay still yields to reduced-motion: keep the poster.
+  const canAutoplay = autoplay && !reduceMotion;
 
   const setHover = (next) => {
-    if (reduceMotion.current || !fineHover.current) return;
+    if (reduceMotion || !fineHover.current) return;
     setActive(next);
   };
 
@@ -130,6 +170,7 @@ function SelectedWorkCard({ project, onOpen, isZh }) {
           zoom={project.cardZoom}
           zoomHover={project.cardZoomHover}
           active={active}
+          autoplay={canAutoplay}
         />
         {/* Shade sits beside media, not inside it — iOS scroll + media
             transforms were dropping the gradient when it lived under
@@ -155,6 +196,7 @@ export default function SelectedWorkRail({
   allLabel,
   onOpenAll,
   compact = false,
+  autoplay = false,
 }) {
   const { language } = useAppSettings();
   const isZh = language === "zh";
@@ -213,6 +255,7 @@ export default function SelectedWorkRail({
               project={project}
               onOpen={onOpen}
               isZh={isZh}
+              autoplay={autoplay}
             />
           ))}
         </div>

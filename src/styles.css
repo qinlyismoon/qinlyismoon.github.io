@@ -150,9 +150,9 @@ body {
     calc(env(safe-area-inset-bottom, 0px) + 5.5rem)
   );
 
-  /* Hudson-like light stack: whiter page, grayer text panels. */
-  --color-background: #fafafa;
-  --color-surface: #efefef;
+  /* Atom63-like light stack: near-white page, soft panel lift. */
+  --color-background: #fcfcfc;
+  --color-surface: #f5f5f5;
   --color-text: #20201f;
   /* Strongest text voice, reserved for the case-study detail title.
      Theme-aware: never hardcode a raw black/white for text. */
@@ -162,8 +162,8 @@ body {
      descriptions) — one gray site-wide. Long-form article text stays
      --color-text. Resolves per theme through --color-text-secondary. */
   --color-text-description: var(--color-text-secondary);
-  --color-divider: #d6d6d4;
-  --color-accent: #526b61;
+  --color-divider: #e8e8e8;
+  --color-accent: #3f3f3d;
   /* Soft floating project cards — neutral elevation above the ambient wash */
   --vibe-card-shadow:
     0 4px 12px rgba(0, 0, 0, 0.018),
@@ -247,7 +247,7 @@ body {
   /* Brighter than mid-gray so labels / unselected choices stay readable. */
   --color-text-secondary: #b8b8b4;
   --color-divider: #393936;
-  --color-accent: #9aafa5;
+  --color-accent: #c8c8c4;
   --vibe-card-shadow:
     0 4px 14px rgba(0, 0, 0, 0.22),
     0 16px 40px rgba(0, 0, 0, 0.3);

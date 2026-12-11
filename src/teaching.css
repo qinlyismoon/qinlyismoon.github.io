@@ -35,9 +35,12 @@
 .teaching-page {
   container: teaching / inline-size;
   /* Same hover vocabulary as the Home bento tiles. */
-  --tile-hover-edge: color-mix(in srgb, var(--color-text) 10%, transparent);
-  --tile-hover-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
-  --tile-hover-bg: color-mix(in srgb, var(--color-surface) 88%, #fff);
+  /* Photography-like lift: rise + soft shadow, no 1px edge frame.
+     Negative spread keeps the blur from ending as a hard rectangle. */
+  --tile-hover-edge: transparent;
+  --tile-hover-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.22);
+  --tile-hover-lift: translateY(-0.22rem);
+  --tile-hover-bg: var(--color-surface);
 }
 
 .teaching-section .case-studies__section-note {
@@ -283,7 +286,7 @@
   gap: 0.9rem;
 }
 
-/* Flat at rest like Home tiles; hover draws the edge and the soft lift. */
+/* Flat at rest; hover rises like a photo — soft lift, no edge frame. */
 .teaching-course {
   scroll-margin-top: var(--space-4);
   background: var(--color-surface);
@@ -292,8 +295,8 @@
   overflow: hidden;
   box-shadow: none;
   transition:
-    border-color 220ms ease,
-    box-shadow 220ms ease,
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms ease,
     background 220ms ease;
 }
 
@@ -303,6 +306,7 @@
   border-color: var(--tile-hover-edge);
   box-shadow: var(--tile-hover-shadow);
   background: var(--tile-hover-bg);
+  transform: var(--tile-hover-lift);
 }
 
 .teaching-course__hit {
@@ -393,6 +397,19 @@
   transition:
     color 0.25s ease,
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.teaching-course__toggle-label {
+  display: inline-grid;
+  justify-items: end;
+}
+
+.teaching-course__toggle-label > span {
+  grid-area: 1 / 1;
+}
+
+.teaching-course__toggle-label > .is-hidden {
+  visibility: hidden;
 }
 
 .teaching-course:hover .teaching-course__toggle {
@@ -686,14 +703,13 @@
   padding: 0.55rem;
   border-radius: 0.75rem;
   border: 1px solid transparent;
-  background: var(--color-surface);
+  background: color-mix(in srgb, var(--color-text) 4%, var(--color-surface));
   text-decoration: none;
   color: inherit;
-  transition: border-color 220ms ease, box-shadow 220ms ease;
-}
-
-.teaching-doc {
-  background: color-mix(in srgb, var(--color-text) 4%, var(--color-surface));
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms ease,
+    background 220ms ease;
 }
 
 .teaching-doc:hover,
@@ -701,6 +717,7 @@
   border-color: var(--tile-hover-edge);
   box-shadow: var(--tile-hover-shadow);
   background: var(--tile-hover-bg);
+  transform: var(--tile-hover-lift);
 }
 
 .teaching-doc:focus-visible {
@@ -812,6 +829,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .teaching-course,
+  .teaching-doc,
   .teaching-course__drawer,
   .teaching-course__panel,
   .teaching-course__chevron,
@@ -820,6 +839,7 @@
   .teaching-file__content {
     transition: none;
     animation: none;
+    transform: none;
   }
 }
 

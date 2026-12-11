@@ -58,16 +58,24 @@
         document.head.appendChild(script);
       })();
     </script>
+    <!-- GoatCounter: privacy-friendly visit count; feeds the visitor tile on
+         Home. Ignores localhost by itself; open /#toggle-goatcounter once in
+         a browser to stop counting your own visits there. -->
+    <script
+      data-goatcounter="https://qinlyismoon.goatcounter.com/count"
+      async
+      src="//gc.zgo.at/count.js"
+    ></script>
     <script>
       /* Apply saved mode + accent before the loader paints — same
          vocabulary as src/lib/settings.js (themeMode, accent page grounds). */
       (function () {
         var PAGE_BG = {
-          forest: { light: "#fafafa", dark: "#161816" },
-          ink: { light: "#fafafa", dark: "#15171a" },
-          clay: { light: "#fafafa", dark: "#1a1716" },
-          plum: { light: "#fafafa", dark: "#18161a" },
-          ochre: { light: "#fafafa", dark: "#1a1814" },
+          forest: { light: "#fcfcfc", dark: "#161816" },
+          ink: { light: "#fcfcfc", dark: "#15171a" },
+          clay: { light: "#fcfcfc", dark: "#1a1716" },
+          plum: { light: "#fcfcfc", dark: "#18161a" },
+          ochre: { light: "#fcfcfc", dark: "#1a1814" },
         };
         var TEXT = { light: "#20201f", dark: "#f2f2f0" };
         var root = document.documentElement;
@@ -104,6 +112,10 @@
               window.matchMedia("(prefers-color-scheme: dark)").matches);
           var accent =
             saved && PAGE_BG[saved.accent] ? saved.accent : "forest";
+          // Undo mistaken ochre-default pass (settingsRevision: 2).
+          if (saved && Number(saved.settingsRevision) === 2 && accent === "ochre") {
+            accent = "forest";
+          }
           root.dataset.typeVoice =
             saved &&
             ["serif", "geometric"].indexOf(saved.typeVoice) !== -1
@@ -118,11 +130,11 @@
     </script>
     <style>
       :root {
-        --loader-background: #fafafa;
+        --loader-background: #fcfcfc;
         --loader-text: #20201f;
         --loader-logo-filter: none;
-        --color-background: #fafafa;
-        --color-surface: #efefef;
+        --color-background: #fcfcfc;
+        --color-surface: #f5f5f5;
       }
 
       #site-loader {
@@ -166,19 +178,12 @@
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- v3 default: Geist + Hedvig Letters Serif + Geist Mono (atom63-adjacent). -->
+    <!-- Load as all (not print→all) so faces start downloading under the
+         site loader; main.jsx holds the reveal until the active voice is ready. -->
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Hedvig+Letters+Serif:opsz@12..24&family=Caveat:wght@500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Zalando+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap"
-      media="print"
-      onload="this.media='all'"
     />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Hedvig+Letters+Serif:opsz@12..24&family=Caveat:wght@500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Zalando+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap"
-      />
-    </noscript>
   </head>
   <body>
     <div id="site-loader" role="status" aria-label="Loading website">

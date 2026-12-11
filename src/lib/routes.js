@@ -6,6 +6,8 @@ export const PHOEBES_DESK_PATH = "/phoebes-desk";
 
 export const ABOUT_PATH = "/about";
 export const TEACHING_PATH = "/teaching";
+/** Photography — opened from the spiral notebook on Home (not in the dock). */
+export const PHOTOGRAPHY_PATH = "/photography";
 export const LIBRARY_PATH = "/library";
 /** Public name for the projects catalogue (same route as LIBRARY_PATH). */
 export const PROJECTS_PATH = LIBRARY_PATH;
@@ -42,10 +44,15 @@ export function isTeachingPath(pathname) {
   return pathname === TEACHING_PATH;
 }
 
+export function isPhotographyPath(pathname) {
+  return pathname === PHOTOGRAPHY_PATH;
+}
+
 /** Top-level paths that are never a project id. */
 const RESERVED_SEGMENTS = new Set([
   "about",
   "teaching",
+  "photography",
   "desk",
   "phoebes-desk",
   "workspace",
@@ -82,6 +89,7 @@ export function isLegacyDeskPath(pathname) {
 export function viewIdFromPath(pathname) {
   if (isAboutPath(pathname)) return "about";
   if (isTeachingPath(pathname)) return "teaching";
+  if (isPhotographyPath(pathname)) return "home";
   if (isLibraryPath(pathname)) return "caseStudies";
   if (projectIdFromPath(pathname)) return "caseStudies";
   if (isDeskPath(pathname)) return "desk";

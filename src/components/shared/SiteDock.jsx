@@ -91,12 +91,29 @@ export default function SiteDock() {
     }
     return true;
   });
+  // First paint should match the saved open/closed size — no expand
+  // transition from the CSS defaults (0fr / faded bar) on every refresh.
+  const [boot, setBoot] = useState(true);
   const rootRef = useRef(null);
   const navRef = useRef(null);
   const indicatorRef = useRef(null);
   const itemRefs = useRef({});
   const panelId = useId();
   const reduceMotion = useReducedMotion();
+  const [tip, setTip] = useState(null);
+
+  const showTip = (node, label) => {
+    if (!node || !label || !expanded) return;
+    const rect = node.getBoundingClientRect();
+    setTip({
+      label,
+      // Viewport coords — tip portals to body, outside .site-dock's transform.
+      left: rect.left + rect.width / 2,
+      bottom: window.innerHeight - rect.top + 12,
+    });
+  };
+
+  const hideTip = () => setTip(null);
 
   const routeActiveId = useMemo(() => {
     if (viewState === "teaching" || isTeachingPath(pathname)) return "teaching";
@@ -105,6 +122,7 @@ export default function SiteDock() {
     if (viewState === "landing") return "home";
     if (viewState === "about" || isAboutPath(pathname)) return "home";
     if (viewState === "workspace") return "home";
+    if (viewState === "photography") return "home";
     if (
       viewState === "library" ||
       isLibraryPath(pathname) ||
@@ -130,6 +148,17 @@ export default function SiteDock() {
       // ignore
     }
   }, [expanded]);
+
+  useEffect(() => {
+    const id = window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => setBoot(false));
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, []);
+
+  useEffect(() => {
+    hideTip();
+  }, [expanded, settingsOpen, language]);
 
   useEffect(() => {
     if (!settingsOpen) return undefined;
@@ -205,10 +234,40 @@ export default function SiteDock() {
 
   // Portaled to body so z-index beats the project-detail overlay
   // (also on body). Inside SharedLayout, isolation: isolate traps the dock.
-  return createPortal(
+  return (
+    <>
+      {typeof document !== "undefined"
+        ? createPortal(
+            <AnimatePresence>
+              {tip ? (
+                <motion.span
+                  key="dock-tip"
+                  className="site-dock__tip"
+                  role="tooltip"
+                  aria-hidden="true"
+                  style={{ left: tip.left, bottom: tip.bottom }}
+                  initial={
+                    reduceMotion ? false : { opacity: 0, y: 4, x: "-50%" }
+                  }
+                  animate={{ opacity: 1, y: 0, x: "-50%" }}
+                  exit={
+                    reduceMotion
+                      ? undefined
+                      : { opacity: 0, y: 4, x: "-50%" }
+                  }
+                  transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {tip.label}
+                </motion.span>
+              ) : null}
+            </AnimatePresence>,
+            document.body,
+          )
+        : null}
+      {createPortal(
     <div
       ref={rootRef}
-      className="site-dock"
+      className={`site-dock${boot ? " is-boot" : ""}`}
       data-settings-open={settingsOpen}
       data-expanded={expanded ? "true" : "false"}
     >
@@ -314,6 +373,7 @@ export default function SiteDock() {
               />
               {NAV_ITEMS.map(({ id, Icon }) => {
                 const isActive = activeId === id && !settingsOpen;
+                const label = dockCopy[id];
                 return (
                   <button
                     key={id}
@@ -322,11 +382,17 @@ export default function SiteDock() {
                     }}
                     type="button"
                     className="site-dock__item"
-                    aria-label={dockCopy[id]}
+                    aria-label={label}
                     aria-current={isActive ? "page" : undefined}
                     data-active={isActive ? "true" : undefined}
                     tabIndex={expanded ? 0 : -1}
                     onClick={() => handlers[id]?.()}
+                    onPointerEnter={(event) =>
+                      showTip(event.currentTarget, label)
+                    }
+                    onPointerLeave={hideTip}
+                    onFocus={(event) => showTip(event.currentTarget, label)}
+                    onBlur={hideTip}
                   >
                     <Icon aria-hidden="true" className="site-dock__icon" />
                   </button>
@@ -347,6 +413,14 @@ export default function SiteDock() {
                 data-active={settingsOpen ? "true" : undefined}
                 tabIndex={expanded ? 0 : -1}
                 onClick={() => handlers.settings()}
+                onPointerEnter={(event) =>
+                  showTip(event.currentTarget, dockCopy.settings)
+                }
+                onPointerLeave={hideTip}
+                onFocus={(event) =>
+                  showTip(event.currentTarget, dockCopy.settings)
+                }
+                onBlur={hideTip}
               >
                 <RiSettings3Line
                   aria-hidden="true"
@@ -359,5 +433,7 @@ export default function SiteDock() {
       </div>
     </div>,
     document.body,
+      )}
+    </>
   );
 }

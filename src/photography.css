@@ -1,0 +1,285 @@
+/* ---------------------------------------------------------------------------
+ * Photography page — header and width from the Projects page classes;
+ * only photos below it, each keeping its own shape. A photo opens as a
+ * story: picture filling the left frame, the words beside it.
+ * ------------------------------------------------------------------------- */
+
+.photo-page {
+  --photo-gap: clamp(0.75rem, 1.4vw, 1.1rem);
+  container: photo / inline-size;
+}
+
+.photo-page__count {
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+/* ——— Masonry: left → right into the shortest column ——— */
+.photo-grid {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--photo-gap);
+  margin: 0;
+  padding: 0;
+}
+
+.photo-grid__col {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--photo-gap);
+}
+
+.photo-grid__item {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .photo-page {
+    --photo-gap: 0.6rem;
+  }
+}
+
+.photo-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+  cursor: zoom-in;
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms ease;
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-card:hover,
+.photo-card:focus-visible {
+  transform: translateY(-0.22rem);
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.22);
+}
+
+.photo-card:hover img,
+.photo-card:focus-visible img {
+  transform: scale(1.035);
+}
+
+.photo-card:focus-visible {
+  outline: 2px solid var(--color-accent, currentColor);
+  outline-offset: 3px;
+}
+
+/* ——— Story ———
+   A fixed frame: the panel never changes size between photos. The
+   picture covers the left cell edge to edge. */
+.photo-story {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.75rem, 3vw, 2.5rem);
+}
+
+.photo-story__scrim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: color-mix(in srgb, #111 55%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  cursor: zoom-out;
+  animation: photo-fade 260ms ease both;
+}
+
+.photo-story__panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(17rem, 1fr);
+  width: min(100%, 62rem);
+  height: min(100%, 40rem);
+  overflow: hidden;
+  border-radius: 1.1rem;
+  background: var(--color-background);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.28);
+  animation: photo-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Close mirrors open: panel sinks + fades, scrim eases out with it. */
+.photo-story.is-leaving {
+  pointer-events: none;
+}
+
+.photo-story.is-leaving .photo-story__scrim {
+  animation: photo-fade-out 320ms ease both;
+}
+
+.photo-story.is-leaving .photo-story__panel {
+  animation: photo-sink 380ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.photo-story__figure {
+  position: relative;
+  margin: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.photo-story__img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: photo-swap 420ms ease both;
+}
+
+.photo-story__text {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1rem clamp(1.25rem, 2.6vw, 2.1rem) clamp(1.5rem, 3vw, 2.25rem);
+}
+
+/* Same round tools as the case-study detail toolbar (.vibe-detail__tool). */
+.photo-story__toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  margin-bottom: clamp(1.5rem, 4vh, 2.5rem);
+}
+
+.photo-story__close {
+  margin-left: 0.35rem;
+}
+
+.photo-story__words {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  animation: photo-swap 420ms ease both;
+}
+
+.photo-story__title {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-weight: var(--weight-reading-title, 500);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--color-text);
+}
+
+.photo-story__para {
+  margin: 0;
+  font-family: var(--font-reading);
+  font-size: var(--type-body, 1rem);
+  line-height: var(--reading-line-height, 1.65);
+  color: var(--color-text-description);
+}
+
+.photo-story__song {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: var(--type-caption);
+  text-decoration: none;
+  transition: background 200ms ease, border-color 200ms ease;
+}
+
+.photo-story__song:hover {
+  background: color-mix(in srgb, var(--color-text) 8%, var(--color-surface));
+  border-color: color-mix(in srgb, var(--color-text) 22%, transparent);
+}
+
+@keyframes photo-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes photo-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes photo-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+}
+
+@keyframes photo-sink {
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+}
+
+@keyframes photo-swap {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Phones: frame on top (fixed shape), words scroll under it. */
+@media (max-width: 760px) {
+  .photo-story {
+    padding: 0;
+  }
+
+  .photo-story__panel {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 58%) minmax(0, 1fr);
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+  }
+
+  .photo-story__toolbar {
+    margin-bottom: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-story__scrim,
+  .photo-story__panel,
+  .photo-story.is-leaving .photo-story__scrim,
+  .photo-story.is-leaving .photo-story__panel,
+  .photo-story__img,
+  .photo-story__words {
+    animation: none;
+  }
+
+  .photo-card,
+  .photo-card img {
+    transition: none;
+    transform: none;
+  }
+}

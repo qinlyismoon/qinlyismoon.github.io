@@ -57,18 +57,16 @@ export const THESIS_DETAIL_SECTIONS = [
     items: [
       {
         title: "Set up on screen, explore with your hands",
-        split: true,
-        splitTop: true,
+        // Landscape walkthrough (v2, 1920 × 1080, step captions built in):
+        // copy first, then the film at the full column width.
         paragraphs: [
           "Pick a feeling and give it to an object; its 3D form appears around the object and follows it. After setup the screen steps aside: you move and turn the objects, bring them together, and walk around them.",
           "One hand holds the device, so the other hand is free for the objects.",
         ],
         video: {
-          src: `${BASE}/walkthrough.mp4`,
-          poster: `${BASE}/walkthrough-poster.jpg`,
-          aspect: "portrait",
-          // The recording's own shape (720 × 1030), so the holder fits it.
-          ratio: "720 / 1030",
+          src: `${BASE}/walkthrough-v2.mp4`,
+          poster: `${BASE}/walkthrough-v2-poster.jpg`,
+          ratio: "1920 / 1080",
           title: "Making Feelings Tangible — prototype walkthrough",
         },
       },
@@ -151,17 +149,14 @@ export const THESIS_DETAIL_SECTIONS_ZH = [
     items: [
       {
         title: "在屏幕上设置，用手去探索",
-        split: true,
-        splitTop: true,
         paragraphs: [
           "选一种情绪，交给一个物件，它的 3D 形体就出现在物件周围，并跟着物件走。设置完成后屏幕就退到一边：你移动、转动物件，让它们靠近，也可以绕着它们走。",
           "一只手拿着设备，另一只手留给物件。",
         ],
         video: {
-          src: `${BASE}/walkthrough.mp4`,
-          poster: `${BASE}/walkthrough-poster.jpg`,
-          aspect: "portrait",
-          ratio: "720 / 1030",
+          src: `${BASE}/walkthrough-v2.mp4`,
+          poster: `${BASE}/walkthrough-v2-poster.jpg`,
+          ratio: "1920 / 1080",
           title: "Making Feelings Tangible — 原型演示",
         },
       },

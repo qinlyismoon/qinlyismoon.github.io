@@ -222,8 +222,12 @@ function CourseCard({ course, labels, open, onToggle, moreLabel, lessLabel }) {
         </span>
         {hasEvidence ? (
           <span className="teaching-course__toggle" aria-hidden="true">
+            {/* Both words share one cell, so the toggle is always as wide
+                as the longer one and the copy beside it never rewraps
+                when "more" turns into "less". */}
             <span className="teaching-course__toggle-label">
-              {open ? lessLabel : moreLabel}
+              <span className={open ? "is-hidden" : undefined}>{moreLabel}</span>
+              <span className={open ? undefined : "is-hidden"}>{lessLabel}</span>
             </span>
             <Chevron />
           </span>

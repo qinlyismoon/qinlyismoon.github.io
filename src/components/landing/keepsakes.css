@@ -1,0 +1,499 @@
+/* ---------------------------------------------------------------------------
+ * Home keepsakes: the spiral photo notebook (a strip under Playground +
+ * hobbies) and the visitor count (third tile of the status row).
+ * Same photography-like lift as Playground / Teaching / Selected work:
+ * rise + soft shadow on hover, no 1px edge frame.
+ * ------------------------------------------------------------------------- */
+
+/* ——— Notebook strip ——— */
+.keepsake-tile {
+  border: 1px solid transparent;
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms ease,
+    background 220ms ease;
+}
+
+.keepsake-tile--notebook:hover,
+.keepsake-tile--notebook:focus-within {
+  border-color: transparent;
+  transform: translateY(-0.22rem);
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.22);
+  background: var(--color-surface);
+}
+
+.keepsake-tile__button {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 1rem 1.25rem 0.95rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.keepsake-tile__button:focus-visible {
+  outline: 2px solid var(--color-accent, currentColor);
+  outline-offset: -2px;
+  border-radius: 1rem;
+}
+
+.notebook-tile__stage {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 11.5rem;
+}
+
+.keepsake-tile__footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.45rem;
+  min-height: 1.2rem;
+}
+
+.keepsake-tile__footer .bento-tile__kicker,
+.keepsake-tile__more {
+  transition:
+    color 0.25s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.keepsake-tile__footer .bento-tile__kicker {
+  transform-origin: left center;
+}
+
+.keepsake-tile__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  transform-origin: right center;
+}
+
+.keepsake-tile__more-arrow {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.keepsake-tile--notebook:hover .bento-tile__kicker,
+.keepsake-tile--notebook:focus-within .bento-tile__kicker,
+.keepsake-tile--notebook:hover .keepsake-tile__more,
+.keepsake-tile--notebook:focus-within .keepsake-tile__more {
+  color: var(--color-text);
+  transform: scale(1.04);
+}
+
+.keepsake-tile--notebook:hover .keepsake-tile__more-arrow,
+.keepsake-tile--notebook:focus-within .keepsake-tile__more-arrow {
+  transform: translateX(0.18rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keepsake-tile--notebook:hover,
+  .keepsake-tile--notebook:focus-within {
+    transform: none;
+  }
+}
+
+/* ——— The notebook ———
+   Back paper → first page (taped photo) → frosted cover → coil.
+   Opening: the cover swings over the spine to the left (a 2D flip, so
+   the frosted blur keeps working) while the book slides right by half
+   its width — open or closed, it stays centered in the strip. */
+.notebook {
+  --nb-w: 6.8rem;
+  --nb-tint: 150 196 178; /* sage-mint plastic */
+  --nb-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  position: relative;
+  display: block;
+  width: var(--nb-w);
+  aspect-ratio: 3 / 4;
+  transform: rotate(-2deg);
+  transition: transform 700ms var(--nb-ease);
+}
+
+.notebook-tile:hover .notebook,
+.notebook-tile:focus-visible .notebook {
+  transform: translateX(calc(var(--nb-w) / 2)) rotate(0deg);
+}
+
+.notebook__paper {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.25rem 0.45rem 0.45rem 0.25rem;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 0.7rem,
+      rgba(120, 140, 160, 0.16) 0.7rem calc(0.7rem + 1px)
+    ),
+    #fdfcf8;
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.04),
+    0 10px 20px -12px rgba(40, 32, 24, 0.35);
+}
+
+.notebook__paper--back {
+  transform: translate(0.25rem, 0.22rem);
+  background: #f1efe9;
+}
+
+/* First page: one photo, taped on. Always present under the frost so the
+   closed cover shows a soft glimpse — opening reveals it, doesn't spawn it. */
+.notebook__snap {
+  position: absolute;
+  top: 1.15rem;
+  left: 1.25rem;
+  right: 0.85rem;
+  aspect-ratio: 4 / 5;
+  padding: 0.18rem 0.18rem 0.45rem;
+  background: #fff;
+  box-shadow: 0 3px 8px -3px rgba(40, 32, 24, 0.35);
+  transform: rotate(3deg);
+}
+
+.notebook__snap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.notebook__tape {
+  /* Warm washi — same frosted translucency as the cover, different hue. */
+  --nb-tape: 228 196 148;
+  position: absolute;
+  top: 0.85rem;
+  left: 2.3rem;
+  width: 2.2rem;
+  height: 0.6rem;
+  background: rgb(var(--nb-tape) / 0.58);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4);
+  transform: rotate(-7deg);
+}
+
+/* Tinted, frosted plastic. Hinged on the coil; it flips to the left.
+   Tint stays translucent so the taped photo reads faintly through. */
+.notebook__cover {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 0.25rem 0.5rem 0.5rem 0.25rem;
+  background:
+    linear-gradient(
+      155deg,
+      rgb(255 255 255 / 0.42) 0%,
+      rgb(255 255 255 / 0.06) 38%,
+      rgb(255 255 255 / 0) 60%,
+      rgb(255 255 255 / 0.18) 100%
+    ),
+    rgb(var(--nb-tint) / 0.48);
+  backdrop-filter: blur(7px) saturate(1.1);
+  -webkit-backdrop-filter: blur(7px) saturate(1.1);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.45),
+    inset -1px 0 0 rgb(var(--nb-tint) / 0.6),
+    0 2px 6px -2px rgba(30, 50, 45, 0.25);
+  transform-origin: 0 50%;
+  transition: transform 700ms var(--nb-ease);
+}
+
+.notebook-tile:hover .notebook__cover,
+.notebook-tile:focus-visible .notebook__cover {
+  transform: scaleX(-1);
+}
+
+/* Wire coil. Each ring is one unit: the loop wraps the spine and ends in
+   its own punched hole, so the two can never drift apart. */
+.notebook__coil {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: -0.42rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.notebook__ring {
+  position: relative;
+  display: block;
+  width: 0.98rem;
+  height: 0.42rem;
+}
+
+.notebook__ring::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.78rem;
+  width: 0.27rem;
+  height: 0.27rem;
+  border-radius: 50%;
+  background: rgb(40 55 50 / 0.55);
+  box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.35);
+  transform: translate(-50%, -50%);
+}
+
+.notebook__ring::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.86rem;
+  height: 100%;
+  box-sizing: border-box;
+  border-radius: 999px;
+  border: 1.6px solid;
+  border-color: #9ba3a6 #c9ced0 #7f878a #b7bdbf;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    0 1px 1px rgba(0, 0, 0, 0.18);
+  z-index: 1;
+}
+
+/* ——— Row B mirrors row A: narrow column first ——— */
+.home-bento__split.home-bento__split--mirror {
+  grid-template-columns: minmax(13rem, 0.78fr) minmax(0, 1.4fr);
+}
+
+/* Beside the hobby list the tile is tall: a bigger notebook fills it. */
+.home-bento__split--mirror .notebook {
+  --nb-w: 8.6rem;
+}
+
+@media (max-width: 900px) {
+  .home-bento__split.home-bento__split--mirror {
+    grid-template-columns: 1fr;
+  }
+
+  .home-bento__split--mirror .keepsake-tile--notebook {
+    order: -1;
+  }
+}
+
+/* ——— Visitors: a desk flip calendar ———
+   Dark plastic stand, two binding rings on top, one split-flap card per
+   digit. Cards flip from 0 up to the total when the tile scrolls in. */
+.flipcal-tile {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.25rem 0.95rem;
+  box-sizing: border-box;
+  container-type: inline-size;
+}
+
+.flipcal-tile__stage {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 12rem;
+}
+
+.flipcal-tile__footer .bento-tile__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+}
+
+.flipcal {
+  --flap-w: min(2.45rem, 19cqi);
+  --flap-h: calc(var(--flap-w) * 1.38);
+  --flap-top: #fbfbf8;
+  --flap-bottom: #efefeb;
+  --flap-ink: #1f2124;
+  position: relative;
+  display: inline-flex;
+  padding: 1.05rem 0.6rem 0.6rem;
+  border-radius: 0.8rem;
+  /* Warm sand enamel — light desk object, not a dark plastic brick. */
+  background: linear-gradient(180deg, #e8dcc8 0%, #d4c4a8 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 14px 26px -16px rgb(90 70 40 / 0.28);
+  transform: rotate(-1.5deg);
+}
+
+[data-theme="dark"] .flipcal {
+  background: linear-gradient(180deg, #cbbba0 0%, #b5a488 100%);
+}
+
+/* Binding rings across the top edge. */
+.flipcal__rings {
+  position: absolute;
+  top: -0.42rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 0 18%;
+  pointer-events: none;
+}
+
+.flipcal__rings span {
+  width: 0.55rem;
+  height: 1rem;
+  border-radius: 999px;
+  border: 2px solid;
+  border-color: #c9ced0 #9ba3a6 #7f878a #b7bdbf;
+  box-sizing: border-box;
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.25);
+}
+
+.flipcal__cards {
+  display: flex;
+  gap: 0.22rem;
+}
+
+.flip {
+  position: relative;
+  display: block;
+  width: var(--flap-w);
+  height: var(--flap-h);
+  perspective: 18rem;
+  font-family: var(--font-ui);
+  font-size: calc(var(--flap-w) * 0.92);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--flap-ink);
+}
+
+/* The hinge line across the middle. */
+.flip::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgb(0 0 0 / 0.28);
+  z-index: 3;
+}
+
+.flip__half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.flip__half > span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--flap-h);
+  line-height: var(--flap-h);
+  text-align: center;
+}
+
+.flip__half--top {
+  top: 0;
+  border-radius: 0.3rem 0.3rem 0 0;
+  background: var(--flap-top);
+  transform-origin: 50% 100%;
+}
+
+.flip__half--top > span {
+  top: 0;
+}
+
+.flip__half--bottom {
+  bottom: 0;
+  border-radius: 0 0 0.3rem 0.3rem;
+  background: var(--flap-bottom);
+  transform-origin: 50% 0;
+  box-shadow: 0 2px 3px -1px rgb(0 0 0 / 0.3);
+}
+
+.flip__half--bottom > span {
+  bottom: 0;
+}
+
+/* Old top half falls away, then the new bottom half drops into place. */
+.flip__leaf--top {
+  z-index: 2;
+  animation: flip-fall 140ms ease-in forwards;
+}
+
+.flip__leaf--bottom {
+  z-index: 2;
+  transform: rotateX(90deg);
+  animation: flip-land 140ms ease-out 140ms forwards;
+}
+
+@keyframes flip-fall {
+  to {
+    transform: rotateX(-90deg);
+  }
+}
+
+@keyframes flip-land {
+  to {
+    transform: rotateX(0deg);
+  }
+}
+
+.visitor-tile__dot {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-text) 25%, transparent);
+}
+
+.visitor-tile__dot.is-live {
+  background: #3fae74;
+  animation: visitor-pulse 2.4s ease-out infinite;
+}
+
+@keyframes visitor-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(63 174 116 / 0.45);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 0.45rem rgb(63 174 116 / 0);
+  }
+}
+
+@media (max-width: 900px) {
+  .flipcal-tile__stage {
+    min-height: 9.5rem;
+  }
+
+  .flipcal {
+    --flap-w: 2.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notebook,
+  .notebook__cover,
+  .notebook__snap,
+  .notebook__tape {
+    transition: none;
+  }
+
+  .visitor-tile__dot.is-live,
+  .flip__leaf--top,
+  .flip__leaf--bottom {
+    animation: none;
+  }
+
+  .flip__leaf--bottom {
+    transform: none;
+  }
+}

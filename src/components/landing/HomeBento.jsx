@@ -10,6 +10,8 @@ import HomeStatusTiles from "./HomeStatusTiles";
 import VibeFolderTile from "./VibeFolderTile";
 import HobbyListTile from "./HobbyListTile";
 import TeachingTile from "./TeachingTile";
+import PhotoNotebookTile from "./PhotoNotebookTile";
+import VisitorCountTile from "./VisitorCountTile";
 import SelectedWorkRail from "./SelectedWorkRail";
 import { getHomeCopy } from "../../lib/copy";
 import { getHomeBentoCopy } from "../../lib/homeBento";
@@ -20,7 +22,7 @@ import {
   HOME_SPATIAL_PROJECTS,
   getProjectById,
 } from "../../lib/caseStudies";
-import { ABOUT_PATH, LIBRARY_PATH } from "../../lib/routes";
+import { LIBRARY_PATH } from "../../lib/routes";
 import PageCopyright from "../shared/PageCopyright";
 
 export default function HomeBento() {
@@ -28,8 +30,13 @@ export default function HomeBento() {
   const copy = useMemo(() => getHomeCopy(language), [language]);
   const bento = useMemo(() => getHomeBentoCopy(language), [language]);
   const navigate = useNavigate();
-  const { navigateToDesk, navigateToLibrary, navigateToTeaching } =
-    usePageTransition();
+  const {
+    navigateToDesk,
+    navigateToAbout,
+    navigateToLibrary,
+    navigateToTeaching,
+    navigateToPhotography,
+  } = usePageTransition();
 
   const furin = useMemo(() => getProjectById("onomichi-furin"), []);
   // Vibe folder uses static thumbs; the front Furin square keeps the gif.
@@ -50,29 +57,23 @@ export default function HomeBento() {
     navigate(`/${project.id}`, { state: { from: "home" } });
   };
 
+  // Selected work always opens the case-study detail — Emotion Garden
+  // included. Only the Playground folder jumps to the live site.
+  const openCaseStudy = (project) => {
+    navigate(`/${project.id}`, { state: { from: "home" } });
+  };
+
   const openFurinLive = () => {
     if (!furin?.liveUrl) return;
     window.open(furin.liveUrl, "_blank", "noopener,noreferrer");
   };
 
   const openSpatialCatalogue = () => {
-    navigateToLibrary({ silent: true });
-    window.setTimeout(() => {
-      document.getElementById("three-d")?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }, 420);
+    navigateToLibrary({ silent: true, section: "three-d" });
   };
 
   const openVibeCatalogue = () => {
-    navigateToLibrary({ silent: true });
-    window.setTimeout(() => {
-      document.getElementById("playground")?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }, 420);
+    navigateToLibrary({ silent: true, section: "playground" });
   };
 
   return (
@@ -99,6 +100,8 @@ export default function HomeBento() {
             />
           </div>
         </div>
+
+        <p className="home-bento__role">{bento.roleLine}</p>
 
         {/* Identity chip + contact: two proximity groups on one baseline. */}
         <div className="home-bento__meta">
@@ -130,7 +133,7 @@ export default function HomeBento() {
         <div className="home-about-row">
           <HomeAboutTile
             copy={bento}
-            onMore={() => navigate(ABOUT_PATH, { state: { from: "home" } })}
+            onMore={() => navigateToAbout({ silent: true })}
           />
           <div className="home-about-row__side">
             <BentoSquareTile
@@ -155,7 +158,7 @@ export default function HomeBento() {
 
         <SelectedWorkRail
           projects={HOME_SELECTED_PROJECTS}
-          onOpen={handleOpen}
+          onOpen={openCaseStudy}
           bridge={bento.workBridge}
           frameLabel={bento.selectedWorkLabel}
           allLabel={bento.selectedWorkAll}
@@ -169,10 +172,14 @@ export default function HomeBento() {
           allLabel={bento.spatialAll}
           onOpenAll={openSpatialCatalogue}
           compact
+          autoplay
         />
 
         <div className="home-bento__chapter">
           <p className="home-bento__bridge">{bento.vibeBridge}</p>
+          {/* Two rows, crossed: Playground + the flip-calendar visitor
+              count, then the hobbies + the photo notebook (which opens
+              the Photography page). */}
           <div className="home-bento__split">
             <VibeFolderTile
               projects={vibeProjects}
@@ -181,9 +188,17 @@ export default function HomeBento() {
               onOpenProject={handleOpen}
               onOpenAll={openVibeCatalogue}
             />
+            <VisitorCountTile label={bento.visitorsLabel} />
+          </div>
+          <div className="home-bento__split home-bento__split--mirror">
             <HobbyListTile
               label={bento.hobbiesLabel}
               items={bento.hobbies}
+            />
+            <PhotoNotebookTile
+              label={bento.notebookLabel}
+              openLabel={bento.notebookOpen}
+              onOpen={() => navigateToPhotography({ silent: true })}
             />
           </div>
         </div>

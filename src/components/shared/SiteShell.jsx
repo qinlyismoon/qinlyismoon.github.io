@@ -22,10 +22,12 @@ import {
   HOME_PATH,
   LIBRARY_PATH,
   TEACHING_PATH,
+  PHOTOGRAPHY_PATH,
   isAboutPath,
   isDeskPath,
   isLibraryPath,
   isTeachingPath,
+  isPhotographyPath,
   isLegacyDeskPath,
   projectIdFromPath,
 } from "../../lib/routes";
@@ -43,10 +45,12 @@ const loadAbout = () => import("../../pages/AboutPage");
 const loadLibrary = () => import("../../pages/LibraryPage");
 const loadTeaching = () => import("../../pages/TeachingPage");
 const loadWorkspace = () => import("../../pages/WorkspacePage");
+const loadPhotography = () => import("../../pages/PhotographyPage");
 const AboutPage = lazy(loadAbout);
 const LibraryPage = lazy(loadLibrary);
 const TeachingPage = lazy(loadTeaching);
 const WorkspacePage = lazy(loadWorkspace);
+const PhotographyPage = lazy(loadPhotography);
 
 // Everything a page needs before it can be revealed whole: its code and,
 // for Projects, the cover images. A page turn waits for this (briefly),
@@ -75,6 +79,7 @@ const VIEW_PRELOAD = {
   workspace: loadWorkspace,
   about: loadAbout,
   teaching: loadTeaching,
+  photography: loadPhotography,
 };
 /** Resolves when the view is ready, or after `ms` — never hold a click long. */
 function prepareView(view, ms = 600) {
@@ -85,6 +90,7 @@ function prepareView(view, ms = 600) {
 function viewStateFromPath(pathname) {
   if (isAboutPath(pathname)) return "about";
   if (isTeachingPath(pathname)) return "teaching";
+  if (isPhotographyPath(pathname)) return "photography";
   if (isLibraryPath(pathname) || projectIdFromPath(pathname)) return "library";
   if (isDeskPath(pathname)) return "workspace";
   return "landing";
@@ -96,6 +102,7 @@ const VIEW_PATHS = {
   workspace: DESK_PATH,
   about: ABOUT_PATH,
   teaching: TEACHING_PATH,
+  photography: PHOTOGRAPHY_PATH,
 };
 
 const CONTEXT_PAGES = {
@@ -104,6 +111,7 @@ const CONTEXT_PAGES = {
   workspace: "desk",
   about: "versionHistory",
   teaching: "teaching",
+  photography: "photography",
 };
 
 
@@ -157,9 +165,37 @@ export default function SiteShell() {
     (nextView, options = {}) => {
       if (routeTransitionRef.current) return;
       const targetPath = VIEW_PATHS[nextView];
-      // Project details live on /<id> while viewState may still say
-      // "landing"/"library" — still allow dock chrome to leave the detail.
-      if (nextView === viewState && location.pathname === targetPath) return;
+      const section = typeof options.section === "string" ? options.section : "";
+      const targetUrl = section ? `${targetPath}#${section}` : targetPath;
+
+      const scrollToSection = (id) => {
+        if (!id) return;
+        const reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        // Double rAF: wait until the new route has laid out.
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            document.getElementById(id)?.scrollIntoView({
+              behavior: reduceMotion ? "auto" : "smooth",
+              block: "start",
+            });
+          });
+        });
+      };
+
+      // Already on this page — just jump to the section if asked.
+      if (nextView === viewState && location.pathname === targetPath) {
+        if (section) {
+          if (location.hash !== `#${section}`) {
+            navigate(targetUrl, { replace: true });
+          }
+          if (!options.silent) playSound(clickSoundRef);
+          scrollToSection(section);
+        }
+        return;
+      }
+
       if (!options.silent) playSound(clickSoundRef);
       routeTransitionRef.current = true;
       prepareView(nextView).then(() => {
@@ -170,11 +206,12 @@ export default function SiteShell() {
       function run() {
       const commit = () => {
         flushSync(() => {
-          navigate(targetPath);
+          navigate(targetUrl);
           setViewState(nextView);
         });
         // Shared content scroller persists across routes — reset so Teaching /
         // Projects / About always open from the page head, not mid-home scroll.
+        // Section deep-links scroll into place after the transition finishes.
         const scroller = document.querySelector(".shared-layout__content--v3");
         if (scroller) scroller.scrollTop = 0;
         window.scrollTo(0, 0);
@@ -195,6 +232,7 @@ export default function SiteShell() {
         transition.finished.finally(() => {
           root.classList.remove("page-transitioning");
           routeTransitionRef.current = false;
+          scrollToSection(section);
         });
         return;
       }
@@ -213,15 +251,17 @@ export default function SiteShell() {
               "page-transitioning--fallback-in",
             );
             routeTransitionRef.current = false;
+            scrollToSection(section);
           }, 420);
         }, 180);
         return;
       }
 
       commit();
+      scrollToSection(section);
       }
     },
-    [location.pathname, navigate, playSound, viewState],
+    [location.hash, location.pathname, navigate, playSound, viewState],
   );
 
   // After the first paint, quietly fetch the other pages' code, then the
@@ -233,9 +273,13 @@ export default function SiteShell() {
       window.requestIdleCallback ?? ((fn) => window.setTimeout(fn, 1200));
     const handle = idle(async () => {
       await Promise.all(
-        [loadLibrary, loadAbout, loadTeaching, loadWorkspace].map((load) =>
-          load().catch(() => {}),
-        ),
+        [
+          loadLibrary,
+          loadAbout,
+          loadTeaching,
+          loadWorkspace,
+          loadPhotography,
+        ].map((load) => load().catch(() => {})),
       );
       for (const project of getAllProjects()) {
         if (cancelled) return;
@@ -268,6 +312,10 @@ export default function SiteShell() {
     (options = {}) => transitionTo("teaching", options),
     [transitionTo],
   );
+  const navigateToPhotography = useCallback(
+    (options = {}) => transitionTo("photography", options),
+    [transitionTo],
+  );
 
   useEffect(() => {
     if (isMuted) {
@@ -283,6 +331,7 @@ export default function SiteShell() {
     navigateToDesk,
     navigateToAbout,
     navigateToTeaching,
+    navigateToPhotography,
     navigateToLibrary,
     playSound,
     playLoopingSound,
@@ -309,6 +358,7 @@ export default function SiteShell() {
   const isWorkspace = viewState === "workspace";
   const isAbout = viewState === "about";
   const isTeaching = viewState === "teaching";
+  const isPhotography = viewState === "photography";
 
   useEffect(() => {
     document.body.dataset.page = contextPage;
@@ -480,6 +530,19 @@ export default function SiteShell() {
                   <TeachingLayout>
                     <Suspense fallback={null}>
                       <TeachingPage />
+                    </Suspense>
+                  </TeachingLayout>
+                </div>
+              ) : null}
+
+              {isPhotography ? (
+                <div
+                  className="app-content-layer app-content-layer--route app-content-layer--teaching app-content-layer--photography is-active"
+                  aria-hidden={false}
+                >
+                  <TeachingLayout>
+                    <Suspense fallback={null}>
+                      <PhotographyPage />
                     </Suspense>
                   </TeachingLayout>
                 </div>

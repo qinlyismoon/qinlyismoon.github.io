@@ -4,10 +4,10 @@
  *
  * Mode decides light / dark (or follows the operating system). Accent is
  * the single active voice of the interface (open tab, hovered link, live
- * status); every option is a quiet natural pigment that belongs on a desk
- * — plant green, fountain-pen ink, terracotta, plum, pencil ochre — and
- * passes WCAG AA (≥ 4.5:1) on the page and surface in both modes. Type
- * voice chooses Sans or Serif, never a free-form font picker.
+ * status). The default is a neutral graphite (black / white / gray) so
+ * chrome highlights stay monochrome; ink / clay / plum / ochre remain as
+ * optional pigments. Type voice chooses Sans or Serif, never a free-form
+ * font picker.
  */
 
 export const SETTINGS_STORAGE_KEY = "phoebe-site-settings";
@@ -51,42 +51,44 @@ export function loadTypeVoiceFonts(typeVoice, timeout = 800) {
   ]);
 }
 
-/** Accent pigments + matching page grounds (subtle tint of the accent). */
+/** Accent pigments + matching page grounds (subtle tint of the accent).
+ *  `forest` keeps its stored id for compatibility; the pigment is now
+ *  neutral graphite (the old sage-green highlight is retired). */
 export const ACCENTS = [
   {
     id: "forest",
-    light: "#526b61",
-    dark: "#9aafa5",
-    // v3: Hudson-like cool gray ground (accents can retint later).
-    pageBgLight: "#fafafa",
+    light: "#3f3f3d",
+    dark: "#c8c8c4",
+    // Atom63-like near-white ground (accents can retint later).
+    pageBgLight: "#fcfcfc",
     pageBgDark: "#161816",
   },
   {
     id: "ink",
     light: "#4c6178",
     dark: "#a3b4c7",
-    pageBgLight: "#fafafa",
+    pageBgLight: "#fcfcfc",
     pageBgDark: "#15171a",
   },
   {
     id: "clay",
     light: "#94584a",
     dark: "#d4a698",
-    pageBgLight: "#fafafa",
+    pageBgLight: "#fcfcfc",
     pageBgDark: "#1a1716",
   },
   {
     id: "plum",
     light: "#6b5a75",
     dark: "#bcaac4",
-    pageBgLight: "#fafafa",
+    pageBgLight: "#fcfcfc",
     pageBgDark: "#18161a",
   },
   {
     id: "ochre",
     light: "#80652e",
     dark: "#cdb27c",
-    pageBgLight: "#fafafa",
+    pageBgLight: "#fcfcfc",
     pageBgDark: "#1a1814",
   },
 ];
@@ -113,12 +115,17 @@ export function normalizeSettings(raw) {
     : raw.isDarkMode
       ? "dark"
       : DEFAULT_SETTINGS.themeMode;
+  let accent = ACCENTS.some((entry) => entry.id === raw.accent)
+    ? raw.accent
+    : DEFAULT_SETTINGS.accent;
+  // Undo a mistaken ochre-default pass that stamped settingsRevision: 2.
+  if (Number(raw.settingsRevision) === 2 && accent === "ochre") {
+    accent = "forest";
+  }
   return {
     language: raw.language === "zh" ? "zh" : "en",
     themeMode,
-    accent: ACCENTS.some((accent) => accent.id === raw.accent)
-      ? raw.accent
-      : DEFAULT_SETTINGS.accent,
+    accent,
     typeVoice: TYPE_VOICES.includes(raw.typeVoice)
       ? raw.typeVoice
       : DEFAULT_SETTINGS.typeVoice,
@@ -150,7 +157,7 @@ const LABELS = {
     soundOff: "Off",
     accent: "Accent",
     accents: {
-      forest: "Forest",
+      forest: "Graphite",
       ink: "Ink",
       clay: "Clay",
       plum: "Plum",
@@ -173,7 +180,7 @@ const LABELS = {
     soundOff: "关",
     accent: "主题色",
     accents: {
-      forest: "森林",
+      forest: "石墨灰",
       ink: "墨蓝",
       clay: "陶土",
       plum: "梅紫",
@@ -202,5 +209,7 @@ export function applyDocumentSettings({ isDark, accent, language, typeVoice }) {
   root.style.colorScheme = isDark ? "dark" : "light";
   // Page ground follows the accent so the whole site shifts with 主题色.
   root.style.setProperty("--color-background", getAccentPageBg(accent, isDark));
+  // Accent pigment comes from CSS [data-accent] rules — clear any stale inline.
+  root.style.removeProperty("--color-accent");
   if (language) root.lang = language === "zh" ? "zh-Hans" : "en";
 }

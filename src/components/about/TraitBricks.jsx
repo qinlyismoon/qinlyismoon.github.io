@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 /**
@@ -242,11 +242,47 @@ export function TraitBricks({ language, bricks, onPlace }) {
   // Lamp waits until the last block finishes arriving — not the click.
   const [lit, setLit] = useState(false);
   const [movingId, setMovingId] = useState(null);
+  // Keep the lighthouse in a hover-like lift while a picked-up block flies
+  // in, so the eye follows the landing — then drop it once the block settles.
+  const [guiding, setGuiding] = useState(false);
+  const prevBricks = useRef(bricks);
+  const pendingGuides = useRef(0);
+  const stageRef = useRef(null);
+
+  function endGuide() {
+    pendingGuides.current = Math.max(0, pendingGuides.current - 1);
+    if (pendingGuides.current > 0) return;
+    setGuiding(false);
+    // Arrival can leave focus on the new wrap and sticky :focus-within lift.
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && stageRef.current?.contains(active)) {
+      active.blur();
+    }
+  }
 
   useEffect(() => {
     if (!complete) setLit(false);
     else if (reduceMotion) setLit(true);
   }, [complete, reduceMotion]);
+
+  useEffect(() => {
+    const prev = prevBricks.current;
+    let newlyCollected = false;
+    for (const id of IDS) {
+      if (!prev[id] && bricks[id] === "collected") {
+        newlyCollected = true;
+        break;
+      }
+    }
+    prevBricks.current = bricks;
+    if (!newlyCollected) return undefined;
+    pendingGuides.current += 1;
+    setGuiding(true);
+    // No shared-layout flight when motion is reduced — pulse briefly, then clear.
+    if (!reduceMotion) return undefined;
+    const timer = window.setTimeout(endGuide, 400);
+    return () => window.clearTimeout(timer);
+  }, [bricks, reduceMotion]);
 
   let hint = copy.hintEmpty;
   if (complete && lit) hint = copy.complete;
@@ -254,7 +290,10 @@ export function TraitBricks({ language, bricks, onPlace }) {
 
   return (
     <section
-      className={`bento-tile about-bricks${lit ? " is-complete" : ""}`}
+      ref={stageRef}
+      className={`bento-tile about-bricks${lit ? " is-complete" : ""}${
+        guiding ? " is-guiding" : ""
+      }`}
       aria-labelledby="about-bricks-title"
     >
       {/* Clipped sky layer — overflow stays on the tile so blocks can fly out. */}
@@ -318,6 +357,9 @@ export function TraitBricks({ language, bricks, onPlace }) {
               onLayoutAnimationComplete={() => {
                 setMovingId((current) => (current === id ? null : current));
                 if (placedOrder.length === IDS.length && placed) setLit(true);
+                // Collect flight lands as a loose tray block — drop the
+                // lighthouse guide only once that arrival finishes.
+                if (!placed) endGuide();
               }}
               onClick={() => onPlace(id)}
             >

@@ -316,6 +316,26 @@ export default function LibraryPage({ embedded = false }) {
     return () => query.removeEventListener?.("change", sync);
   }, []);
   const view = ringAvailable && !embedded ? preferredView : "shelf";
+
+  // Deep-link /library#playground (and siblings): shelf scrolls to the
+  // section; ring turns via its own hash listener. Home "all" links set
+  // the hash through navigateToLibrary({ section }).
+  useEffect(() => {
+    if (embedded || view === "ring") return undefined;
+    const id = location.hash.replace(/^#/, "");
+    if (!id) return undefined;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const timer = window.setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start",
+      });
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [embedded, location.hash, view]);
+
   // Switching views is a motion, not a cut: the current view sinks and
   // fades, then the other one comes in (shelves rise row by row; ring
   // walls swing in along the arc).

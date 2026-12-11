@@ -4,9 +4,8 @@
 
 export const HOME_BENTO_COPY = {
   en: {
-    // What I do, not a job title — reads across design, PM and
-    // creative-technologist roles.
-    roleLine: "From complex problems to products people can try",
+    // Path + practice, no job title — engineering × design MFA × AI building.
+    roleLine: "Engineering, design, and AI — into products people can try",
     rotatingLines: [
       { id: "try", label: "Up for trying" },
       { id: "curious", label: "Curious" },
@@ -15,9 +14,14 @@ export const HOME_BENTO_COPY = {
     aboutTitle: "about",
     aboutMore: "more about me",
     aboutLead: [
+      { t: "I work across " },
+      { t: "engineering", strong: true },
+      { t: " and " },
+      { t: "design", strong: true },
+      { t: ". When I build with " },
+      { t: "AI", strong: true },
       {
-        t: "I turn complex things into flows that are clear, efficient, and easy to act on — then build them so people can try.",
-        strong: true,
+        t: ", I use the context I have and try approaches in something I can click through.",
       },
     ],
     aboutBody: [
@@ -32,7 +36,7 @@ export const HOME_BENTO_COPY = {
           href: "https://design.osu.edu/",
           org: "osu",
         },
-        { t: ". I’ve worked on products at " },
+        { t: ". I’ve built products at " },
         { t: "startups", strong: true },
         { t: " and in HCI research, and I teach as a Graduate Teaching Associate." },
       ],
@@ -82,7 +86,10 @@ export const HOME_BENTO_COPY = {
       "Where physical and digital meet: a printed page that opens into AR, a disc you turn to watch electrons move. My thesis takes this further — physical objects and AR that represent emotions and the relationships between them.",
     spatialAll: "All spatial work",
     vibeBridge:
-      "One thing I’ve learned building with AI: it moves fast, but not always the right way. If the product goal or the core interaction isn’t clear, a small misunderstanding turns into rounds of changes that don’t fix the problem. I don’t need everything figured out first—some things only show up once I’m building—and AI is good for trying approaches quickly. So I stay clear on what I’m trying to achieve, flexible on how: test what it builds, question it, and adjust as I learn.",
+      "Side experiments I build to try an idea live — open them and play.",
+    notebookLabel: "photography",
+    notebookOpen: "open",
+    visitorsLabel: "visitors",
     teachingBridge:
       "Teaching changed how I see my own process. When I explain an idea, I have to show the reasoning — what I’d do, and why. Working with students taught me to listen, adjust feedback, and leave room to experiment.",
     teachingNote:
@@ -102,10 +109,10 @@ export const HOME_BENTO_COPY = {
     hobbiesLabel: "away from the screen",
     hobbies: [
       {
-        id: "photography",
-        title: "Photography",
-        note: "A discovering eye on nature",
-        sticker: "/hobbies/photography.jpg",
+        id: "plants",
+        title: "Plants",
+        note: "Tending, slowing down, a little green",
+        sticker: "/hobbies/plants.jpg",
         tilt: -6,
       },
       {
@@ -137,7 +144,7 @@ export const HOME_BENTO_COPY = {
     lowShort: "L",
   },
   zh: {
-    roleLine: "从复杂的问题，到别人能上手的产品",
+    roleLine: "工程、设计与 AI，做成别人能上手试的产品",
     rotatingLines: [
       { id: "try", label: "爱试新东西" },
       { id: "curious", label: "强好奇心" },
@@ -146,10 +153,13 @@ export const HOME_BENTO_COPY = {
     aboutTitle: "关于",
     aboutMore: "了解更多",
     aboutLead: [
-      {
-        t: "我把复杂的东西，变成清楚、高效、拿来就能行动的流程——再亲手做出来，让人能上手试。",
-        strong: true,
-      },
+      { t: "我在" },
+      { t: "工程", strong: true },
+      { t: "和" },
+      { t: "设计", strong: true },
+      { t: "之间工作。和" },
+      { t: "AI", strong: true },
+      { t: "一起做时，我会用已有的前置信息，做成能点开用的东西去试。" },
     ],
     aboutBody: [
       [
@@ -208,7 +218,10 @@ export const HOME_BENTO_COPY = {
       "实体与数字交汇的地方：在纸页上展开的 AR、转动圆盘就能看见电子流动。我的毕业研究往前走了一步——用实体物品和 AR 来表征情绪，以及情绪之间的关系。",
     spatialAll: "全部空间作品",
     vibeBridge:
-      "和 AI 一起做，我学到一件事：它能跑得很快，但不一定跑对方向。产品目标和核心交互不清楚，一个小误解就会变成好几轮改来改去、却没真正解决问题。我也并不觉得一切都要事先想完——有些边界和交互，只有动手做了才看得清；AI 很适合快速试几种做法。所以我对要达成什么保持清楚，对怎么走到那里保持灵活：测它做出来的东西，多问一句，再跟着学到的往前调。",
+      "随手搭起来试想法的小实验——打开就能玩。",
+    notebookLabel: "摄影",
+    notebookOpen: "打开",
+    visitorsLabel: "访客",
     teachingBridge:
       "教学改了我对自己过程的看法。要把想法讲清楚，就得把理由摊开——怎么做、为什么。和学生一起，我更会听、会改反馈，也更敢留一点试错的空。",
     teachingNote: "Presentation as Thinking · 体验媒体 · 设计基础",
@@ -227,10 +240,10 @@ export const HOME_BENTO_COPY = {
     hobbiesLabel: "离开屏幕之后",
     hobbies: [
       {
-        id: "photography",
-        title: "摄影",
-        note: "发现的眼睛，记录我观察到的自然",
-        sticker: "/hobbies/photography.jpg",
+        id: "plants",
+        title: "养植物",
+        note: "照料它们，慢下来，身边多一点绿",
+        sticker: "/hobbies/plants.jpg",
         tilt: -6,
       },
       {

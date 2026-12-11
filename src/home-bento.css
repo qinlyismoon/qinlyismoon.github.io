@@ -245,16 +245,14 @@
 }
 
 .home-bento__role {
-  margin: 0;
-  flex: 0 1 auto;
-  min-width: 0;
+  margin: 0 0 0.85rem;
+  max-width: 36rem;
   color: color-mix(in srgb, var(--color-text-secondary) 88%, transparent);
   font-family: var(--font-ui);
-  font-size: 0.8125rem;
+  font-size: 0.95rem;
   font-weight: 400;
-  line-height: 1.35;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
 }
 
 /* Fixed footprint = longest trait. Pill lives inside and shrinks/grows;
@@ -1081,24 +1079,38 @@
   text-transform: lowercase;
 }
 
-/* ——— Squares (Furin / Desk) — interactive, same press as teaching ——— */
+/* ——— Squares (Furin / Desk) — photography-like lift, no edge frame ——— */
 
 .bento-tile--square {
   aspect-ratio: 1;
-  border: 1px solid transparent;
+  /* No border — a 1px transparent edge showed as a white ring around the
+     full-bleed photo once the button started clipping the radius. */
+  border: 0;
+  /* Let the soft hover shadow fade past the tile — media still clips inside. */
+  overflow: visible;
   transition:
-    border-color 220ms ease,
-    box-shadow 220ms ease;
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms ease;
 }
 
 .bento-tile--square:hover,
 .bento-tile--square:focus-within {
-  border-color: color-mix(in srgb, var(--color-text) 10%, transparent);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+  transform: translateY(-0.22rem);
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.22);
 }
 
+/* Tile itself is overflow:visible for the hover shadow, so the button +
+   media must carry the 1rem radius (button defaults to 0 — inherit from
+   the article, then clip the image inside). */
 .bento-tile__button--square {
   position: relative;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.bento-tile--square .bento-tile__media--square {
+  overflow: hidden;
+  border-radius: inherit;
 }
 
 .bento-tile__media--square {
@@ -1481,18 +1493,19 @@
   border: 1px solid transparent;
   border-radius: 1rem;
   transition:
-    border-color 220ms ease,
-    box-shadow 220ms ease,
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms ease,
     background 220ms ease;
 }
 
 .bento-tile--folder:hover .vibe-folder,
 .bento-tile--folder.is-expanded .vibe-folder,
 .bento-tile--folder:focus-within .vibe-folder {
-  /* Same quiet press as hobbies / teaching. */
-  border-color: color-mix(in srgb, var(--color-text) 10%, transparent);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
-  background: color-mix(in srgb, var(--color-surface) 88%, #fff);
+  /* Photography-like lift — rise + soft shadow, no edge frame. */
+  border-color: transparent;
+  transform: translateY(-0.22rem);
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.22);
+  background: var(--color-surface);
 }
 
 .vibe-folder__swatches {
@@ -1810,18 +1823,18 @@
   overflow: visible;
   border: 1px solid transparent;
   transition:
-    border-color 220ms ease,
-    box-shadow 220ms ease,
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms ease,
     background 220ms ease;
 }
 
-/* Same quiet border language as hobbies / vibe folder — rest is
-   transparent; hover draws a 1px edge so the tile reads as pressed. */
+/* Photography-like lift — rise + soft shadow, no edge frame. */
 .bento-tile--teaching:hover,
 .bento-tile--teaching:focus-within {
-  border-color: color-mix(in srgb, var(--color-text) 10%, transparent);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
-  background: color-mix(in srgb, var(--color-surface) 88%, #fff);
+  border-color: transparent;
+  transform: translateY(-0.22rem);
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.22);
+  background: var(--color-surface);
 }
 
 .bento-tile__button--teaching {
@@ -1954,6 +1967,10 @@
 
 .selected-rail__scroller {
   container-type: inline-size;
+  /* Vertical pad so hover lift shadows can fade — overflow-y:hidden
+     otherwise cuts the blur into a hard rectangular edge. */
+  padding-block: 0.85rem 1.4rem;
+  margin-block: -0.85rem -0.85rem;
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
@@ -2026,29 +2043,34 @@
   height: 100%;
   margin: 0;
   padding: 0;
-  /* Transparent 1px so hover edge doesn’t reflow — same as teaching. */
-  border: 1px solid transparent;
+  border: 0;
   border-radius: 1.05rem;
   overflow: hidden;
-  background: color-mix(in srgb, var(--color-text) 8%, #fff);
+  /* Mix into page ground — never #fff, or dark mode paints a white frame. */
+  background: color-mix(in srgb, var(--color-text) 8%, var(--color-background));
+  background-clip: padding-box;
   color: #fff;
   font: inherit;
   text-align: left;
   cursor: pointer;
-  /* Own compositor layer so the shade doesn’t detach while the rail scrolls. */
-  isolation: isolate;
-  transform: translateZ(0);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
+  /* No inset rim — it reads as a hard boundary line on the cover. */
+  box-shadow: none;
   transition:
-    border-color 220ms ease,
-    box-shadow 220ms ease;
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms ease;
 }
 
 .selected-rail__card-btn:hover,
 .selected-rail__card-btn:focus-visible {
-  border-color: color-mix(in srgb, var(--color-text) 10%, transparent);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+  /* Photography-like lift — soft shadow with negative spread so the blur
+     fades out inside the scroller pad instead of ending as a hard edge. */
+  transform: translateY(-0.22rem);
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme="dark"] .selected-rail__card-btn:hover,
+[data-theme="dark"] .selected-rail__card-btn:focus-visible {
+  box-shadow: 0 14px 32px -6px rgba(0, 0, 0, 0.55);
 }
 
 .selected-rail__media {
@@ -2056,9 +2078,8 @@
   z-index: 0;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: color-mix(in srgb, var(--color-text) 6%, #fff);
-  /* Keep image/video scale transforms in their own layer, away from shade. */
-  isolation: isolate;
+  background: color-mix(in srgb, var(--color-text) 6%, var(--color-background));
+  /* Image/video scale stays local; avoid isolate (dark-mode hairline ring). */
   transform: translateZ(0);
 }
 
@@ -2100,12 +2121,13 @@
   opacity: 1;
 }
 
-/* Hover zoom only when a real pointer can hover — not on sticky phone taps. */
+/* Hover zoom only on real pointer hover / focus — never because a video
+   is autoplaying (.is-playing used to force the hover scale). */
 @media (hover: hover) and (pointer: fine) {
   .selected-rail__card-btn:hover .selected-rail__still,
   .selected-rail__card-btn:hover .selected-rail__video,
-  .selected-rail__media.is-playing .selected-rail__still,
-  .selected-rail__media.is-playing .selected-rail__video {
+  .selected-rail__card-btn:focus-visible .selected-rail__still,
+  .selected-rail__card-btn:focus-visible .selected-rail__video {
     transform: scale(var(--media-zoom-hover, 1.12));
   }
 }
@@ -2243,22 +2265,18 @@
   width: 100%;
 }
 
-/* Projects cards: lift off the page ground so they don’t melt into the board. */
+/* Projects cards: soft lift off the board — no hard edge / inset rim. */
 .shared-layout--v3 .vibe-card__button,
 .shared-layout--v3 .vibe-card__link {
   background: var(--color-surface);
-  box-shadow:
-    0 1px 2px color-mix(in srgb, #000 6%, transparent),
-    0 8px 22px color-mix(in srgb, #000 8%, transparent);
+  box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.14);
 }
 
 .shared-layout--v3 .vibe-card__button:hover,
 .shared-layout--v3 .vibe-card__button:focus-visible,
 .shared-layout--v3 .vibe-card__link:hover,
 .shared-layout--v3 .vibe-card__link:focus-visible {
-  box-shadow:
-    0 2px 4px rgba(0, 0, 0, 0.04),
-    0 12px 28px rgba(0, 0, 0, 0.07);
+  box-shadow: 0 14px 32px -6px rgba(0, 0, 0, 0.22);
 }
 
 .home-layout--library {
@@ -2544,7 +2562,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .vibe-folder__cover,
+  .vibe-folder,
   .teaching-tile__bleed,
+  .bento-tile--square,
+  .bento-tile--teaching,
+  .selected-rail__card-btn,
   .selected-rail__media img,
   .selected-rail__still,
   .selected-rail__video,
@@ -2648,6 +2670,15 @@
 
 .site-dock__bar-shell.is-open {
   grid-template-columns: 1fr;
+}
+
+/* Hard-cut to the saved open/closed size on first paint; user toggles
+   keep the normal expand/collapse motion after `.is-boot` lifts. */
+.site-dock.is-boot .site-dock__bar-shell,
+.site-dock.is-boot .site-dock__bar,
+.site-dock.is-boot .site-dock__plus::before,
+.site-dock.is-boot .site-dock__plus::after {
+  transition: none;
 }
 
 .site-dock__bar-clip {
@@ -2836,6 +2867,29 @@
   height: 1.2rem;
 }
 
+.site-dock__tip {
+  position: fixed;
+  z-index: 140;
+  padding: 0.4rem 0.65rem;
+  border-radius: 0.5rem;
+  background: var(--color-text);
+  color: var(--color-background);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 8px 22px color-mix(in srgb, #000 18%, transparent);
+}
+
+@media (hover: none) {
+  .site-dock__tip {
+    display: none;
+  }
+}
+
 .site-dock__settings {
   width: min(calc(100vw - 1.25rem), 20rem);
   max-height: min(52vh, 24rem);
@@ -2993,9 +3047,9 @@ a.site-org-link:focus-visible {
 }
 
 /* ——— City cards: weather wash only (not interactive) ———
-   Board rule: hover press (edge + lift) is for things you can open —
-   Furin / Desk / selected work / teaching / folder. Status cards only
-   report time + weather, so they stay still under the pointer. */
+   Board rule: photography-like lift (rise + soft shadow, no edge) is for
+   things you can open — Furin / Desk / work / teaching / folder / photos.
+   Status cards only report time + weather, so they stay still. */
 .home-status__tile {
   --wx: transparent;
   --wx-mix: 22%;
@@ -3041,8 +3095,8 @@ a.site-org-link:focus-visible {
    3. Text action ("more about me", "all", "more", tile kickers)
       ink deepens · its arrow nudges the way it goes (→ right, ↗ up-right).
       The words stay still; only the arrow moves.
-   4. Tile you can open (Furin, Desk, work, teaching, folder)
-      1px edge · soft lift · lighter panel; imagery inside may zoom.
+   4. Tile you can open (Furin, Desk, work, teaching, folder, photos)
+      rise · soft diffused shadow · no edge frame; imagery inside may zoom.
       Tiles that only report (city cards, About text tiles) stay still.
    ═══════════════════════════════════════════════════════════════════════ */
 

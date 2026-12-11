@@ -64,7 +64,7 @@ const PAGE_CONTEXT = {
           label: "Current chapter",
           value: "Designing in the Age of AI",
         },
-        { section: "context", label: "Current version", value: "v3.0.0" },
+        { section: "context", label: "Current version", value: "v3.3.0" },
       ],
     },
     teaching: {
@@ -84,6 +84,15 @@ const PAGE_CONTEXT = {
             { label: "Teaching Philosophy", target: "teaching-philosophy" },
             { label: "Teaching Experience", target: "teaching-experience" },
           ],
+        },
+      ],
+    },
+    photography: {
+      metadata: [
+        {
+          section: "personal",
+          label: "Current camera",
+          value: "My phone, mostly",
         },
       ],
     },
@@ -171,7 +180,7 @@ const PAGE_CONTEXT = {
           label: "Current chapter",
           value: "Designing in the Age of AI",
         },
-        { section: "context", label: "当前版本", value: "v3.0.0" },
+        { section: "context", label: "当前版本", value: "v3.3.0" },
       ],
     },
     teaching: {
@@ -190,6 +199,15 @@ const PAGE_CONTEXT = {
             { label: "教学理念", target: "teaching-philosophy" },
             { label: "教学经历", target: "teaching-experience" },
           ],
+        },
+      ],
+    },
+    photography: {
+      metadata: [
+        {
+          section: "personal",
+          label: "当前相机",
+          value: "大多是手机",
         },
       ],
     },

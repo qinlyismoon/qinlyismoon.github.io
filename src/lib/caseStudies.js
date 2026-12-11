@@ -429,9 +429,9 @@ export const SELECTED_PROJECTS = [
       "An expert color analysis, digitized into an 8–10 minute flow inside an AI stylist app.",
     taglineZh: "把线下专家色彩测试数字化，做成 AI 造型师应用里 8–10 分钟的流程。",
     description:
-      "Internship project: an in-app color analysis for an AI fashion stylist — a long in-person session turned into an 8–10 minute flow, where AI makes the first read and the user confirms it through a drape test.",
+      "Internship project, designed and built by me: an in-app color analysis for an AI fashion stylist — a long in-person session turned into an 8–10 minute flow, where AI makes the first read and the user confirms it through a drape test.",
     descriptionZh:
-      "实习作品：AI 时尚造型师应用里的色彩测试——把线下漫长的专家测试变成 8–10 分钟的流程，AI 先做初判，用户通过色布对比来确认。",
+      "实习作品，由我设计并亲手搭建：AI 时尚造型师应用里的色彩测试——把线下漫长的专家测试变成 8–10 分钟的流程，AI 先做初判，用户通过色布对比来确认。",
     tags: ["Product Design", "AI Interaction", "0 → 1"],
     // Same light warm gray as the cover ground.
     panelBackground: "#f3f1ee",
@@ -876,8 +876,8 @@ export const THREE_D_PROJECTS = [
     // card uses the video still so rest ↔ hover is one continuous shot.
     thumbnail: "/oscar-ar-thumb.jpg",
     cardPoster: "/oscar-ar/cover-poster.jpg",
-    cardZoom: "1",
-    cardZoomHover: "1",
+    cardZoom: "1.08",
+    cardZoomHover: "1.14",
     heroVideo: "/oscar-ar/cover.mp4",
     // Contents-bar crop: the vine rose from the hero's top band
     // (the spiral rose at the vine's right end), framed whole at
@@ -1315,8 +1315,8 @@ export const THREE_D_PROJECTS = [
     // Portrait iPad recording in a landscape card: center on the
     // toy + cup with their feelings, below the window.
     cardObjectPosition: "50% 62%",
-    cardZoom: "1",
-    cardZoomHover: "1",
+    cardZoom: "1.08",
+    cardZoomHover: "1.14",
     heroVideo: "/thesis/cover.mp4",
     navArtPosition: "50% 60%",
     navArtSize: "auto 30rem",
@@ -1406,6 +1406,8 @@ export const THREE_D_PROJECTS = [
     thumbnail: "/research-craft/triboelectrification/cover.webp",
     // Home card: the glowing screen and the hand on the disc.
     cardObjectPosition: "45% 40%",
+    cardZoom: "1.08",
+    cardZoomHover: "1.14",
     navArtPosition: "70% 50%",
     navArtSize: "auto 30rem",
     footerArtPosition: "70% 50%",
@@ -1441,6 +1443,7 @@ export const RESEARCH_CRAFT_PROJECTS = [
  */
 export const HOME_SELECTED_IDS = [
   "color-analysis",
+  "emotion-garden",
   "leaf-note-case",
   "money-map",
 ];

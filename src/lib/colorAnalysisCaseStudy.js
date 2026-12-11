@@ -20,30 +20,30 @@ const S = "/work/color-analysis/screens/";
 const scr = (file, caption, alt) => ({ src: `${S}${file}.jpg`, caption, alt: alt ?? caption });
 
 export const COLOR_ANALYSIS_FACTS = [
-  { label: "Role", lines: ["Product Designer (Intern)", "Feature lead, 0 → 1"] },
+  { label: "Role", lines: ["Product Designer (Intern)", "Designed and built it, 0 → 1"] },
   {
     label: "Worked with",
-    lines: ["2 product managers", "1 full-stack engineer", "1 color analysis expert"],
+    lines: ["1 product manager", "1 engineer (AI APIs)", "1 color analysis expert"],
   },
   { label: "Timeline", lines: ["Aug – Sep 2026"] },
   { label: "Status", lines: ["Framework complete", "Paused after a strategy change"] },
 ];
 
 export const COLOR_ANALYSIS_FACTS_ZH = [
-  { label: "角色", lines: ["产品设计师（实习）", "功能负责人，0 → 1"] },
-  { label: "合作", lines: ["2 位产品经理", "1 位全栈工程师", "1 位色彩测试专家"] },
+  { label: "角色", lines: ["产品设计师（实习）", "设计并亲手搭建，0 → 1"] },
+  { label: "合作", lines: ["1 位产品经理", "1 位工程师（AI 接口）", "1 位色彩测试专家"] },
   { label: "时间", lines: ["2026 年 8 – 9 月"] },
   { label: "状态", lines: ["已完成整体框架搭建", "因公司战略调整暂停"] },
 ];
 
 export const COLOR_ANALYSIS_SUMMARY = [
   "During the internship I led the design of an in-app color analysis for an AI fashion stylist. It finds which of the 12 season types a person is. Users get the clothes, makeup, and hair colors that suit them; for the product, the result gives the AI stylist and its recommendation feed a clearer picture of each user.",
-  "I took it from the first framework to working builds: the overall flow, how the AI and the user share each decision, the drape test, and how the test fits into the agent chat.",
+  "I designed it and built the prototype myself in code, from the first framework to a flow that ran end to end: the overall flow, how the AI and the user share each decision, the drape test, and how the test fits into the agent chat. An engineer joined me to connect the AI APIs.",
 ];
 
 export const COLOR_ANALYSIS_SUMMARY_ZH = [
   "实习期间我主导设计了 AI 时尚造型师应用里的色彩测试，找出用户属于 12 季型中的哪一型。用户通过测试得到真正适合自己的衣服、妆容和发色；从产品角度，测试结果让 AI 造型师和推荐流更了解每一位用户。",
-  "我从最初的框架一直做到可运行的版本：整体流程、AI 和用户在每个判断上的分工、色布测试，以及测试如何放进 agent 对话里。",
+  "我负责设计，并自己用代码把原型搭了出来，从最初的框架一直做到能从头走到尾的流程：整体流程、AI 和用户在每个判断上的分工、色布测试，以及测试如何放进 agent 对话里。接入 AI 接口时，有一位工程师和我一起完成。",
 ];
 
 export const COLOR_ANALYSIS_DETAIL_CHAPTERS = [
@@ -222,11 +222,11 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
     id: "role",
     label: "My role",
     list: [
-      "Built the framework: the overall flow, the order of the attributes, and which steps stay in the chat and which open full screen.",
-      "Built the prototype myself with Cursor and Claude Code; every version ran, so reviews happened on a real flow.",
+      "Designed and built the prototype myself in code, with Cursor and Claude Code. Every version ran, so reviews happened on a real flow, not on mockups.",
+      "Set the framework: the overall flow, the order of the attributes, and which steps stay in the chat and which open full screen.",
       "Worked with the color expert on the decision points, the drape colors, and the report.",
-      "Aligned with the PMs on positioning and on how the result feeds recommendations.",
-      "When connecting the AI, worked with the full-stack engineer on how photo analysis and the live drape call the APIs, and on how far the model could go, which set the line between model output and what the user enters.",
+      "Aligned with the PM on positioning and on how the result feeds recommendations.",
+      "Connected the AI together with an engineer: how photo analysis and the live drape call the APIs, and how far the model could go, which set the line between model output and what the user enters.",
     ],
   },
   {
@@ -419,11 +419,11 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
     id: "role",
     label: "我的角色",
     list: [
-      "搭建框架：整体流程、属性的顺序，以及哪些步骤留在对话里、哪些打开全屏界面。",
-      "原型由我用 Cursor 和 Claude Code 自己搭建，每一版都能运行，评审都在真实流程上进行。",
+      "原型由我自己设计并用代码搭建（借助 Cursor 和 Claude Code）。每一版都能运行，评审都在真实流程上进行，而不是静态稿。",
+      "确定框架：整体流程、属性的顺序，以及哪些步骤留在对话里、哪些打开全屏界面。",
       "和色彩专家一起确定判断点、色布颜色和报告内容。",
       "和产品经理对齐功能定位，以及结果怎样服务推荐。",
-      "接入 AI 时，和全栈工程师一起确定照片分析和实时色布怎样调用 API，并探索模型能做到哪一步，以此划清模型输出与用户填写的界线。",
+      "和一位工程师一起接入 AI：照片分析和实时色布怎样调用 API，模型能做到哪一步，并以此划清模型输出与用户填写的界线。",
     ],
   },
   {
