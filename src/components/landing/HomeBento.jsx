@@ -101,8 +101,6 @@ export default function HomeBento() {
           </div>
         </div>
 
-        <p className="home-bento__role">{bento.roleLine}</p>
-
         {/* Identity chip + contact: two proximity groups on one baseline. */}
         <div className="home-bento__meta">
           <div className="home-bento__identity">
@@ -148,7 +146,7 @@ export default function HomeBento() {
             <BentoSquareTile
               label={bento.deskLabel}
               title={bento.deskTitle}
-              image="/desk-preview.png"
+              image="/desk-preview.webp"
               onClick={() => navigateToDesk({ silent: true })}
               className="bento-tile--compact bento-tile--desk-curtain"
               showCurtain
@@ -159,7 +157,6 @@ export default function HomeBento() {
         <SelectedWorkRail
           projects={HOME_SELECTED_PROJECTS}
           onOpen={openCaseStudy}
-          bridge={bento.workBridge}
           frameLabel={bento.selectedWorkLabel}
           allLabel={bento.selectedWorkAll}
           onOpenAll={() => navigateToLibrary()}
@@ -167,7 +164,6 @@ export default function HomeBento() {
         <SelectedWorkRail
           projects={HOME_SPATIAL_PROJECTS}
           onOpen={handleOpen}
-          bridge={bento.spatialBridge}
           frameLabel={bento.spatialLabel}
           allLabel={bento.spatialAll}
           onOpenAll={openSpatialCatalogue}

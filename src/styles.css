@@ -10498,6 +10498,15 @@ body:not([data-page="home"]) .editorial-thread {
   margin-bottom: var(--space-4);
 }
 
+/* Optional one-line note under a chapter title (detailChapters[].lead). */
+.vibe-detail__chapter-lead {
+  margin: calc(var(--space-2) * -1) 0 var(--space-4);
+  max-width: 44rem;
+  font-size: var(--type-body);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
 .vibe-detail__chapter-sections {
   margin: 0;
   display: grid;
@@ -12210,4 +12219,10 @@ body:not([data-page="home"]) .editorial-thread {
   )
   + .case-study__decision {
   margin-top: var(--space-8);
+}
+
+/* The detail's scroll area takes focus when it opens (so arrows / space
+   scroll it); it is a reading surface, not a control — no ring. */
+[data-detail-scroll]:focus {
+  outline: none;
 }

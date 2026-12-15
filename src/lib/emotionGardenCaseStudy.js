@@ -1,21 +1,19 @@
 /**
  * Emotion Garden native case-study body (EN + ZH).
  *
- * v3.3 — results, not process. Like a gallery: a short intro, then the
- * working prototype shown section by section in large screen recordings,
- * each with one line of copy. The older process sections (AI loop,
- * version log, evidence rule) were retired from the page; their widgets
- * still live in components/caseStudies/emotiongarden.
+ * v3.5 — two chapters.
+ *   1 · How it works: planting a moment, reading the garden, the patterns
+ *       it surfaces (recordings).
+ *   2 · Interaction details: five refinements, each a demo you can try,
+ *       a switch to the early version (the watercolour edition, the first
+ *       build of my design) and the real code from emotion-garden/index.html.
  *
- * Media: public/emotion-garden/ (cut from one 2026-12 screen recording of
- * the live sample garden; 1920 px, 60 fps, posters are each clip's first
- * frame). Rendered by EgShowcase via `showcase` on each section.
+ * Demos: components/caseStudies/emotiongarden/motion/ (registered as
+ * `interactive: "eg-window" | "eg-reading" | "eg-brush" | "eg-pass" | "eg-weather"`).
+ * Media: public/emotion-garden/ (rendered by EgShowcase via `showcase`).
  */
 
 const M = "/emotion-garden";
-
-// Clip shapes: the tight crop (content column) and the full window
-// (side sheets and the planting panel reach the right edge).
 const WIDE = "1920 / 1240";
 const FULL = "1920 / 1046";
 
@@ -38,93 +36,51 @@ const still = (name, ratio, alt, caption, captionZh) => ({
 });
 
 const MEDIA = {
-  garden: [
-    clip(
-      "01-garden",
-      WIDE,
-      "A month of moments. Hover a flower for its feeling, day and duration; switch to a week, a season or everything.",
-      "一个月的时刻。把鼠标停在花上，看它的感受、日期和时长；也可以切换成一周、一个季度或全部。",
-    ),
-  ],
-  time: [
-    clip(
-      "02-time",
-      WIDE,
-      "Drag the window along the strip below and the garden regrows for those days.",
-      "拖动下方的时间条，花园会按这几天重新长出来。",
-    ),
-    still(
-      "still-season",
-      "2510 / 1066",
-      "A season of moments in the garden: thin, tall flowers across six rows, one per part of life.",
-      "A whole season at once.",
-      "一整个季度，一眼看完。",
-    ),
-  ],
-  flower: [
-    clip(
-      "03-flower",
-      FULL,
-      "Open a flower to read the moment back: what you felt, where, for how long, and what has helped before.",
-      "点开一朵花，读回那个时刻：感受、地点、时长，以及以前什么帮到过你。",
-    ),
-  ],
   plant: [
     clip(
       "07-plant",
       FULL,
-      "Planting starts from your own words, read on the device. The seed grows as you go.",
-      "从你自己的话开始记录，只在本机读取。种子会随着每一步长大。",
+      "Planting starts from your own words, read only on your device. The seed grows with each step.",
+      "从你自己的话开始记录，只在你的设备上读取。每走一步，种子就长大一点。",
     ),
   ],
-  feelings: [
+  garden: [
     clip(
-      "04-feelings",
+      "01-garden",
       WIDE,
-      "Scrub the ridgeline to see any day; drag across it and the whole page follows that stretch.",
-      "在起伏线上滑动查看任意一天；拖选一段，整个页面都跟着切换到这几天。",
-    ),
-  ],
-  lived: [
-    clip(
-      "05-lived",
-      "1920 / 888",
-      "Each feeling or blend, with a knot for every time it came. Open one to see where, when and in which words.",
-      "每种感受或复合情绪，每出现一次就是一个结。点开一行，看它在哪里、什么时候、用什么话出现。",
-    ),
-  ],
-  helped: [
-    clip(
-      "06-helped",
-      "1920 / 986",
-      "Each action measured against how often feelings eased on their own. Too few tries stays dashed.",
-      "每个做法都和「什么都不做时情绪自己缓解的比例」比较。尝试太少的，保持虚线。",
-    ),
-  ],
-  guide: [
-    clip(
-      "08-guide",
-      WIDE,
-      "Build a flower part by part.",
-      "一部分一部分地拼出一朵花。",
+      "A month of moments: one flower per moment, one bed per part of life, the sky as the period’s weather.",
+      "一个月的时刻：每个时刻一朵花，生活的每个部分一排苗圃，天空是这段时间的天气。",
     ),
     still(
       "still-petals",
       "2510 / 730",
       "Field guide: eight petal shapes, one for each feeling on Plutchik's wheel.",
-      "Eight feelings, eight petal shapes.",
-      "八种感受，八种花瓣。",
+      "How to read a flower: eight feelings, eight petal shapes.",
+      "怎么读一朵花：八种感受，八种花瓣。",
+    ),
+  ],
+  patterns: [
+    clip(
+      "04-feelings",
+      WIDE,
+      "Feelings over time: how your overall state rose and fell, feeling by feeling.",
+      "Feelings over time：整体状态怎样起落，每种感受一条线。",
     ),
     clip(
-      "09-weather",
-      "1920 / 666",
-      "The sky is the period's weather: clear, rain, mist or wind.",
-      "天空是这段时间的天气：晴、雨、雾或风。",
+      "05-lived",
+      "1920 / 888",
+      "What you lived most: feelings ranked by hours and by how often they came.",
+      "What you lived most：按时长和次数给感受排序。",
+    ),
+    clip(
+      "06-helped",
+      "1920 / 986",
+      "What helped: things you did before a feeling eased.",
+      "What helped：感受缓和之前，你做过的事。",
     ),
   ],
 };
 
-// Captions follow the page language.
 const localize = (items, zh) =>
   items.map(({ caption, captionZh, ...item }) => ({
     ...item,
@@ -132,92 +88,136 @@ const localize = (items, zh) =>
   }));
 
 export const EMOTION_GARDEN_SUMMARY = [
-  "Emotion Garden turns the feelings you record into a garden. Each moment grows one flower — its petals hold what you felt, its core where you were, its leaves what you did about it — and any stretch of time becomes a place you can walk through. Below is the working prototype, as it is today.",
+  "Emotion Garden turns the moments you record into a garden. Each moment grows a flower: its petals show the feeling, its size how long it lasted, and the sky shows the weather of the whole period. The idea, the mapping from feelings to flowers and every interaction are my own design. AI coding tools built the first working version from my ideas; from there I used it, tested it, found what felt wrong and refined it detail by detail.",
+  "How it works walks through planting a moment, reading the garden and the patterns it brings out. Interaction details covers five of the refinements: dragging the timeline, the reading head, looking closer at a stretch of days, re-sorting lists and a week of weather. Each one has a simplified demo you can try, a switch to the early version and the code behind it.",
 ];
 
 export const EMOTION_GARDEN_SUMMARY_ZH = [
-  "Emotion Garden 把你记录的情绪种成一座花园。每个时刻长成一朵花——花瓣是你的感受，花心是在哪里，叶子是你做了什么——任何一段时间都变成一个可以走进去的地方。下面是这个可用原型现在的样子。",
+  "Emotion Garden 把你记录下的时刻种成一座花园。每个时刻长成一朵花：花瓣形状代表感受，花开多大代表持续多久，天空是这段时间整体的天气。想法本身、从感受到花的映射，以及每一个交互，都是我设计的。AI 编程工具根据我的想法做出了第一个能运行的版本；之后我一边用一边测试，找出不对劲的地方，一个细节一个细节地打磨。",
+  "「怎么用」介绍怎样种下一个时刻、怎样读这座花园，以及它能帮你看出的规律。「交互细节」展示其中五处打磨：拖动时间轴、读数线、选一段日子看近一点、列表重新排序、一周的天气。每一处都配了一个简化的演示，可以亲手试，可以切换到早期版本对比，也附上了背后的代码。",
 ];
 
 export const EMOTION_GARDEN_FACTS = [
-  { label: "Role", lines: ["Designer & engineer, solo", "Directing AI as builder"] },
-  { label: "Context", lines: ["Thesis: emotional personal informatics"] },
-  { label: "Tools", lines: ["Claude", "Cursor", "p5.js", "Vercel"] },
-  { label: "Output", lines: ["Live web prototype", "135+ versions"] },
+  { label: "Role", lines: ["Design engineer, solo"] },
+  { label: "Stack", lines: ["Vanilla JS, Canvas 2D, SVG", "Web Animations API"] },
+  { label: "Built with", lines: ["Claude", "Cursor"] },
+  { label: "Output", lines: ["Live web app"] },
 ];
 
 export const EMOTION_GARDEN_FACTS_ZH = [
-  { label: "角色", lines: ["设计 & 工程，独立完成", "指挥 AI 搭建"] },
-  { label: "背景", lines: ["论文：情绪个人信息学"] },
-  { label: "工具", lines: ["Claude", "Cursor", "p5.js", "Vercel"] },
-  { label: "产出", lines: ["可用的网页原型", "135+ 个版本"] },
+  { label: "角色", lines: ["Design engineer，独立完成"] },
+  { label: "技术", lines: ["原生 JS、Canvas 2D、SVG", "Web Animations API"] },
+  { label: "工具", lines: ["Claude", "Cursor"] },
+  { label: "产出", lines: ["可用的网页应用"] },
 ];
 
 const SECTIONS = [
-  {
-    id: "garden",
-    label: "A garden, not a chart",
-    labelZh: "一座花园，而不是图表",
-    lead: "One flower per moment, one row per part of life. The sky above is how the period felt.",
-    leadZh: "每个时刻一朵花，生活的每个部分一排苗圃。上方的天空，是这段时间的感觉。",
-  },
-  {
-    id: "time",
-    label: "Any stretch of time",
-    labelZh: "任意一段时间",
-    lead: "A week, a month, a season, or exactly the days you choose.",
-    leadZh: "一周、一个月、一个季度，或者你挑的那几天。",
-  },
-  {
-    id: "flower",
-    label: "Every flower is a moment",
-    labelZh: "每朵花都是一个时刻",
-    lead: "Shape, colour and posture hold the record; the sheet reads it back in words.",
-    leadZh: "形状、颜色和姿态记下了这一刻；信息卡再用文字读给你听。",
-  },
+  /* ——— 1 · How it works ——— */
   {
     id: "plant",
-    label: "Planting a moment",
+    label: "Plant a moment",
     labelZh: "种下一个时刻",
-    lead: "Five short steps: words, feeling, when, what you did, plant.",
-    leadZh: "五个简短的步骤：文字、感受、时间、应对、种下。",
+    lead: "Planting starts from your own words.",
+    body: "Write what happened in your own words, then choose the feelings, the part of life it belongs to and how long it lasted, and note anything you did about it. Your words stay on your device. A seed grows with each step until the moment is planted.",
+    leadZh: "从你自己的话开始。",
+    bodyZh: "先用自己的话写下发生了什么，再选感受、它属于生活的哪个部分、持续了多久，也可以记下你为此做了什么。你写的字只留在你的设备上。每走一步，种子就长大一点，直到这个时刻被种下。",
+    showcase: "plant",
   },
   {
-    id: "feelings",
-    label: "Feelings over time",
-    labelZh: "情绪的起伏",
-    lead: "Eight feelings as one ridgeline, with the weather of the days you pick.",
-    leadZh: "八种感受排成一条起伏线，旁边是你选中那几天的天气。",
+    id: "garden",
+    label: "See the garden",
+    labelZh: "看见你的花园",
+    lead: "Every moment becomes a flower.",
+    body: "The petal shape is the feeling (eight, from Plutchik's wheel), the bloom size is how long it lasted, each bed is a part of life, and days run left to right. The sky turns into the weather of the period, so one look tells you how the stretch felt overall.",
+    leadZh: "每个时刻变成一朵花。",
+    bodyZh: "花瓣形状是感受（来自 Plutchik 情绪轮的八种），花开多大是持续多久，每一排苗圃是生活的一个部分，日子从左往右排。天空会变成这段时间的天气，看一眼就知道这段日子整体是什么感觉。",
+    showcase: "garden",
   },
   {
-    id: "lived",
-    label: "What you lived most",
-    labelZh: "最常经历的",
-    lead: "Sorted by the hours it took, or by how often it came.",
-    leadZh: "按持续时长排序，或按出现次数排序。",
+    id: "patterns",
+    label: "Find patterns",
+    labelZh: "发现规律",
+    lead: "Three views turn the garden into answers.",
+    body: "Feelings over time shows how your overall state rose and fell. What you lived most ranks feelings by hours and by how often they came. What helped lists things you did before a feeling eased; an action appears there only after it has come before relief on at least three separate days, often enough that luck can't explain it.",
+    leadZh: "三个视图把花园变成答案。",
+    bodyZh: "Feelings over time 显示整体状态怎样起落；What you lived most 按时长和次数给感受排序；What helped 列出在感受缓和之前你做过的事。一件事要在至少三个不同的日子里出现在缓和之前，并且次数多到不能用运气解释，才会出现在这里。",
+    showcase: "patterns",
+  },
+
+  /* ——— 2 · Interaction details ——— */
+  {
+    id: "window",
+    label: "Drag the timeline",
+    labelZh: "拖动时间轴",
+    lead: "While you drag, the whole garden slides as one picture.",
+    body: "Every flower, hill and date sits on one shared map from day to position, so a drag only moves that map, and when the target changes mid-drag the picture keeps chasing it with the speed it already has.",
+    leadZh: "拖动时，整座花园作为一幅画面一起滑动。",
+    bodyZh: "每朵花、每座山丘和每个日期都放在同一个「日期 → 位置」的映射上，拖动只移动这个映射；拖到一半目标变了，画面会带着已有的速度继续追过去。",
+    interactive: "eg-window",
   },
   {
-    id: "helped",
-    label: "What helped",
-    labelZh: "什么有帮助",
-    lead: "Only actions that clear an honest bar are shown as steady.",
-    leadZh: "只有过了严格标准的做法，才会显示为稳定有效。",
+    id: "reading",
+    label: "A reading head that glides",
+    labelZh: "会滑行的读数线",
+    lead: "As you move across the chart, a line glides from day to day.",
+    body: "A dot rides each ridge at its height. The label travels with the line: every feeling keeps its row, empty ones fold away, and only the numbers change.",
+    leadZh: "在图上移动时，竖线从一天滑到下一天。",
+    bodyZh: "每条起伏线上有一个小圆点沿着它的高度走。标签跟着竖线移动：每种感受都留在自己那一行，没有的就收起来，变的只有数字。",
+    interactive: "eg-reading",
   },
   {
-    id: "guide",
-    label: "Field guide",
-    labelZh: "图鉴",
-    lead: "How to read a flower, and the garden it grows in.",
-    leadZh: "怎么读一朵花，以及它所在的花园。",
+    id: "brush",
+    label: "Look closer at a stretch of days",
+    labelZh: "选一段日子，看近一点",
+    lead: "Pick a stretch of days, check it, then step into it.",
+    body: "Drag across the chart to pick some days. The stretch waits on the chart with a short summary (the dates, how many days and moments, the main feeling) and a Look closer button. Its edges and middle can still be dragged, and Esc or a click elsewhere lets it go. Confirming zooms the chart into those days.",
+    leadZh: "先选一段日子，看过摘要，再推近进去。",
+    bodyZh: "在图上拖出一段日子。这段选区会停在图上，附一行摘要（日期、几天、几个时刻、主要的感受）和一个「看近一点」按钮。选区的两边和中间都还能拖动调整，按 Esc 或点别处就取消。确认之后，图表推近到这几天。",
+    interactive: "eg-brush",
+  },
+  {
+    id: "pass",
+    label: "Rows pass like cards",
+    labelZh: "列表像纸卡一样交错",
+    lead: "When a list re-sorts, each row slides to its new rank.",
+    body: "Lists such as What you lived most can be ranked by time or by how often. A moving row is opaque and the rising one passes in front, so text from two rows never overlaps.",
+    leadZh: "列表重新排序时，每一行滑到新的名次。",
+    bodyZh: "What you lived most 这类列表可以按时长或次数排序。移动中的行是不透明的，往上走的那行从前面经过，两行的文字永远不会叠在一起。",
+    interactive: "eg-pass",
+  },
+  {
+    id: "weather",
+    label: "A week of weather",
+    labelZh: "一周的天气",
+    lead: "Step through a week of weather.",
+    body: "Each day's moments also read as weather. The selection slides to the new day, only the part of the date that changes rolls, the weather ring and each share glide to their new values, and the legend re-orders so the largest weather always comes first.",
+    leadZh: "一天天看过这一周的天气。",
+    bodyZh: "每一天的时刻也可以读成天气。选中框滑到新的一天，日期里只有变了的那一位会滚动，天气圆环和每个比例滑到新的值，图例重新排序，占比最大的天气总在第一行。",
+    interactive: "eg-weather",
   },
 ];
 
+export const EMOTION_GARDEN_DETAIL_CHAPTERS = [
+  { id: "how", label: "How it works", labelZh: "怎么用", sections: ["plant", "garden", "patterns"] },
+  {
+    id: "details",
+    label: "Interaction details",
+    labelZh: "交互细节",
+    lead: "The demos in this chapter are simplified versions built for this page, so each detail can be seen and tried on its own.",
+    leadZh: "这一章的演示是为这个页面做的简化版本，方便单独看清、亲手试每一个细节。",
+    sections: ["window", "reading", "brush", "pass", "weather"],
+  },
+];
+
+// Same hierarchy as the other case studies: a short lead line, then the
+// body as grey paragraphs.
 const build = (zh) =>
-  SECTIONS.map(({ labelZh, leadZh, ...section }) => ({
+  SECTIONS.map(({ labelZh, leadZh, body, bodyZh, showcase, ...section }) => ({
     ...section,
     label: zh ? labelZh : section.label,
     lead: zh ? leadZh : section.lead,
-    showcase: localize(MEDIA[section.id], zh),
+    paragraphs: [zh ? bodyZh : body],
+    ...(showcase ? { showcase: localize(MEDIA[showcase], zh) } : {}),
   }));
 
 export const EMOTION_GARDEN_DETAIL_SECTIONS = build(false);

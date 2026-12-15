@@ -1138,6 +1138,7 @@ function ProjectDetailPanel({
           .map((chapter) => ({
             id: `detail-chapter-${chapter.id}`,
             label: (isZh && chapter.labelZh) || chapter.label,
+            lead: (isZh && chapter.leadZh) || chapter.lead || null,
             sections: chapter.sections
               .map((id) => genericSections.find((section) => section.key === id))
               .filter(Boolean),
@@ -1301,6 +1302,9 @@ function ProjectDetailPanel({
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <h3 className="vibe-detail__chapter-title">{chapter.label}</h3>
+                      {chapter.lead ? (
+                        <p className="vibe-detail__chapter-lead">{chapter.lead}</p>
+                      ) : null}
                       <dl className="vibe-detail__chapter-sections">
                         {chapter.sections.map((section) => (
                           <DetailSection key={section.key} section={section} />
@@ -1377,6 +1381,32 @@ export default function VibeProjectDetail({
     );
   };
   const handleClose = () => handleCloseRef.current();
+
+  // Focus moves into the detail while it's open (so arrows / space scroll
+  // the detail), and goes back to the page quietly when it closes —
+  // however it was closed, Esc included: closing is just leaving, so no
+  // focus ring is drawn on the card underneath. (Before, focus stayed on
+  // that card behind the overlay, and any key pressed while reading made
+  // it come back wearing a ring.)
+  useEffect(() => {
+    const opener =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const scroller = overlayRef.current?.querySelector("[data-detail-scroll]");
+    const target = scroller || overlayRef.current;
+    if (target) {
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+    }
+    return () => {
+      if (!opener?.isConnected) return;
+      try {
+        opener.focus({ preventScroll: true, focusVisible: false });
+        if (opener.matches(":focus-visible")) opener.blur();
+      } catch {
+        /* ignore */
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const onKey = (event) => {

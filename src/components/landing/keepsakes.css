@@ -15,7 +15,7 @@
 }
 
 .keepsake-tile--notebook:hover,
-.keepsake-tile--notebook:focus-within {
+.keepsake-tile--notebook:has(:focus-visible) {
   border-color: transparent;
   transform: translateY(-0.22rem);
   box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.22);
@@ -85,21 +85,21 @@
 }
 
 .keepsake-tile--notebook:hover .bento-tile__kicker,
-.keepsake-tile--notebook:focus-within .bento-tile__kicker,
+.keepsake-tile--notebook:has(:focus-visible) .bento-tile__kicker,
 .keepsake-tile--notebook:hover .keepsake-tile__more,
-.keepsake-tile--notebook:focus-within .keepsake-tile__more {
+.keepsake-tile--notebook:has(:focus-visible) .keepsake-tile__more {
   color: var(--color-text);
   transform: scale(1.04);
 }
 
 .keepsake-tile--notebook:hover .keepsake-tile__more-arrow,
-.keepsake-tile--notebook:focus-within .keepsake-tile__more-arrow {
+.keepsake-tile--notebook:has(:focus-visible) .keepsake-tile__more-arrow {
   transform: translateX(0.18rem);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .keepsake-tile--notebook:hover,
-  .keepsake-tile--notebook:focus-within {
+  .keepsake-tile--notebook:has(:focus-visible) {
     transform: none;
   }
 }
@@ -494,6 +494,38 @@
   }
 
   .flip__leaf--bottom {
+    transform: none;
+  }
+}
+
+/* Touch: first tap opens the notebook (the hover look), second tap goes in. */
+.keepsake-tile--notebook.is-previewing {
+  border-color: transparent;
+  transform: translateY(-0.22rem);
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.22);
+  background: var(--color-surface);
+}
+
+.keepsake-tile--notebook.is-previewing .bento-tile__kicker,
+.keepsake-tile--notebook.is-previewing .keepsake-tile__more {
+  color: var(--color-text);
+  transform: scale(1.04);
+}
+
+.keepsake-tile--notebook.is-previewing .keepsake-tile__more-arrow {
+  transform: translateX(0.18rem);
+}
+
+.keepsake-tile--notebook.is-previewing .notebook {
+  transform: translateX(calc(var(--nb-w) / 2)) rotate(0deg);
+}
+
+.keepsake-tile--notebook.is-previewing .notebook__cover {
+  transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keepsake-tile--notebook.is-previewing {
     transform: none;
   }
 }

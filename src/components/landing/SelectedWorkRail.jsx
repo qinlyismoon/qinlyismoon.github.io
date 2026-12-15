@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useAppSettings } from "../../context/AppSettingsContext";
+import useTouchPreview from "../../hooks/useTouchPreview";
 
 /**
  * Selected projects on Home — chapter-level horizontal rail
@@ -152,13 +153,20 @@ function SelectedWorkCard({ project, onOpen, isZh, autoplay = false }) {
     if (reduceMotion || !fineHover.current) return;
     setActive(next);
   };
+  // Touch: first tap previews the card (the hover look: zoom, the clip
+  // plays), second tap opens the project.
+  const preview = useTouchPreview();
+  const showActive = active || (preview.previewing && !reduceMotion);
 
   return (
-    <article className="selected-rail__card">
+    <article
+      ref={preview.ref}
+      className={`selected-rail__card${preview.previewing ? " is-previewing" : ""}`}
+    >
       <button
         type="button"
         className="selected-rail__card-btn"
-        onClick={() => onOpen?.(project)}
+        onClick={preview.guard(() => onOpen?.(project))}
         onMouseEnter={() => setHover(true)}
         onMouseLeave={() => setHover(false)}
         aria-label={isZh ? `查看 ${project.title}` : `View ${project.title}`}
@@ -169,7 +177,7 @@ function SelectedWorkCard({ project, onOpen, isZh, autoplay = false }) {
           objectPosition={project.cardObjectPosition}
           zoom={project.cardZoom}
           zoomHover={project.cardZoomHover}
-          active={active}
+          active={showActive}
           autoplay={canAutoplay}
         />
         {/* Shade sits beside media, not inside it — iOS scroll + media

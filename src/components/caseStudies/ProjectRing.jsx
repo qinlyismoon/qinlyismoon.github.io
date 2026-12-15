@@ -13,6 +13,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useAppSettings } from "../../context/AppSettingsContext";
 import { SHELF_FOCUS } from "./ProjectShelf";
+import useTouchPreview from "../../hooks/useTouchPreview";
 import "./project-ring.css";
 
 /** A slice is never narrower than this (cards stay readable) … */
@@ -233,10 +234,17 @@ export default function ProjectRing({
   };
 
   // ── Clicking: side card → turn to it; front card → open ──
+  // Touch: the front card's first tap shows its "Open" pill (the hover
+  // look), the second opens it. Turning the ring clears the preview.
+  const preview = useTouchPreview();
+  useEffect(() => {
+    preview.setPreviewing(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pos]);
   const onCardClick = (slot, project) => {
     if (draggedRef.current) return; // that press was a drag
     if (slot !== pos) go(slot);
-    else onOpen(project);
+    else preview.guard(() => onOpen(project))();
   };
 
   // Sideways scroll (trackpad) turns the ring a slot at a time.
@@ -323,8 +331,13 @@ export default function ProjectRing({
       </h2>
 
       <div
-        ref={stageRef}
-        className={`project-ring__stage${drag ? " is-dragging" : ""}`}
+        ref={(node) => {
+          stageRef.current = node;
+          preview.ref.current = node;
+        }}
+        className={`project-ring__stage${drag ? " is-dragging" : ""}${
+          preview.previewing ? " is-previewing" : ""
+        }`}
         tabIndex={0}
         role="listbox"
         aria-label={label}

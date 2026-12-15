@@ -6,6 +6,74 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import PageCopyright from "../shared/PageCopyright";
 
+/* ——— Bring an opened course to the top of the screen ———
+   Opening a course closes the one that was open. If that one sat above,
+   it collapses and drags everything up, so the new course started opening
+   from somewhere in the middle of its content. Instead, the course you
+   opened travels to the top of the screen while its drawer opens — one
+   motion on the drawer's own curve — and every frame cancels the shift
+   from the course closing above, so you read it from its title down. */
+const DRAWER_MS = 420; // matches .teaching-course__drawer
+const SETTLE_MAX_MS = 1200;
+
+function scrollParentOf(el) {
+  for (let node = el.parentElement; node; node = node.parentElement) {
+    const { overflowY } = getComputedStyle(node);
+    if (/(auto|scroll)/.test(overflowY) && node.scrollHeight > node.clientHeight + 1) {
+      return node;
+    }
+  }
+  return document.scrollingElement || document.documentElement;
+}
+
+function easeOut(t) {
+  return 1 - (1 - t) ** 3;
+}
+
+function bringToTop(el) {
+  if (!el) return;
+  const scroller = scrollParentOf(el);
+  const isRoot =
+    scroller === document.scrollingElement || scroller === document.documentElement;
+  const topLimit = (isRoot ? 0 : Math.max(0, scroller.getBoundingClientRect().top)) + 16;
+  const startTop = el.getBoundingClientRect().top;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const begun = performance.now();
+  let still = 0;
+  let stopped = false;
+  const stop = () => {
+    stopped = true;
+    window.removeEventListener("touchstart", stop, true);
+    window.removeEventListener("wheel", stop, true);
+  };
+  // The visitor takes over the moment they touch or scroll.
+  window.addEventListener("touchstart", stop, { capture: true, passive: true });
+  window.addEventListener("wheel", stop, { capture: true, passive: true });
+
+  const step = () => {
+    if (stopped) return;
+    const elapsed = performance.now() - begun;
+    const t = reduce ? 1 : Math.min(1, elapsed / DRAWER_MS);
+    const target = startTop + (topLimit - startTop) * easeOut(t);
+    const drift = el.getBoundingClientRect().top - target;
+    if (Math.abs(drift) > 0.5) {
+      const before = scroller.scrollTop;
+      scroller.scrollTop += drift;
+      // At the very end of the page there may be no room to scroll further.
+      still = scroller.scrollTop === before ? still + 1 : 0;
+    } else {
+      still += 1;
+    }
+    if (elapsed < DRAWER_MS + 60 || (still < 4 && elapsed < SETTLE_MAX_MS)) {
+      requestAnimationFrame(step);
+    } else {
+      stop();
+    }
+  };
+  requestAnimationFrame(step);
+}
+
 function Meta({ items }) {
   if (!items?.length) return null;
   return (
@@ -401,11 +469,18 @@ export default function TeachingBoard({ copy }) {
   const showCourse = useCallback((courseId) => {
     if (!courseId) return;
     setOpenId(courseId);
-    window.requestAnimationFrame(() => {
-      document
-        .getElementById(courseId)
-        ?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+    bringToTop(document.getElementById(courseId));
+  }, []);
+
+  const openIdRef = useRef(openId);
+  openIdRef.current = openId;
+  const toggleCourse = useCallback((courseId) => {
+    if (openIdRef.current === courseId) {
+      setOpenId(null);
+      return;
+    }
+    setOpenId(courseId);
+    bringToTop(document.getElementById(courseId));
   }, []);
 
   return (
@@ -456,9 +531,7 @@ export default function TeachingBoard({ copy }) {
               open={openId === course.id}
               moreLabel={moreLabel}
               lessLabel={lessLabel}
-              onToggle={() =>
-                setOpenId((current) => (current === course.id ? null : course.id))
-              }
+              onToggle={() => toggleCourse(course.id)}
             />
           ))}
         </div>

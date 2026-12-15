@@ -1094,7 +1094,7 @@
 }
 
 .bento-tile--square:hover,
-.bento-tile--square:focus-within {
+.bento-tile--square:has(:focus-visible) {
   transform: translateY(-0.22rem);
   box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.22);
 }
@@ -1134,12 +1134,12 @@
 
 /* Interactive square (Furin / Desk): media responds — status tiles do not. */
 .bento-tile--square:hover .bento-tile__image,
-.bento-tile--square:focus-within .bento-tile__image {
+.bento-tile--square:has(:focus-visible) .bento-tile__image {
   transform: scale(1.06);
 }
 
 .bento-tile--desaturate:hover .bento-tile__image,
-.bento-tile--desaturate:focus-within .bento-tile__image {
+.bento-tile--desaturate:has(:focus-visible) .bento-tile__image {
   filter: grayscale(0) contrast(1);
 }
 
@@ -1258,7 +1258,7 @@
 }
 
 .bento-tile--square.bento-tile--desk-curtain:hover .bento-tile__image,
-.bento-tile--square.bento-tile--desk-curtain:focus-within .bento-tile__image {
+.bento-tile--square.bento-tile--desk-curtain:has(:focus-visible) .bento-tile__image {
   transform: scale(1.28);
 }
 
@@ -1324,12 +1324,12 @@
 }
 
 .bento-tile--desk-curtain:hover .bento-tile__curtain-panel--left,
-.bento-tile--desk-curtain:focus-within .bento-tile__curtain-panel--left {
+.bento-tile--desk-curtain:has(:focus-visible) .bento-tile__curtain-panel--left {
   transform: translateX(-78%);
 }
 
 .bento-tile--desk-curtain:hover .bento-tile__curtain-panel--right,
-.bento-tile--desk-curtain:focus-within .bento-tile__curtain-panel--right {
+.bento-tile--desk-curtain:has(:focus-visible) .bento-tile__curtain-panel--right {
   transform: translateX(78%);
 }
 
@@ -1431,7 +1431,7 @@
 
 /* Straight at rest; only the hovered strip tilts. */
 .hobby-strip:hover .hobby-strip__sticker,
-.hobby-strip:focus-within .hobby-strip__sticker {
+.hobby-strip:has(:focus-visible) .hobby-strip__sticker {
   transform: rotate(var(--sticker-tilt, -4deg)) translateY(-0.1rem);
 }
 
@@ -1500,7 +1500,7 @@
 
 .bento-tile--folder:hover .vibe-folder,
 .bento-tile--folder.is-expanded .vibe-folder,
-.bento-tile--folder:focus-within .vibe-folder {
+.bento-tile--folder:has(:focus-visible) .vibe-folder {
   /* Photography-like lift — rise + soft shadow, no edge frame. */
   border-color: transparent;
   transform: translateY(-0.22rem);
@@ -1810,7 +1810,7 @@
 }
 
 .bento-tile--folder:hover .vibe-folder__footer .bento-tile__kicker,
-.bento-tile--folder:focus-within .vibe-folder__footer .bento-tile__kicker,
+.bento-tile--folder:has(:focus-visible) .vibe-folder__footer .bento-tile__kicker,
 .vibe-folder__all:hover,
 .vibe-folder__all:focus-visible {
   color: var(--color-text);
@@ -1830,7 +1830,7 @@
 
 /* Photography-like lift — rise + soft shadow, no edge frame. */
 .bento-tile--teaching:hover,
-.bento-tile--teaching:focus-within {
+.bento-tile--teaching:has(:focus-visible) {
   border-color: transparent;
   transform: translateY(-0.22rem);
   box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.22);
@@ -1908,7 +1908,7 @@
 }
 
 .bento-tile--teaching:hover .teaching-tile__caption .bento-tile__kicker,
-.bento-tile--teaching:focus-within .teaching-tile__caption .bento-tile__kicker {
+.bento-tile--teaching:has(:focus-visible) .teaching-tile__caption .bento-tile__kicker {
   color: var(--color-text);
   transform: scale(1.04);
 }
@@ -1942,13 +1942,13 @@
 }
 
 .bento-tile--teaching:hover .teaching-tile__more,
-.bento-tile--teaching:focus-within .teaching-tile__more {
+.bento-tile--teaching:has(:focus-visible) .teaching-tile__more {
   color: var(--color-text);
   transform: scale(1.04);
 }
 
 .bento-tile--teaching:hover .teaching-tile__more-arrow,
-.bento-tile--teaching:focus-within .teaching-tile__more-arrow {
+.bento-tile--teaching:has(:focus-visible) .teaching-tile__more-arrow {
   transform: translateX(0.18rem);
 }
 
@@ -3071,7 +3071,7 @@ a.site-org-link:focus-visible {
 [data-theme="dark"] .home-status__tile--snowy { --wx-mix: 14%; }
 
 .home-status__tile:hover,
-.home-status__tile:focus-within {
+.home-status__tile:has(:focus-visible) {
   border-color: transparent;
   box-shadow: none;
   background: color-mix(in srgb, var(--wx) var(--wx-mix), var(--color-surface));
@@ -3116,13 +3116,13 @@ a.site-org-link:focus-visible {
 .vibe-folder__all:hover,
 .vibe-folder__all:focus-visible,
 .bento-tile--folder:hover .vibe-folder__footer .bento-tile__kicker,
-.bento-tile--folder:focus-within .vibe-folder__footer .bento-tile__kicker,
+.bento-tile--folder:has(:focus-visible) .vibe-folder__footer .bento-tile__kicker,
 .bento-tile--teaching:hover .teaching-tile__caption .bento-tile__kicker,
-.bento-tile--teaching:focus-within .teaching-tile__caption .bento-tile__kicker,
+.bento-tile--teaching:has(:focus-visible) .teaching-tile__caption .bento-tile__kicker,
 .bento-tile--teaching:hover .teaching-tile__more,
-.bento-tile--teaching:focus-within .teaching-tile__more,
+.bento-tile--teaching:has(:focus-visible) .teaching-tile__more,
 .about-tile:hover .about-tile__kicker,
-.about-tile:focus-within .about-tile__kicker,
+.about-tile:has(:focus-visible) .about-tile__kicker,
 .about-tile__more:hover,
 .about-tile__more:focus-visible,
 .teaching-course:hover .teaching-course__toggle {
@@ -3149,7 +3149,7 @@ a.site-org-link:focus-visible {
 }
 
 .home-about-tile__more:is(:hover, :focus-visible) .home-about-tile__more-arrow,
-.bento-tile--teaching:is(:hover, :focus-within) .teaching-tile__more-arrow {
+.bento-tile--teaching:is(:hover, :has(:focus-visible)) .teaching-tile__more-arrow {
   transform: translateX(0.18rem);
 }
 
@@ -3449,4 +3449,131 @@ a.site-org-link:focus-visible .site-org-link__mark {
 .home-status__read .home-status__temp--time {
   font-size: clamp(1.7rem, 3.4vw, 2.2rem);
   font-variant-numeric: tabular-nums;
+}
+
+/* ════════ Touch: first tap = the hover look, second tap = go in ════════
+   (useTouchPreview adds .is-previewing on touch screens.) */
+.bento-tile--square.is-previewing,
+.bento-tile--teaching.is-previewing {
+  transform: translateY(-0.22rem);
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.22);
+}
+
+.bento-tile--teaching.is-previewing {
+  border-color: transparent;
+  background: var(--color-surface);
+}
+
+.bento-tile--square.is-previewing .bento-tile__image {
+  transform: scale(1.06);
+}
+
+.bento-tile--desaturate.is-previewing .bento-tile__image {
+  filter: grayscale(0) contrast(1);
+}
+
+.bento-tile--square.bento-tile--desk-curtain.is-previewing .bento-tile__image {
+  transform: scale(1.28);
+}
+
+.bento-tile--desk-curtain.is-previewing .bento-tile__curtain-panel--left {
+  transform: translateX(-78%);
+}
+
+.bento-tile--desk-curtain.is-previewing .bento-tile__curtain-panel--right {
+  transform: translateX(78%);
+}
+
+.bento-tile--teaching.is-previewing .teaching-tile__bleed {
+  transform: rotate(-5deg) translateY(-0.08rem);
+}
+
+.bento-tile--teaching.is-previewing .teaching-tile__caption .bento-tile__kicker,
+.bento-tile--teaching.is-previewing .teaching-tile__more {
+  color: var(--color-text);
+  transform: scale(1.04);
+}
+
+.bento-tile--teaching.is-previewing .teaching-tile__more-arrow {
+  transform: translateX(0.18rem);
+}
+
+.selected-rail__card.is-previewing .selected-rail__card-btn {
+  transform: translateY(-0.22rem);
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.28);
+}
+
+.selected-rail__card.is-previewing .selected-rail__still,
+.selected-rail__card.is-previewing .selected-rail__video {
+  transform: scale(var(--media-zoom-hover, 1.12));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-tile--square.is-previewing,
+  .bento-tile--teaching.is-previewing,
+  .selected-rail__card.is-previewing .selected-rail__card-btn {
+    transform: none;
+  }
+}
+
+/* Settings opens a panel over the current page; it isn't a page. The
+   page circle stays where you are, and Settings marks itself open with a
+   thin ring and a quarter turn of the gear — a different signal from
+   "you are here". */
+.site-dock__item--settings .site-dock__icon {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-dock__item--settings.is-open {
+  color: var(--color-text);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 22%, transparent);
+}
+
+.site-dock__item--settings.is-open .site-dock__icon {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-dock__item--settings .site-dock__icon {
+    transition: none;
+  }
+}
+
+/* Dock icons: one hand-drawn family (DockIcons.jsx). The +/− bars get the
+   same round ends as the icon strokes. */
+.site-dock__plus::before,
+.site-dock__plus::after {
+  border-radius: 999px;
+}
+
+.site-dock__plus::before {
+  height: 1.6px;
+}
+
+.site-dock__plus::after {
+  width: 1.6px;
+}
+
+/* Settings: its open state is the sliders moving, not the page circle
+   and not a spinning gear. */
+.site-dock__item--settings.is-open .site-dock__icon {
+  transform: none;
+}
+
+.dock-icon__knob {
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-dock__item--settings.is-open .dock-icon__knob--a {
+  transform: translateX(6px);
+}
+
+.site-dock__item--settings.is-open .dock-icon__knob--b {
+  transform: translateX(-6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock-icon__knob {
+    transition: none;
+  }
 }

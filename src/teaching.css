@@ -172,13 +172,13 @@
 }
 
 .teaching-file__card.is-active:hover,
-.teaching-file__card.is-active:focus-within {
+.teaching-file__card.is-active:has(:focus-visible) {
   background: var(--tile-hover-bg);
   box-shadow: var(--tile-hover-shadow);
 }
 
 .teaching-file:has(.teaching-file__card.is-active:hover) .teaching-file__tab.is-active,
-.teaching-file:has(.teaching-file__card.is-active:focus-within) .teaching-file__tab.is-active {
+.teaching-file:has(.teaching-file__card.is-active:focus-visible, .teaching-file__card.is-active :focus-visible) .teaching-file__tab.is-active {
   background: var(--tile-hover-bg);
 }
 
@@ -300,8 +300,11 @@
     background 220ms ease;
 }
 
+/* Lit by the mouse while it's over the card, or by keyboard focus — not
+   by a mouse click's leftover focus, which kept a card lit after the
+   pointer had left (the same rule applies to every tile on the site). */
 .teaching-course:hover,
-.teaching-course:focus-within,
+.teaching-course:has(:focus-visible),
 .teaching-course.is-open {
   border-color: var(--tile-hover-edge);
   box-shadow: var(--tile-hover-shadow);
@@ -846,7 +849,7 @@
 /* Keep the front tab joined to its card on hover — fill only, no inset
    strokes that redraw a seam under the tab. */
 .teaching-file:has(.teaching-file__card.is-active:hover) .teaching-file__tab.is-active,
-.teaching-file:has(.teaching-file__card.is-active:focus-within) .teaching-file__tab.is-active {
+.teaching-file:has(.teaching-file__card.is-active:focus-visible, .teaching-file__card.is-active :focus-visible) .teaching-file__tab.is-active {
   background: var(--tile-hover-bg);
 }
 
@@ -1062,6 +1065,6 @@
 }
 
 .teaching-file:has(.teaching-file__card.is-active:hover) .teaching-file__tab.is-active,
-.teaching-file:has(.teaching-file__card.is-active:focus-within) .teaching-file__tab.is-active {
+.teaching-file:has(.teaching-file__card.is-active:focus-visible, .teaching-file__card.is-active :focus-visible) .teaching-file__tab.is-active {
   box-shadow: 0 2px 0 0 var(--tile-hover-bg);
 }

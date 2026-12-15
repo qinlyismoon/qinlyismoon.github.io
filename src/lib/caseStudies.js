@@ -21,6 +21,7 @@ import {
   THESIS_SUMMARY_ZH,
 } from "./thesisCaseStudy";
 import {
+  EMOTION_GARDEN_DETAIL_CHAPTERS,
   EMOTION_GARDEN_DETAIL_SECTIONS,
   EMOTION_GARDEN_DETAIL_SECTIONS_ZH,
   EMOTION_GARDEN_FACTS,
@@ -529,22 +530,21 @@ export const SELECTED_PROJECTS = [
     // busy timeline text at the bottom. The sun was rejected: it is
     // decoration, not the subject.
     navArtPosition: "50% 42%",
-    role: "Data Visualization Designer & Engineer",
-    roleZh: "数据可视化设计 & 工程实现",
+    role: "Design Engineer",
+    roleZh: "Design Engineer（设计与工程）",
     timeline: "2026",
     tagline:
       "Feelings over time, grown as a garden.",
     taglineZh: "把一段时间的情绪种成一座花园。",
-    duration: "135+ versions",
-    durationZh: "135+ 个版本",
     // Fixed header slot: summary + facts before chapter 01.
     summary: EMOTION_GARDEN_SUMMARY,
     summaryZh: EMOTION_GARDEN_SUMMARY_ZH,
     facts: EMOTION_GARDEN_FACTS,
     factsZh: EMOTION_GARDEN_FACTS_ZH,
-    // Results, not process (v3.3): one flat run of sections, each a
-    // large screen recording with one line of copy — see
-    // emotionGardenCaseStudy.js and emotiongarden/EgShowcase.jsx.
+    // Design-engineer case study (v3.5): How it works (recordings), then
+    // Interaction details (try it · early version / refined · real code) —
+    // see emotionGardenCaseStudy.js and emotiongarden/motion/.
+    detailChapters: EMOTION_GARDEN_DETAIL_CHAPTERS,
     detailSections: EMOTION_GARDEN_DETAIL_SECTIONS,
     detailSectionsZh: EMOTION_GARDEN_DETAIL_SECTIONS_ZH,
   },

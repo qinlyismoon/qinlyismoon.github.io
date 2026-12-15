@@ -5,13 +5,16 @@ import "./keepsakes.css";
 // "Allow adding visitor counts on your website" in GoatCounter settings.
 const GOATCOUNTER = "https://qinlyismoon.goatcounter.com";
 const MIN_DIGITS = 4;
-const STEP_MS = 150; // one flip per digit step
-const STAGGER_MS = 140; // each column starts a little after the one before
+const STAGGER_MS = 140; // when two columns change, the carry follows
+const SEEN_KEY = "visitor-count-seen";
 
 /**
  * Visitor count as a desk flip calendar: one split-flap card per digit.
- * The first time the tile scrolls into view, every card flips up from 0
- * to its digit, column by column, landing on the total.
+ * It is a running total of everyone who has come by — not a live "who's
+ * online" status — so there is no pulsing dot. When the tile comes into
+ * view, the calendar shows the count as it was before you (the total you
+ * last saw here, or one less on a first visit) and turns over only the
+ * card(s) that change, once: you are the page that gets added.
  */
 export default function VisitorCountTile({ label }) {
   const [total, setTotal] = useState(null);
@@ -53,8 +56,37 @@ export default function VisitorCountTile({ label }) {
     return () => observer.disconnect();
   }, []);
 
-  const target = String(total ?? 0).padStart(MIN_DIGITS, "0").split("").map(Number);
-  const run = inView && total != null;
+  // Where the calendar starts: the total this browser last saw, or one
+  // before the current total on a first visit.
+  const [start, setStart] = useState(null);
+  useEffect(() => {
+    if (total == null) return;
+    let seen = NaN;
+    try {
+      seen = Number.parseInt(window.localStorage.getItem(SEEN_KEY) ?? "", 10);
+    } catch {
+      /* storage unavailable */
+    }
+    setStart(Number.isFinite(seen) && seen < total ? seen : Math.max(0, total - 1));
+    try {
+      window.localStorage.setItem(SEEN_KEY, String(total));
+    } catch {
+      /* storage unavailable */
+    }
+  }, [total]);
+
+  const width = Math.max(MIN_DIGITS, String(total ?? 0).length);
+  const digitsOf = (n) => String(n ?? 0).padStart(width, "0").split("").map(Number);
+  const target = digitsOf(total);
+  const from = digitsOf(start ?? total);
+  const run = inView && total != null && start != null;
+  // Only changing columns flip, ones first and then the carry, like an
+  // odometer rolling over (9 → 10: the 9 turns, then the 0 becomes 1).
+  let order = 0;
+  const delays = new Array(target.length).fill(0);
+  for (let index = target.length - 1; index >= 0; index -= 1) {
+    if (target[index] !== from[index]) delays[index] = order++ * STAGGER_MS;
+  }
 
   return (
     <article
@@ -72,8 +104,9 @@ export default function VisitorCountTile({ label }) {
               <FlipDigit
                 // Re-key when the digit count changes so columns line up.
                 key={`${target.length}-${index}`}
+                from={from[index]}
                 digit={digit}
-                delay={index * STAGGER_MS}
+                delay={delays[index]}
                 run={run}
                 blank={failed}
               />
@@ -83,10 +116,6 @@ export default function VisitorCountTile({ label }) {
       </div>
       <div className="keepsake-tile__footer flipcal-tile__footer">
         <p className="bento-tile__kicker">
-          <span
-            className={`visitor-tile__dot${total != null ? " is-live" : ""}`}
-            aria-hidden="true"
-          />
           {label}
         </p>
       </div>
@@ -99,32 +128,31 @@ export default function VisitorCountTile({ label }) {
  * old one below; two leaves animate between them: the old top half falls
  * away, then the new bottom half drops into place.
  */
-function FlipDigit({ digit, delay, run, blank }) {
-  const [state, setState] = useState({ prev: 0, cur: 0, flip: 0 });
+function FlipDigit({ from, digit, delay, run, blank }) {
+  // Before the tile is reached it shows the earlier count.
+  const [state, setState] = useState({ prev: from, cur: from, flip: 0 });
+
+  useEffect(() => {
+    setState((s) => (s.flip ? s : { prev: from, cur: from, flip: 0 }));
+  }, [from]);
 
   useEffect(() => {
     if (!run) return undefined;
+    if (from === digit) {
+      setState({ prev: digit, cur: digit, flip: 0 });
+      return undefined;
+    }
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       setState({ prev: digit, cur: digit, flip: 0 });
       return undefined;
     }
-    // Always flip at least once, so a 0 column moves too.
-    const steps = Math.max(1, digit);
-    const timers = [];
-    for (let step = 1; step <= steps; step += 1) {
-      timers.push(
-        window.setTimeout(() => {
-          setState((s) => ({
-            prev: s.cur,
-            cur: digit === 0 ? 0 : step,
-            flip: s.flip + 1,
-          }));
-        }, delay + step * STEP_MS),
-      );
-    }
-    return () => timers.forEach(window.clearTimeout);
-  }, [run, digit, delay]);
+    // One turn of the card, straight to the new digit.
+    const timer = window.setTimeout(() => {
+      setState((s) => ({ prev: s.cur, cur: digit, flip: s.flip + 1 }));
+    }, 250 + delay);
+    return () => window.clearTimeout(timer);
+  }, [run, from, digit, delay]);
 
   const show = (value) => (blank ? "" : value);
 

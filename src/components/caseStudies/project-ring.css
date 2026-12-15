@@ -780,3 +780,13 @@
 .projects-page.projects-page.projects-page:not(.is-arriving) .projects-page__note {
   animation: none;
 }
+
+/* Touch: first tap on the front card shows "Open", second tap opens. */
+.project-ring__stage.is-previewing .project-ring__card.is-front .project-ring__open {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+.project-ring__stage.is-previewing .project-ring__card.is-front img {
+  scale: 1.02;
+}

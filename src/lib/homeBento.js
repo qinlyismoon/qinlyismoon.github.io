@@ -4,8 +4,6 @@
 
 export const HOME_BENTO_COPY = {
   en: {
-    // Path + practice, no job title — engineering × design MFA × AI building.
-    roleLine: "Engineering, design, and AI — into products people can try",
     rotatingLines: [
       { id: "try", label: "Up for trying" },
       { id: "curious", label: "Curious" },
@@ -13,15 +11,16 @@ export const HOME_BENTO_COPY = {
     ],
     aboutTitle: "about",
     aboutMore: "more about me",
+    // The masthead's old role line now opens the About lead.
     aboutLead: [
       { t: "I work across " },
       { t: "engineering", strong: true },
-      { t: " and " },
+      { t: ", " },
       { t: "design", strong: true },
-      { t: ". When I build with " },
+      { t: ", and " },
       { t: "AI", strong: true },
       {
-        t: ", I use the context I have and try approaches in something I can click through.",
+        t: " — turning them into products people can try. When I build with AI, I use the context I have and try approaches in something I can click through.",
       },
     ],
     aboutBody: [
@@ -76,14 +75,8 @@ export const HOME_BENTO_COPY = {
     photoAlt: "Portrait of Phoebe Qin",
     workTitle: "digital product design",
     selectedWorkLabel: "Selected work",
-    // One line under the section title — what's inside, not "selected
-    // work" again.
-    workBridge:
-      "AI fashion flows, shared-care handoffs, and money goals that stay clear when plans change.",
     selectedWorkAll: "All projects",
     spatialLabel: "Spatial & physical",
-    spatialBridge:
-      "Where physical and digital meet: a printed page that opens into AR, a disc you turn to watch electrons move. My thesis takes this further — physical objects and AR that represent emotions and the relationships between them.",
     spatialAll: "All spatial work",
     vibeBridge:
       "Side experiments I build to try an idea live — open them and play.",
@@ -144,7 +137,6 @@ export const HOME_BENTO_COPY = {
     lowShort: "L",
   },
   zh: {
-    roleLine: "工程、设计与 AI，做成别人能上手试的产品",
     rotatingLines: [
       { id: "try", label: "爱试新东西" },
       { id: "curious", label: "强好奇心" },
@@ -155,11 +147,11 @@ export const HOME_BENTO_COPY = {
     aboutLead: [
       { t: "我在" },
       { t: "工程", strong: true },
-      { t: "和" },
+      { t: "、" },
       { t: "设计", strong: true },
-      { t: "之间工作。和" },
+      { t: "与" },
       { t: "AI", strong: true },
-      { t: "一起做时，我会用已有的前置信息，做成能点开用的东西去试。" },
+      { t: "之间工作，把它们做成别人能上手试的产品。和 AI 一起做时，我会用已有的前置信息，做成能点开用的东西去试。" },
     ],
     aboutBody: [
       [
@@ -210,12 +202,8 @@ export const HOME_BENTO_COPY = {
     photoAlt: "Phoebe Qin 的肖像",
     workTitle: "数字产品设计",
     selectedWorkLabel: "精选作品",
-    workBridge:
-      "AI 时尚流程、共享照料交接，以及计划一变仍能看懂的存钱目标。",
     selectedWorkAll: "全部作品",
     spatialLabel: "空间与实体",
-    spatialBridge:
-      "实体与数字交汇的地方：在纸页上展开的 AR、转动圆盘就能看见电子流动。我的毕业研究往前走了一步——用实体物品和 AR 来表征情绪，以及情绪之间的关系。",
     spatialAll: "全部空间作品",
     vibeBridge:
       "随手搭起来试想法的小实验——打开就能玩。",

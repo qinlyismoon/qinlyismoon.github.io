@@ -1,7 +1,9 @@
 import { useMemo } from "react";
 import { useAppSettings } from "../context/AppSettingsContext";
 import { getWorkspaceCopy } from "../lib/copy";
-import InteractiveWorkspace from "../components/workspace/InteractiveWorkspace";
+// Flat SVG desk (previous version) — swap this import back to roll back:
+// import InteractiveWorkspace from "../components/workspace/InteractiveWorkspace";
+import Desk3D from "../components/workspace/desk3d/Desk3D";
 import DeskCloseButton from "../components/workspace/DeskCloseButton";
 
 export default function WorkspacePage({
@@ -16,13 +18,11 @@ export default function WorkspacePage({
   const copy = useMemo(() => getWorkspaceCopy(language), [language]);
 
   return (
-    <div className="workspace-page__content">
+    <div className="workspace-page__content workspace-page__content--3d">
       <DeskCloseButton />
-      <InteractiveWorkspace
-        copy={copy}
+      <Desk3D
         isNight={isNight}
         isLampOn={isLampOn}
-        environment={environment}
         onLampToggle={onLampToggle}
         isActive={isActive}
       />

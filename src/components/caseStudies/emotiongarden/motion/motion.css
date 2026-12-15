@@ -1,0 +1,978 @@
+/* ---------------------------------------------------------------------------
+ * Emotion Garden motion demos (v3.4). Each section: a paper stage that
+ * looks like the app, a before / now switch, then the real code.
+ * The stage keeps the app's own palette (paper #F7F7F5, ink #3B3A35) in
+ * both site themes — it is a piece of the app, shown as it is.
+ * ------------------------------------------------------------------------- */
+
+.vibe-detail__main .vibe-detail__section dd.case-study__widget:has(> .eg-motion) {
+  max-width: none;
+}
+
+.eg-motion {
+  --eg-paper: #f7f7f5;
+  --eg-paper-2: #eeede7;
+  --eg-ink: #3b3a35;
+  --eg-ink-2: #6f6d66;
+  --eg-ink-3: #a3a098;
+  --eg-chip: #ecebe5;
+  display: grid;
+  gap: 0.9rem;
+  margin-top: var(--space-4, 2rem);
+}
+
+/* ——— Stage ——— */
+.eg-demo {
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--eg-paper);
+  color: var(--eg-ink);
+  font-family: "Hanken Grotesk", var(--font-ui);
+}
+
+/* The one thing to look at — the demo's highlight. */
+.eg-demo__watch {
+  display: flex;
+  align-items: flex-start;
+  line-height: 1.4;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 1rem 1.15rem 0;
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--eg-ink);
+}
+
+.eg-demo__watch-dot {
+  flex: none;
+  margin-top: 0.42em;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #d9b550;
+  box-shadow: 0 0 0 3px rgb(217 181 80 / 0.22);
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* While comparing: the line names the old way, the dot goes hollow. */
+.eg-demo.is-comparing .eg-demo__watch {
+  color: var(--eg-ink-2);
+}
+
+.eg-demo.is-comparing .eg-demo__watch-dot {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--eg-ink-3);
+}
+
+.eg-demo__stage {
+  padding: 0.85rem 1.15rem 0.4rem;
+}
+
+/* Quiet foot: the demo's own control left, compare right. */
+.eg-demo__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.35rem 1.15rem 0.95rem;
+}
+
+.eg-demo__controls {
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+}
+
+.eg-demo__cue {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  color: var(--eg-ink-3);
+}
+
+/* Before | Now: small and quiet — it is a side-by-side, not the point. */
+.eg-compare {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid rgb(59 58 53 / 0.12);
+  border-radius: 999px;
+}
+
+.eg-compare button {
+  padding: 0.28rem 0.65rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--eg-ink-3);
+  font: inherit;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  line-height: 1.1;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.eg-compare button:hover {
+  color: var(--eg-ink);
+}
+
+.eg-compare button[aria-pressed="true"] {
+  background: var(--eg-chip);
+  color: var(--eg-ink);
+}
+
+.eg-compare button:focus-visible {
+  outline: 1px solid var(--eg-ink);
+  outline-offset: 1px;
+}
+
+/* Pills, like the app's sort toggles. */
+.eg-seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--eg-chip);
+}
+
+.eg-seg button {
+  padding: 0.38rem 0.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--eg-ink-2);
+  font: inherit;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  line-height: 1.1;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.eg-seg button:hover {
+  color: var(--eg-ink);
+}
+
+.eg-seg button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--eg-ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
+.eg-seg--quiet {
+  background: transparent;
+}
+
+.eg-seg--quiet button[aria-pressed="true"] {
+  background: var(--eg-chip);
+  box-shadow: none;
+}
+
+.eg-seg--quiet button:not([aria-pressed]) {
+  min-width: 2rem;
+  font-size: 1rem;
+}
+
+/* ——— Code ——— */
+.eg-code {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-text) 4%, var(--color-background));
+  border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+
+.eg-code__head {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  padding: 0.65rem 1rem 0;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  color: var(--color-text-secondary);
+}
+
+.eg-code__file {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.eg-code__body {
+  margin: 0;
+  padding: 0.6rem 0 0.9rem;
+  overflow-x: auto;
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  line-height: 1.65;
+  color: color-mix(in srgb, var(--color-text) 82%, transparent);
+  tab-size: 2;
+  scrollbar-width: thin;
+}
+
+.eg-code__line {
+  display: block;
+  padding: 0 1rem;
+  white-space: pre;
+}
+
+/* The lines the section is about. */
+.eg-code__line.is-marked {
+  background: color-mix(in srgb, #ebcb6e 22%, transparent);
+  box-shadow: inset 2px 0 0 #d9b550;
+  color: var(--color-text);
+}
+
+.tok-c {
+  color: color-mix(in srgb, var(--color-text) 46%, transparent);
+  font-style: italic;
+}
+
+.tok-k {
+  color: #9a5b8f;
+}
+
+.tok-f {
+  color: #3d74a8;
+}
+
+.tok-s {
+  color: #4f8a5b;
+}
+
+.tok-n {
+  color: #b0663a;
+}
+
+[data-theme="dark"] .tok-k {
+  color: #d39ccb;
+}
+
+[data-theme="dark"] .tok-f {
+  color: #8fbbe6;
+}
+
+[data-theme="dark"] .tok-s {
+  color: #9fd0a9;
+}
+
+[data-theme="dark"] .tok-n {
+  color: #e6a77e;
+}
+
+[data-theme="dark"] .eg-code__line.is-marked {
+  background: color-mix(in srgb, #ebcb6e 12%, transparent);
+}
+
+/* ——— 1 · Window ——— */
+.eg-window canvas {
+  display: block;
+}
+
+.eg-window__strip {
+  position: relative;
+  margin: 0.3rem 0 0.2rem;
+  border-radius: 8px;
+  background: var(--eg-paper-2);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.eg-window__strip:active {
+  cursor: grabbing;
+}
+
+.eg-window__strip:focus-visible {
+  outline: 1px solid var(--eg-ink);
+  outline-offset: 2px;
+}
+
+.eg-window__strip i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.eg-window__win {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.55);
+  box-shadow:
+    inset 0 0 0 1.5px var(--eg-ink),
+    0 2px 6px rgb(0 0 0 / 0.08);
+  pointer-events: none;
+}
+
+/* ——— 2 · Reading head ——— */
+.eg-ridge {
+  position: relative;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+.eg-ridge svg {
+  display: block;
+  width: 100%;
+  height: 236px;
+}
+
+.eg-ridge__line {
+  stroke: var(--eg-ink);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.eg-ridge__dot {
+  transition: opacity 0.2s ease;
+}
+
+.eg-ridge__ax {
+  font-family: "Hanken Grotesk", var(--font-ui);
+  font-size: 11px;
+  fill: var(--eg-ink-2);
+}
+
+.eg-ridge__tip {
+  position: absolute;
+  top: 0.4rem;
+  min-width: 8.5rem;
+  margin-left: 0.7rem;
+  padding: 0.5rem 0.65rem 0.4rem;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.25);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.eg-ridge__tip.is-on {
+  opacity: 1;
+}
+
+.eg-ridge__tip.is-left {
+  transform: translateX(calc(-100% - 1.4rem));
+}
+
+.eg-ridge__date {
+  margin: 0 0 0.25rem;
+  font-weight: 500;
+  color: var(--eg-ink);
+}
+
+/* A row with no hours folds away (glide), instead of being removed. */
+.eg-ridge__row {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 0.25s ease,
+    opacity 0.2s ease;
+}
+
+.eg-ridge__row > div {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0.08rem 0;
+}
+
+.eg-ridge__row.is-zero {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.eg-ridge__row i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+
+.eg-ridge__row b {
+  min-width: 2.6rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--eg-ink);
+}
+
+.eg-ridge__row span {
+  color: var(--eg-ink-2);
+}
+
+/* Snap: no folding, no fading — rows appear and vanish at once. */
+.eg-ridge.is-snap .eg-ridge__row,
+.eg-ridge.is-snap .eg-ridge__tip,
+.eg-ridge.is-snap .eg-ridge__dot {
+  transition: none;
+}
+
+/* ——— 3 · Rows pass like cards ——— */
+.eg-pass {
+  display: grid;
+  padding: 0.2rem 0;
+}
+
+.eg-pass__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.6rem minmax(5rem, 7rem) minmax(0, 1fr) minmax(8rem, 11rem);
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.25rem;
+  border-bottom: 1px solid rgb(59 58 53 / 0.08);
+  font-size: 0.9rem;
+}
+
+.eg-pass__bloom {
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+}
+
+.eg-pass__name {
+  font-weight: 500;
+  color: var(--eg-ink);
+}
+
+.eg-pass__knots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.eg-pass__knots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.eg-pass__hours {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.8rem;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.eg-pass__track {
+  height: 0.4rem;
+  border-radius: 999px;
+  background: rgb(59 58 53 / 0.06);
+  overflow: hidden;
+}
+
+.eg-pass__bar {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  opacity: 0.75;
+}
+
+.eg-pass__hours b {
+  text-align: right;
+  font-weight: 500;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--eg-ink);
+}
+
+/* ——— Week of weather ——— */
+.eg-wk {
+  display: grid;
+  gap: 1rem;
+  padding: 0.4rem 0.1rem 0.2rem;
+}
+
+/* Week strip: the site's segmented control — a soft chip track, the
+   chosen day a white pill that slides along it. */
+.eg-wk__week {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.eg-wk__arrow {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--eg-ink-2);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.eg-wk__arrow:hover:not(:disabled) {
+  background: var(--eg-chip);
+  color: var(--eg-ink);
+}
+
+.eg-wk__arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.eg-wk__days {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  flex: 0 1 34rem;
+  min-width: 0;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--eg-chip);
+}
+
+.eg-wk__marker {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 7);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  pointer-events: none;
+}
+
+.eg-wk__day {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.3em;
+  padding: 0.42rem 0.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--eg-ink-2);
+  font: inherit;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.eg-wk__day:hover,
+.eg-wk__day[aria-pressed="true"] {
+  color: var(--eg-ink);
+}
+
+.eg-wk__n {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.eg-wk__card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 2.25rem;
+  padding: 0.2rem 2.35rem 0;
+}
+
+.eg-wk__ring {
+  position: relative;
+  width: 9.5rem;
+  aspect-ratio: 1;
+}
+
+.eg-wk__ring svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.eg-wk__ring-track {
+  fill: none;
+  stroke: var(--eg-paper-2);
+  stroke-width: 9;
+}
+
+.eg-wk__ring-seg {
+  fill: none;
+  stroke-width: 9;
+  transition:
+    stroke-dasharray 0.6s cubic-bezier(0.33, 0.08, 0.2, 1),
+    stroke-dashoffset 0.6s cubic-bezier(0.33, 0.08, 0.2, 1);
+}
+
+.eg-wk.is-snap .eg-wk__ring-seg {
+  transition: none;
+}
+
+.eg-wk__pill {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.1rem 0.75rem;
+  border-radius: 999px;
+  background: rgb(243 239 230 / 0.9);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--eg-ink);
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+
+.eg-wk__slot {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+.eg-wk__slot .eg-tick {
+  height: 1.6em;
+  line-height: 1.6;
+}
+
+.eg-wk__slot--d {
+  width: 1.3em;
+}
+
+.eg-wk__slot--m {
+  width: 2.2em;
+}
+
+/* EN "7 nov": number right-aligned, month left-aligned, so the gap stays put */
+.eg-wk__slot--d .eg-tick__tk {
+  left: auto;
+  right: 0;
+}
+
+.eg-wk__pill .eg-wk__slot--m:first-child {
+  width: 2.4em;
+}
+
+.eg-wk__pill .eg-wk__slot--m:first-child .eg-tick__tk {
+  left: auto;
+  right: 0;
+}
+
+.eg-wk__pill .eg-wk__slot--m:first-child + .eg-wk__slot--d {
+  width: 2.1em;
+}
+
+.eg-wk__pill .eg-wk__slot--m:first-child + .eg-wk__slot--d .eg-tick__tk {
+  left: 0;
+  right: auto;
+}
+
+.eg-tick {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: 1.35em;
+  line-height: 1.35;
+}
+
+.eg-tick__tk {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  transition:
+    transform 0.42s cubic-bezier(0.33, 0.08, 0.2, 1),
+    opacity 0.42s ease;
+}
+
+.eg-tick__tk.is-enter {
+  transition: none;
+}
+
+.eg-wk__legend {
+  position: relative;
+  display: grid;
+}
+
+.eg-wk__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.2rem minmax(0, 1fr) 2.8rem;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.32rem 0;
+  font-size: 0.85rem;
+}
+
+.eg-wk__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--eg-ink-2);
+}
+
+.eg-wk__name i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+
+.eg-wk__track {
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--eg-paper-2);
+  overflow: hidden;
+}
+
+.eg-wk__bar {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.eg-wk.is-snap .eg-wk__bar {
+  transition: none;
+}
+
+.eg-wk__row b {
+  text-align: right;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--eg-ink);
+}
+
+/* ——— Look closer (brush) ——— */
+.eg-brush {
+  position: relative;
+  user-select: none;
+}
+
+.eg-brush__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 1.9rem;
+  padding: 0 0.2rem;
+  font-size: 0.8rem;
+  color: var(--eg-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.eg-brush__back {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  background: var(--eg-chip);
+  color: var(--eg-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.eg-brush__chart {
+  position: relative;
+  padding-top: 2.6rem;
+}
+
+.eg-brush__chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+}
+
+.eg-brush.is-early .eg-brush__chart svg {
+  cursor: default;
+}
+
+.eg-brush__sel {
+  fill: rgb(59 58 53 / 0.06);
+  stroke: var(--eg-ink);
+  stroke-width: 1.2;
+  rx: 6;
+}
+
+.eg-brush__band {
+  fill: rgb(59 58 53 / 0.07);
+}
+
+.eg-brush__label {
+  position: absolute;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.3rem 0.35rem 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.08), inset 0 0 0 1px rgb(59 58 53 / 0.12);
+  font-size: 0.75rem;
+  color: var(--eg-ink);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  font-variant-numeric: tabular-nums;
+}
+
+.eg-brush__label:not(.is-ready) {
+  padding-right: 0.7rem;
+}
+
+.eg-brush__label button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+  background: var(--eg-ink);
+  color: var(--eg-paper);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.eg-brush__label i {
+  padding-right: 0.35rem;
+  color: var(--eg-ink-3);
+}
+
+.eg-brush__strip {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  height: 2.2rem;
+  margin-top: 0.5rem;
+  padding: 0.3rem 0.2rem;
+  border-radius: 8px;
+  background: var(--eg-paper-2);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.eg-brush__strip i {
+  flex: 1;
+  border-radius: 1px;
+  background: rgb(59 58 53 / 0.18);
+  pointer-events: none;
+}
+
+.eg-brush__strip span {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  min-width: 2px;
+  background: rgb(126 152 186 / 0.35);
+  pointer-events: none;
+}
+
+.eg-brush__strip em {
+  position: absolute;
+  right: 0.5rem;
+  top: 0.15rem;
+  font-size: 0.66rem;
+  font-style: normal;
+  color: var(--eg-ink-3);
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .eg-pass__row {
+    grid-template-columns: 1.4rem minmax(4rem, 5.5rem) minmax(0, 1fr) 6rem;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+  }
+
+  .eg-wk__card {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 1rem;
+    padding: 0 0.3rem;
+  }
+
+  .eg-wk__legend {
+    width: 100%;
+  }
+
+  .eg-wk__ring {
+    width: 8rem;
+  }
+
+  .eg-wk__week {
+    gap: 0.1rem;
+  }
+
+  .eg-wk__arrow {
+    width: 1.6rem;
+  }
+
+  /* narrow: weekday above the date so seven days still fit */
+  .eg-wk__days {
+    border-radius: 14px;
+  }
+
+  .eg-wk__marker {
+    border-radius: 11px;
+  }
+
+  .eg-wk__day {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    padding: 0.4rem 0;
+    font-size: 0.7rem;
+  }
+
+  .eg-brush__chart {
+    padding-top: 4.9rem;
+  }
+
+  .eg-brush__label {
+    left: 50% !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: max-content;
+    max-width: calc(100% - 0.5rem);
+    gap: 0.35rem 0.5rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: 14px;
+    white-space: normal;
+    text-align: center;
+    font-size: 0.7rem;
+  }
+
+  .eg-brush__label:not(.is-ready) {
+    padding-right: 0.6rem;
+  }
+
+  .eg-ridge__tip {
+    min-width: 7rem;
+    font-size: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eg-tick__tk,
+  .eg-wk__bar,
+  .eg-ridge__row,
+  .eg-ridge__tip {
+    transition: none;
+  }
+}

@@ -306,7 +306,7 @@ a.about-experience__org {
 }
 
 .bento-tile.about-tile:hover,
-.bento-tile.about-tile:focus-within {
+.bento-tile.about-tile:has(:focus-visible) {
   border-color: transparent;
   transform: translateY(-0.22rem);
   box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.22);
@@ -315,9 +315,9 @@ a.about-experience__org {
 
 @media (prefers-reduced-motion: reduce) {
   .bento-tile.about-tile:hover,
-  .bento-tile.about-tile:focus-within,
+  .bento-tile.about-tile:has(:focus-visible),
   .bento-tile.about-bricks:hover,
-  .bento-tile.about-bricks:focus-within,
+  .bento-tile.about-bricks:has(:focus-visible),
   .bento-tile.about-bricks.is-guiding {
     transform: none;
   }
@@ -332,7 +332,7 @@ a.about-experience__org {
 }
 
 .about-tile:hover .about-tile__kicker,
-.about-tile:focus-within .about-tile__kicker {
+.about-tile:has(:focus-visible) .about-tile__kicker {
   color: var(--color-text);
   transform: scale(1.04);
 }
@@ -1038,7 +1038,7 @@ a.about-experience__org {
    `.is-guiding` holds that lift while a picked-up block flies in, so the
    eye follows the lighthouse — then TraitBricks drops it on arrival. */
 .bento-tile.about-bricks:hover,
-.bento-tile.about-bricks:focus-within,
+.bento-tile.about-bricks:has(:focus-visible),
 .bento-tile.about-bricks.is-guiding {
   border-color: transparent;
   transform: translateY(-0.22rem);
@@ -1047,7 +1047,7 @@ a.about-experience__org {
 }
 
 .bento-tile.about-bricks.is-complete:hover,
-.bento-tile.about-bricks.is-complete:focus-within,
+.bento-tile.about-bricks.is-complete:has(:focus-visible),
 .bento-tile.about-bricks.is-complete.is-guiding {
   background: var(--color-surface);
 }

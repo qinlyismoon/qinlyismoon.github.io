@@ -1,13 +1,19 @@
+import useTouchPreview from "../../hooks/useTouchPreview";
+
 /**
  * Teaching strip — thumb + course line; more pinned bottom-right like About.
  */
 export default function TeachingTile({ label, note, moreLabel = "more", onClick }) {
+  const preview = useTouchPreview();
   return (
-    <article className="bento-tile bento-tile--teaching">
+    <article
+      ref={preview.ref}
+      className={`bento-tile bento-tile--teaching${preview.previewing ? " is-previewing" : ""}`}
+    >
       <button
         type="button"
         className="bento-tile__button bento-tile__button--teaching"
-        onClick={onClick}
+        onClick={preview.guard(onClick)}
         aria-label={label}
       >
         <div className="teaching-tile__thumb" aria-hidden="true">

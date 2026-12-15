@@ -171,7 +171,7 @@
 }
 
 .shelf-book:hover .shelf-book__image,
-.shelf-book:focus-within .shelf-book__image {
+.shelf-book:has(:focus-visible) .shelf-book__image {
   filter: none;
   opacity: 1;
 }
@@ -469,17 +469,17 @@
 
 /* Wake on hover / keyboard focus. */
 .shelf-book:hover .shelf-book__spine-title,
-.shelf-book:focus-within .shelf-book__spine-title {
+.shelf-book:has(:focus-visible) .shelf-book__spine-title {
   color: var(--color-text);
 }
 
 .shelf-book:hover .shelf-book__spine-year,
-.shelf-book:focus-within .shelf-book__spine-year {
+.shelf-book:has(:focus-visible) .shelf-book__spine-year {
   color: var(--color-text-secondary);
 }
 
 .shelf-book:hover .shelf-book__image,
-.shelf-book:focus-within .shelf-book__image {
+.shelf-book:has(:focus-visible) .shelf-book__image {
   filter: none;
   opacity: 1;
 }
@@ -491,7 +491,7 @@
 }
 
 .shelf-book:hover .shelf-book__spine-title,
-.shelf-book:focus-within .shelf-book__spine-title {
+.shelf-book:has(:focus-visible) .shelf-book__spine-title {
   color: var(--color-text);
 }
 

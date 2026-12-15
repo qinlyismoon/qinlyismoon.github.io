@@ -2,11 +2,11 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
-  RiHome5Line,
-  RiGridLine,
-  RiSettings3Line,
-} from "react-icons/ri";
-import { TbChalkboard } from "react-icons/tb";
+  HomeIcon,
+  ProjectsIcon,
+  SettingsIcon,
+  TeachingIcon,
+} from "./DockIcons";
 import { useLocation } from "react-router-dom";
 import { useAppSettings } from "../../context/AppSettingsContext";
 import { useMusic } from "../../context/MusicContext";
@@ -51,9 +51,9 @@ const DOCK_COPY = {
 };
 
 const NAV_ITEMS = [
-  { id: "home", Icon: RiHome5Line },
-  { id: "projects", Icon: RiGridLine },
-  { id: "teaching", Icon: TbChalkboard },
+  { id: "home", Icon: HomeIcon },
+  { id: "projects", Icon: ProjectsIcon },
+  { id: "teaching", Icon: TeachingIcon },
 ];
 
 const DOCK_STORAGE_KEY = "phoebe-dock-expanded";
@@ -182,7 +182,11 @@ export default function SiteDock() {
     };
   }, [settingsOpen]);
 
-  const indicatorKey = settingsOpen ? "settings" : activeId;
+  // Settings is not a place — it's a panel that floats over whichever page
+  // you're on. So the page circle stays on the current page while it's
+  // open (and there's nothing to "come back" to when it closes); Settings
+  // shows its own open state instead (see .site-dock__item--settings).
+  const indicatorKey = activeId;
 
   useSlidingIndicator({
     containerRef: navRef,
@@ -212,11 +216,7 @@ export default function SiteDock() {
     },
     settings: () => {
       if (!expanded) setExpanded(true);
-      setSettingsOpen((open) => {
-        const next = !open;
-        setPendingId(next ? "settings" : null);
-        return next;
-      });
+      setSettingsOpen((open) => !open);
     },
   };
 
@@ -372,7 +372,7 @@ export default function SiteDock() {
                 aria-hidden="true"
               />
               {NAV_ITEMS.map(({ id, Icon }) => {
-                const isActive = activeId === id && !settingsOpen;
+                const isActive = activeId === id;
                 const label = dockCopy[id];
                 return (
                   <button
@@ -394,7 +394,7 @@ export default function SiteDock() {
                     onFocus={(event) => showTip(event.currentTarget, label)}
                     onBlur={hideTip}
                   >
-                    <Icon aria-hidden="true" className="site-dock__icon" />
+                    <Icon className="site-dock__icon" />
                   </button>
                 );
               })}
@@ -406,11 +406,12 @@ export default function SiteDock() {
                   itemRefs.current.settings = node;
                 }}
                 type="button"
-                className="site-dock__item"
+                className={`site-dock__item site-dock__item--settings${
+                  settingsOpen ? " is-open" : ""
+                }`}
                 aria-label={dockCopy.settings}
                 aria-expanded={settingsOpen}
                 aria-controls={panelId}
-                data-active={settingsOpen ? "true" : undefined}
                 tabIndex={expanded ? 0 : -1}
                 onClick={() => handlers.settings()}
                 onPointerEnter={(event) =>
@@ -422,10 +423,7 @@ export default function SiteDock() {
                 }
                 onBlur={hideTip}
               >
-                <RiSettings3Line
-                  aria-hidden="true"
-                  className="site-dock__icon"
-                />
+                <SettingsIcon className="site-dock__icon" />
               </button>
             </nav>
           </div>

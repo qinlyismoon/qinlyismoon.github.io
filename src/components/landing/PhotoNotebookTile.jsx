@@ -1,4 +1,5 @@
 import { NOTEBOOK_PHOTO } from "../../lib/photographyContent";
+import useTouchPreview from "../../hooks/useTouchPreview";
 import "./keepsakes.css";
 
 const RINGS = 9;
@@ -10,12 +11,19 @@ const RINGS = 9;
  * opens the Photography page. Footer matches the Playground tile.
  */
 export default function PhotoNotebookTile({ label, openLabel, onOpen }) {
+  // Touch: first tap swings the cover open, second tap opens Photography.
+  const preview = useTouchPreview();
   return (
-    <article className="bento-tile keepsake-tile keepsake-tile--notebook">
+    <article
+      ref={preview.ref}
+      className={`bento-tile keepsake-tile keepsake-tile--notebook${
+        preview.previewing ? " is-previewing" : ""
+      }`}
+    >
       <button
         type="button"
         className="keepsake-tile__button notebook-tile"
-        onClick={onOpen}
+        onClick={preview.guard(onOpen)}
         aria-label={label}
       >
         <span className="notebook-tile__stage" aria-hidden="true">
