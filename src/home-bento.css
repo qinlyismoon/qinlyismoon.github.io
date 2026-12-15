@@ -255,6 +255,20 @@
   letter-spacing: -0.01em;
 }
 
+.home-bento__headline {
+  margin: 0.85rem 0 0.7rem;
+  max-width: 38rem;
+  color: var(--color-text);
+  font-family: var(--font-reading);
+  font-size: clamp(1.05rem, 1.7vw, 1.28rem);
+  font-weight: var(--weight-reading-title, 500);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  /* EN/ZH wrap to different line counts — reserve so toggling never jumps. */
+  min-height: 2.7em;
+}
+
 /* Fixed footprint = longest trait. Pill lives inside and shrinks/grows;
    contact links stay put because this slot never changes width. */
 .home-bento__tag-slot {
@@ -2516,6 +2530,11 @@
     font-size: 0.75rem;
     white-space: normal;
     text-wrap: balance;
+  }
+
+  .home-bento__headline {
+    font-size: 1.02rem;
+    min-height: 2.8em;
   }
 
   .home-bento__tag {

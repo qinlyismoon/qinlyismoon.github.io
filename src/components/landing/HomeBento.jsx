@@ -46,11 +46,9 @@ export default function HomeBento() {
   );
 
   const handleOpen = (project) => {
-    // Furin + Emotion Garden: jump straight into the live prototype.
-    if (
-      project?.liveUrl &&
-      (project.id === "onomichi-furin" || project.id === "emotion-garden")
-    ) {
+    // Furin: jump straight into the live prototype. Swim Balance (no
+    // live site) opens its case study.
+    if (project?.liveUrl && project.id === "onomichi-furin") {
       window.open(project.liveUrl, "_blank", "noopener,noreferrer");
       return;
     }
@@ -101,7 +99,8 @@ export default function HomeBento() {
           </div>
         </div>
 
-        {/* Identity chip + contact: two proximity groups on one baseline. */}
+        {/* Identity chip + contact: two proximity groups on one baseline.
+            Positioning lives in the About tile, not under the name. */}
         <div className="home-bento__meta">
           <div className="home-bento__identity">
             <HomeRotatingLine lines={bento.rotatingLines} />

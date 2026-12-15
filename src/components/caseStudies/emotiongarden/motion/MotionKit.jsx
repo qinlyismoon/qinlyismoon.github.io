@@ -103,7 +103,7 @@ export function DemoFrame({ watch, compare, onCompare, controls, children }) {
       {watch ? (
         <p className="eg-demo__watch">
           <span className="eg-demo__watch-dot" aria-hidden="true" />
-          {before ? compare?.before : watch}
+          <Swap show={before} a={watch} b={compare?.before ?? watch} />
         </p>
       ) : null}
       <div className="eg-demo__stage">{children}</div>
@@ -121,6 +121,24 @@ export function DemoFrame({ watch, compare, onCompare, controls, children }) {
         ) : null}
       </div>
     </div>
+  );
+}
+
+/**
+ * Two texts in one grid cell: both always take part in layout, only one is
+ * visible. The box keeps the height of the longer one, so switching
+ * versions never adds or removes a line.
+ */
+export function Swap({ show, a, b }) {
+  return (
+    <span className="eg-swap">
+      <span className="eg-swap__item" aria-hidden={show} data-on={!show}>
+        {a}
+      </span>
+      <span className="eg-swap__item" aria-hidden={!show} data-on={show}>
+        {b}
+      </span>
+    </span>
   );
 }
 

@@ -66,11 +66,11 @@ const EVAL_TABLE_ZH = {
 };
 
 export const MONEY_MAP_SUMMARY = [
-  "MoneyMap is a personal finance app. I redesigned its savings goals, with one focus: what happens when a plan changes. I listed every change someone can make to a goal, decided where the money goes in each case, and built it all into a working prototype you can use on this page.",
+  "MoneyMap is a personal finance app. I redesigned its savings goals as a system of edge cases: what happens when a plan changes. I listed every change someone can make to a goal, decided where the money goes in each case, and built it all into a working prototype you can use on this page.",
 ];
 
 export const MONEY_MAP_SUMMARY_ZH = [
-  "MoneyMap 是一款个人理财 App。我重新设计了它的储蓄目标功能，重点只有一个：计划变了之后会发生什么。我列出了用户对一个目标能做的每一种改动，决定了每种情况下钱该去哪，并把它们都做进了一个可以操作的原型，就在这个页面里。",
+  "MoneyMap 是一款个人理财 App。我把储蓄目标重新设计成一套边界情况：计划变了之后会发生什么。我列出了用户对一个目标能做的每一种改动，决定了每种情况下钱该去哪，并把它们都做进了一个可以操作的原型，就在这个页面里。",
 ];
 
 export const MONEY_MAP_FACTS = [

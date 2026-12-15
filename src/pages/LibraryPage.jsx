@@ -12,11 +12,18 @@ import {
   THREE_D_PROJECTS,
   HOME_SELECTED_PROJECTS,
   HOME_VIBE_FOLDER_IDS,
+  PLAYGROUND_SECTION_IDS,
+  DIGITAL_PRODUCT_IDS,
   getProjectById,
 } from "../lib/caseStudies";
 
-/** Playground catalogue — same order as the home folder. */
-const PLAYGROUND_SECTION_PROJECTS = HOME_VIBE_FOLDER_IDS.map(
+/** "Digital product design" catalogue — same order as Home Selected work. */
+const DIGITAL_SECTION_PROJECTS = DIGITAL_PRODUCT_IDS.map(getProjectById).filter(
+  Boolean,
+);
+
+/** Projects Playground catalogue — Furin first (home folder order is separate). */
+const PLAYGROUND_SECTION_PROJECTS = PLAYGROUND_SECTION_IDS.map(
   getProjectById,
 ).filter(Boolean);
 import { HOME_PATH, LIBRARY_PATH, projectIdFromPath } from "../lib/routes";
@@ -29,19 +36,16 @@ const VibeProjectDetail = lazy(() =>
 // Projects with a native case-study detail at /<id>.
 // Order matches the page sections: Selected → Playground → 3D → Research.
 const DETAIL_PROJECTS = [
-  ...SELECTED_PROJECTS.filter(
-    (project) =>
-      (project.detail || project.detailSections || project.caseStudy) &&
-      project.id !== "emotion-garden",
-  ),
+  ...DIGITAL_SECTION_PROJECTS,
   ...THREE_D_PROJECTS,
-  ...HOME_VIBE_FOLDER_IDS.map(getProjectById).filter(Boolean),
+  ...PLAYGROUND_SECTION_PROJECTS,
   ...RESEARCH_PROJECTS,
 ];
 
 /** Home Selected Work rail — includes Oscar AR; Projects digital section does not. */
 const HOME_SELECTED_SEQUENCE = HOME_SELECTED_PROJECTS;
 
+/** Home playground next/prev — matches the folder's left → right covers. */
 const HOME_PLAYGROUND_SEQUENCE = HOME_VIBE_FOLDER_IDS.map(getProjectById).filter(
   Boolean,
 );
@@ -381,9 +385,7 @@ export default function LibraryPage({ embedded = false }) {
       id: "case-studies",
       title: labels.caseStudies,
       note: labels.caseStudiesNote,
-      projects: SELECTED_PROJECTS.filter(
-        (project) => project.id !== "emotion-garden",
-      ),
+      projects: DIGITAL_SECTION_PROJECTS,
     },
     {
       id: "three-d",

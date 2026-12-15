@@ -38,12 +38,12 @@ export const COLOR_ANALYSIS_FACTS_ZH = [
 
 export const COLOR_ANALYSIS_SUMMARY = [
   "During the internship I led the design of an in-app color analysis for an AI fashion stylist. It finds which of the 12 season types a person is. Users get the clothes, makeup, and hair colors that suit them; for the product, the result gives the AI stylist and its recommendation feed a clearer picture of each user.",
-  "I designed it and built the prototype myself in code, from the first framework to a flow that ran end to end: the overall flow, how the AI and the user share each decision, the drape test, and how the test fits into the agent chat. An engineer joined me to connect the AI APIs.",
+  "I treated the model as a design material: I tested what it could and could not judge, then split each decision between AI and the user. I designed the flow and built the working prototype myself.",
 ];
 
 export const COLOR_ANALYSIS_SUMMARY_ZH = [
   "实习期间我主导设计了 AI 时尚造型师应用里的色彩测试，找出用户属于 12 季型中的哪一型。用户通过测试得到真正适合自己的衣服、妆容和发色；从产品角度，测试结果让 AI 造型师和推荐流更了解每一位用户。",
-  "我负责设计，并自己用代码把原型搭了出来，从最初的框架一直做到能从头走到尾的流程：整体流程、AI 和用户在每个判断上的分工、色布测试，以及测试如何放进 agent 对话里。接入 AI 接口时，有一位工程师和我一起完成。",
+  "我先测试模型能判断什么、判断不了什么，再决定每一步由 AI 做还是由用户做。流程由我设计，可运行的原型也由我亲手搭建。",
 ];
 
 export const COLOR_ANALYSIS_DETAIL_CHAPTERS = [
@@ -53,6 +53,13 @@ export const COLOR_ANALYSIS_DETAIL_CHAPTERS = [
     label: "Design & decisions",
     labelZh: "设计与决策",
     sections: ["ai-role", "flow", "guidance", "details", "drapes", "drape-final", "report"],
+  },
+  {
+    id: "built",
+    label: "How it's built",
+    labelZh: "怎么做成的",
+    // "ai-calls" waits for stack / drape rendering / API output facts.
+    sections: ["capability", "seasons", "build-tools"],
   },
   { id: "process", label: "Role & reflection", labelZh: "角色与反思", sections: ["role", "reflection", "next"] },
 ];
@@ -81,7 +88,7 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
     listOrdered: true,
     paragraphs: [
       "Many color analysis apps take one selfie and return a season directly. I decided against that for two reasons. Accuracy: lighting, white balance, camera processing, and makeup all shift how the model reads temperature or clarity — a direct answer hides that uncertainty. Trust: a season with no visible path to it is hard to believe or dress by.",
-      "So the split is: AI does what it can do reliably and that saves effort; the user keeps the judgments that need to be seen to be believed. Before building, I sketched that first idea of the framework in FigJam — an early map of the division of labor, not the final flow:",
+      "So the split is: AI does what it can do reliably and that saves effort; the user keeps the judgments that need to be seen to be believed. Before building, I sketched this split in FigJam:",
     ],
     image: {
       src: "/work/color-analysis/framework.jpg",
@@ -100,8 +107,9 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
     label: "Chat vs. task",
     lead: "Separating the conversation from the task.",
     paragraphs: [
-      "The interface has three clear layers. The conversation is where the AI stylist explains the purpose, keeps track of progress, and sums up each step. Task cards sit inside the conversation and hold short inputs, such as confirming details. Tasks that need the whole screen — the camera and the drape test — open full-screen from their card and return to the conversation when done.",
+      "The interface has three layers: the conversation, task cards inside it, and full-screen tasks that open from a card and hand back to the chat.",
     ],
+    interactive: "ca-layer-map",
     screens: [
       scr("01-entry", "Entry on the profile"),
       scr("02-chat-start", "The AI stylist explains what you get"),
@@ -111,6 +119,13 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
       scr("35-profile-writeback", "The result is saved to the profile"),
     ],
     items: [
+      {
+        title: "Knowing which conversation you're in",
+        paragraphs: [
+          "Besides chatting, people also browse the feed and outfits in this app, so the input bar shows the session state. Purple means the user is inside a session, here the color analysis; white means the next message starts a new conversation.",
+        ],
+        interactive: "ca-session",
+      },
       {
         title: "Keeping each card in view",
         split: true,
@@ -126,7 +141,7 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
           aspect: "portrait",
           controls: false,
           caption:
-            "Natural features: each card docks above the input, even when the height changes.",
+            "Recording: the natural features cards, one after another.",
         },
       },
     ],
@@ -192,15 +207,12 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
     list: [
       "Users: they can see their progress, and how each choice moves them toward a season.",
       "Logic: it matches how the 12-season decision tree decides — one attribute at a time, dropping the seasons that no longer fit.",
-      "Engineering: each attribute is a self-contained step with its own state, easier to build and test, and the flow can end early once one season is left.",
+      "Engineering: each attribute is a self-contained step with its own state, easier to build and test.",
     ],
     screens: [
       scr("16-look-guide", "Where to look before comparing"),
       scr("17-drape-a", "The drape color fills the screen"),
       scr("18-drape-b-ai", "Swipe to compare; an early AI hint"),
-      scr("21-temp-done", "Warm: Spring or Autumn left"),
-      scr("23-value-done", "High value: only Spring left"),
-      scr("25-sat-done", "Bright Spring — the user can stop here"),
     ],
   },
   {
@@ -219,14 +231,40 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
     ],
   },
   {
+    id: "capability",
+    label: "What the model could judge",
+    lead: "Each design decision follows a test of the model's read.",
+    interactive: "ca-capability",
+  },
+  {
+    id: "seasons",
+    label: "How the seasons narrow",
+    lead: "One example path through the four attributes.",
+    interactive: "ca-flow",
+  },
+  // Optional AI-calls block — held until facts from my side land:
+  // tech stack; how live drape color is rendered; API output format for
+  // photo analysis and the drape hint. UI handling for weak results
+  // (bad photo, low confidence, hint beside choice) already lives in
+  // Design & decisions above.
+  {
+    id: "build-tools",
+    label: "Building with Cursor and Claude Code",
+    lead: "Judgment stays with me; the tools help the flow run.",
+    paragraphs: [
+      "Every version ran end to end, so reviews with the PM and the color expert happened on a real flow, not on mockups.",
+    ],
+    interactive: "ca-build",
+  },
+  {
     id: "role",
     label: "My role",
     list: [
-      "Designed and built the prototype myself in code, with Cursor and Claude Code. Every version ran, so reviews happened on a real flow, not on mockups.",
+      "Designed and built the prototype in code, with Cursor and Claude Code.",
       "Set the framework: the overall flow, the order of the attributes, and which steps stay in the chat and which open full screen.",
       "Worked with the color expert on the decision points, the drape colors, and the report.",
       "Aligned with the PM on positioning and on how the result feeds recommendations.",
-      "Connected the AI together with an engineer: how photo analysis and the live drape call the APIs, and how far the model could go, which set the line between model output and what the user enters.",
+      "Worked with the engineer on connecting the AI: how photo analysis and the drape hint call the APIs.",
     ],
   },
   {
@@ -234,12 +272,12 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
     label: "What I took from it",
     listOrdered: true,
     paragraphs: [
-      "The framework was complete and the flow worked end to end. The feature was then paused before launch after a change in company strategy. Three things I would carry into future work:",
+      "Three things I would carry into future work:",
     ],
     list: [
       "Turn expert judgment into steps people can complete alone: each step should be something the user understands and can carry out accurately, in an order they can actually follow.",
-      "Know where the model’s limits are. Test what it can and can’t judge before deciding its role: what it reads reliably can be pre-filled; anything lighting, dye, or contacts can shift goes to the user to confirm.",
-      "Make the layers of the interface clear. The conversation explains and keeps track of progress; task cards hold short inputs and confirmations; full-screen windows take over for tasks that need the whole screen, then hand back to the chat.",
+      "Know where the model’s limits are. Test what it can and can’t judge before deciding its role.",
+      "Give each layer of the interface one job, so people always know where they are and what to do next.",
     ],
   },
   {
@@ -279,7 +317,7 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
     listOrdered: true,
     paragraphs: [
       "很多色彩测试应用是一张自拍直接出季型。我没有采用这种方式，原因有两个。一是准确性：光线、白平衡、相机处理和妆容都会让模型对冷暖、清浊的判断偏移，直接给答案会把不确定藏起来。二是信任：只拿到一个季型、看不到路径，很难相信它、按它去穿。",
-      "所以分工是：AI 做它能可靠完成、又能省力的部分；需要被看见才能被相信的判断，交给用户。动手前，我先在 FigJam 里画了这个最初的框架想法——是分工的早期草图，不是最终流程：",
+      "所以分工是：AI 做它能可靠完成、又能省力的部分；需要被看见才能被相信的判断，交给用户。动手前，我先在 FigJam 里画出了这个分工：",
     ],
     image: {
       src: "/work/color-analysis/framework.jpg",
@@ -298,8 +336,9 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
     label: "对话与任务",
     lead: "把对话层和任务层分开。",
     paragraphs: [
-      "界面分成三个清楚的层级。对话层是 AI 造型师说明目的、推进进度、总结每一步的地方；任务卡片在对话里，承载简短的输入，比如确认个人信息；需要整个屏幕的任务——拍照和色布测试——从卡片打开全屏界面，完成后回到对话。",
+      "界面分成三层：对话、对话里的任务卡片，以及从卡片打开、完成后回到对话的全屏任务。",
     ],
+    interactive: "ca-layer-map",
     screens: [
       scr("01-entry", "从个人主页进入"),
       scr("02-chat-start", "AI 造型师说明你能得到什么"),
@@ -309,6 +348,13 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
       scr("35-profile-writeback", "结果保存到个人主页"),
     ],
     items: [
+      {
+        title: "知道自己在哪段对话里",
+        paragraphs: [
+          "用户在这个应用里除了对话，还会浏览瀑布流、看穿搭搭配，所以输入框会显示对话状态：紫色表示正在一个对话里，这里就是色彩测试；白色表示下一条消息会开始新一轮对话。",
+        ],
+        interactive: "ca-session",
+      },
       {
         title: "让每张卡片停在视线里",
         split: true,
@@ -323,7 +369,7 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
           ratio: "600 / 1130",
           aspect: "portrait",
           controls: false,
-          caption: "原生特征：每张卡片都会停在输入框上方，高度不同也一样。",
+          caption: "录屏：原生特征的几张卡片依次出现。",
         },
       },
     ],
@@ -389,15 +435,12 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
     list: [
       "对用户：能看到进度，也明白每次选择怎样一步步接近自己的季型。",
       "对判断逻辑：和 12 季型决策树的实际判断方式一致——一次一个属性，排除不再符合的季型。",
-      "对工程：每个属性是一个独立的步骤，状态清楚，更容易实现和测试；只剩一个季型时也能提前结束。",
+      "对工程：每个属性是一个独立的步骤，状态清楚，更容易实现和测试。",
     ],
     screens: [
       scr("16-look-guide", "对比前先看哪里"),
       scr("17-drape-a", "色布颜色铺满屏幕"),
       scr("18-drape-b-ai", "滑动对比；早期的 AI 建议"),
-      scr("21-temp-done", "暖：剩下春或秋"),
-      scr("23-value-done", "高明度：只剩春"),
-      scr("25-sat-done", "Bright Spring，可以提前结束"),
     ],
   },
   {
@@ -416,14 +459,38 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
     ],
   },
   {
+    id: "capability",
+    label: "模型能判断什么",
+    lead: "每个设计决定，都跟在一次对模型判断的测试后面。",
+    interactive: "ca-capability",
+  },
+  {
+    id: "seasons",
+    label: "季型怎样一步步缩小",
+    lead: "一条示例路径，走过四个属性。",
+    interactive: "ca-flow",
+  },
+  // 可选「每次 AI 调用」段：等我这一侧补齐技术栈、实时色布渲染、
+  // 照片分析 / 色布提示的 API 输出格式后再写。结果偏弱时的界面处理
+  // （坏照片、低可信度、提示在选择旁）已在上面的「设计与决策」里。
+  {
+    id: "build-tools",
+    label: "用 Cursor 和 Claude Code 搭建",
+    lead: "判断留在我这边，工具帮助流程跑起来。",
+    paragraphs: [
+      "每一版都能从头跑到尾，和产品经理、色彩专家的评审都在真实流程上进行，而不是静态稿。",
+    ],
+    interactive: "ca-build",
+  },
+  {
     id: "role",
     label: "我的角色",
     list: [
-      "原型由我自己设计并用代码搭建（借助 Cursor 和 Claude Code）。每一版都能运行，评审都在真实流程上进行，而不是静态稿。",
+      "设计并用代码搭建原型（借助 Cursor 和 Claude Code）。",
       "确定框架：整体流程、属性的顺序，以及哪些步骤留在对话里、哪些打开全屏界面。",
       "和色彩专家一起确定判断点、色布颜色和报告内容。",
       "和产品经理对齐功能定位，以及结果怎样服务推荐。",
-      "和一位工程师一起接入 AI：照片分析和实时色布怎样调用 API，模型能做到哪一步，并以此划清模型输出与用户填写的界线。",
+      "和工程师一起接入 AI：照片分析和色布提示怎样调用 API。",
     ],
   },
   {
@@ -431,12 +498,12 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
     label: "我的收获",
     listOrdered: true,
     paragraphs: [
-      "整体框架已经完成，流程可以从头走到尾。之后因为公司战略调整，这个功能在上线前暂停了。有三点我会带到之后的工作里：",
+      "有三点我会带到之后的工作里：",
     ],
     list: [
       "把专家的判断拆成用户自己能完成的步骤：每一步都要让用户看得懂、能准确地做到，并按用户能做到的顺序排列。",
-      "了解模型的边界在哪里。先测试它能可靠判断什么、不能判断什么，再决定它的角色：能准确读出的就预填；会被光线、染发、美瞳影响的，交给用户确认。",
-      "明确界面的不同层级：对话负责说明和推进进度；任务卡片承载简短的输入和确认；需要整个屏幕的任务交给全屏窗口，完成后再回到对话。",
+      "了解模型的边界在哪里。先测试它能判断什么、不能判断什么，再决定它的角色。",
+      "让界面的每一层只做一件事，用户始终知道自己在哪、下一步做什么。",
     ],
   },
   {

@@ -45,6 +45,21 @@
   color: var(--eg-ink);
 }
 
+.eg-swap {
+  display: grid;
+  min-width: 0;
+}
+
+.eg-swap__item {
+  grid-area: 1 / 1;
+  transition: opacity 0.25s ease;
+}
+
+.eg-swap__item[data-on="false"] {
+  opacity: 0;
+  visibility: hidden;
+}
+
 .eg-demo__watch-dot {
   flex: none;
   margin-top: 0.42em;
@@ -430,15 +445,143 @@
   padding: 0.2rem 0;
 }
 
+.eg-pass__item {
+  position: relative;
+  border-bottom: 1px solid rgb(59 58 53 / 0.08);
+}
+
 .eg-pass__row {
   position: relative;
   display: grid;
   grid-template-columns: 1.6rem minmax(5rem, 7rem) minmax(0, 1fr) minmax(8rem, 11rem);
   align-items: center;
   gap: 0.75rem;
+  width: 100%;
   padding: 0.55rem 0.25rem;
-  border-bottom: 1px solid rgb(59 58 53 / 0.08);
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
   font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.eg-pass__row:hover,
+.eg-pass__item.is-open .eg-pass__row {
+  background: rgb(59 58 53 / 0.035);
+}
+
+/* The sheet under an open row — the app's v117 choreography.
+   Open: height unfolds, the sheet surfaces (fade, 6px drop, slight scale),
+   then the three zones arrive in reading order. Close: quicker. */
+.eg-pass__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) 0.03s;
+}
+
+.eg-pass__item.is-open .eg-pass__more {
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.52s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.eg-pass__clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.eg-pass__sheet {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  column-gap: 2.5rem;
+  margin: 0.35rem 0.25rem 0.75rem 2.35rem;
+  padding: 0.9rem 1.1rem 1rem;
+  border-radius: 12px;
+  background: #fbfaf7;
+  box-shadow: 0 0 0 1px rgb(58 52 44 / 0.06);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.985);
+  transform-origin: 50% 0;
+  transition:
+    opacity 0.16s ease,
+    transform 0.26s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.eg-pass__item.is-open .eg-pass__sheet {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.32s ease 0.06s,
+    transform 0.5s cubic-bezier(0.33, 0.08, 0.2, 1) 0.04s;
+}
+
+.eg-pass__zone {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  min-width: 0;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.1s ease,
+    transform 0.16s ease;
+}
+
+.eg-pass__item.is-open .eg-pass__zone {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.42s ease var(--zd),
+    transform 0.55s cubic-bezier(0.33, 0.08, 0.2, 1) var(--zd);
+}
+
+.eg-pass__zone:nth-child(1) { --zd: 0.16s; }
+.eg-pass__zone:nth-child(2) { --zd: 0.24s; }
+.eg-pass__zone:nth-child(3) { --zd: 0.32s; }
+
+/* Early version (watercolour): disclosures were native <details> — they
+   snap open and shut, with no transition at all. */
+.eg-pass.is-early .eg-pass__more,
+.eg-pass.is-early .eg-pass__item.is-open .eg-pass__more,
+.eg-pass.is-early .eg-pass__sheet,
+.eg-pass.is-early .eg-pass__item.is-open .eg-pass__sheet,
+.eg-pass.is-early .eg-pass__zone,
+.eg-pass.is-early .eg-pass__item.is-open .eg-pass__zone {
+  transition: none;
+}
+
+.eg-pass.is-early .eg-pass__sheet,
+.eg-pass.is-early .eg-pass__zone {
+  transform: none;
+}
+
+.eg-pass__zone h5 {
+  margin: 0 0 0.15rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--eg-ink);
+}
+
+.eg-pass__zone p {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--eg-ink);
+}
+
+.eg-pass__zone p span {
+  min-width: 3.2rem;
+  color: var(--eg-ink-3);
+}
+
+.eg-pass__zone .eg-pass__quote {
+  font-style: italic;
+  color: var(--eg-ink-2);
 }
 
 .eg-pass__bloom {
@@ -805,6 +948,12 @@
   cursor: default;
 }
 
+/* The early version has no summary above the chart; its strip takes that
+   room below instead, so the demo keeps one height in both versions. */
+.eg-brush.is-early .eg-brush__chart {
+  padding-top: 0;
+}
+
 .eg-brush__sel {
   fill: rgb(59 58 53 / 0.06);
   stroke: var(--eg-ink);
@@ -858,7 +1007,8 @@
   display: flex;
   align-items: flex-end;
   gap: 1px;
-  height: 2.2rem;
+  box-sizing: border-box;
+  height: 2.1rem;
   margin-top: 0.5rem;
   padding: 0.3rem 0.2rem;
   border-radius: 8px;
@@ -898,6 +1048,12 @@
     grid-template-columns: 1.4rem minmax(4rem, 5.5rem) minmax(0, 1fr) 6rem;
     gap: 0.5rem;
     font-size: 0.82rem;
+  }
+
+  .eg-pass__sheet {
+    grid-template-columns: 1fr;
+    row-gap: 0.85rem;
+    margin-left: 0.25rem;
   }
 
   .eg-wk__card {
@@ -944,6 +1100,10 @@
     padding-top: 4.9rem;
   }
 
+  .eg-brush.is-early .eg-brush__chart {
+    padding-top: 2.3rem;
+  }
+
   .eg-brush__label {
     left: 50% !important;
     flex-wrap: wrap;
@@ -969,6 +1129,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .eg-pass__more,
+  .eg-pass__sheet,
+  .eg-pass__zone,
   .eg-tick__tk,
   .eg-wk__bar,
   .eg-ridge__row,

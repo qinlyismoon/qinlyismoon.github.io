@@ -1,0 +1,847 @@
+/* Color Analysis case-study widgets. Same site primitives as Emotion
+   Garden / Money Map: surface panel, UI/reading/mono voices, hairline
+   dividers, accent sparingly. Real prototype screens carry each
+   widget (.ca-shot); no labels are drawn on the screens themselves. */
+
+.ca-shot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 600 / 1298;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 12px;
+  border: 1px solid var(--color-divider);
+  background: var(--color-background);
+}
+
+.ca-flow,
+.ca-cap,
+.ca-build {
+  margin: 0;
+  padding: var(--space-5, 2.5rem) var(--space-4, 1.5rem);
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+
+.ca-flow figcaption,
+.ca-cap figcaption,
+.ca-build figcaption {
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-divider);
+  color: var(--color-text-secondary);
+  font-family: var(--font-ui);
+  font-size: var(--type-caption);
+  line-height: 1.45;
+}
+
+/* ---- Season flow: result screen + 12 dots per step ---- */
+
+.ca-flow__rail {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ca-flow__node {
+  position: relative;
+  display: grid;
+  gap: 0.3rem;
+  align-content: start;
+  min-width: 0;
+}
+
+/* Hairline arrow between steps, at screen mid-height. */
+.ca-flow__node:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 30%;
+  left: calc(100% + 3px);
+  width: calc(var(--space-3) - 6px);
+  height: 1px;
+  background: var(--color-text-secondary);
+  opacity: 0.5;
+}
+
+.ca-flow__node .ca-shot {
+  margin-bottom: var(--space-2);
+}
+
+
+.ca-flow__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.01em;
+  color: var(--color-text-secondary);
+}
+
+.ca-flow__title {
+  font-family: var(--font-reading);
+  font-size: 1rem;
+  font-weight: var(--weight-reading-title, 600);
+  line-height: 1.25;
+  color: var(--color-text);
+}
+
+.ca-flow__note {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+
+/* ---- Capability cards ---- */
+
+.ca-cap__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ca-cap__card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.ca-cap__card .ca-shot {
+  margin-bottom: 0.25rem;
+}
+
+.ca-cap__title {
+  font-family: var(--font-reading);
+  font-size: 0.95rem;
+  font-weight: var(--weight-reading-title, 600);
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+.ca-cap__rows {
+  display: grid;
+  align-content: start;
+  gap: 0.15rem;
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.ca-cap__k,
+.ca-cap__v {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.ca-cap__card .ca-cap__title {
+  margin: 0.4rem 0 0.2rem;
+}
+
+.ca-cap__k {
+  margin-top: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--color-text-secondary);
+}
+
+.ca-cap__v {
+  margin: 0;
+  color: var(--color-text);
+}
+
+.ca-cap__decision {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: auto;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--color-divider);
+}
+
+.ca-cap__label,
+.ca-cap__scale {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--color-text-secondary);
+}
+
+.ca-cap__value {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text);
+}
+
+/* How much the AI carries: four ticks, user → AI. */
+.ca-cap__meter {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  max-width: 4.5rem;
+}
+
+.ca-cap__tick {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-divider);
+}
+
+.ca-cap__tick.is-on {
+  background: var(--color-accent);
+}
+
+/* ---- Build lanes: one grid, two labelled groups ---- */
+
+.ca-build__grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: var(--space-2);
+  row-gap: var(--space-3);
+}
+
+.ca-build__group {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  grid-row: 1;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--color-text-secondary);
+}
+
+.ca-build__who {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.01em;
+  color: var(--color-text-secondary);
+}
+
+.ca-build__what {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+.ca-build__shot {
+  display: grid;
+  gap: 0.35rem;
+  grid-row: 2;
+  min-width: 0;
+}
+
+.ca-build__shot span {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  color: var(--color-text-secondary);
+}
+
+/* ---- Layer screens (replaces the text stack) ---- */
+
+.ca-layers__screens {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  max-width: 34rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ca-layers__screens li {
+  display: grid;
+  gap: 0.3rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.ca-layers__screens .ca-shot {
+  margin-bottom: 0.4rem;
+}
+
+.ca-layers__screens strong {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--color-text);
+}
+
+.ca-layers__screens span {
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+}
+
+/* ---- Narrow screens ---- */
+
+@media (max-width: 860px) {
+  .ca-flow__rail,
+  .ca-cap__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-4);
+  }
+
+  .ca-flow__node::after {
+    display: none;
+  }
+
+  .ca-build__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ca-build__group,
+  .ca-build__shot {
+    grid-row: auto;
+  }
+
+  .ca-build__group {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .ca-flow,
+  .ca-cap,
+  .ca-build {
+    padding: var(--space-4, 1.5rem) var(--space-3);
+  }
+
+  .ca-build__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ca-layers {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.ca-layers__panel {
+  padding: var(--space-4, 1.5rem);
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+
+.ca-layers__kicker {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+  color: var(--color-text-secondary);
+}
+
+.ca-layers__stack {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ca-layers__layer {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: start;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--color-divider);
+  border-radius: 8px;
+  background: var(--color-background);
+}
+
+.ca-layers__layer--chat {
+  border-left: 2px solid color-mix(in srgb, var(--color-accent) 55%, var(--color-divider));
+}
+
+.ca-layers__layer--card {
+  margin-left: 0.85rem;
+  border-left: 2px solid color-mix(in srgb, var(--color-accent) 75%, var(--color-divider));
+}
+
+.ca-layers__layer--full {
+  margin-left: 1.7rem;
+  border-left: 2px solid var(--color-accent);
+}
+
+.ca-layers__n {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.ca-layers__layer strong {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.ca-layers__layer span {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-reading);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+.ca-layers__watch {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  color: var(--color-text);
+}
+
+.ca-layers__watch-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  flex: 0 0 auto;
+}
+
+.ca-layers__compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.ca-layers__col {
+  margin: 0;
+  min-width: 0;
+}
+
+.ca-layers__col figcaption {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.01em;
+  color: var(--color-text-secondary);
+}
+
+.ca-phone {
+  --fold: 68%;
+  position: relative;
+  height: 15.5rem;
+  padding: 0.65rem 0.55rem 0.5rem;
+  border: 1px solid var(--color-divider);
+  border-radius: 8px;
+  background: var(--color-background);
+  overflow: hidden;
+}
+
+.ca-phone__chat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  height: 100%;
+  padding-bottom: 2.35rem;
+}
+
+.ca-phone__bubble {
+  max-width: 88%;
+  padding: 0.35rem 0.5rem;
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-reading, var(--color-text));
+  font-family: var(--font-reading);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.ca-phone__card {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.5rem;
+  border: 1px solid var(--color-divider);
+  border-radius: 8px;
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--color-accent) 45%, transparent);
+}
+
+.ca-phone__card-title {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  color: var(--color-text);
+}
+
+.ca-phone__swatches {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.3rem;
+}
+
+.ca-phone__swatch {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--color-text) 8%, var(--color-surface));
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+}
+
+.ca-phone__input {
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.45rem;
+  height: 1.7rem;
+  border: 1px solid var(--color-divider);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  display: flex;
+  align-items: center;
+  padding: 0 0.5rem;
+  z-index: 2;
+}
+
+/* Early: card sits low and is clipped by the fold line. */
+.ca-phone.is-early .ca-phone__card {
+  margin-top: 0.2rem;
+  transform: translateY(2.8rem);
+}
+
+.ca-phone.is-early .ca-phone__fold {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--fold);
+  height: 1px;
+  background: color-mix(in srgb, var(--color-accent) 55%, var(--color-divider));
+  z-index: 3;
+  pointer-events: none;
+}
+
+.ca-phone.is-early .ca-phone__fold::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4.5rem;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-background) 0%, transparent),
+    color-mix(in srgb, var(--color-background) 72%, transparent) 45%,
+    color-mix(in srgb, var(--color-background) 92%, transparent)
+  );
+}
+
+/* Refined: card docks just above the input. */
+.ca-phone.is-docked .ca-phone__chat {
+  justify-content: flex-start;
+}
+
+.ca-phone.is-docked .ca-phone__card {
+  margin-top: auto;
+  margin-bottom: 0.15rem;
+}
+
+.ca-phone__callout {
+  position: absolute;
+  right: 0.55rem;
+  z-index: 4;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ca-phone.is-early .ca-phone__callout {
+  top: calc(var(--fold) + 0.35rem);
+  color: var(--color-text-secondary);
+}
+
+.ca-phone.is-docked .ca-phone__callout {
+  bottom: 2.45rem;
+  border-color: color-mix(in srgb, var(--color-accent) 50%, var(--color-divider));
+  color: var(--color-accent);
+}
+
+.ca-layers__note {
+  margin: var(--space-3) 0 0;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-divider);
+  color: var(--color-text-secondary);
+  font-family: var(--font-ui);
+  font-size: var(--type-caption);
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .ca-layers__compare {
+    grid-template-columns: 1fr;
+  }
+
+  .ca-layers__layer--card {
+    margin-left: 0.5rem;
+  }
+
+  .ca-layers__layer--full {
+    margin-left: 1rem;
+  }
+}
+
+
+/* AI involvement: a labelled bar, so it reads as AI's share and not
+   as a score for the decision text above it. */
+.ca-cap__ai {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+}
+
+.ca-cap__ai-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--color-text-secondary);
+}
+
+.ca-cap__decision {
+  min-width: 0;
+}
+
+/* Cards share row tracks (screen / title / tests / decision), so the
+   "Decision" blocks line up across all four. */
+@supports (grid-template-rows: subgrid) {
+  .ca-cap .ca-cap__card {
+    display: grid;
+    grid-row: span 9;
+    grid-template-rows: subgrid;
+    row-gap: 0.2rem;
+  }
+
+  .ca-cap .ca-cap__decision {
+    margin-top: 0.6rem;
+    align-self: start;
+  }
+}
+
+/* ---- Layer stack (exploded view, real screens) ---- */
+
+.ca-stack {
+  --ca-stack-w: 8.5rem;
+  --ca-stack-gap: 8rem;
+  display: grid;
+  grid-template-columns: minmax(15rem, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: var(--space-4);
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+
+.ca-stack__stage {
+  position: relative;
+  height: 30rem;
+  perspective: 1800px;
+}
+
+.ca-stack__planes {
+  position: absolute;
+  left: 50%;
+  top: 72%;
+  width: var(--ca-stack-w);
+  aspect-ratio: 600 / 1298;
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) rotateX(56deg) rotateZ(-38deg);
+}
+
+.ca-stack__plane {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  transform-style: preserve-3d;
+}
+
+.ca-stack__plane img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+}
+
+.ca-stack__plane--1 {
+  transform: translateZ(0);
+  box-shadow: 0 0 0 1px var(--color-divider), 0 30px 40px -20px rgb(0 0 0 / 0.25);
+}
+
+/* Same screen bounds as layer 01, drawn as a dashed outline, so the
+   card reads as floating at its real position above the input bar. */
+.ca-stack__plane--2 {
+  transform: translateZ(var(--ca-stack-gap));
+  outline: 1px dashed var(--color-text-secondary);
+  outline-offset: 0;
+}
+
+.ca-stack__plane--2 .ca-stack__card {
+  position: absolute;
+  left: 3.33%;
+  top: 41.2%;
+  width: 93.33%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--color-divider), 0 18px 24px -14px rgb(0 0 0 / 0.3);
+}
+
+.ca-stack__plane--3 {
+  transform: translateZ(calc(var(--ca-stack-gap) * 2));
+  box-shadow: 0 30px 40px -18px rgb(0 0 0 / 0.35);
+}
+
+.ca-stack__labels {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ca-stack__label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.6rem;
+  row-gap: 0.2rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--color-divider);
+}
+
+.ca-stack__n {
+  grid-row: span 2;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.ca-stack__label strong {
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  color: var(--color-text);
+}
+
+.ca-stack__body {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 720px) {
+  .ca-stack {
+    grid-template-columns: 1fr;
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .ca-stack__stage {
+    height: 20rem;
+  }
+}
+
+/* Season flow: a small "example path" label, and every node shares
+   row tracks (screen / step / result / seasons left) so text lines up. */
+.ca-flow p.ca-flow__path {
+  margin: 0 0 var(--space-3);
+  line-height: 1.4;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-text-secondary);
+}
+
+@supports (grid-template-rows: subgrid) {
+  .ca-flow .ca-flow__rail {
+    grid-template-rows: repeat(4, auto);
+  }
+
+  .ca-flow .ca-flow__node {
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0.3rem;
+  }
+}
+
+.ca-flow__node.is-end .ca-flow__note {
+  color: var(--color-text-secondary);
+}
+
+/* Decision block split into rows (label / value / AI involvement) so
+   each line up across the four cards. */
+.ca-cap__card .ca-cap__rule {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--color-divider);
+}
+
+.ca-cap__card .ca-cap__ai {
+  margin-top: 0.3rem;
+}
+
+/* ---- Session state: the input bar's two colors ---- */
+
+.ca-session {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-3) 0 0;
+  padding: var(--space-4);
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+
+.ca-session__row {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) 3.5rem minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-3);
+}
+
+.ca-session__row img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.08));
+}
+
+.ca-session__label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-text-secondary);
+}
+
+.ca-session__body {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+@media (max-width: 640px) {
+  .ca-session__row {
+    grid-template-columns: 1fr;
+    row-gap: 0.4rem;
+  }
+}

@@ -7,13 +7,10 @@ import headshot from "../../assets/about/professional-headshot.webp";
 import headshotWink from "../../assets/about/professional-headshot-wink.jpg";
 import SiteOrgLink from "../shared/SiteOrgLink";
 
-/** Home shows the positioning line and the first paragraph (background,
- *  school, internship) — enough to know who made the work below. The
- *  rest (research, teaching) reads on the About page, behind "more about
- *  me". The XR line is kept aside (homeBento xrDirection) for a future
- *  Projects write-up.
- *  Raise this to show more here. */
-const HOME_ABOUT_PARAGRAPHS = 1;
+/** Home shows: what I do (lead) + how I work + background. Teaching stays
+ *  behind "more about me" on the About page. XR is kept aside
+ *  (homeBento xrDirection) for a future Projects write-up. */
+const HOME_ABOUT_PARAGRAPHS = 2;
 
 function AboutRichText({ parts }) {
   if (typeof parts === "string") return parts;

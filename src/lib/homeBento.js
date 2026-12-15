@@ -11,19 +11,22 @@ export const HOME_BENTO_COPY = {
     ],
     aboutTitle: "about",
     aboutMore: "more about me",
-    // The masthead's old role line now opens the About lead.
+    // Lead = what I do. Body = how I work, then background.
     aboutLead: [
-      { t: "I work across " },
-      { t: "engineering", strong: true },
-      { t: ", " },
-      { t: "design", strong: true },
-      { t: ", and " },
-      { t: "AI", strong: true },
-      {
-        t: " — turning them into products people can try. When I build with AI, I use the context I have and try approaches in something I can click through.",
-      },
+      { t: "I design and prototype AI interactions in code." },
     ],
     aboutBody: [
+      [
+        { t: "I work across " },
+        { t: "engineering", strong: true },
+        { t: ", " },
+        { t: "design", strong: true },
+        { t: ", and " },
+        { t: "AI", strong: true },
+        {
+          t: " — turning them into products people can try. When I build with AI, I use the context I have and try approaches in something I can click through.",
+        },
+      ],
       [
         { t: "I come from an " },
         { t: "engineering background", strong: true },
@@ -145,15 +148,18 @@ export const HOME_BENTO_COPY = {
     aboutTitle: "关于",
     aboutMore: "了解更多",
     aboutLead: [
-      { t: "我在" },
-      { t: "工程", strong: true },
-      { t: "、" },
-      { t: "设计", strong: true },
-      { t: "与" },
-      { t: "AI", strong: true },
-      { t: "之间工作，把它们做成别人能上手试的产品。和 AI 一起做时，我会用已有的前置信息，做成能点开用的东西去试。" },
+      { t: "我用代码设计和搭建 AI 交互原型。" },
     ],
     aboutBody: [
+      [
+        { t: "我在" },
+        { t: "工程", strong: true },
+        { t: "、" },
+        { t: "设计", strong: true },
+        { t: "与" },
+        { t: "AI", strong: true },
+        { t: "之间工作，把它们做成别人能上手试的产品。和 AI 一起做时，我会用已有的前置信息，做成能点开用的东西去试。" },
+      ],
       [
         { t: "我是" },
         { t: "工程背景", strong: true },

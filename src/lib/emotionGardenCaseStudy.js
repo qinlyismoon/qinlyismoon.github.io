@@ -88,12 +88,12 @@ const localize = (items, zh) =>
   }));
 
 export const EMOTION_GARDEN_SUMMARY = [
-  "Emotion Garden turns the moments you record into a garden. Each moment grows a flower: its petals show the feeling, its size how long it lasted, and the sky shows the weather of the whole period. The idea, the mapping from feelings to flowers and every interaction are my own design. AI coding tools built the first working version from my ideas; from there I used it, tested it, found what felt wrong and refined it detail by detail.",
+  "Emotion Garden turns the moments you record into a garden. Each moment grows a flower: its petals show the feeling, its size how long it lasted, and the sky shows the weather of the whole period. The idea, the mapping from feelings to flowers and every interaction are my own design. The live app is front-end craft in code: motion, a visual system, and well over a hundred iterations.",
   "How it works walks through planting a moment, reading the garden and the patterns it brings out. Interaction details covers five of the refinements: dragging the timeline, the reading head, looking closer at a stretch of days, re-sorting lists and a week of weather. Each one has a simplified demo you can try, a switch to the early version and the code behind it.",
 ];
 
 export const EMOTION_GARDEN_SUMMARY_ZH = [
-  "Emotion Garden 把你记录下的时刻种成一座花园。每个时刻长成一朵花：花瓣形状代表感受，花开多大代表持续多久，天空是这段时间整体的天气。想法本身、从感受到花的映射，以及每一个交互，都是我设计的。AI 编程工具根据我的想法做出了第一个能运行的版本；之后我一边用一边测试，找出不对劲的地方，一个细节一个细节地打磨。",
+  "Emotion Garden 把你记录下的时刻种成一座花园。每个时刻长成一朵花：花瓣形状代表感受，花开多大代表持续多久，天空是这段时间整体的天气。想法本身、从感受到花的映射，以及每一个交互，都是我设计的。这个可运行的应用是用代码做出来的前端工艺：动效、视觉系统，以及一百多次迭代。",
   "「怎么用」介绍怎样种下一个时刻、怎样读这座花园，以及它能帮你看出的规律。「交互细节」展示其中五处打磨：拖动时间轴、读数线、选一段日子看近一点、列表重新排序、一周的天气。每一处都配了一个简化的演示，可以亲手试，可以切换到早期版本对比，也附上了背后的代码。",
 ];
 
@@ -177,12 +177,12 @@ const SECTIONS = [
   },
   {
     id: "pass",
-    label: "Rows pass like cards",
-    labelZh: "列表像纸卡一样交错",
-    lead: "When a list re-sorts, each row slides to its new rank.",
-    body: "Lists such as What you lived most can be ranked by time or by how often. A moving row is opaque and the rising one passes in front, so text from two rows never overlaps.",
-    leadZh: "列表重新排序时，每一行滑到新的名次。",
-    bodyZh: "What you lived most 这类列表可以按时长或次数排序。移动中的行是不透明的，往上走的那行从前面经过，两行的文字永远不会叠在一起。",
+    label: "Rows that re-sort and unfold",
+    labelZh: "列表的排序与展开",
+    lead: "When a list re-sorts or a row opens, the motion keeps your place.",
+    body: "Lists such as What you lived most can be ranked by time or by how often. When the order changes, each row slides to its new rank; a moving row is opaque and the rising one passes in front, so text from two rows never overlaps. Open a row and its sheet unfolds under the name: the height opens, the sheet surfaces with a small drop, then its three parts (its pattern, your words, what you did) arrive in reading order. Closing is quicker than opening, so it never feels like waiting.",
+    leadZh: "列表重新排序或展开一行时，动效让你不丢失位置。",
+    bodyZh: "What you lived most 这类列表可以按时长或次数排序。顺序一变，每一行滑到新的名次；移动中的行是不透明的，往上走的那行从前面经过，两行的文字不会叠在一起。点开一行，下面的详情从名字下方展开：先打开高度，详情轻轻落下浮现，再按阅读顺序依次出现规律、你写的话、你做了什么三部分。收起比展开更快，不会让人等。",
     interactive: "eg-pass",
   },
   {

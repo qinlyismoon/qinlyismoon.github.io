@@ -13,6 +13,7 @@ import { MONEY_MAP_WIDGETS } from "./moneymap";
 import { EMOTION_GARDEN_WIDGETS } from "./emotiongarden";
 import EgShowcase from "./emotiongarden/EgShowcase";
 import { THESIS_WIDGETS } from "./thesis";
+import { COLOR_ANALYSIS_WIDGETS } from "./coloranalysis";
 
 // Interactive blocks a case-study section can embed by name.
 const CASE_STUDY_WIDGETS = {
@@ -20,6 +21,7 @@ const CASE_STUDY_WIDGETS = {
   ...LEAF_NOTE_WIDGETS,
   ...EMOTION_GARDEN_WIDGETS,
   ...THESIS_WIDGETS,
+  ...COLOR_ANALYSIS_WIDGETS,
 };
 
 /** Same org-mark fAIshion link as the home About block (system pattern). */

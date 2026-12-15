@@ -1192,6 +1192,23 @@ Media rules:
   590/1280, pass `video.ratio` (e.g. "600 / 1152") so nothing is cropped.
   Put the recording on the left (`mediaLeft: true`) so readers watch
   it first and read the copy beside it; narrow screens still stack.
+- "How it's built" visuals are anchored in real prototype screens
+  (`.ca-shot`): a decision, a logic step or an ownership split is shown
+  beside the screen where it lands. Use tables or hand-drawn phones only
+  when no real screen exists. The screens carry no drawn labels; the
+  explanation sits under them in the widget's UI type.
+- No repeats between chapters: "Design & decisions" says what and why;
+  "How it's built" only adds what sits underneath. A diagram that
+  explains a design idea goes where that idea is first introduced.
+- Inside a widget, every phone in one row is the same size, and
+  matching parts (labels, decisions, meters) share row tracks so they
+  line up. A bar or meter always carries its own fixed label (e.g.
+  "AI involvement") so it never reads as a score for nearby text.
+  Prefer one proportional bar to many small dots.
+- To show a hierarchy (layers on top of each other), use an exploded
+  stack of real screens, bottom to top, with one label per layer beside
+  it. Crop a part (e.g. a task card) from a real screen and keep it at
+  its true position. Never draw invented details into the diagram.
 - One topic, one section: keep related steps (e.g. how the drape
   works and why results come per attribute) in one section so its
   screens form one continuous set; split only when each part has its

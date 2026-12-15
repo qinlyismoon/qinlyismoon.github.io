@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   CodeBlock,
   DemoFrame,
+  Swap,
   EMO,
   clamp,
   rng,
@@ -344,13 +345,11 @@ export default function BrushDemo() {
         onCompare={onCompare}
         controls={
           <span className="eg-demo__cue">
-            {early
-              ? zh
-                ? "在下方的条上拖动"
-                : "Drag on the strip below"
-              : zh
-                ? "在图上拖出一段日子"
-                : "Drag across the chart"}
+            <Swap
+              show={early}
+              a={zh ? "在图上拖出一段日子" : "Drag across the chart"}
+              b={zh ? "在下方的条上拖动" : "Drag on the strip below"}
+            />
           </span>
         }
       >

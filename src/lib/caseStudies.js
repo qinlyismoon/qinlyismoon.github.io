@@ -430,9 +430,9 @@ export const SELECTED_PROJECTS = [
       "An expert color analysis, digitized into an 8–10 minute flow inside an AI stylist app.",
     taglineZh: "把线下专家色彩测试数字化，做成 AI 造型师应用里 8–10 分钟的流程。",
     description:
-      "Internship project, designed and built by me: an in-app color analysis for an AI fashion stylist — a long in-person session turned into an 8–10 minute flow, where AI makes the first read and the user confirms it through a drape test.",
+      "Internship project: AI as a design material. I tested what the model could judge, split each step between AI and the user, and built the flow with a PM, an engineer, and a color expert.",
     descriptionZh:
-      "实习作品，由我设计并亲手搭建：AI 时尚造型师应用里的色彩测试——把线下漫长的专家测试变成 8–10 分钟的流程，AI 先做初判，用户通过色布对比来确认。",
+      "实习作品：先测试模型能判断什么，再决定每一步由 AI 做还是由用户做，并和产品经理、工程师、色彩专家一起把流程做出来。",
     tags: ["Product Design", "AI Interaction", "0 → 1"],
     // Same light warm gray as the cover ground.
     panelBackground: "#f3f1ee",
@@ -472,9 +472,9 @@ export const SELECTED_PROJECTS = [
     taglineZh:
       "能跑的共享植物照料原型：今天该查什么、交接时带上下一步怎么做，主人也能跟着看进度，不用一直追问。",
     description:
-      "Shared plant care for when you’re away: the person covering knows what to do next, and you can stop chasing updates. Designed and built as a working prototype.",
+      "Shared plant care, done end to end on my own: research, design, and a live coded prototype the person covering can actually use.",
     descriptionZh:
-      "出门时把植物交给别人用的共享照料：替班的人知道下一步做什么，你也不用一直追问。从设计到代码，做成了能跑的原型。",
+      "共享植物照料，由我独立走完：从研究、设计，到替班的人能真正用上的可运行代码原型。",
     tags: ["Product Design", "Design Engineering", "UX Research"],
     // Exact sage wash from the UI boards (#eef2e9) so media sits flush
     // on the same ground as the case-study page.
@@ -513,11 +513,13 @@ export const SELECTED_PROJECTS = [
   {
     id: "emotion-garden",
     title: "Emotion Garden",
-    subtitle: "Data Visualization · Interaction Design · Personal Informatics",
+    // Card footer: short "subject · kind" like the other Selected cards,
+    // so it never truncates on the narrower rail card.
+    subtitle: "Emotional Data · Coded Visualization",
     description:
-      "Emotional records laid out as a garden you can walk through — color, form, and time, so patterns show up without a spreadsheet.",
+      "A coded visualization: feelings grow as flowers, motion keeps your place in the garden, and the visual system lives in the live app.",
     descriptionZh:
-      "把情绪记录铺成一座可以走进去的花园：颜色、形态、时间排开，不用对着表格也能看出起伏。",
+      "用代码做成的可视化：情绪长成花，动效让你在花园里不丢失位置，整套视觉系统都在可运行的应用里。",
     tags: ["Interactive Data Visualization", "Motion Design"],
     // Native intro only — live site, no outbound Notion case study.
     liveUrl: "https://emotion-garden-sooty.vercel.app/",
@@ -604,9 +606,9 @@ export const SELECTED_PROJECTS = [
       "Plan the next swim from your goals, the time you have, and how the last workout went.",
     taglineZh: "按目标、今天有多少时间、上次游得怎样，排下一次该怎么游。",
     description:
-      "A personal swim planner I built in about three hours with AI — it uses goals, available time, and workout feedback to shape the next session, as a working SwiftUI app.",
+      "A personal swim planner built in about three hours with AI coding tools — goals, available time, and workout feedback shape the next session, as a working SwiftUI app.",
     descriptionZh:
-      "用 AI 大约三小时做成的个人游泳规划：看目标、可用时间和训练反馈，排出下一次课表。能跑的 SwiftUI 应用。",
+      "用 AI 编程工具大约三小时做成的个人游泳规划：看目标、可用时间和训练反馈，排出下一次课表。能跑的 SwiftUI 应用。",
     tags: ["SwiftUI", "Personal Informatics", "Vibe Coded"],
     // The detail's one way out: a video introduction on YouTube —
     // a click-out link (unlike Oscar's embedded player), offered as
@@ -1487,10 +1489,31 @@ export function getProjectById(id) {
 }
 
 /**
- * Home playground folder — Emotion Garden, Furin.
- * Covers live inside the folder; catalogue section is on Projects.
+ * Home playground folder covers — left → right when fanned.
+ * Swim Balance left, Furin right. Emotion Garden is a selected case study
+ * (Home Selected work + Projects "Digital product design"), never Playground.
  */
 export const HOME_VIBE_FOLDER_IDS = [
-  "emotion-garden",
+  "swim-balance",
   "onomichi-furin",
+];
+
+/**
+ * Projects page "Playground" catalogue — Furin first, then Swim Balance.
+ * Independent of HOME_VIBE_FOLDER_IDS (home fan order is visual, not list order).
+ */
+export const PLAYGROUND_SECTION_IDS = [
+  "onomichi-furin",
+  "swim-balance",
+];
+
+/**
+ * Projects page "Digital product design" section, in this order — the
+ * same order as Home Selected work. Swim Balance lives in Playground.
+ */
+export const DIGITAL_PRODUCT_IDS = [
+  "color-analysis",
+  "emotion-garden",
+  "leaf-note-case",
+  "money-map",
 ];
