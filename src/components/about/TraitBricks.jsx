@@ -19,7 +19,7 @@ const MOVE_MS = 1400;
 const MOVE = { layout: { duration: MOVE_MS / 1000, ease: [0.45, 0, 0.2, 1] } };
 const COPY = {
   en: {
-    labels: ["Learning", "Ownership", "Questions", "Possibilities", "Making", "Honesty"],
+    labels: ["Learning", "Ownership", "Ideas", "Taste", "Making", "Honesty"],
     kicker: "put together",
     title: "What kind of builder am I?",
     collect: "Pick up",
@@ -29,10 +29,10 @@ const COPY = {
     hintBuild: "Now stack them.",
     // The answer reads the tower bottom → top.
     complete:
-      "One who keeps learning and sees things through; who questions, weighs, and makes until it’s clear; and who stays honest all the way.",
+      "One who keeps learning and sees things through; who finds a fresh way in, cares about the details, and makes until it’s clear; and who stays honest all the way.",
   },
   zh: {
-    labels: ["学习", "负责", "提问", "可能性", "动手做", "诚实"],
+    labels: ["学习", "负责", "创意", "品味", "动手做", "诚实"],
     kicker: "合在一起",
     title: "我是怎样的创造者？",
     collect: "拿起",
@@ -40,7 +40,7 @@ const COPY = {
     lift: "取下",
     hintEmpty: "页面上每个部分都藏着一块积木，把它们拿起来。",
     hintBuild: "把它们搭起来。",
-    complete: "一个持续学习、接手就做完的人；提问、权衡、动手，直到想清楚；一路上，对自己诚实。",
+    complete: "一个持续学习、负责到底的人；找新的切入点，在意细节，动手直到想清楚；一路上，对自己诚实。",
   },
 };
 

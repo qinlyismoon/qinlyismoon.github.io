@@ -9,14 +9,14 @@ const LABELS = {
   en: {
     boardTitle: "Things that keep me curious",
     boardBody: "A movable board of places, habits, and small observations that shape how I see and make.",
-    timelineTitle: "Design journey",
+    timelineTitle: "How I got here",
     timelineBody: "A record of the choices, practice, and questions that shaped how I work today.",
     close: "Close window",
   },
   zh: {
     boardTitle: "那些让我持续好奇的事物",
     boardBody: "一个可以移动的剪贴板，记录着持续影响我如何观看与创造的地点、习惯与微小观察。",
-    timelineTitle: "设计旅程",
+    timelineTitle: "我是怎么走到这里的",
     timelineBody: "记录那些塑造了我今天工作方式的选择、实践与问题。",
     close: "关闭窗口",
   },

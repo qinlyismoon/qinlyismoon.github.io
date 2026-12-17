@@ -2119,3 +2119,16 @@ a.about-experience__org {
 .about-tile--true {
   min-height: 22rem;
 }
+
+/* Taste carries the longest text; squeezed into a third of the row it
+   pulled the whole row tall. Rebalanced in reading order:
+     ownership · ideas      (two halves, similar length)
+     taste                  (full width, so it reads in a few lines) */
+.about-tile--through,
+.about-tile--doubt {
+  grid-column: span 6;
+}
+
+.about-tile--possibilities {
+  grid-column: 1 / -1;
+}

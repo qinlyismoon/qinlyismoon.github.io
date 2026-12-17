@@ -1,9 +1,9 @@
 /**
  * Emotion Garden native case-study body (EN + ZH).
  *
- * v3.5 — two chapters.
- *   1 · How it works: planting a moment, reading the garden, the patterns
- *       it surfaces (recordings).
+ * v3.6 — two chapters.
+ *   1 · The idea: why a garden, the mapping from feelings to flowers,
+ *       planting a moment, patterns to reflect on (recordings).
  *   2 · Interaction details: five refinements, each a demo you can try,
  *       a switch to the early version (the watercolour edition, the first
  *       build of my design) and the real code from emotion-garden/index.html.
@@ -36,27 +36,35 @@ const still = (name, ratio, alt, caption, captionZh) => ({
 });
 
 const MEDIA = {
-  plant: [
-    clip(
-      "07-plant",
-      FULL,
-      "Planting starts from your own words, read only on your device. The seed grows with each step.",
-      "从你自己的话开始记录，只在你的设备上读取。每走一步，种子就长大一点。",
-    ),
-  ],
-  garden: [
+  why: [
     clip(
       "01-garden",
       WIDE,
       "A month of moments: one flower per moment, one bed per part of life, the sky as the period’s weather.",
       "一个月的时刻：每个时刻一朵花，生活的每个部分一排苗圃，天空是这段时间的天气。",
     ),
+  ],
+  mapping: [
     still(
       "still-petals",
       "2510 / 730",
       "Field guide: eight petal shapes, one for each feeling on Plutchik's wheel.",
-      "How to read a flower: eight feelings, eight petal shapes.",
-      "怎么读一朵花：八种感受，八种花瓣。",
+      "Eight feelings, eight petal shapes.",
+      "八种感受，八种花瓣。",
+    ),
+    clip(
+      "03-flower",
+      FULL,
+      "Remorse, a blend of sadness and disgust: the second feeling grows as an inner ring. Beds carry their hours; the strip below holds the whole season.",
+      "Remorse（悔恨）是悲伤和厌恶的混合：第二种感受长成花心的一圈内环。每排苗圃标着累计小时，下方的细条是整个季节。",
+    ),
+  ],
+  plant: [
+    clip(
+      "07-plant",
+      FULL,
+      "Planting starts from your own words, read only on your device. The seed grows with each step.",
+      "从你自己的话开始记录，只在你的设备上读取。每走一步，种子就长大一点。",
     ),
   ],
   patterns: [
@@ -89,12 +97,12 @@ const localize = (items, zh) =>
 
 export const EMOTION_GARDEN_SUMMARY = [
   "Emotion Garden turns the moments you record into a garden. Each moment grows a flower: its petals show the feeling, its size how long it lasted, and the sky shows the weather of the whole period. The idea, the mapping from feelings to flowers and every interaction are my own design. The live app is front-end craft in code: motion, a visual system, and well over a hundred iterations.",
-  "How it works walks through planting a moment, reading the garden and the patterns it brings out. Interaction details covers five of the refinements: dragging the timeline, the reading head, looking closer at a stretch of days, re-sorting lists and a week of weather. Each one has a simplified demo you can try, a switch to the early version and the code behind it.",
+  "The idea covers why a garden, how a feeling becomes a flower, planting a moment and the patterns it brings out. Interaction details covers five of the refinements: dragging the timeline, the reading head, looking closer at a stretch of days, re-sorting lists and a week of weather. Each one has a simplified demo you can try, a switch to the early version and the code behind it.",
 ];
 
 export const EMOTION_GARDEN_SUMMARY_ZH = [
   "Emotion Garden 把你记录下的时刻种成一座花园。每个时刻长成一朵花：花瓣形状代表感受，花开多大代表持续多久，天空是这段时间整体的天气。想法本身、从感受到花的映射，以及每一个交互，都是我设计的。这个可运行的应用是用代码做出来的前端工艺：动效、视觉系统，以及一百多次迭代。",
-  "「怎么用」介绍怎样种下一个时刻、怎样读这座花园，以及它能帮你看出的规律。「交互细节」展示其中五处打磨：拖动时间轴、读数线、选一段日子看近一点、列表重新排序、一周的天气。每一处都配了一个简化的演示，可以亲手试，可以切换到早期版本对比，也附上了背后的代码。",
+  "「创意」讲为什么是一座花园、一种感受怎样变成一朵花、怎样种下一个时刻，以及它能帮你看出的规律。「交互细节」展示其中五处打磨：拖动时间轴、读数线、选一段日子看近一点、列表重新排序、一周的天气。每一处都配了一个简化的演示，可以亲手试，可以切换到早期版本对比，也附上了背后的代码。",
 ];
 
 export const EMOTION_GARDEN_FACTS = [
@@ -112,35 +120,45 @@ export const EMOTION_GARDEN_FACTS_ZH = [
 ];
 
 const SECTIONS = [
-  /* ——— 1 · How it works ——— */
+  /* ——— 1 · The idea ——— */
+  {
+    id: "why",
+    label: "Why a garden",
+    labelZh: "为什么是一座花园",
+    lead: "Most mood records end up as a number.",
+    body: "In most mood trackers, a moment is a single feeling picked from a list and logged on its own, with nothing linking it to where you were, what you did or what came before. Over weeks it adds up to scores and charts that are hard to turn into reflection, and harder still to turn into something you might do. I wanted a record that keeps each feeling together with its context, lets a whole stretch of time be seen at once, and lets patterns surface for you to read and act on. A garden fits that: each moment is planted and grows, and together the moments become a place you can walk through.",
+    leadZh: "很多情绪记录，最后只剩下一个数字。",
+    bodyZh: "在很多情绪记录工具里，一个时刻只是从列表里选一种感受，单独记下，和当时在哪、做了什么、之前发生了什么都没有联系。几周下来，得到的是分数和图表，很难变成反思，更难变成下一步的行动。我想要一种记录方式：每种感受和它的情境放在一起，一整段时间可以一眼看完，规律自己浮现出来，由你去读、去决定怎么做。花园正好合适：每个时刻被种下、慢慢长大，合在一起成为一个可以走进去看的地方。",
+    showcase: "why",
+  },
+  {
+    id: "mapping",
+    label: "From a feeling to a flower",
+    labelZh: "从感受到一朵花",
+    lead: "Every visual property carries a meaning.",
+    body: "Colour comes from Plutchik's wheel, eight feelings at mild, medium and intense, so twenty-four flowers in all. Shape comes from what each feeling is for: curves read safe, points read threatening, petals that lift read good and petals that droop read low. How stirred up your body was sets how many petals there are and how evenly they sit. A moment often holds two feelings, so the second grows as an inner ring, and when a pleasant one meets a painful one, a firefly glows beside the flower. Around the flowers, bloom size is how long it lasted, each bed is a part of life with its hours beside it, and the sky turns into the weather of the whole period.",
+    leadZh: "每一种视觉属性都对应一个意思。",
+    bodyZh: "颜色来自 Plutchik 情绪轮：八种感受，每种分轻、中、强三档，一共二十四种花。形状来自每种感受的作用：圆润的曲线让人觉得安全，尖角让人感到威胁，向上舒展的花瓣读作好，下垂的读作低落。身体被调动的程度，决定花瓣有几片、排得多均匀。一个时刻常常有两种感受，第二种会长成花心的一圈内环；愉快和痛苦的感受混在一起时，花旁边会亮起一只萤火虫。花之外，花开多大是持续多久，每一排苗圃是生活的一个部分，旁边标着累计小时，天空会变成整段时间的天气。",
+    showcase: "mapping",
+  },
   {
     id: "plant",
-    label: "Plant a moment",
+    label: "Planting a moment",
     labelZh: "种下一个时刻",
-    lead: "Planting starts from your own words.",
-    body: "Write what happened in your own words, then choose the feelings, the part of life it belongs to and how long it lasted, and note anything you did about it. Your words stay on your device. A seed grows with each step until the moment is planted.",
-    leadZh: "从你自己的话开始。",
-    bodyZh: "先用自己的话写下发生了什么，再选感受、它属于生活的哪个部分、持续了多久，也可以记下你为此做了什么。你写的字只留在你的设备上。每走一步，种子就长大一点，直到这个时刻被种下。",
+    lead: "Each step grows the seed a little.",
+    body: "A moment starts from your own words, which stay on your device. Then come the feelings, the part of life, how long it lasted and anything you did about it. The context is caught while it is still fresh, and it is what later lets the garden connect one moment to another.",
+    leadZh: "每走一步，种子就长大一点。",
+    bodyZh: "记录从你自己的话开始，这些字只留在你的设备上。接着选感受、生活的哪个部分、持续多久，以及你为此做了什么。情境在记忆还新鲜的时候被记下，之后花园正是靠它，把一个个时刻联系起来。",
     showcase: "plant",
   },
   {
-    id: "garden",
-    label: "See the garden",
-    labelZh: "看见你的花园",
-    lead: "Every moment becomes a flower.",
-    body: "The petal shape is the feeling (eight, from Plutchik's wheel), the bloom size is how long it lasted, each bed is a part of life, and days run left to right. The sky turns into the weather of the period, so one look tells you how the stretch felt overall.",
-    leadZh: "每个时刻变成一朵花。",
-    bodyZh: "花瓣形状是感受（来自 Plutchik 情绪轮的八种），花开多大是持续多久，每一排苗圃是生活的一个部分，日子从左往右排。天空会变成这段时间的天气，看一眼就知道这段日子整体是什么感觉。",
-    showcase: "garden",
-  },
-  {
     id: "patterns",
-    label: "Find patterns",
-    labelZh: "发现规律",
-    lead: "Three views turn the garden into answers.",
-    body: "Feelings over time shows how your overall state rose and fell. What you lived most ranks feelings by hours and by how often they came. What helped lists things you did before a feeling eased; an action appears there only after it has come before relief on at least three separate days, often enough that luck can't explain it.",
-    leadZh: "三个视图把花园变成答案。",
-    bodyZh: "Feelings over time 显示整体状态怎样起落；What you lived most 按时长和次数给感受排序；What helped 列出在感受缓和之前你做过的事。一件事要在至少三个不同的日子里出现在缓和之前，并且次数多到不能用运气解释，才会出现在这里。",
+    label: "Patterns to reflect on",
+    labelZh: "留给你反思的规律",
+    lead: "Three views connect the moments, for you to reflect on.",
+    body: "Feelings over time shows how your overall state rose and fell. What you lived most ranks feelings by hours and by how often they came, and opens each one to where and when it tends to happen, your own words, and what you did. What helped lists actions that came before a feeling eased, once that has happened on at least three separate days, often enough that luck can't explain it.",
+    leadZh: "三个视图把时刻联系起来，留给你去反思。",
+    bodyZh: "Feelings over time 显示整体状态怎样起落；What you lived most 按时长和次数给感受排序，点开一种感受，能看到它常在哪里、什么时候出现，你写下的话，以及你做了什么；What helped 列出在感受缓和之前你做过的事，一件事要在至少三个不同的日子里出现在缓和之前，并且次数多到不能用运气解释，才会出现在这里。",
     showcase: "patterns",
   },
 
@@ -198,7 +216,7 @@ const SECTIONS = [
 ];
 
 export const EMOTION_GARDEN_DETAIL_CHAPTERS = [
-  { id: "how", label: "How it works", labelZh: "怎么用", sections: ["plant", "garden", "patterns"] },
+  { id: "idea", label: "The idea", labelZh: "创意", sections: ["why", "mapping", "plant", "patterns"] },
   {
     id: "details",
     label: "Interaction details",

@@ -102,15 +102,17 @@
   margin: 0;
   border-radius: 0.8rem;
   overflow: hidden;
-  /* A shade lighter than the shelf; the project tint shows through
-     faintly so spines are told apart without loud colour. */
+  /* Page ground + a light project tint. Kept clearly off the shelf
+     surface (55% tint used to wash Color Analysis / Leaf Note / Money
+     Map into the same grey as the category frame). */
   background: color-mix(
     in srgb,
-    var(--book-tint, var(--color-background)) 55%,
+    var(--book-tint, var(--color-background)) 22%,
     var(--color-background)
   );
-  /* No inset rim / drop shadow — both read as a hard boundary on the cover. */
-  box-shadow: none;
+  /* Hairline only — enough to separate book from shelf without a hard
+     rim sitting on the cover art. */
+  box-shadow: 0 0 0 1px var(--color-divider);
   transition: --pull var(--pull-dur) var(--ease-pull);
 }
 

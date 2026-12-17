@@ -12,8 +12,8 @@ import VolunteerGarden from "./VolunteerGarden";
  */
 const KICKERS = {
   en: {
-    doubt: "questions",
-    possibilities: "possibilities",
+    doubt: "ideas",
+    possibilities: "taste",
     making: "making",
     learning: "learning",
     through: "ownership",
@@ -21,8 +21,8 @@ const KICKERS = {
     loop: "my workflow",
   },
   zh: {
-    doubt: "提问",
-    possibilities: "可能",
+    doubt: "创意",
+    possibilities: "品味",
     making: "动手",
     learning: "学习",
     through: "负责",

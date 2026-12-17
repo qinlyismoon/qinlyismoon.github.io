@@ -279,17 +279,14 @@ item('clock',{name:'Clock',surface:'shelf',fw:0.62,fd:0.3,tip:()=>hmFmt.format(n
     const pv=new T.Group();pv.position.set(0,0.35,0.04+i*0.004);add(pv,B(w,l,0.004),c,x,[0,l/2-0.025,0],{hull:false,edges:false});g.add(pv);hands.push(pv)});
 });
 item('board',{name:'Inspiration Board',surface:'wall',fw:1.9,fd:1.25},(g,x)=>{
+  /* cork + pins — paper stickies live only in the wall notes cluster */
   add(g,B(1.9,1.25,0.08),C.frame,x,[0,0,0.04]);
   add(g,B(1.7,1.05,0.02),C.cork,x,[0,0,0.09],{hull:false});
-  [[-0.5,0.18,.42,.34,C.note1,.06],[0.05,0.2,.36,.4,C.leafL,-.04],[0.55,0.22,.34,.3,C.note3,.03],[-0.4,-0.28,.5,.22,C.note4,0]]
-    .forEach(([px,py,w,h,c,r])=>add(g,B(w,h,0.012),c,x,[px,py,0.106],{rot:[0,0,r],hull:false}));
+  [[-0.55,0.3,C.pink],[-0.15,0.05,C.tealD],[0.3,0.28,C.yellow],[0.55,-0.12,C.leafL],[-0.4,-0.28,C.note3],[0.1,-0.32,C.teal],[0.45,0.12,C.pink]]
+    .forEach(([px,py,c])=>add(g,new T.SphereGeometry(0.04,10,6),c,x,[px,py,0.112],{edges:false}));
 });
-item('timeline',{name:'Design Journey',surface:'wall',fw:0.5,fd:0.55},(g,x)=>{
-  add(g,B(0.46,0.5,0.015),C.yellow,x,[0,0,0.01],{rot:[0,0,0.05]});
-  add(g,new T.SphereGeometry(0.035,12,8),C.pink,x,[0,0.2,0.03],{edges:false});
-});
-item('notes',{name:'Notes',surface:'wall',fw:1.7,fd:0.8},(g,x)=>{
-  /* a loose trail of sticky notes in the palette colours */
+item('notes',{name:'Sticky notes',surface:'wall',fw:1.7,fd:0.8},(g,x)=>{
+  /* single sticky-note cluster under the wire grid */
   [[-0.62,0.14,0.34,0.32,C.pink,-0.07],[-0.22,-0.14,0.32,0.3,C.leafL,0.05],[0.16,0.16,0.3,0.3,C.yellow,-0.03],[0.5,-0.1,0.3,0.28,0x9db8b8,0.08],[0.7,0.22,0.24,0.24,C.note1,-0.05]]
     .forEach(([px,py,w,h,c,r],i)=>{
       add(g,B(w,h,0.012),c,x,[px,py,0.008+i*0.002],{rot:[0,0,r]});

@@ -60,7 +60,7 @@ const ABOUT_PAGE_COPY = {
         // Positioning: stage and attitude, not a title. No "early-career"
         // label — the traits below imply it.
         roadmap:
-          "I learn fastest by being handed something real, and once it’s mine, I see it through. I know what draws me — interaction design, and building it in code — and I’m open to where it leads.",
+          "I learn fastest by being handed something real, and once it’s mine, I see it through — down to the details. I know what draws me — interaction design, and building it in code — and I’m open to where it leads.",
         sections: [
           {
             id: "learning",
@@ -78,16 +78,16 @@ const ABOUT_PAGE_COPY = {
           },
           {
             id: "doubt",
-            title: "I start with questions",
+            title: "I look for another way in",
             paragraphs: [
-              "I like to ask why: where a brief came from, who it’s for, what happens if we try another way. I ask my own work the most questions of all.",
+              "I like to ask why — and then, what if? A picture book that opens into AR on its own page. A disc you turn to watch electrons move. Feelings you can hold in your hand. The idea I’m after is rarely the first one; it’s the one that makes something familiar feel new.",
             ],
           },
           {
             id: "possibilities",
-            title: "I lay out the options before I choose",
+            title: "Taste lives in the details",
             paragraphs: [
-              "I trust intuition, but I map the options first and look for the edge cases: the empty state, the moment something breaks. Then I know what I turned down, and why.",
+              "To me, taste is knowing which small thing a whole experience rests on, and getting that one right. In a real color analysis, you judge a color by how its light falls on your face. A swatch next to a photo can’t show that, so in Color Analysis the whole screen turns the drape’s color and lights your face the way fabric would. That step took more versions than any other. I keep going until it feels right, not just until it works.",
             ],
           },
           {
@@ -169,7 +169,7 @@ const ABOUT_PAGE_COPY = {
           translation: "我怀疑，故我思；我思，故我在。",
         },
         roadmap:
-          "我学得最快的时候，是接手一件真实的事；接手了，就把它做完。我知道自己被什么吸引——交互设计，以及用代码把它做出来——也愿意让它把我带去没想过的地方。",
+          "我学得最快的时候，是接手一件真实的事；交到我手上，就负责到底，连细节也不放过。我知道自己被什么吸引——交互设计，以及用代码把它做出来——也愿意让它把我带去没想过的地方。",
         sections: [
           {
             id: "learning",
@@ -180,23 +180,23 @@ const ABOUT_PAGE_COPY = {
           },
           {
             id: "through",
-            title: "接手了，就做完",
+            title: "交到我手上，就负责到底",
             paragraphs: [
               "交到我手上的事，我会负责到最后一个细节，过程中也让身边的人随时知道进展。我不执着于自己的方案：认真对待每一条反馈和测试结果，想清楚背后的原因，再决定怎么改。",
             ],
           },
           {
             id: "doubt",
-            title: "我从提问开始",
+            title: "我找另一种进入方式",
             paragraphs: [
-              "我习惯先问「为什么」：这个需求从哪里来，为谁而做，换一种方式会怎样。问得最多的，是我自己的作品。",
+              "我习惯先问为什么，再问：如果换一种方式呢？在纸页上展开的 AR 绘本、转动就能看见电子流动的圆盘、能拿在手里的情绪。我要的点子很少是第一个冒出来的，而是让熟悉的东西重新变得新鲜的那个。",
             ],
           },
           {
             id: "possibilities",
-            title: "先把选项摆清楚，再做决定",
+            title: "品味藏在细节里",
             paragraphs: [
-              "我信直觉，但会先把选项摆出来，再去找极端情况：空状态、出错的那一刻。这样我清楚自己放下了什么、为什么放下。",
+              "对我来说，品味是知道一个体验靠哪一个小地方撑着，然后把它做对。真实的色彩诊断里，判断一个颜色适不适合你，看的是它的光映在脸上的样子。照片旁边放一个色块做不到这一点，所以在 Color Analysis 里，整个屏幕会变成布料的颜色，像真的布料一样把光打在脸上。这一步是改版本最多的一步。我会一直调到它“对了”，而不只是“能用”。",
             ],
           },
           {
