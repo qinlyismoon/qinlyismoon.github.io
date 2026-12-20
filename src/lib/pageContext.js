@@ -64,7 +64,7 @@ const PAGE_CONTEXT = {
           label: "Current chapter",
           value: "Designing in the Age of AI",
         },
-        { section: "context", label: "Current version", value: "v3.3.3" },
+        { section: "context", label: "Current version", value: "v3.4.0" },
       ],
     },
     teaching: {
@@ -180,7 +180,7 @@ const PAGE_CONTEXT = {
           label: "Current chapter",
           value: "Designing in the Age of AI",
         },
-        { section: "context", label: "当前版本", value: "v3.3.3" },
+        { section: "context", label: "当前版本", value: "v3.4.0" },
       ],
     },
     teaching: {

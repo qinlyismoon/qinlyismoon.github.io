@@ -430,9 +430,9 @@ export const SELECTED_PROJECTS = [
       "An expert color analysis, digitized into an 8–10 minute flow inside an AI stylist app.",
     taglineZh: "把线下专家色彩测试数字化，做成 AI 造型师应用里 8–10 分钟的流程。",
     description:
-      "Internship project: AI as a design material. I tested what the model could judge, split each step between AI and the user, and built the flow with a PM, an engineer, and a color expert.",
+      "Internship project: deciding which judgments the model makes and which stay with the user. I tested what the model could read, adjusted the split as results came in, and built every version in code.",
     descriptionZh:
-      "实习作品：先测试模型能判断什么，再决定每一步由 AI 做还是由用户做，并和产品经理、工程师、色彩专家一起把流程做出来。",
+      "实习作品：决定哪些判断交给模型，哪些留给用户。我先测试模型能判断什么，随着结果调整分工，每一版都用代码搭出来。",
     tags: ["Product Design", "AI Interaction", "0 → 1"],
     // Same light warm gray as the cover ground.
     panelBackground: "#f3f1ee",

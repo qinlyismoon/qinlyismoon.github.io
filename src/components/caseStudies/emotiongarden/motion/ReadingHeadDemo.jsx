@@ -202,7 +202,7 @@ export default function ReadingHeadDemo() {
   return (
     <div className="eg-motion">
       <DemoFrame
-        watch={zh ? "留意：竖线在日子之间滑行，圆点沿着每条线走，标签里的行不动，只换数字。" : "Watch the line glide between days, dots riding each ridge — the label keeps its rows and only changes numbers."}
+        watch={zh ? "留意：竖线平滑滑过，圆点贴着曲线走；浮窗里每行位置固定，只换数字。" : "Watch the line glide and dots follow each curve — rows in the card stay put and only update numbers."}
         compare={{
           before: zh ? "早期版本：竖线一天一跳，没有圆点；标签每天重建，行按数值重新排，位置一直在换。" : "Early version: the line jumps day to day with no dots; the label is rebuilt and re-sorted each day, so rows keep trading places.",
         }}

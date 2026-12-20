@@ -29,7 +29,7 @@ const COPY = {
     hintBuild: "Now stack them.",
     // The answer reads the tower bottom → top.
     complete:
-      "One who keeps learning and sees things through; who finds a fresh way in, cares about the details, and makes until it’s clear; and who stays honest all the way.",
+      "One who keeps learning and sees things through; who lets the experience choose its form, knows what to keep and what to cut, and makes until it’s clear; and who stays honest all the way.",
   },
   zh: {
     labels: ["学习", "负责", "创意", "品味", "动手做", "诚实"],
@@ -40,7 +40,7 @@ const COPY = {
     lift: "取下",
     hintEmpty: "页面上每个部分都藏着一块积木，把它们拿起来。",
     hintBuild: "把它们搭起来。",
-    complete: "一个持续学习、负责到底的人；找新的切入点，在意细节，动手直到想清楚；一路上，对自己诚实。",
+    complete: "一个持续学习、负责到底的人；顺着体验找载体，懂得取舍，动手直到想清楚；一路上，对自己诚实。",
   },
 };
 

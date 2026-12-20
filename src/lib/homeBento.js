@@ -14,7 +14,9 @@ export const HOME_BENTO_COPY = {
     aboutMore: "more about me",
     // Lead = what I do. Body = how I work, then background.
     aboutLead: [
-      { t: "I design and prototype AI interactions in code." },
+      {
+        t: "I design where judgment and responsibility sit — between people and AI, and between one person and another — so people know what’s theirs and act with more confidence, accuracy, and efficiency.",
+      },
     ],
     aboutBody: [
       [
@@ -25,14 +27,12 @@ export const HOME_BENTO_COPY = {
         { t: ", and " },
         { t: "AI", strong: true },
         {
-          t: ". What I care about most is the part that’s harder to automate: ",
+          t: ". I prototype in code and find that line through iteration. Beyond that, I care about ",
         },
-        { t: "a fresh idea", strong: true },
-        { t: ", a sense of " },
-        { t: "what feels right", strong: true },
-        { t: ", and the " },
-        { t: "details", strong: true },
-        { t: " that make something a pleasure to use." },
+        { t: "fresh ideas", strong: true },
+        { t: " and the " },
+        { t: "motion and micro-interactions", strong: true },
+        { t: " that make something delightful to use." },
       ],
       [
         { t: "I come from an " },
@@ -156,7 +156,9 @@ export const HOME_BENTO_COPY = {
     aboutTitle: "关于",
     aboutMore: "了解更多",
     aboutLead: [
-      { t: "我用代码设计和搭建 AI 交互原型。" },
+      {
+        t: "我设计判断与责任的边界：在人和 AI 之间，也在人和人之间，让人清楚哪些是自己的，行动起来更有底气、更准确，也更高效。",
+      },
     ],
     aboutBody: [
       [
@@ -166,12 +168,10 @@ export const HOME_BENTO_COPY = {
         { t: "设计", strong: true },
         { t: "与" },
         { t: "AI", strong: true },
-        { t: "之间工作。我最在意的，是更难被自动化的那部分：" },
-        { t: "一个新鲜的点子", strong: true },
-        { t: "、对" },
-        { t: "“什么才对”", strong: true },
-        { t: "的判断，以及让东西用起来舒服的" },
-        { t: "细节", strong: true },
+        { t: "之间工作，用代码做原型，在一轮轮迭代里找到这条界线。除此之外，我也在意" },
+        { t: "新鲜的点子", strong: true },
+        { t: "，以及让东西用起来舒服的" },
+        { t: "动效和微交互", strong: true },
         { t: "。" },
       ],
       [

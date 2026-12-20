@@ -17,7 +17,9 @@
  */
 
 const S = "/work/color-analysis/screens/";
-const scr = (file, caption, alt) => ({ src: `${S}${file}.jpg`, caption, alt: alt ?? caption });
+// focus = [x, y, w, h] in % of the screen, plus the card corner radius in
+// screen pixels (600-wide): the card is lifted exactly along its own edge.
+const scr = (file, caption, focus) => ({ src: `${S}${file}.jpg`, caption, alt: caption, ...(focus ? { focus } : {}) });
 
 export const COLOR_ANALYSIS_FACTS = [
   { label: "Role", lines: ["Product Designer (Intern)", "Designed and built it, 0 → 1"] },
@@ -38,12 +40,12 @@ export const COLOR_ANALYSIS_FACTS_ZH = [
 
 export const COLOR_ANALYSIS_SUMMARY = [
   "During the internship I led the design of an in-app color analysis for an AI fashion stylist. It finds which of the 12 season types a person is. Users get the clothes, makeup, and hair colors that suit them; for the product, the result gives the AI stylist and its recommendation feed a clearer picture of each user.",
-  "I treated the model as a design material: I tested what it could and could not judge, then split each decision between AI and the user. I designed the flow and built the working prototype myself.",
+  "The core of the project was deciding which judgments the model makes and which stay with the user. I tested what the model could read reliably, set that split, and changed it as results came in. I built every version in code, so each change was tried in a working flow.",
 ];
 
 export const COLOR_ANALYSIS_SUMMARY_ZH = [
   "实习期间我主导设计了 AI 时尚造型师应用里的色彩测试，找出用户属于 12 季型中的哪一型。用户通过测试得到真正适合自己的衣服、妆容和发色；从产品角度，测试结果让 AI 造型师和推荐流更了解每一位用户。",
-  "我先测试模型能判断什么、判断不了什么，再决定每一步由 AI 做还是由用户做。流程由我设计，可运行的原型也由我亲手搭建。",
+  "这个项目的核心，是决定哪些判断交给模型，哪些留给用户。我先测试模型能可靠判断什么，据此划分，再随着测试结果调整；每一版都用代码搭出来，让每次调整都在可运行的流程里检验。",
 ];
 
 export const COLOR_ANALYSIS_DETAIL_CHAPTERS = [
@@ -52,14 +54,7 @@ export const COLOR_ANALYSIS_DETAIL_CHAPTERS = [
     id: "design",
     label: "Design & decisions",
     labelZh: "设计与决策",
-    sections: ["ai-role", "flow", "guidance", "details", "drapes", "drape-final", "report"],
-  },
-  {
-    id: "built",
-    label: "How it's built",
-    labelZh: "怎么做成的",
-    // "ai-calls" waits for stack / drape rendering / API output facts.
-    sections: ["capability", "seasons", "build-tools"],
+    sections: ["ai-role", "flow", "guidance", "details", "drapes", "drape-final", "seasons", "report"],
   },
   { id: "process", label: "Role & reflection", labelZh: "角色与反思", sections: ["role", "reflection", "next"] },
 ];
@@ -84,23 +79,12 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
   {
     id: "ai-role",
     label: "AI vs. user",
-    lead: "Deciding what AI does, and what the user does.",
-    listOrdered: true,
+    lead: "How the split between AI and the user changed after testing.",
     paragraphs: [
       "Many color analysis apps take one selfie and return a season directly. I decided against that for two reasons. Accuracy: lighting, white balance, camera processing, and makeup all shift how the model reads temperature or clarity — a direct answer hides that uncertainty. Trust: a season with no visible path to it is hard to believe or dress by.",
-      "So the split is: AI does what it can do reliably and that saves effort; the user keeps the judgments that need to be seen to be believed. Before building, I sketched this split in FigJam:",
+      "My first board in FigJam still gave the model most of the judgments. Testing what it could actually read changed the split at every stage:",
     ],
-    image: {
-      src: "/work/color-analysis/framework.jpg",
-      alt: "FigJam board of the initial Color Analysis Feature Logic idea, with AI steps on top (quality check, pre-filled details, nominated color type, test groups), user input below (guided photo, confirm or revise details, drape comparisons), and the season type as output",
-      caption: "Initial framework idea in FigJam: what AI does (top), what the user does (bottom), merging into a season type — the starting sketch, not the shipped flow.",
-    },
-    list: [
-      "Check the photo: AI checks quality first, so a bad photo never reaches the analysis.",
-      "Read natural features: AI pre-fills hair color, eye color, and skin depth from the photo; the user confirms or corrects each one.",
-      "Compare drapes: the user decides each pair; AI can suggest which side looks better, and the user still chooses.",
-      "Reach the season: each attribute narrows the seasons in front of the user, so the result comes with its reasons.",
-    ],
+    interactive: "ca-line",
   },
   {
     id: "flow",
@@ -111,12 +95,12 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
     ],
     interactive: "ca-layer-map",
     screens: [
-      scr("01-entry", "Entry on the profile"),
+      scr("01-entry", "Entry on the profile", [4.0, 69.26, 92.17, 16.95, 18]),
       scr("02-chat-start", "The AI stylist explains what you get"),
-      scr("03-photo-card", "Each step arrives as a task card"),
-      scr("15-hub", "Progress through the four attributes"),
+      scr("03-photo-card", "Each step arrives as a task card", [4.0, 13.87, 92.0, 67.64, 18]),
+      scr("15-hub", "Progress through the four attributes", [4.0, 46.92, 92.0, 43.22, 16]),
       scr("34-chat-done", "The chat hands off to the report"),
-      scr("35-profile-writeback", "The result is saved to the profile"),
+      scr("35-profile-writeback", "The result is saved to the profile", [4.0, 61.25, 92.17, 24.88, 18]),
     ],
     items: [
       {
@@ -152,7 +136,6 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
     lead: "In the order people can act on it.",
     paragraphs: [
       "Guidance runs from setting to person: light, then clothing, then makeup and colored contacts. Light first so people can decide whether to start at all; the hardest step waits until they are ready to shoot.",
-      "Early versions asked for a front photo plus two 45° sides. After checking with the model what it actually needed, one clear front photo was enough for a first read — so the flow keeps a single framed shot.",
     ],
     screens: [
       scr("04-guide1", "1. Soft window light"),
@@ -168,15 +151,15 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
     lead: "Confirming them first narrows the direction.",
     paragraphs: [
       "Natural hair color, eye color, and skin depth point toward a few likely seasons, so confirming them first cuts drape comparisons.",
-      "AI pre-fills those three from the photo; the user confirms each on visual options, since dye, contacts, and lighting can shift them. Density is different: tests got volume right but strand thickness wrong, and when I asked the model how confident it was at reading thickness, that confidence was low — so density is left for the user. Everything lands on one review card.",
+      "Each card states the model's read as a suggestion — “I detected Medium Brown” — then asks for the natural, undyed color. People see what the AI guessed and know the answer is theirs. Density has no pre-fill; the user picks it. Everything lands on one review card.",
     ],
     screens: [
       scr("09-analyzing", "The photo is analyzed in the chat"),
-      scr("10-hair", "Hair color, pre-filled from the photo"),
-      scr("11-eye", "Eye color, pre-filled from the photo"),
-      scr("12-skin", "Skin depth, pre-filled from the photo"),
-      scr("13-density", "Hair density, chosen by the user"),
-      scr("14-details-review", "One card to review and edit"),
+      scr("10-hair", "Hair color, pre-filled from the photo", [4.0, 41.45, 92.0, 48.69, 20]),
+      scr("11-eye", "Eye color, pre-filled from the photo", [4.0, 41.45, 92.0, 42.6, 20]),
+      scr("12-skin", "Skin depth, pre-filled from the photo", [4.0, 23.42, 92.0, 66.72, 20]),
+      scr("13-density", "Hair density, chosen by the user", [4.0, 40.14, 92.0, 37.75, 20]),
+      scr("14-details-review", "One card to review and edit", [4.0, 39.83, 92.0, 50.31, 19]),
     ],
   },
   {
@@ -201,7 +184,7 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
     listOrdered: true,
     paragraphs: [
       "The final version uses the live front camera. The face sits in the same outline as the photo step; the rest of the screen fills with the drape color so its light falls on the face the way fabric reflects in a real session. Controls stay light and semi-transparent so they barely tint that light; swipe switches the two colors.",
-      "Before each attribute, a short guide shows where to look — under-eye shadows, fine lines, how even the skin looks. When people still hesitated between two drapes, AI was meant to hint beside the choice while the user decides; the prototype has an early version of that.",
+      "Before each attribute, a short guide shows where to look — under-eye shadows, fine lines, how even the skin looks. When people still hesitate between two drapes, an AI hint sits beside the choice, labeled as a recommendation; the user still picks. The prototype has an early version of it.",
       "Each attribute now ends with its own result and the seasons still possible. That helps on three levels:",
     ],
     list: [
@@ -210,10 +193,16 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
       "Engineering: each attribute is a self-contained step with its own state, easier to build and test.",
     ],
     screens: [
-      scr("16-look-guide", "Where to look before comparing"),
+      scr("16-look-guide", "Where to look before comparing", [5.33, 26.04, 89.33, 47.92, 24]),
       scr("17-drape-a", "The drape color fills the screen"),
-      scr("18-drape-b-ai", "Swipe to compare; an early AI hint"),
+      scr("18-drape-b-ai", "Swipe to compare; an early AI hint", [4.17, 82.74, 91.67, 7.16, 12]),
     ],
+  },
+  {
+    id: "seasons",
+    label: "How the seasons narrow",
+    lead: "One example path through the four attributes.",
+    interactive: "ca-flow",
   },
   {
     id: "report",
@@ -231,40 +220,16 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
     ],
   },
   {
-    id: "capability",
-    label: "What the model could judge",
-    lead: "Each design decision follows a test of the model's read.",
-    interactive: "ca-capability",
-  },
-  {
-    id: "seasons",
-    label: "How the seasons narrow",
-    lead: "One example path through the four attributes.",
-    interactive: "ca-flow",
-  },
-  // Optional AI-calls block — held until facts from my side land:
-  // tech stack; how live drape color is rendered; API output format for
-  // photo analysis and the drape hint. UI handling for weak results
-  // (bad photo, low confidence, hint beside choice) already lives in
-  // Design & decisions above.
-  {
-    id: "build-tools",
-    label: "Building with Cursor and Claude Code",
-    lead: "Judgment stays with me; the tools help the flow run.",
-    paragraphs: [
-      "Every version ran end to end, so reviews with the PM and the color expert happened on a real flow, not on mockups.",
-    ],
-    interactive: "ca-build",
-  },
-  {
     id: "role",
     label: "My role",
+    paragraphs: [
+      "I built every version in code with Cursor and Claude Code, so reviews with the PM and the color expert happened on a running flow.",
+    ],
+    interactive: "ca-build",
     list: [
-      "Designed and built the prototype in code, with Cursor and Claude Code.",
       "Set the framework: the overall flow, the order of the attributes, and which steps stay in the chat and which open full screen.",
       "Worked with the color expert on the decision points, the drape colors, and the report.",
       "Aligned with the PM on positioning and on how the result feeds recommendations.",
-      "Worked with the engineer on connecting the AI: how photo analysis and the drape hint call the APIs.",
     ],
   },
   {
@@ -276,7 +241,7 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
     ],
     list: [
       "Turn expert judgment into steps people can complete alone: each step should be something the user understands and can carry out accurately, in an order they can actually follow.",
-      "Know where the model’s limits are. Test what it can and can’t judge before deciding its role.",
+      "Set the split by testing. What the model can and can’t judge decides its role, and the split can change as results come in.",
       "Give each layer of the interface one job, so people always know where they are and what to do next.",
     ],
   },
@@ -313,23 +278,12 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
   {
     id: "ai-role",
     label: "AI 与用户的分工",
-    lead: "决定 AI 做什么，用户做什么。",
-    listOrdered: true,
+    lead: "测试之后，AI 和用户的分工怎样变化。",
     paragraphs: [
       "很多色彩测试应用是一张自拍直接出季型。我没有采用这种方式，原因有两个。一是准确性：光线、白平衡、相机处理和妆容都会让模型对冷暖、清浊的判断偏移，直接给答案会把不确定藏起来。二是信任：只拿到一个季型、看不到路径，很难相信它、按它去穿。",
-      "所以分工是：AI 做它能可靠完成、又能省力的部分；需要被看见才能被相信的判断，交给用户。动手前，我先在 FigJam 里画出了这个分工：",
+      "我在 FigJam 里画的第一版框架，仍然把大部分判断交给了模型。测试它实际能读出什么之后，每个阶段的分工都做了调整：",
     ],
-    image: {
-      src: "/work/color-analysis/framework.jpg",
-      alt: "FigJam 白板：Color Analysis 最初的 Feature Logic 想法。上方是 AI 的步骤（质量检测、预填个人信息、推测季型、测试分组），下方是用户的操作（引导拍照、确认或修改信息、色布对比），右侧输出季型",
-      caption: "最初的框架想法（FigJam）：上方是 AI 做的事，下方是用户做的事，汇合成一个季型——起步草图，不是最终上线流程。",
-    },
-    list: [
-      "检查照片：AI 先检测照片质量，不合格的照片不会进入分析。",
-      "读取原生特征：AI 根据照片预填发色、瞳色和肤色深浅，用户逐项确认或修改。",
-      "对比色布：每一组都由用户判断；AI 可以建议哪一边更好看，最终仍由用户选择。",
-      "得出季型：每个属性都在用户眼前缩小季型范围，结果出来时也带着理由。",
-    ],
+    interactive: "ca-line",
   },
   {
     id: "flow",
@@ -340,12 +294,12 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
     ],
     interactive: "ca-layer-map",
     screens: [
-      scr("01-entry", "从个人主页进入"),
+      scr("01-entry", "从个人主页进入", [4.0, 69.26, 92.17, 16.95, 18]),
       scr("02-chat-start", "AI 造型师说明你能得到什么"),
-      scr("03-photo-card", "每一步以任务卡片出现"),
-      scr("15-hub", "四个属性的进度"),
+      scr("03-photo-card", "每一步以任务卡片出现", [4.0, 13.87, 92.0, 67.64, 18]),
+      scr("15-hub", "四个属性的进度", [4.0, 46.92, 92.0, 43.22, 16]),
       scr("34-chat-done", "对话把用户交给报告"),
-      scr("35-profile-writeback", "结果保存到个人主页"),
+      scr("35-profile-writeback", "结果保存到个人主页", [4.0, 61.25, 92.17, 24.88, 18]),
     ],
     items: [
       {
@@ -380,7 +334,6 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
     lead: "按用户能做到的顺序排列。",
     paragraphs: [
       "指引从环境到个人：光线、穿着，再到卸妆和取下美瞳。先确认光线，用户可以决定现在要不要开始；最费事的一步留到真正准备拍照时。",
-      "早期版本要求正脸加两张 45 度侧脸。向模型确认它实际需要什么之后，一张清晰正脸就够做初步判断——所以流程只保留一张带轮廓线的正脸照。",
     ],
     screens: [
       scr("04-guide1", "1. 柔和的窗边光"),
@@ -396,15 +349,15 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
     lead: "先确认它们，缩小方向。",
     paragraphs: [
       "原生发色、瞳色和肤色深浅能指向几个更可能的季型，先确认它们，色布对比就会更少。",
-      "这三项由 AI 根据照片预填，用户在可视化选项上确认——染发、美瞳和光线都可能让它们偏移。发量不一样：测试里发量对、发丝粗细会错，而且问过模型对粗细的可信度，本身就偏低，所以改为用户填写。最后汇总在一张核对卡片上。",
+      "每张卡片先把模型的判断作为建议说出来（“I detected Medium Brown”），再请用户选择自己天然、未染的颜色。用户能看到 AI 猜了什么，也知道答案由自己决定。发量没有预填，由用户选择。最后汇总在一张核对卡片上。",
     ],
     screens: [
       scr("09-analyzing", "在对话里分析照片"),
-      scr("10-hair", "发色：根据照片预填"),
-      scr("11-eye", "瞳色：根据照片预填"),
-      scr("12-skin", "肤色深浅：根据照片预填"),
-      scr("13-density", "发量：用户选择"),
-      scr("14-details-review", "一张卡片核对和修改"),
+      scr("10-hair", "发色：根据照片预填", [4.0, 41.45, 92.0, 48.69, 20]),
+      scr("11-eye", "瞳色：根据照片预填", [4.0, 41.45, 92.0, 42.6, 20]),
+      scr("12-skin", "肤色深浅：根据照片预填", [4.0, 23.42, 92.0, 66.72, 20]),
+      scr("13-density", "发量：用户选择", [4.0, 40.14, 92.0, 37.75, 20]),
+      scr("14-details-review", "一张卡片核对和修改", [4.0, 39.83, 92.0, 50.31, 19]),
     ],
   },
   {
@@ -429,7 +382,7 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
     listOrdered: true,
     paragraphs: [
       "最终版用实时前置相机：脸落在和拍照时一样的轮廓里，其余屏幕铺满色布色，光会照到脸上，就像线下布料把颜色反射到脸上一样。控件保持偏淡、半透明，尽量不染那层光；左右滑切换两种颜色。",
-      "每个属性开始前有简短指引——黑眼圈、细纹、肤色是否均匀。若两块色布仍难判断，AI 会在选择旁给出提示，最终仍由用户决定；原型里有这个早期版本。",
+      "每个属性开始前有简短指引——黑眼圈、细纹、肤色是否均匀。若两块色布仍难判断，选择旁会出现标明为建议的 AI 提示，最终仍由用户选择。原型里有它的早期版本。",
       "现在每个属性测完就给出结果，并告诉用户还剩哪些季型。这样做有三方面的好处：",
     ],
     list: [
@@ -438,10 +391,16 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
       "对工程：每个属性是一个独立的步骤，状态清楚，更容易实现和测试。",
     ],
     screens: [
-      scr("16-look-guide", "对比前先看哪里"),
+      scr("16-look-guide", "对比前先看哪里", [5.33, 26.04, 89.33, 47.92, 24]),
       scr("17-drape-a", "色布颜色铺满屏幕"),
-      scr("18-drape-b-ai", "滑动对比；早期的 AI 建议"),
+      scr("18-drape-b-ai", "滑动对比；早期的 AI 建议", [4.17, 82.74, 91.67, 7.16, 12]),
     ],
+  },
+  {
+    id: "seasons",
+    label: "季型怎样一步步缩小",
+    lead: "一条示例路径，走过四个属性。",
+    interactive: "ca-flow",
   },
   {
     id: "report",
@@ -459,38 +418,16 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
     ],
   },
   {
-    id: "capability",
-    label: "模型能判断什么",
-    lead: "每个设计决定，都跟在一次对模型判断的测试后面。",
-    interactive: "ca-capability",
-  },
-  {
-    id: "seasons",
-    label: "季型怎样一步步缩小",
-    lead: "一条示例路径，走过四个属性。",
-    interactive: "ca-flow",
-  },
-  // 可选「每次 AI 调用」段：等我这一侧补齐技术栈、实时色布渲染、
-  // 照片分析 / 色布提示的 API 输出格式后再写。结果偏弱时的界面处理
-  // （坏照片、低可信度、提示在选择旁）已在上面的「设计与决策」里。
-  {
-    id: "build-tools",
-    label: "用 Cursor 和 Claude Code 搭建",
-    lead: "判断留在我这边，工具帮助流程跑起来。",
-    paragraphs: [
-      "每一版都能从头跑到尾，和产品经理、色彩专家的评审都在真实流程上进行，而不是静态稿。",
-    ],
-    interactive: "ca-build",
-  },
-  {
     id: "role",
     label: "我的角色",
+    paragraphs: [
+      "每一版都由我用 Cursor 和 Claude Code 在代码里搭建，所以和产品经理、色彩专家的评审都在可运行的流程上进行。",
+    ],
+    interactive: "ca-build",
     list: [
-      "设计并用代码搭建原型（借助 Cursor 和 Claude Code）。",
       "确定框架：整体流程、属性的顺序，以及哪些步骤留在对话里、哪些打开全屏界面。",
       "和色彩专家一起确定判断点、色布颜色和报告内容。",
       "和产品经理对齐功能定位，以及结果怎样服务推荐。",
-      "和工程师一起接入 AI：照片分析和色布提示怎样调用 API。",
     ],
   },
   {
@@ -502,7 +439,7 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
     ],
     list: [
       "把专家的判断拆成用户自己能完成的步骤：每一步都要让用户看得懂、能准确地做到，并按用户能做到的顺序排列。",
-      "了解模型的边界在哪里。先测试它能判断什么、不能判断什么，再决定它的角色。",
+      "通过测试确定分工。模型能判断什么、不能判断什么，决定了它的角色；测试结果出来，分工也可以调整。",
       "让界面的每一层只做一件事，用户始终知道自己在哪、下一步做什么。",
     ],
   },

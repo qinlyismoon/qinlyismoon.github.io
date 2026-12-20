@@ -334,8 +334,8 @@ export default function BrushDemo() {
       <DemoFrame
         watch={
           zh
-            ? "留意：松手后，这段日子停在图上，先给出摘要，确认后再推近。"
-            : "Watch the stretch wait on the chart with its summary — it zooms in only after you confirm."
+            ? "留意：松手后这段日子停在图上，点“看近一点”才会平滑推近。"
+            : "Watch the pick stay on the chart — the chart zooms in smoothly only when you press Look closer."
         }
         compare={{
           before: zh

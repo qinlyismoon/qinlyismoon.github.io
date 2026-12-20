@@ -64,9 +64,9 @@ const ABOUT_PAGE_COPY = {
         sections: [
           {
             id: "learning",
-            title: "There’s always more to learn",
+            title: "Curiosity keeps me moving",
             paragraphs: [
-              "Every new project brings something new to learn: Unity for an AR picture book, Houdini for a motion study, code to make prototypes real. I get a rough version working, find where I’m stuck, and ask early. Moving from a research lab to a startup’s pace, I did the same: listen first, ship in small steps.",
+              "When something catches my interest, I go and learn it myself: I pick up the tool, try it on something real, and ask early when I get stuck. I don’t wait for a course or a brief to get started. That’s also how I found my footing when I moved from a research lab to a startup’s pace.",
             ],
           },
           {
@@ -78,35 +78,34 @@ const ABOUT_PAGE_COPY = {
           },
           {
             id: "doubt",
-            title: "I look for another way in",
+            title: "Letting the experience choose its form",
             paragraphs: [
-              "I like to ask why — and then, what if? A picture book that opens into AR on its own page. A disc you turn to watch electrons move. Feelings you can hold in your hand. The idea I’m after is rarely the first one; it’s the one that makes something familiar feel new.",
+              "Different questions belong in different places: some stay on a screen, others ask for a printed page, an object on a table, a physical dial, or a headset. I follow what the experience needs and build it in the medium where it makes the most sense.",
             ],
           },
           {
             id: "possibilities",
-            title: "Taste lives in the details",
+            title: "Taste is in the choosing",
             paragraphs: [
-              "To me, taste is knowing which small thing a whole experience rests on, and getting that one right. In a real color analysis, you judge a color by how its light falls on your face. A swatch next to a photo can’t show that, so in Color Analysis the whole screen turns the drape’s color and lights your face the way fabric would. That step took more versions than any other. I keep going until it feels right, not just until it works.",
+              "AI makes it easy to generate versions, so the real craft moves into choosing: what to keep, what to cut, and when a detail finally lands.",
+              [
+                {
+                  t: "Emotion Garden",
+                  href: PORTFOLIO_LINKS.emotionGarden,
+                },
+                {
+                  t: " went through more than a hundred versions, and every interaction sits beside its early version — the gap between the two is where taste did its work.",
+                },
+              ],
             ],
           },
           {
             id: "making",
             title: "Clarity comes from making",
             paragraphs: [
-              [
-                {
-                  t: "I answer my questions by building: a sketch, a prototype, rough code. ",
-                },
-                {
-                  t: "Emotion Garden",
-                  href: PORTFOLIO_LINKS.emotionGarden,
-                },
-                {
-                  t: " went through more than a hundred versions before its visual language settled.",
-                },
-              ],
+              "I answer my questions by building: a sketch, a prototype, rough code.",
               "AI puts the frame up fast, but only if I’m clear about what I need. The detail still takes time.",
+              "What I’ve built up over time is what lets me look back and look ahead.",
               "Put together, it becomes a loop:",
             ],
             diagram: true,
@@ -173,9 +172,9 @@ const ABOUT_PAGE_COPY = {
         sections: [
           {
             id: "learning",
-            title: "学无止境",
+            title: "好奇心推着我往前走",
             paragraphs: [
-              "每个新项目，都会带来新的东西要学：AR 绘本里的 Unity，动态研究里的 Houdini，让原型真的能用的代码。我先让粗糙的版本跑起来，找准卡在哪里，早点问。从研究实验室到创业公司的节奏，我也这样适应：先听，再小步交付。",
+              "遇到感兴趣的东西，我会自己去学：上手工具，拿真实的事情试，卡住了就早点问，不等一门课或一个任务来推我。从研究实验室换到创业公司的节奏，我也是这样自己摸过来的。",
             ],
           },
           {
@@ -187,35 +186,34 @@ const ABOUT_PAGE_COPY = {
           },
           {
             id: "doubt",
-            title: "我找另一种进入方式",
+            title: "让体验决定载体",
             paragraphs: [
-              "我习惯先问为什么，再问：如果换一种方式呢？在纸页上展开的 AR 绘本、转动就能看见电子流动的圆盘、能拿在手里的情绪。我要的点子很少是第一个冒出来的，而是让熟悉的东西重新变得新鲜的那个。",
+              "每个问题适合落脚的地方不一样：有的留在屏幕里打磨交互，有的落到书页、桌面物件、实体旋钮或头显里。我顺着体验本身去找形式，把想法放到最能让它成立的媒介里。",
             ],
           },
           {
             id: "possibilities",
-            title: "品味藏在细节里",
+            title: "品味，是懂得取舍",
             paragraphs: [
-              "对我来说，品味是知道一个体验靠哪一个小地方撑着，然后把它做对。真实的色彩诊断里，判断一个颜色适不适合你，看的是它的光映在脸上的样子。照片旁边放一个色块做不到这一点，所以在 Color Analysis 里，整个屏幕会变成布料的颜色，像真的布料一样把光打在脸上。这一步是改版本最多的一步。我会一直调到它“对了”，而不只是“能用”。",
+              "AI 让做出很多版本变得容易，真正的功夫落在了选择上：留下什么、删掉什么、调到哪一步才算到位。",
+              [
+                {
+                  t: "Emotion Garden",
+                  href: PORTFOLIO_LINKS.emotionGarden,
+                },
+                {
+                  t: " 改了一百多个版本，每个交互细节旁边都放着早期版本，两版之间的取舍，就是我对品味的练习。",
+                },
+              ],
             ],
           },
           {
             id: "making",
             title: "在做的过程中找到清晰",
             paragraphs: [
-              [
-                {
-                  t: "我用做来回答问题：一张草图、一个原型、一段粗糙的代码。",
-                },
-                {
-                  t: "Emotion Garden",
-                  href: PORTFOLIO_LINKS.emotionGarden,
-                },
-                {
-                  t: " 改了一百多个版本，才找到自己的视觉语言。",
-                },
-              ],
+              "我用做来回答问题：一张草图、一个原型、一段粗糙的代码。",
               "AI 能很快把框架搭起来，前提是我清楚自己要什么。细节仍然要花时间。",
+              "以往的积累，让我既能回头看，也能往前看。",
               "把这些放在一起，就是一个循环：",
             ],
             diagram: true,

@@ -215,18 +215,37 @@ export default function AboutBento({ copy, language, experience }) {
 
       <LayoutGroup>
         <div className="about-bento__grid">
-          {essay.sections.map((section) => (
+          {essay.sections.map((section) => {
+            // What I bring now (learning + follow-through) stacks as two
+            // tiles in the tower's height, so the row has no empty tail.
+            if (section.id === "through") return null;
+            const renderTile = (s) => (
+              <TraitTile
+                section={s}
+                kicker={kickers[s.id] ?? s.id}
+                brick={<BrickSource id={s.id} language={language} collected={Boolean(bricks[s.id])} onCollect={collect} />}
+              />
+            );
+            const through = essay.sections.find((s) => s.id === "through");
+            if (section.id === "learning" && through) {
+              return (
+                <Fragment key={section.id}>
+                  <div className="about-bento__stack">
+                    {renderTile(section)}
+                    {renderTile(through)}
+                  </div>
+                  <TraitBricks language={language} bricks={bricks} onPlace={togglePlacement} />
+                </Fragment>
+              );
+            }
+            return (
             <Fragment key={section.id}>
               {/* Volunteering sits beside "honesty" (the photo stack that
                   was here is retired). */}
               {section.id === "true" ? (
                 <VolunteerGarden language={language} stacked />
               ) : null}
-              <TraitTile
-                section={section}
-                kicker={kickers[section.id] ?? section.id}
-                brick={<BrickSource id={section.id} language={language} collected={Boolean(bricks[section.id])} onCollect={collect} />}
-              />
+              {renderTile(section)}
               {section.id === essay.sections[0].id && (
                 <TraitBricks language={language} bricks={bricks} onPlace={togglePlacement} />
               )}
@@ -239,7 +258,8 @@ export default function AboutBento({ copy, language, experience }) {
                 />
               ) : null}
             </Fragment>
-          ))}
+            );
+          })}
           {experience.items.length ? <ExperienceStack {...experience} /> : null}
         </div>
       </LayoutGroup>

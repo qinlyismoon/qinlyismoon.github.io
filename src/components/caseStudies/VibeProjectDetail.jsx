@@ -785,7 +785,36 @@ function DetailSection({ section, index }) {
                   key={screen.src}
                   className="case-study__screen flow-media-rail__card"
                 >
-                  <img src={screen.src} alt={screen.alt ?? ""} loading="lazy" />
+                  {screen.focus ? (
+                    /* Spotlight: a light veil over the screen, the step's key
+                       area lifted on top (focus = [x, y, w, h] in %). */
+                    <span className="case-study__screen-media">
+                      <img src={screen.src} alt={screen.alt ?? ""} loading="lazy" />
+                      <span className="case-study__screen-veil" aria-hidden="true" />
+                      {/* The key area, cut from the same screen and lifted
+                          above the veil with a soft shadow. */}
+                      <span
+                        className="case-study__screen-focus"
+                        aria-hidden="true"
+                        style={{
+                          left: `${screen.focus[0]}%`,
+                          top: `${screen.focus[1]}%`,
+                          width: `${screen.focus[2]}%`,
+                          height: `${screen.focus[3]}%`,
+                          backgroundImage: `url("${screen.src}")`,
+                          backgroundSize: `${10000 / screen.focus[2]}% ${10000 / screen.focus[3]}%`,
+                          backgroundPosition: `${(screen.focus[0] / (100 - screen.focus[2])) * 100}% ${(screen.focus[1] / (100 - screen.focus[3])) * 100}%`,
+                          ...(screen.focus[4]
+                            ? {
+                                borderRadius: `${(screen.focus[4] / (screen.focus[2] * 6)) * 100}% / ${(screen.focus[4] / (screen.focus[3] * 12.98)) * 100}%`,
+                              }
+                            : {}),
+                        }}
+                      />
+                    </span>
+                  ) : (
+                    <img src={screen.src} alt={screen.alt ?? ""} loading="lazy" />
+                  )}
                   {caption ? (
                     <figcaption className="case-study__screen-caption">
                       <span className="case-study__screen-index" aria-hidden="true">

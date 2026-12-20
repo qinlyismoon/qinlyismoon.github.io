@@ -1209,6 +1209,11 @@ Media rules:
   stack of real screens, bottom to top, with one label per layer beside
   it. Crop a part (e.g. a task card) from a real screen and keep it at
   its true position. Never draw invented details into the diagram.
+- Spotlight in screen rails: pass `focus: [x, y, w, h]` (percent of the
+  screen) to keep the step's key area clear under a grey mask. Skip it on
+  full-screen screens (camera, drape) where the whole screen is the point.
+- Screens inside widgets use the same corners and ring as rail screens
+  (`border-radius: 7% / 3.2%`, 1px divider ring); no heavy drop shadows.
 - One topic, one section: keep related steps (e.g. how the drape
   works and why results come per attribute) in one section so its
   screens form one continuous set; split only when each part has its

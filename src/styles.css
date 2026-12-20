@@ -9195,6 +9195,12 @@ a.site-org-link:focus-visible {
   scroll-snap-align: start;
 }
 
+/* Screens carry a caption under them, which visually eats the bottom
+   inset — give the caption room to breathe above the frame's edge. */
+.flow-media-rail--screens {
+  --flow-rail-pad-bottom: 1.75rem;
+}
+
 .flow-media-rail--screens .flow-media-rail__card {
   /* Wider step on narrow viewports so the next screen is a thin peek, not a leak. */
   flex: 0 0 min(12.5rem, 58cqi);
@@ -9308,6 +9314,35 @@ a.site-org-link:focus-visible {
   box-shadow: 0 0 0 1px var(--color-divider);
   /* Screen-only crops (no device chrome) — match page, not a black bezel. */
   background: var(--color-surface);
+}
+
+/* Spotlight: the screen keeps its corners and hairline ring; a light
+   veil sits over it, and the key area sits on top in its exact place
+   with a soft shadow for depth (same image, cropped by background
+   position, no scaling so it stays aligned). */
+.case-study__screen-media {
+  position: relative;
+  display: block;
+}
+
+.case-study__screen-veil {
+  position: absolute;
+  inset: 0;
+  border-radius: 7% / 3.2%;
+  background: rgb(250 250 248 / 0.62);
+  pointer-events: none;
+}
+
+.case-study__screen-focus {
+  position: absolute;
+  border-radius: 0.55rem;
+  background-repeat: no-repeat;
+  background-color: #fff;
+  /* No extra ring: the card's own border is the edge. */
+  box-shadow:
+    0 14px 26px -14px rgb(0 0 0 / 0.32),
+    0 4px 10px -6px rgb(0 0 0 / 0.12);
+  pointer-events: none;
 }
 
 .case-study__screen figcaption,

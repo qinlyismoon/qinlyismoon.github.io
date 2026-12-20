@@ -2124,11 +2124,24 @@ a.about-experience__org {
    pulled the whole row tall. Rebalanced in reading order:
      ownership · ideas      (two halves, similar length)
      taste                  (full width, so it reads in a few lines) */
-.about-tile--through,
-.about-tile--doubt {
+.about-tile--doubt,
+.about-tile--possibilities {
   grid-column: span 6;
 }
 
-.about-tile--possibilities {
-  grid-column: 1 / -1;
+/* Learning + follow-through: two tiles stacked in the tower's height. */
+.about-bento__stack {
+  grid-column: span 6;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.about-bento__stack > .about-tile {
+  grid-column: auto;
+}
+
+.about-bricks {
+  grid-column: span 6;
 }
