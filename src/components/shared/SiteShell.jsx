@@ -15,6 +15,7 @@ import { getThemeColors } from "../../lib/theme";
 import { getDeskPalette } from "../../lib/deskPalette";
 import { getPageContext } from "../../lib/pageContext";
 import { getAllProjects } from "../../lib/caseStudies";
+import { withLensSearch } from "../../lib/audienceLens";
 import useDeskEnvironment from "../../hooks/useDeskEnvironment";
 import {
   ABOUT_PATH,
@@ -134,7 +135,7 @@ export default function SiteShell() {
 
   useEffect(() => {
     if (isLegacyDeskPath(location.pathname)) {
-      navigate(DESK_PATH, { replace: true });
+      navigate(withLensSearch(DESK_PATH, location.search), { replace: true });
       return;
     }
 
@@ -166,7 +167,8 @@ export default function SiteShell() {
       if (routeTransitionRef.current) return;
       const targetPath = VIEW_PATHS[nextView];
       const section = typeof options.section === "string" ? options.section : "";
-      const targetUrl = section ? `${targetPath}#${section}` : targetPath;
+      const rawUrl = section ? `${targetPath}#${section}` : targetPath;
+      const targetUrl = withLensSearch(rawUrl, location.search);
 
       const scrollToSection = (id) => {
         if (!id) return;
@@ -261,7 +263,7 @@ export default function SiteShell() {
       scrollToSection(section);
       }
     },
-    [location.hash, location.pathname, navigate, playSound, viewState],
+    [location.hash, location.pathname, location.search, navigate, playSound, viewState],
   );
 
   // After the first paint, quietly fetch the other pages' code, then the

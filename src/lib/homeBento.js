@@ -15,20 +15,16 @@ export const HOME_BENTO_COPY = {
     // Lead = what I do. Body = how I work, then background.
     aboutLead: [
       {
-        t: "I design where judgment and responsibility sit — between people and AI, and between one person and another — so people know what’s theirs and act with more confidence, accuracy, and efficiency.",
+        t: "I design interactive products and build them myself: I prototype in code until people can use them with confidence. That includes AI products, where I work out what the system should judge and what stays with the person.",
       },
     ],
     aboutBody: [
       [
-        { t: "I work across " },
-        { t: "engineering", strong: true },
-        { t: ", " },
-        { t: "design", strong: true },
-        { t: ", and " },
-        { t: "AI", strong: true },
-        {
-          t: ". I prototype in code and find that line through iteration. Beyond that, I care about ",
-        },
+        { t: "My work spans the " },
+        { t: "digital", strong: true },
+        { t: " and the " },
+        { t: "physical", strong: true },
+        { t: ". I also care about " },
         { t: "fresh ideas", strong: true },
         { t: " and the " },
         { t: "motion and micro-interactions", strong: true },
@@ -157,18 +153,16 @@ export const HOME_BENTO_COPY = {
     aboutMore: "了解更多",
     aboutLead: [
       {
-        t: "我设计判断与责任的边界：在人和 AI 之间，也在人和人之间，让人清楚哪些是自己的，行动起来更有底气、更准确，也更高效。",
+        t: "我设计交互产品，也亲手把它们做出来：我用代码做原型，直到人用起来心里有底。做 AI 产品时，我也会理清哪些判断该交给系统、哪些该留给人。",
       },
     ],
     aboutBody: [
       [
-        { t: "我在" },
-        { t: "工程", strong: true },
-        { t: "、" },
-        { t: "设计", strong: true },
+        { t: "我的作品横跨" },
+        { t: "数字", strong: true },
         { t: "与" },
-        { t: "AI", strong: true },
-        { t: "之间工作，用代码做原型，在一轮轮迭代里找到这条界线。除此之外，我也在意" },
+        { t: "实体", strong: true },
+        { t: "，也在意" },
         { t: "新鲜的点子", strong: true },
         { t: "，以及让东西用起来舒服的" },
         { t: "动效和微交互", strong: true },
@@ -284,6 +278,58 @@ export const HOME_BENTO_COPY = {
   },
 };
 
-export function getHomeBentoCopy(language) {
-  return HOME_BENTO_COPY[language] ?? HOME_BENTO_COPY.en;
+/**
+ * Entry-link variants (see audienceLens.js). Only the About lead and the
+ * first body paragraph change; background and everything else is shared.
+ */
+const HOME_BENTO_LENS_COPY = {
+  technologist: {
+    en: {
+      aboutLead: [
+        {
+          t: "I design and build interactive systems across screens, physical objects and space. I prototype in code and hardware to find out what a technology can do for people, then refine it until it feels natural to use.",
+        },
+      ],
+      aboutBodyFirst: [
+        { t: "My tools run from " },
+        { t: "web code", strong: true },
+        { t: " to " },
+        { t: "Arduino, Unity and Houdini", strong: true },
+        { t: ". I also care about " },
+        { t: "fresh ideas", strong: true },
+        { t: " and the " },
+        { t: "motion and micro-interactions", strong: true },
+        { t: " that make something delightful to use." },
+      ],
+    },
+    zh: {
+      aboutLead: [
+        {
+          t: "我设计并亲手搭建交互系统，从屏幕延伸到实物和空间。我用代码和硬件做原型，弄清一项技术能为人做什么，再一版版打磨到用起来自然。",
+        },
+      ],
+      aboutBodyFirst: [
+        { t: "我用的工具从" },
+        { t: "网页代码", strong: true },
+        { t: "到" },
+        { t: "Arduino、Unity 和 Houdini", strong: true },
+        { t: "，也在意" },
+        { t: "新鲜的点子", strong: true },
+        { t: "，以及让东西用起来舒服的" },
+        { t: "动效和微交互", strong: true },
+        { t: "。" },
+      ],
+    },
+  },
+};
+
+export function getHomeBentoCopy(language, lens = null) {
+  const base = HOME_BENTO_COPY[language] ?? HOME_BENTO_COPY.en;
+  const variant = HOME_BENTO_LENS_COPY[lens]?.[language === "zh" ? "zh" : "en"];
+  if (!variant) return base;
+  return {
+    ...base,
+    aboutLead: variant.aboutLead,
+    aboutBody: [variant.aboutBodyFirst, ...base.aboutBody.slice(1)],
+  };
 }

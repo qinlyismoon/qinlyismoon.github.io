@@ -10,8 +10,9 @@ import {
   SELECTED_PROJECTS,
   RESEARCH_PROJECTS,
   THREE_D_PROJECTS,
-  HOME_SELECTED_PROJECTS,
   HOME_VIBE_FOLDER_IDS,
+  getHomeRails,
+  getLibraryOrder,
   PLAYGROUND_SECTION_IDS,
   DIGITAL_PRODUCT_IDS,
   getProjectById,
@@ -27,6 +28,7 @@ const PLAYGROUND_SECTION_PROJECTS = PLAYGROUND_SECTION_IDS.map(
   getProjectById,
 ).filter(Boolean);
 import { HOME_PATH, LIBRARY_PATH, projectIdFromPath } from "../lib/routes";
+import { useAudienceLens, withLensSearch } from "../lib/audienceLens";
 import PageCopyright from "../components/shared/PageCopyright";
 
 const VibeProjectDetail = lazy(() =>
@@ -34,7 +36,6 @@ const VibeProjectDetail = lazy(() =>
 );
 
 // Projects with a native case-study detail at /<id>.
-// Order matches the page sections: Selected → Playground → 3D → Research.
 const DETAIL_PROJECTS = [
   ...DIGITAL_SECTION_PROJECTS,
   ...THREE_D_PROJECTS,
@@ -42,24 +43,35 @@ const DETAIL_PROJECTS = [
   ...RESEARCH_PROJECTS,
 ];
 
-/** Home Selected Work rail — includes Oscar AR; Projects digital section does not. */
-const HOME_SELECTED_SEQUENCE = HOME_SELECTED_PROJECTS;
+/** Projects page shelves in the entry link's order (see audienceLens.js). */
+function librarySectionGroups(lens) {
+  const { sectionIds, threeD } = getLibraryOrder(lens);
+  const projectsById = {
+    "case-studies": DIGITAL_SECTION_PROJECTS,
+    "three-d": threeD,
+    playground: PLAYGROUND_SECTION_PROJECTS,
+    research: RESEARCH_PROJECTS,
+  };
+  return sectionIds.map((id) => ({ id, projects: projectsById[id] }));
+}
 
 /** Home playground next/prev — matches the folder's left → right covers. */
 const HOME_PLAYGROUND_SEQUENCE = HOME_VIBE_FOLDER_IDS.map(getProjectById).filter(
   Boolean,
 );
 
-function detailSequenceFor(from, projectId) {
+function detailSequenceFor(from, projectId, lens) {
   if (from === "home") {
-    if (HOME_SELECTED_SEQUENCE.some((project) => project.id === projectId)) {
-      return HOME_SELECTED_SEQUENCE;
+    const homeSelected = getHomeRails(lens).selected;
+    if (homeSelected.some((project) => project.id === projectId)) {
+      return homeSelected;
     }
     if (HOME_PLAYGROUND_SEQUENCE.some((project) => project.id === projectId)) {
       return HOME_PLAYGROUND_SEQUENCE;
     }
   }
-  return DETAIL_PROJECTS;
+  // Same order as the Projects page shelves.
+  return librarySectionGroups(lens).flatMap((group) => group.projects);
 }
 
 /** Prefer router state; fall back to the underlay page (home vs projects). */
@@ -130,6 +142,10 @@ const LABELS = {
     viewRing: "Ring",
     pageNote:
       "Some of this was built inside a real product team, some I carried from first sketch to working code on my own, and some is me picking up a new medium to see how far it goes. Each card opens into how I got there—and each time I thought it through, I grew.",
+    // Technologist entry link: Spatial leads and product design is no
+    // longer the frame, so the opening clause changes; the rest is shared.
+    pageNoteTechnologist:
+      "Some of this is built with hardware and in space, some I carried from first sketch to working code on my own, and some is me picking up a new medium to see how far it goes. Each card opens into how I got there—and each time I thought it through, I grew.",
     caseStudies: "Digital product design",
     caseStudiesNote:
       "Internship and 0→1 product work—flows you can poke at.",
@@ -149,6 +165,8 @@ const LABELS = {
     viewRing: "环绕",
     pageNote:
       "有些是在真实的产品团队里做出来的，有些是我一个人从草图做到能跑的代码，还有一些，是我拿起一种新媒介，试试它能走多远。每张卡片点开，都是我一路怎么想过来的——每一次思考，都有成长。",
+    pageNoteTechnologist:
+      "有些是用硬件和空间做出来的，有些是我一个人从草图做到能跑的代码，还有一些，是我拿起一种新媒介，试试它能走多远。每张卡片点开，都是我一路怎么想过来的——每一次思考，都有成长。",
     caseStudies: "数字产品设计",
     caseStudiesNote: "实习与 0→1 产品：能上手戳的流程。",
     research: "设计研究",
@@ -169,6 +187,7 @@ export default function LibraryPage({ embedded = false }) {
   const savedScrollRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
+  const lens = useAudienceLens();
 
   useEffect(
     () => () => window.clearTimeout(hoverLeaveTimerRef.current),
@@ -267,7 +286,7 @@ export default function LibraryPage({ embedded = false }) {
     // Preserve entry origin across prev/next so Home Selected stays a
     // Home walk, and Projects keeps the catalogue order.
     const from = options.from ?? entryFromLocation(location, embedded);
-    navigate(`/${project.id}`, {
+    navigate(withLensSearch(`/${project.id}`, location.search), {
       state: { from },
     });
   };
@@ -278,13 +297,15 @@ export default function LibraryPage({ embedded = false }) {
   const handleDetailCloseStart = () => {
     if (routeProject) setClosingProject(routeProject);
     const from = entryFromLocation(location, embedded);
-    navigate(from === "library" ? LIBRARY_PATH : HOME_PATH);
+    navigate(
+      withLensSearch(from === "library" ? LIBRARY_PATH : HOME_PATH, location.search),
+    );
   };
   const handleDetailClosed = () => setClosingProject(null);
 
   const detailEntryFrom = entryFromLocation(location, embedded);
   const detailSequence = displayedProject
-    ? detailSequenceFor(detailEntryFrom, displayedProject.id)
+    ? detailSequenceFor(detailEntryFrom, displayedProject.id, lens)
     : DETAIL_PROJECTS;
   const detailIndex = displayedProject
     ? detailSequence.findIndex((p) => p.id === displayedProject.id)
@@ -380,32 +401,16 @@ export default function LibraryPage({ embedded = false }) {
     }, VIEW_OUT_MS);
   };
 
-  const sections = [
-    {
-      id: "case-studies",
-      title: labels.caseStudies,
-      note: labels.caseStudiesNote,
-      projects: DIGITAL_SECTION_PROJECTS,
-    },
-    {
-      id: "three-d",
-      title: labels.threeD,
-      note: labels.threeDNote,
-      projects: THREE_D_PROJECTS,
-    },
-    {
-      id: "playground",
-      title: labels.playground,
-      note: labels.playgroundNote,
-      projects: PLAYGROUND_SECTION_PROJECTS,
-    },
-    {
-      id: "research",
-      title: labels.research,
-      note: labels.researchNote,
-      projects: RESEARCH_PROJECTS,
-    },
-  ];
+  const sectionCopy = {
+    "case-studies": { title: labels.caseStudies, note: labels.caseStudiesNote },
+    "three-d": { title: labels.threeD, note: labels.threeDNote },
+    playground: { title: labels.playground, note: labels.playgroundNote },
+    research: { title: labels.research, note: labels.researchNote },
+  };
+  const sections = librarySectionGroups(lens).map((group) => ({
+    ...group,
+    ...sectionCopy[group.id],
+  }));
 
   const content = (
     <div
@@ -421,7 +426,9 @@ export default function LibraryPage({ embedded = false }) {
       {!embedded ? (
         <header className="projects-page__header">
           <h1 className="projects-page__title">{labels.pageTitle}</h1>
-          <p className="projects-page__note">{labels.pageNote}</p>
+          <p className="projects-page__note">
+            {lens === "technologist" ? labels.pageNoteTechnologist : labels.pageNote}
+          </p>
           {ringAvailable ? (
             <div
               className="projects-view"

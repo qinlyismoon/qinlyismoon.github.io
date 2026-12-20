@@ -1,6 +1,8 @@
-import { Fragment, useEffect, useId, useRef, useState } from "react";
+import { Fragment, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useLocalTimeLabel } from "../../lib/useLocalTime";
 import { PORTFOLIO_LINKS } from "../../lib/links";
+import { getLibraryOrder } from "../../lib/caseStudies";
+import { useAudienceLens } from "../../lib/audienceLens";
 import SystemStatus from "./SystemStatus";
 
 /**
@@ -171,7 +173,17 @@ function useActiveSection(targetIds) {
  * leading › marker, a lighter, smaller label, and the section being read
  * marked in the accent — so a directory never reads like a status line.
  */
-function DirectoryLinks({ links }) {
+function DirectoryLinks({ links: rawLinks }) {
+  const lens = useAudienceLens();
+  // Same order as the Projects page shelves for this entry link.
+  const links = useMemo(() => {
+    const order = getLibraryOrder(lens).sectionIds;
+    const rank = (target) => {
+      const index = order.indexOf(target);
+      return index === -1 ? order.length : index;
+    };
+    return [...rawLinks].sort((a, b) => rank(a.target) - rank(b.target));
+  }, [lens, rawLinks]);
   const [activeId, setActiveId] = useActiveSection(links.map((link) => link.target));
 
   return (

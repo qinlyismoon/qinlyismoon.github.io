@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useAppSettings } from "../../context/AppSettingsContext";
 import { useMusic } from "../../context/MusicContext";
 import { usePageTransition } from "../../context/PageTransitionContext";
+import { withLensSearch } from "../../lib/audienceLens";
 import { getDeskPalette } from "../../lib/deskPalette";
 import { CAMERA_FLASH_MS, MUG_STIR_AUDIO_MS, MUG_STIR_MS, PLANT_WATERING_MS } from "../../lib/workspaceInteractions";
 import { WORKSPACE_SOUNDS, NATURE_SOUND_VOLUME, soundSrc } from "../../lib/sounds";
@@ -357,7 +358,7 @@ export default function InteractiveWorkspace({
 
     if (href.startsWith("/")) {
       event?.preventDefault();
-      navigate(href);
+      navigate(withLensSearch(href));
     }
   };
 

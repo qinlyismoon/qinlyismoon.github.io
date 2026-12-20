@@ -18,17 +18,18 @@ import { getHomeBentoCopy } from "../../lib/homeBento";
 import { PORTFOLIO_LINKS } from "../../lib/links";
 import {
   HOME_VIBE_FOLDER_IDS,
-  HOME_SELECTED_PROJECTS,
-  HOME_SPATIAL_PROJECTS,
+  getHomeRails,
   getProjectById,
 } from "../../lib/caseStudies";
+import { useAudienceLens, withLensSearch } from "../../lib/audienceLens";
 import { LIBRARY_PATH } from "../../lib/routes";
 import PageCopyright from "../shared/PageCopyright";
 
 export default function HomeBento() {
   const { language } = useAppSettings();
   const copy = useMemo(() => getHomeCopy(language), [language]);
-  const bento = useMemo(() => getHomeBentoCopy(language), [language]);
+  const lens = useAudienceLens();
+  const bento = useMemo(() => getHomeBentoCopy(language, lens), [language, lens]);
   const navigate = useNavigate();
   const {
     navigateToDesk,
@@ -38,6 +39,7 @@ export default function HomeBento() {
     navigateToPhotography,
   } = usePageTransition();
 
+  const rails = useMemo(() => getHomeRails(lens), [lens]);
   const furin = useMemo(() => getProjectById("onomichi-furin"), []);
   // Vibe folder uses static thumbs; the front Furin square keeps the gif.
   const vibeProjects = useMemo(
@@ -52,13 +54,13 @@ export default function HomeBento() {
       window.open(project.liveUrl, "_blank", "noopener,noreferrer");
       return;
     }
-    navigate(`/${project.id}`, { state: { from: "home" } });
+    navigate(withLensSearch(`/${project.id}`), { state: { from: "home" } });
   };
 
   // Selected work always opens the case-study detail — Emotion Garden
   // included. Only the Playground folder jumps to the live site.
   const openCaseStudy = (project) => {
-    navigate(`/${project.id}`, { state: { from: "home" } });
+    navigate(withLensSearch(`/${project.id}`), { state: { from: "home" } });
   };
 
   const openFurinLive = () => {
@@ -73,6 +75,31 @@ export default function HomeBento() {
   const openVibeCatalogue = () => {
     navigateToLibrary({ silent: true, section: "playground" });
   };
+
+  const playgroundRow = (
+    <div className="home-bento__split">
+      <VibeFolderTile
+        projects={vibeProjects}
+        label={bento.vibeFolderLabel}
+        allLabel={bento.vibeFolderAll}
+        onOpenProject={handleOpen}
+        onOpenAll={openVibeCatalogue}
+      />
+      <VisitorCountTile label={bento.visitorsLabel} />
+    </div>
+  );
+
+  // The photo notebook opens the Photography page.
+  const keepsakesRow = (
+    <div className="home-bento__split home-bento__split--mirror">
+      <HobbyListTile label={bento.hobbiesLabel} items={bento.hobbies} />
+      <PhotoNotebookTile
+        label={bento.notebookLabel}
+        openLabel={bento.notebookOpen}
+        onOpen={() => navigateToPhotography({ silent: true })}
+      />
+    </div>
+  );
 
   return (
     <div className="home-bento">
@@ -153,50 +180,48 @@ export default function HomeBento() {
           </div>
         </div>
 
-        <SelectedWorkRail
-          projects={HOME_SELECTED_PROJECTS}
-          onOpen={openCaseStudy}
-          frameLabel={bento.selectedWorkLabel}
-          allLabel={bento.selectedWorkAll}
-          onOpenAll={() => navigateToLibrary()}
-        />
-        <SelectedWorkRail
-          projects={HOME_SPATIAL_PROJECTS}
-          onOpen={handleOpen}
-          frameLabel={bento.spatialLabel}
-          allLabel={bento.spatialAll}
-          onOpenAll={openSpatialCatalogue}
-          compact
-          autoplay
-        />
-
-        <div className="home-bento__chapter">
-          <p className="home-bento__bridge">{bento.vibeBridge}</p>
-          {/* Two rows, crossed: Playground + the flip-calendar visitor
-              count, then the hobbies + the photo notebook (which opens
-              the Photography page). */}
-          <div className="home-bento__split">
-            <VibeFolderTile
-              projects={vibeProjects}
-              label={bento.vibeFolderLabel}
-              allLabel={bento.vibeFolderAll}
-              onOpenProject={handleOpen}
-              onOpenAll={openVibeCatalogue}
-            />
-            <VisitorCountTile label={bento.visitorsLabel} />
-          </div>
-          <div className="home-bento__split home-bento__split--mirror">
-            <HobbyListTile
-              label={bento.hobbiesLabel}
-              items={bento.hobbies}
-            />
-            <PhotoNotebookTile
-              label={bento.notebookLabel}
-              openLabel={bento.notebookOpen}
-              onOpen={() => navigateToPhotography({ silent: true })}
-            />
-          </div>
-        </div>
+        {rails.blocks.map((block, index) => {
+          // The first work block is full size; the rest use compact cards.
+          const compact = index > 0;
+          const isLastBlock = index === rails.blocks.length - 1;
+          if (block === "selected") {
+            return (
+              <SelectedWorkRail
+                key={block}
+                projects={rails.selected}
+                onOpen={openCaseStudy}
+                frameLabel={bento.selectedWorkLabel}
+                allLabel={bento.selectedWorkAll}
+                onOpenAll={() => navigateToLibrary()}
+                compact={compact}
+              />
+            );
+          }
+          if (block === "spatial") {
+            return (
+              <SelectedWorkRail
+                key={block}
+                projects={rails.spatial}
+                onOpen={handleOpen}
+                frameLabel={bento.spatialLabel}
+                allLabel={bento.spatialAll}
+                onOpenAll={openSpatialCatalogue}
+                compact={compact}
+                autoplay
+              />
+            );
+          }
+          return (
+            <div key={block} className="home-bento__chapter">
+              <p className="home-bento__bridge">{bento.vibeBridge}</p>
+              {playgroundRow}
+              {isLastBlock ? keepsakesRow : null}
+            </div>
+          );
+        })}
+        {rails.blocks[rails.blocks.length - 1] !== "playground"
+          ? keepsakesRow
+          : null}
 
         <div className="home-bento__chapter">
           <p className="home-bento__bridge">{bento.teachingBridge}</p>
@@ -216,7 +241,7 @@ export default function HomeBento() {
 
       <PageCopyright />
 
-      <a className="visually-hidden" href={LIBRARY_PATH}>
+      <a className="visually-hidden" href={withLensSearch(LIBRARY_PATH)}>
         {bento.allProjects}
       </a>
     </div>

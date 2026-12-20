@@ -425,7 +425,7 @@ export const SELECTED_PROJECTS = [
     // carries no live link — screenshots only (see colorAnalysisCaseStudy.js).
     id: "color-analysis",
     title: "Color Analysis",
-    subtitle: "fAIshion · AI Fashion · Product Design Internship",
+    subtitle: "fAIshion · Testing What a Model Can Read",
     tagline:
       "An expert color analysis, digitized into an 8–10 minute flow inside an AI stylist app.",
     taglineZh: "把线下专家色彩测试数字化，做成 AI 造型师应用里 8–10 分钟的流程。",
@@ -1473,6 +1473,70 @@ export const HOME_SELECTED_PROJECTS = HOME_SELECTED_IDS.map((id) =>
     ...VIBE_PROJECTS,
   ].find((project) => project.id === id),
 ).filter(Boolean);
+
+/**
+ * Layout per entry link (see audienceLens.js).
+ * Default (product design + code): digital products as Selected work,
+ * Playground next, then Spatial.
+ * Technologist: Selected work becomes its own pick — physical, coded and
+ * AR work, plus Color Analysis as the real-product test of a model —
+ * with Playground after and no separate Spatial rail.
+ * Digital products stay reachable on Projects, where Spatial and
+ * Playground shelves lead.
+ */
+const DEFAULT_LAYOUT = {
+  homeBlocks: ["selected", "playground", "spatial"],
+  selected: HOME_SELECTED_IDS,
+  spatial: HOME_SPATIAL_IDS,
+  librarySections: ["case-studies", "three-d", "playground", "research"],
+  threeD: null,
+};
+
+const LAYOUT_BY_LENS = {
+  technologist: {
+    homeBlocks: ["selected", "playground"],
+    // Making Feelings Tangible (thesis, still in progress) stays on Projects.
+    selected: [
+      "triboelectrification",
+      "emotion-garden",
+      "color-analysis",
+      "oscar-ar",
+    ],
+    spatial: [],
+    librarySections: ["three-d", "playground", "case-studies", "research"],
+    threeD: [
+      "triboelectrification",
+      "oscar-ar",
+      "making-feelings-tangible",
+      "procedural-animation",
+      "rbc-505",
+    ],
+  },
+};
+
+function layoutFor(lens) {
+  return LAYOUT_BY_LENS[lens] ?? DEFAULT_LAYOUT;
+}
+
+export function getHomeRails(lens) {
+  const layout = layoutFor(lens);
+  return {
+    blocks: layout.homeBlocks,
+    selected: layout.selected.map(getProjectByIdLazy).filter(Boolean),
+    spatial: layout.spatial.map(getProjectByIdLazy).filter(Boolean),
+  };
+}
+
+/** Projects page: section ids in display order + the Spatial shelf. */
+export function getLibraryOrder(lens) {
+  const layout = layoutFor(lens);
+  return {
+    sectionIds: layout.librarySections,
+    threeD: layout.threeD
+      ? layout.threeD.map(getProjectByIdLazy).filter(Boolean)
+      : THREE_D_PROJECTS,
+  };
+}
 
 /** Flat list: Selected → Playground → 3D → Research. */
 export function getAllProjects() {
