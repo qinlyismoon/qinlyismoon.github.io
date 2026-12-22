@@ -1477,7 +1477,7 @@ export const HOME_SELECTED_PROJECTS = HOME_SELECTED_IDS.map((id) =>
 /**
  * Layout per entry link (see audienceLens.js).
  * Default (product design + code): digital products as Selected work,
- * Playground next, then Spatial.
+ * then Spatial & physical work, then Playground.
  * Technologist: Selected work becomes its own pick — physical, coded and
  * AR work, plus Color Analysis as the real-product test of a model —
  * with Playground after and no separate Spatial rail.
@@ -1485,7 +1485,7 @@ export const HOME_SELECTED_PROJECTS = HOME_SELECTED_IDS.map((id) =>
  * Playground shelves lead.
  */
 const DEFAULT_LAYOUT = {
-  homeBlocks: ["selected", "playground", "spatial"],
+  homeBlocks: ["selected", "spatial", "playground"],
   selected: HOME_SELECTED_IDS,
   spatial: HOME_SPATIAL_IDS,
   librarySections: ["case-studies", "three-d", "playground", "research"],

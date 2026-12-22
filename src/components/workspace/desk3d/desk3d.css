@@ -192,3 +192,54 @@
     animation: none;
   }
 }
+
+/* Flower picker — opens beside the vase */
+.desk3d__picker {
+  position: absolute;
+  z-index: 4;
+  width: 184px;
+  padding: 6px;
+  border: 1px solid var(--color-divider);
+  border-radius: 12px;
+  background: var(--color-surface);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+
+.desk3d__picker-title {
+  margin: 4px 8px 6px;
+  color: var(--color-text-secondary);
+  font-family: var(--font-ui);
+  font-size: var(--type-caption);
+}
+
+.desk3d__flower {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: var(--type-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.desk3d__flower svg {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+
+.desk3d__flower:hover,
+.desk3d__flower[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
+}
+
+.desk3d__flower[aria-pressed="true"] {
+  font-weight: 600;
+}

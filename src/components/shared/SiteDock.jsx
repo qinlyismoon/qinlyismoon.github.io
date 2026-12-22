@@ -94,6 +94,10 @@ export default function SiteDock() {
   // First paint should match the saved open/closed size — no expand
   // transition from the CSS defaults (0fr / faded bar) on every refresh.
   const [boot, setBoot] = useState(true);
+  // The bar tucks away while the reader scrolls down and returns on any
+  // scroll up. It is a view of the saved preference, never written to it.
+  const [scrollHidden, setScrollHidden] = useState(false);
+  const open = expanded && !scrollHidden;
   const rootRef = useRef(null);
   const navRef = useRef(null);
   const indicatorRef = useRef(null);
@@ -103,7 +107,7 @@ export default function SiteDock() {
   const [tip, setTip] = useState(null);
 
   const showTip = (node, label) => {
-    if (!node || !label || !expanded) return;
+    if (!node || !label || !open) return;
     const rect = node.getBoundingClientRect();
     setTip({
       label,
@@ -158,7 +162,53 @@ export default function SiteDock() {
 
   useEffect(() => {
     hideTip();
-  }, [expanded, settingsOpen, language]);
+  }, [open, settingsOpen, language]);
+
+  // Scroll direction, read from whichever tall element is scrolling (the
+  // page, a project detail). Scroll events don't bubble, so listen in the
+  // capture phase. Small wiggles are ignored by accumulating distance.
+  useEffect(() => {
+    const lastTop = new WeakMap();
+    let travel = 0;
+    const HIDE_AFTER = 48;
+    const SHOW_AFTER = 20;
+    const TOP_ZONE = 32;
+
+    const onScroll = (event) => {
+      const target =
+        event.target === document ? document.scrollingElement : event.target;
+      if (!target || target.nodeType !== 1) return;
+      // Skip small scrollers (code blocks, lists): only page-sized ones count.
+      if (target.clientHeight < window.innerHeight * 0.5) return;
+      const top = target.scrollTop;
+      const previous = lastTop.get(target) ?? top;
+      lastTop.set(target, top);
+      const delta = top - previous;
+      if (top <= TOP_ZONE) {
+        travel = 0;
+        setScrollHidden(false);
+        return;
+      }
+      if (delta === 0) return;
+      // New direction restarts the count.
+      if (Math.sign(delta) !== Math.sign(travel)) travel = 0;
+      travel += delta;
+      if (travel > HIDE_AFTER) {
+        setSettingsOpen(false);
+        setScrollHidden(true);
+      } else if (travel < -SHOW_AFTER) {
+        setScrollHidden(false);
+      }
+    };
+
+    document.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    return () => document.removeEventListener("scroll", onScroll, true);
+  }, []);
+
+  // A new page starts open.
+  useEffect(() => {
+    setScrollHidden(false);
+  }, [pathname]);
 
   useEffect(() => {
     if (!settingsOpen) return undefined;
@@ -192,7 +242,7 @@ export default function SiteDock() {
     containerRef: navRef,
     indicatorRef,
     getActive: () => itemRefs.current[indicatorKey] ?? null,
-    activeKey: `${indicatorKey}-${expanded ? "open" : "closed"}`,
+    activeKey: `${indicatorKey}-${open ? "open" : "closed"}`,
     layoutKey: language,
     motion: DOCK_INDICATOR_MOTION,
     awaitPageTurn: false,
@@ -216,7 +266,8 @@ export default function SiteDock() {
     },
     settings: () => {
       if (!expanded) setExpanded(true);
-      setSettingsOpen((open) => !open);
+      setScrollHidden(false);
+      setSettingsOpen((isOpen) => !isOpen);
     },
   };
 
@@ -229,6 +280,12 @@ export default function SiteDock() {
   const toggleExpanded = () => {
     setSettingsOpen(false);
     setPendingId(null);
+    // Tapping + while the bar is tucked away brings it back.
+    if (scrollHidden && expanded) {
+      setScrollHidden(false);
+      return;
+    }
+    setScrollHidden(false);
     setExpanded((value) => !value);
   };
 
@@ -269,10 +326,10 @@ export default function SiteDock() {
       ref={rootRef}
       className={`site-dock${boot ? " is-boot" : ""}`}
       data-settings-open={settingsOpen}
-      data-expanded={expanded ? "true" : "false"}
+      data-expanded={open ? "true" : "false"}
     >
       <AnimatePresence>
-        {settingsOpen && expanded ? (
+        {settingsOpen && open ? (
           <motion.div
             key="dock-settings"
             id={panelId}
@@ -346,19 +403,19 @@ export default function SiteDock() {
         <button
           type="button"
           className="site-dock__plus-btn"
-          aria-label={expanded ? dockCopy.collapse : dockCopy.expand}
-          aria-expanded={expanded}
+          aria-label={open ? dockCopy.collapse : dockCopy.expand}
+          aria-expanded={open}
           onClick={toggleExpanded}
         >
           <span
-            className={`site-dock__plus${expanded ? " site-dock__plus--close" : ""}`}
+            className={`site-dock__plus${open ? " site-dock__plus--close" : ""}`}
             aria-hidden="true"
           />
         </button>
 
         <div
-          className={`site-dock__bar-shell${expanded ? " is-open" : ""}`}
-          aria-hidden={!expanded}
+          className={`site-dock__bar-shell${open ? " is-open" : ""}`}
+          aria-hidden={!open}
         >
           <div className="site-dock__bar-clip">
             <nav
@@ -385,7 +442,7 @@ export default function SiteDock() {
                     aria-label={label}
                     aria-current={isActive ? "page" : undefined}
                     data-active={isActive ? "true" : undefined}
-                    tabIndex={expanded ? 0 : -1}
+                    tabIndex={open ? 0 : -1}
                     onClick={() => handlers[id]?.()}
                     onPointerEnter={(event) =>
                       showTip(event.currentTarget, label)
@@ -412,7 +469,7 @@ export default function SiteDock() {
                 aria-label={dockCopy.settings}
                 aria-expanded={settingsOpen}
                 aria-controls={panelId}
-                tabIndex={expanded ? 0 : -1}
+                tabIndex={open ? 0 : -1}
                 onClick={() => handlers.settings()}
                 onPointerEnter={(event) =>
                   showTip(event.currentTarget, dockCopy.settings)

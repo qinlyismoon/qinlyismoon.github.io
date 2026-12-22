@@ -16,9 +16,72 @@ const SOUND_FILES = {
   click: "/folder-click.mp3",
 };
 
+/* bouquets the vase can hold */
+const FLOWERS = [
+  { id: "lily", en: "Lily", zh: "百合", swatch: "#f4f2ea" },
+  { id: "peony", en: "Peony", zh: "粉芍药", swatch: "#f2b8c0" },
+  { id: "rose", en: "Rose", zh: "玫瑰", swatch: "#d98a95" },
+  { id: "daisy", en: "Daisy", zh: "小雏菊", swatch: "#f1c654" },
+  { id: "hydrangea", en: "Hydrangea", zh: "绣球", swatch: "#aebde6" },
+];
+
+/* small 2D drawings of each bouquet for the picker */
+const rot = (n, fn) => Array.from({ length: n }, (_, i) => fn((360 / n) * i, i));
+function FlowerIcon({ id }) {
+  const line = { stroke: "#8f8a82", strokeWidth: 0.7, strokeLinejoin: "round" };
+  let art = null;
+  if (id === "lily") {
+    art = (
+      <g>
+        {rot(6, (a) => <path key={a} d="M14 14C10.6 10.5 11.2 5.4 14 2.8 16.8 5.4 17.4 10.5 14 14Z" fill="#fbfaf4" {...line} transform={`rotate(${a} 14 14)`} />)}
+        {rot(5, (a) => <g key={a} transform={`rotate(${a + 18} 14 14)`}><path d="M14 14V8.6" stroke="#b7c48f" strokeWidth="0.7" /><circle cx="14" cy="8.2" r="0.9" fill="#d9895a" /></g>)}
+      </g>
+    );
+  } else if (id === "peony") {
+    art = (
+      <g {...line}>
+        {rot(8, (a) => <circle key={a} cx="14" cy="6.6" r="4.4" fill="#f5c9cf" transform={`rotate(${a} 14 14)`} />)}
+        {rot(6, (a) => <circle key={a} cx="14" cy="10" r="3.4" fill="#eea9b4" transform={`rotate(${a + 30} 14 14)`} />)}
+        <circle cx="14" cy="14" r="3" fill="#e5909e" />
+      </g>
+    );
+  } else if (id === "rose") {
+    art = (
+      <g {...line}>
+        <path d="M5 22C6 17 10 16 13 18 10 21 7 22 5 22Z" fill="#7fa37b" />
+        <path d="M23 22C22 17 18 16 15 18 18 21 21 22 23 22Z" fill="#6f9b72" />
+        <circle cx="14" cy="12.5" r="8" fill="#dc8f9a" />
+        <path d="M14 7.5C10 7.5 8.5 11 10 13.5S16 17 18 14 16.5 9 14 9.5 11.5 12 13 13 15.6 13.4 15.4 12" fill="none" stroke="#b9586a" strokeWidth="0.9" strokeLinecap="round" />
+      </g>
+    );
+  } else if (id === "daisy") {
+    art = (
+      <g>
+        {rot(14, (a) => <ellipse key={a} cx="14" cy="7" rx="1.6" ry="5" fill="#fdfcf6" {...line} transform={`rotate(${a} 14 14)`} />)}
+        <circle cx="14" cy="14" r="3.6" fill="#f1c654" {...line} />
+      </g>
+    );
+  } else if (id === "hydrangea") {
+    const pts = [[14, 6.5], [9.5, 9], [18.5, 9], [7.5, 14], [14, 12], [20.5, 14], [10, 18.5], [18, 18.5], [14, 20.5]];
+    const tones = ["#aebde6", "#c4b7e6", "#b4c8ea"];
+    art = (
+      <g>
+        <circle cx="14" cy="13.5" r="9.5" fill="#d7def3" {...line} />
+        {pts.map(([cx, cy], i) => (
+          <g key={i} transform={`rotate(${i * 23} ${cx} ${cy})`}>
+            {rot(4, (a) => <circle key={a} cx={cx} cy={cy - 1.4} r="1.35" fill={tones[i % 3]} transform={`rotate(${a} ${cx} ${cy})`} />)}
+            <circle cx={cx} cy={cy} r="0.5" fill="#f4f1e6" />
+          </g>
+        ))}
+      </g>
+    );
+  }
+  return <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">{art}</svg>;
+}
+
 const COPY = {
-  en: { rearrange: "Rearrange", reset: "Reset to default", save: "Save as default", saved: "Saved", cancel: "Cancel", done: "Done", cord: "Light cord: pull to switch between light and dark", noWebgl: "This browser could not draw the desk." },
-  zh: { rearrange: "整理桌面", reset: "恢复默认", save: "存为默认", saved: "已保存", cancel: "取消", done: "完成", cord: "灯绳：拉一下切换浅色和深色", noWebgl: "这个浏览器无法绘制桌面。" },
+  en: { rearrange: "Rearrange", reset: "Reset to default", save: "Save as default", saved: "Saved", cancel: "Cancel", done: "Done", cord: "Light cord: pull to switch between light and dark", noWebgl: "This browser could not draw the desk.", flowers: "Pick flowers" },
+  zh: { rearrange: "整理桌面", reset: "恢复默认", save: "存为默认", saved: "已保存", cancel: "取消", done: "完成", cord: "灯绳：拉一下切换浅色和深色", noWebgl: "这个浏览器无法绘制桌面。", flowers: "选一束花" },
 };
 
 const Icon = ({ d }) => (
@@ -123,6 +186,8 @@ export default function Desk3D({ isNight, isLampOn, onLampToggle, isActive }) {
   const [flash, setFlash] = useState(0);
   const [saved, setSaved] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [picker, setPicker] = useState(null);
+  const pickerRef = useRef(null);
 
   useEffect(() => {
     const a = {};
@@ -169,6 +234,10 @@ export default function Desk3D({ isNight, isLampOn, onLampToggle, isActive }) {
       onCameraFlash: () => setFlash((n) => n + 1),
       onEditChange: setEditing,
       onError: () => setFailed(true),
+      onFlowerPick: ({ x, y, current }) => {
+        const r = stage.getBoundingClientRect();
+        setPicker({ x: x - r.left, y: y - r.top, current, w: r.width, h: r.height });
+      },
       tip: (e, text) => {
         if (!e || !text) { setTip(null); return; }
         const r = stage.getBoundingClientRect();
@@ -184,6 +253,21 @@ export default function Desk3D({ isNight, isLampOn, onLampToggle, isActive }) {
   useEffect(() => { sceneRef.current?.setNight(isNight); }, [isNight]);
   useEffect(() => { sceneRef.current?.setLamp(isLampOn); }, [isLampOn]);
   useEffect(() => { sceneRef.current?.setMusic(isMusicPlaying); }, [isMusicPlaying]);
+  useEffect(() => {
+    if (!picker) return undefined;
+    const away = (e) => { if (!pickerRef.current?.contains(e.target)) setPicker(null); };
+    const esc = (e) => { if (e.key === "Escape") setPicker(null); };
+    // capture phase: the 3D canvas stops pointerdown from bubbling, so listen before it does
+    const id = setTimeout(() => document.addEventListener("pointerdown", away, true), 0);
+    document.addEventListener("keydown", esc);
+    pickerRef.current?.querySelector("[aria-pressed=true]")?.focus();
+    return () => { clearTimeout(id); document.removeEventListener("pointerdown", away, true); document.removeEventListener("keydown", esc); };
+  }, [picker]);
+  useEffect(() => { if (editing) setPicker(null); }, [editing]);
+  const chooseFlower = (id) => {
+    sceneRef.current?.setFlower(id);
+    setPicker(null);
+  };
   useEffect(() => {
     if (isActive) return;
     audioRef.current.window?.pause();
@@ -218,6 +302,23 @@ export default function Desk3D({ isNight, isLampOn, onLampToggle, isActive }) {
         </div>
       ) : null}
       {flash ? <div key={flash} className="desk3d__flash" aria-hidden="true" /> : null}
+      {picker ? (
+        <div
+          ref={pickerRef}
+          className="desk3d__picker"
+          role="dialog"
+          aria-label={t.flowers}
+          style={{ left: Math.max(8, Math.min(picker.x + 12, picker.w - 196)), top: Math.max(8, Math.min(picker.y + 12, picker.h - 250)) }}
+        >
+          <p className="desk3d__picker-title">{t.flowers}</p>
+          {FLOWERS.map((f) => (
+            <button key={f.id} type="button" className="desk3d__flower" aria-pressed={picker.current === f.id} onClick={() => chooseFlower(f.id)}>
+              <FlowerIcon id={f.id} />
+              {language === "zh" ? f.zh : f.en}
+            </button>
+          ))}
+        </div>
+      ) : null}
 
       <LightCord label={t.cord} onPull={pullCord} side={chromeSide} />
 

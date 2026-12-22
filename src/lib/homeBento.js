@@ -82,7 +82,7 @@ export const HOME_BENTO_COPY = {
     workTitle: "digital product design",
     selectedWorkLabel: "Selected work",
     selectedWorkAll: "All projects",
-    spatialLabel: "Spatial & physical",
+    spatialLabel: "Spatial & physical work",
     spatialAll: "All spatial work",
     vibeBridge:
       "Side experiments I build to try an idea live — open them and play.",
@@ -217,7 +217,7 @@ export const HOME_BENTO_COPY = {
     workTitle: "数字产品设计",
     selectedWorkLabel: "精选作品",
     selectedWorkAll: "全部作品",
-    spatialLabel: "空间与实体",
+    spatialLabel: "空间与实体作品",
     spatialAll: "全部空间作品",
     vibeBridge:
       "随手搭起来试想法的小实验——打开就能玩。",
