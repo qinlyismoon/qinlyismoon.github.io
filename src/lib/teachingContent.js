@@ -21,11 +21,6 @@
  * copy is a draft pending Phoebe's approval (localization rule).
  */
 
-export const TEACHING_LINKS = {
-  sensorPrototypes:
-    "https://cooked-mind-ec6.notion.site/Sensor-Prototypes-for-DESIGN3106-Course-3407fb6b97a5805a97aaf445a9a51cca",
-};
-
 const TEACHING_COPY_EN = {
   sections: {
     introduction: { index: "01", label: "Introduction" },
@@ -186,9 +181,11 @@ const TEACHING_COPY_EN = {
               description:
                 "A process log of that exploration: light, button, and distance as triggers for animation and video playback.",
               tags: ["Physical Computing", "Arduino", "Prototyping"],
-              // Lead image of the Notion process log.
+              // Lead image of the process log. Opens the native case study
+              // (/sensor-prototypes, also on the Projects shelf) in the
+              // detail overlay over Teaching; it used to link out to Notion.
               thumbnail: "/teaching/sensor-prototypes.jpg",
-              href: TEACHING_LINKS.sensorPrototypes,
+              projectId: "sensor-prototypes",
             },
             reflection:
               "Prototyping was how I tested which directions felt worth bringing into the course — what a medium can do, where it breaks, how it behaves.",

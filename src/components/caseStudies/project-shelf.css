@@ -532,3 +532,42 @@
 .projects-page .projects-page__header {
   margin-bottom: 0.5rem;
 }
+
+/* ——— Pages inset + crowded shelves (Dec 2026) ———
+   Pages use one inset on every side (--space-3), so "Open →" sits as far
+   from the bottom edge as the title does from the top. A shelf of six or
+   more books leaves the open book narrow, so the cover gives up width to
+   the pages (they keep a readable measure) and the summary drops a line.
+   The pages clip as a last guard: nothing ever spills past the book. */
+.project-shelf__row .shelf-book__body {
+  gap: var(--space-1);
+  padding: var(--space-3);
+  overflow: hidden;
+}
+
+.project-shelf__row:has(> .shelf-book:nth-child(6)) {
+  --cover-share: 0.45;
+}
+
+.project-shelf__row:has(> .shelf-book:nth-child(6)) .shelf-book__description {
+  -webkit-line-clamp: 4;
+}
+
+@container (max-width: 58rem) {
+  /* Shelf lines are written to fit; the clamp is only a guard. */
+  .project-shelf__row .shelf-book__description {
+    -webkit-line-clamp: 5;
+  }
+
+  /* Crowded shelf: the cover narrows so the pages fit a whole shelf line. */
+  .project-shelf__row:has(> .shelf-book:nth-child(6)) {
+    --cover-share: 0.35;
+  }
+}
+
+/* Stacked shelves open downward at full width: the usual inset. */
+@container (max-width: 36rem) {
+  .project-shelf__row .shelf-book__body {
+    padding: var(--space-2) var(--space-3) var(--space-3);
+  }
+}

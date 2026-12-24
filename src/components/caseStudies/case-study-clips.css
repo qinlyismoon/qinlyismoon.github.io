@@ -1,0 +1,190 @@
+/* Clip rail (ClipRail.jsx): recordings on the flow-screen rail.
+   Portrait shorts take the screen card width so a row of five reads as
+   one comparison within a screen; landscape pairs share the row. */
+.case-study__clips-wrap {
+  margin-top: var(--space-6);
+}
+
+.vibe-detail__section .case-study__decision .case-study__clips-wrap {
+  margin-top: var(--space-4);
+}
+
+.case-study__clip-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #111;
+  box-shadow: 0 0 0 1px var(--color-divider);
+}
+
+.flow-media-rail--clips-landscape .case-study__clip-media {
+  aspect-ratio: 16 / 9;
+  border-radius: 0.75rem;
+}
+
+.case-study__clip-media iframe,
+.case-study__clip-media video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+/* Portrait shorts: a touch narrower than phone screens so the rail shows
+   three-plus clips and the peek of the next one. */
+.flow-media-rail--clips:not(.flow-media-rail--clips-landscape) .flow-media-rail__card {
+  flex: 0 0 min(11rem, 44cqi);
+  width: min(11rem, 44cqi);
+}
+
+/* Split items: copy beside a capped portrait clip (shorts are 9:16, so
+   the stage never runs taller than a laptop screen). */
+.case-study__decision--split .case-study__split-text .case-study__list {
+  margin-top: var(--space-2);
+}
+
+.vibe-detail[data-project="sensor-prototypes"] .case-study__decision--split .case-study__embed--portrait {
+  aspect-ratio: 9 / 16;
+  width: min(13rem, 40vw);
+  max-width: 13rem;
+}
+
+.vibe-detail[data-project="sensor-prototypes"] .case-study__decision--split .case-study__figure--video figcaption {
+  max-width: 13rem;
+}
+
+/* Split stills (circuit photos) sit at the same height as a clip. */
+.vibe-detail[data-project="sensor-prototypes"] .case-study__decision--split .case-study__figure:not(.case-study__figure--video) {
+  width: min(20rem, 42vw);
+}
+
+.vibe-detail[data-project="sensor-prototypes"] .case-study__decision--split .case-study__figure img {
+  max-height: 22rem;
+  width: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 720px) {
+  .vibe-detail[data-project="sensor-prototypes"] .case-study__decision--split .case-study__figure:not(.case-study__figure--video) {
+    width: 100%;
+  }
+
+  .vibe-detail[data-project="sensor-prototypes"] .case-study__decision--split .case-study__embed--portrait {
+    width: min(13rem, 70vw);
+    margin-inline: auto;
+  }
+}
+
+/* Clips and tables under a split item span both columns. */
+.case-study__decision--split > .case-study__clips-wrap,
+.case-study__decision--split > .case-study__after {
+  grid-column: 1 / -1;
+}
+
+/* The "so next…" line after media: back on the copy beat. */
+.case-study__decision .case-study__after {
+  margin-top: var(--space-4);
+}
+
+/* Two stills side by side inside an item (p5.js screenshots). */
+@media (min-width: 721px) {
+  .vibe-detail[data-project="sensor-prototypes"] .case-study__decision .case-study__figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .vibe-detail[data-project="sensor-prototypes"] .case-study__decision .case-study__figures img {
+    max-height: 20rem;
+    object-fit: contain;
+  }
+}
+
+/* Clip cards with notes (button logics): screen-card width so two short
+   notes stay readable beside the clip's caption. */
+.flow-media-rail--clips.flow-media-rail--clips-notes .flow-media-rail__card {
+  position: relative;
+  flex: 0 0 min(12.5rem, 58cqi);
+  width: min(12.5rem, 58cqi);
+}
+
+.case-study__clip-notes {
+  margin: var(--space-2) 0 0;
+  display: grid;
+  gap: var(--space-2);
+  font-family: var(--font-ui);
+  font-size: var(--type-caption);
+  line-height: 1.4;
+}
+
+.case-study__clip-notes dt {
+  color: var(--color-text-secondary);
+  font-weight: var(--weight-medium);
+}
+
+.case-study__clip-notes dd {
+  margin: 0.1rem 0 0;
+  color: var(--color-text);
+}
+
+/* The logic that was kept: a lit-dot tag under its notes. */
+.case-study__clip-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: var(--space-2);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, #2f9e64 12%, transparent);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.case-study__clip-tag::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: #2f9e64;
+}
+
+/* Sensor split items: media always leads on the left (watch, then read)
+   and the copy is centered on it, so a short paragraph balances a tall
+   clip instead of hanging at the top over empty space. The copy keeps a
+   reading measure, so it stays close to the media it explains. */
+.vibe-detail[data-project="sensor-prototypes"] .case-study__decision--split {
+  align-items: center;
+  column-gap: var(--space-5);
+}
+
+@media (min-width: 721px) {
+  .vibe-detail[data-project="sensor-prototypes"] .case-study__decision--split > .case-study__split-text {
+    max-width: 30rem;
+  }
+}
+
+/* Notes are UI captions, not body copy (section dd defaults to serif). */
+.vibe-detail__section .case-study__clip-notes dd {
+  font-family: var(--font-ui);
+  font-size: var(--type-caption);
+  line-height: 1.4;
+}
+
+/* Phones: 16:9 pairs stack so each clip keeps the full measure. */
+@media (max-width: 600px) {
+  .flow-media-rail--clips-landscape .flow-media-rail__track {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .flow-media-rail--fit.flow-media-rail--clips-landscape .flow-media-rail__card {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+}

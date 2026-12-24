@@ -26,7 +26,12 @@ const DIGITAL_SECTION_PROJECTS = DIGITAL_PRODUCT_IDS.map(getProjectById).filter(
 const PLAYGROUND_SECTION_PROJECTS = PLAYGROUND_SECTION_IDS.map(
   getProjectById,
 ).filter(Boolean);
-import { HOME_PATH, LIBRARY_PATH, projectIdFromPath } from "../lib/routes";
+import {
+  HOME_PATH,
+  LIBRARY_PATH,
+  TEACHING_PATH,
+  projectIdFromPath,
+} from "../lib/routes";
 import { useAudienceLens, withLensSearch } from "../lib/audienceLens";
 import PageCopyright from "../components/shared/PageCopyright";
 
@@ -60,6 +65,11 @@ const HOME_PLAYGROUND_SEQUENCE = HOME_VIBE_FOLDER_IDS.map(getProjectById).filter
 );
 
 function detailSequenceFor(from, projectId, lens) {
+  // Opened from a Teaching card: just that case study (no catalogue walk).
+  if (from === "teaching") {
+    const project = getProjectById(projectId);
+    return project ? [project] : [];
+  }
   if (from === "home") {
     const homeSelected = getHomeRails(lens).selected;
     if (homeSelected.some((project) => project.id === projectId)) {
@@ -76,7 +86,9 @@ function detailSequenceFor(from, projectId, lens) {
 /** Prefer router state; fall back to the underlay page (home vs projects). */
 function entryFromLocation(location, embedded) {
   const fromState = location.state?.from;
-  if (fromState === "home" || fromState === "library") return fromState;
+  if (fromState === "home" || fromState === "library" || fromState === "teaching") {
+    return fromState;
+  }
   if (typeof document !== "undefined" && document.body.dataset.page === "home") {
     return "home";
   }
@@ -273,9 +285,9 @@ export default function LibraryPage({ embedded = false }) {
   const handleDetailCloseStart = () => {
     if (routeProject) setClosingProject(routeProject);
     const from = entryFromLocation(location, embedded);
-    navigate(
-      withLensSearch(from === "library" ? LIBRARY_PATH : HOME_PATH, location.search),
-    );
+    const back =
+      from === "teaching" ? TEACHING_PATH : from === "library" ? LIBRARY_PATH : HOME_PATH;
+    navigate(withLensSearch(back, location.search));
   };
   const handleDetailClosed = () => setClosingProject(null);
 
@@ -286,12 +298,13 @@ export default function LibraryPage({ embedded = false }) {
   const detailIndex = displayedProject
     ? detailSequence.findIndex((p) => p.id === displayedProject.id)
     : -1;
+  // A one-project walk (opened from Teaching) has no prev / next.
   const nextProject =
-    detailIndex >= 0
+    detailIndex >= 0 && detailSequence.length > 1
       ? detailSequence[(detailIndex + 1) % detailSequence.length]
       : null;
   const prevProject =
-    detailIndex >= 0
+    detailIndex >= 0 && detailSequence.length > 1
       ? detailSequence[
           (detailIndex - 1 + detailSequence.length) % detailSequence.length
         ]

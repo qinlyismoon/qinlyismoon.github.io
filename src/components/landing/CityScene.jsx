@@ -729,8 +729,9 @@ function Jiefangbei({ x, w, top, night }) {
       {/* Clock stage. */}
       <rect className="cq-jfb-body" x={cx - stage} y={y(0.84)} width={stage * 2} height={H * 0.12 + 0.5} rx="0.6" />
       <rect className="cq-jfb-shade" x={cx + stage * 0.3} y={y(0.84)} width={stage * 0.7} height={H * 0.12 + 0.5} />
-      <circle className="cq-jfb-clock" cx={cx - stage * 0.25} cy={y(0.78)} r={w * 0.16} />
-      <path className="cq-jfb-hands" d={`M${cx - stage * 0.25} ${y(0.78)} V${y(0.78) - w * 0.11} M${cx - stage * 0.25} ${y(0.78)} H${cx - stage * 0.25 + w * 0.08}`} />
+      {/* Clock face centred on the clock stage, just under the gallery. */}
+      <circle className="cq-jfb-clock" cx={cx} cy={y(0.795)} r={w * 0.17} />
+      <path className="cq-jfb-hands" d={`M${cx} ${y(0.795)} V${y(0.795) - w * 0.12} M${cx} ${y(0.795)} H${cx + w * 0.09}`} />
       {/* Gallery and cap. */}
       <rect className="cq-jfb-ledge" x={cx - half(0.98)} y={y(0.855)} width={w * 0.98} height={H * 0.018 + 0.6} rx="0.5" />
       <path className="cq-jfb-rail" d={`M${cx - half(0.92)} ${y(0.855)} V${y(0.88)} H${cx + half(0.92)} V${y(0.855)} M${cx - half(0.46)} ${y(0.88)} V${y(0.855)} M${cx} ${y(0.88)} V${y(0.855)} M${cx + half(0.46)} ${y(0.88)} V${y(0.855)}`} />
@@ -746,12 +747,12 @@ function ChongqingCard({ kind, night }) {
   // Qiansimen bridge on the left: deck from off the left edge into the
   // halls, the white pylon standing in the river below the text.
   const P = 132;
-  const deckTop = 200;
+  const deckTop = 214;
   const truss = [];
   for (let x = -8; x < 230; x += 8) truss.push(`M${x} ${deckTop + 14} L${x + 4} ${deckTop + 2} L${x + 8} ${deckTop + 14}`);
   for (let x = -8; x < 232; x += 8) truss.push(`M${x} ${deckTop + 2} V${deckTop + 14}`);
   const cables = [];
-  [168, 174, 180, 186, 192].forEach((y, i) => {
+  [188, 193, 198, 203, 208].forEach((y, i) => {
     cables.push(`M${P} ${y} L${P - 20 - i * 18} ${deckTop}`, `M${P} ${y} L${P + 20 + i * 18} ${deckTop}`);
   });
   return (
@@ -804,8 +805,8 @@ function ChongqingCard({ kind, night }) {
           <rect className="cq-deck" x="-10" y={deckTop + 13.4} width="240" height="1.8" />
         </g>
         <g className="part-rise" style={{ "--d": "140ms" }}>
-        <path className="cq-pylon" d={`M${P - 16} ${GROUND} C${P - 13} 230 ${P - 7} 190 ${P - 1.4} 166 L${P} 152 L${P + 1.4} 166 C${P + 7} 190 ${P + 13} 230 ${P + 16} ${GROUND} H${P + 8} C${P + 6} 236 ${P + 3} 206 ${P} 186 C${P - 3} 206 ${P - 6} 236 ${P - 8} ${GROUND} Z`} />
-        <path className="cq-pylon-shade" d={`M${P} 186 C${P + 3} 206 ${P + 6} 236 ${P + 8} ${GROUND} H${P + 16} C${P + 13} 230 ${P + 7} 190 ${P + 1.4} 166 L${P} 152 Z`} />
+        <path className="cq-pylon" d={`M${P - 15} ${GROUND} C${P - 12} 240 ${P - 7} 206 ${P - 1.4} 188 L${P} 176 L${P + 1.4} 188 C${P + 7} 206 ${P + 12} 240 ${P + 15} ${GROUND} H${P + 7.5} C${P + 5.5} 244 ${P + 3} 220 ${P} 204 C${P - 3} 220 ${P - 5.5} 244 ${P - 7.5} ${GROUND} Z`} />
+        <path className="cq-pylon-shade" d={`M${P} 204 C${P + 3} 220 ${P + 5.5} 244 ${P + 7.5} ${GROUND} H${P + 15} C${P + 12} 240 ${P + 7} 206 ${P + 1.4} 188 L${P} 176 Z`} />
         </g>
         {night ? (
           <g className="cq-bridge-lights part-fade" style={{ "--d": "700ms" }}>
@@ -878,8 +879,8 @@ function ColumbusCard({ kind, night }) {
   // Main Street Bridge on the left, running off the left edge.
   const L = -24;
   const R = 220;
-  const deckY = 246;
-  const apex = 186;
+  const deckY = 248;
+  const apex = 214;
   const cx = (L + R) / 2;
   const arcY = (x) => {
     const t = (x - cx) / ((R - L) / 2);

@@ -150,7 +150,10 @@ export default function SiteShell() {
       if (
         viewState === "landing" ||
         viewState === "library" ||
-        viewState === "workspace"
+        viewState === "workspace" ||
+        // A Teaching card opened this case study: Teaching stays under
+        // the overlay, and closing returns to it.
+        (viewState === "teaching" && location.state?.from === "teaching")
       ) {
         return;
       }

@@ -147,8 +147,11 @@ function Book({ project, open, index, onPull, onOpen, onHover, coarse }) {
     (isZh && (project.shelfTitleZh || project.titleZh)) ||
     project.shelfTitle ||
     project.title;
-  const description =
-    (isZh && project.descriptionZh) || project.description;
+  // The shelf shows a line written for the card (fits its narrowest
+  // width whole); the longer description is for other cards.
+  const description = isZh
+    ? project.shelfLineZh || project.descriptionZh || project.description
+    : project.shelfLine || project.description;
   const tint = project.panelBackground;
 
   const handleClick = (event) => {

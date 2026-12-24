@@ -78,6 +78,15 @@ import {
   TRIBO_SUMMARY_ZH,
 } from "./triboelectrificationCaseStudy";
 import {
+  SENSOR_DETAIL_CHAPTERS,
+  SENSOR_DETAIL_SECTIONS,
+  SENSOR_DETAIL_SECTIONS_ZH,
+  SENSOR_FACTS,
+  SENSOR_FACTS_ZH,
+  SENSOR_SUMMARY,
+  SENSOR_SUMMARY_ZH,
+} from "./sensorPrototypesCaseStudy";
+import {
   WHOSE_DREAMS_DETAIL_CHAPTERS,
   WHOSE_DREAMS_DETAIL_SECTIONS,
   WHOSE_DREAMS_DETAIL_SECTIONS_ZH,
@@ -86,6 +95,9 @@ import {
 export const VIBE_PROJECTS = [
   {
     id: "onomichi-furin",
+    // Shelf card line: written to fit the card (see DESIGN_SYSTEM "Projects copy").
+    shelfLine: "An interactive web piece of wind, chimes, and wishes from a graduation trip to Onomichi.",
+    shelfLineZh: "一件互动网页作品：毕业旅行时尾道的风、风铃和愿望。",
     title: "Onomichi Furin Wish Wall",
     subtitle: "尾道 · 風鈴",
     // Shown in the sidebar Page Metadata region while the card is hovered.
@@ -424,6 +436,9 @@ export const SELECTED_PROJECTS = [
     // Internship at fAIshion. The consumer app is unreleased, so the detail
     // carries no live link — screenshots only (see colorAnalysisCaseStudy.js).
     id: "color-analysis",
+    // Shelf card line: written to fit the card (see DESIGN_SYSTEM "Projects copy").
+    shelfLine: "Internship work: deciding which judgments the AI makes and which stay with the user.",
+    shelfLineZh: "实习项目：决定哪些判断交给 AI、哪些留给用户，并用代码实现。",
     title: "Color Analysis",
     subtitle: "fAIshion · Testing What a Model Can Read",
     tagline:
@@ -465,6 +480,9 @@ export const SELECTED_PROJECTS = [
     // Detail route is /leaf-note-case so it does not collide with the
     // live prototype at https://qinlyismoon.github.io/leaf-note/.
     id: "leaf-note-case",
+    // Shelf card line: written to fit the card (see DESIGN_SYSTEM "Projects copy").
+    shelfLine: "Shared plant care, researched, designed, and coded end to end as a working prototype.",
+    shelfLineZh: "共享植物照护：从调研、设计到可用的代码原型，独立完成。",
     title: "Leaf Note",
     subtitle: "Shared Plant Care · Coded Prototype",
     tagline:
@@ -514,6 +532,9 @@ export const SELECTED_PROJECTS = [
   },
   {
     id: "emotion-garden",
+    // Shelf card line: written to fit the card (see DESIGN_SYSTEM "Projects copy").
+    shelfLine: "A coded visualization where each feeling grows as a flower in a live garden.",
+    shelfLineZh: "一个用代码实现的可视化：每种情绪长成花园里的一朵花。",
     title: "Emotion Garden",
     // Card footer: short "subject · kind" like the other Selected cards,
     // so it never truncates on the narrower rail card.
@@ -554,6 +575,9 @@ export const SELECTED_PROJECTS = [
   },
   {
     id: "money-map",
+    // Shelf card line: written to fit the card (see DESIGN_SYSTEM "Projects copy").
+    shelfLine: "A savings-goal redesign for when plans change: withdrawals, pauses, and ended goals.",
+    shelfLineZh: "储蓄目标的重新设计，关注计划改变时：取款、暂停和结束目标。",
     title: "Money Map",
     subtitle: "Savings Goals · Product Design",
     tagline: "A savings-goal app that keeps track of your money, even when plans change.",
@@ -595,6 +619,9 @@ export const SELECTED_PROJECTS = [
   },
   {
     id: "swim-balance",
+    // Shelf card line: written to fit the card (see DESIGN_SYSTEM "Projects copy").
+    shelfLine: "A personal swim planner built in about three hours with AI coding tools, in SwiftUI.",
+    shelfLineZh: "用 AI 编程工具约三小时做出的个人游泳计划，SwiftUI 应用。",
     title: "Swim Balance",
     subtitle: "iOS App · Personal Informatics",
     role: "Product Designer & Engineer",
@@ -805,6 +832,9 @@ export const SELECTED_PROJECTS = [
 export const RESEARCH_PROJECTS = [
   {
     id: "whose-dreams",
+    // Shelf card line: written to fit the card (see DESIGN_SYSTEM "Projects copy").
+    shelfLine: "Two co-design workshops with a robotics team, and Sustaintown, the film they made.",
+    shelfLineZh: "与机器人团队的两场共创工作坊，以及他们拍的短片 Sustaintown。",
     title: "Whose Dreams Shape Tomorrow?",
     subtitle: "Co-design · Youth & Sustainability",
     tagline: "High-school students build and film a 2050 town.",
@@ -831,6 +861,9 @@ export const RESEARCH_PROJECTS = [
     // Cut around the A/B concept test, not the whole RtD project —
     // see sleepDashboardCaseStudy.js.
     id: "sleep-dashboard",
+    // Shelf card line: written to fit the card (see DESIGN_SYSTEM "Projects copy").
+    shelfLine: "An A/B test of two sleep-dashboard layouts, and how the result shaped the next version.",
+    shelfLineZh: "两种睡眠仪表盘布局的 A/B 测试，以及结果如何影响下一版。",
     title: "Beyond Metrics",
     subtitle: "Sleep Dashboards · A/B Test",
     tagline: "An A/B test of two sleep-dashboard designs.",
@@ -864,6 +897,9 @@ export const RESEARCH_PROJECTS = [
 export const THREE_D_PROJECTS = [
   {
     id: "oscar-ar",
+    // Shelf card line: written to fit the card (see DESIGN_SYSTEM "Projects copy").
+    shelfLine: "Moments of a novel open in AR on its printed page, deepening the reading.",
+    shelfLineZh: "小说的几个片段在纸页上以 AR 展开，3D 让阅读更深入。",
     title: "Oscar et la Dame Rose",
     subtitle: "AR Reading · Unity for iOS",
     description:
@@ -1304,6 +1340,9 @@ export const THREE_D_PROJECTS = [
     // See thesisCaseStudy.js. Physical objects + AR: second on the
     // Spatial & physical shelf, after Oscar.
     id: "making-feelings-tangible",
+    // Shelf card line: written to fit the card (see DESIGN_SYSTEM "Projects copy").
+    shelfLine: "MFA thesis in progress: two feelings, two objects, explored by moving them in AR.",
+    shelfLineZh: "进行中的 MFA 毕业设计：把两种情绪放在两个实物上，在 AR 中移动来探索。",
     title: "Making Feelings Tangible",
     shelfTitle: "Making Feelings Tangible",
     subtitle: "MFA Thesis · Tangible Interaction + AR",
@@ -1340,6 +1379,9 @@ export const THREE_D_PROJECTS = [
   },
   {
     id: "procedural-animation",
+    // Shelf card line: written to fit the card (see DESIGN_SYSTEM "Projects copy").
+    shelfLine: "Four motion studies driven by rules and parameters.",
+    shelfLineZh: "四个动态研究，运动由规则和参数生成。",
     title: "Procedural Animation",
     subtitle: "Houdini · Node-Based Motion",
     tagline: "Four Houdini studies built as node graphs.",
@@ -1367,6 +1409,9 @@ export const THREE_D_PROJECTS = [
     // Last on the 3D shelf. Positioned as spatial UX: science → flow,
     // and a 2D flow rebuilt in 3D — see rbcVrCaseStudy.js.
     id: "rbc-505",
+    // Shelf card line: written to fit the card (see DESIGN_SYSTEM "Projects copy").
+    shelfLine: "A VR lesson where you become a red blood cell and carry out gas exchange yourself.",
+    shelfLineZh: "一堂 VR 课：你成为一个红细胞，亲手完成气体交换。",
     title: "RBC No.505",
     subtitle: "VR Learning · Spatial UX",
     tagline: "Become a red blood cell, and make the gas exchange yourself.",
@@ -1397,6 +1442,9 @@ export const THREE_D_PROJECTS = [
   {
     // Physical installation (2023, solo) — see triboelectrificationCaseStudy.js.
     id: "triboelectrification",
+    // Shelf card line: written to fit the card (see DESIGN_SYSTEM "Projects copy").
+    shelfLine: "Turn a disc by hand, and electron transfer flows across the screen.",
+    shelfLineZh: "用手转动圆盘，电子转移就在屏幕上流动。",
     title: "Visualization of Triboelectrification",
     shelfTitle: "Triboelectrification",
     subtitle: "Physical Installation · Arduino + p5.js",
@@ -1426,6 +1474,35 @@ export const THREE_D_PROJECTS = [
     detailChapters: TRIBO_DETAIL_CHAPTERS,
     detailSections: TRIBO_DETAIL_SECTIONS,
     detailSectionsZh: TRIBO_DETAIL_SECTIONS_ZH,
+  },
+  {
+    // Teaching process log (GTA, DESIGN 3106, 2025) — moved from Notion;
+    // see sensorPrototypesCaseStudy.js. Also opened from the Teaching page.
+    id: "sensor-prototypes",
+    // Shelf card line: written to fit the card (see DESIGN_SYSTEM "Projects copy").
+    shelfLine: "Testing light, a button, and distance as reliable ways to start an animation.",
+    shelfLineZh: "测试光线、按钮和距离，哪种能稳定地启动动画。",
+    title: "Sensor Prototypes for DESIGN 3106",
+    shelfTitle: "Sensor Prototypes",
+    subtitle: "Physical Computing · Arduino",
+    tagline: "Light, a button, and distance as triggers for video.",
+    taglineZh: "用光线、按钮和距离触发视频。",
+    description:
+      "Which physical inputs reliably start an animation, and what each press, cover, or approach should mean.",
+    descriptionZh:
+      "哪些实体输入能稳定地触发动画，以及每一次按下、遮挡或靠近应该代表什么。",
+    tags: ["Physical Computing", "Arduino", "Prototyping"],
+    thumbnail: "/work/sensor-prototypes/cover.webp",
+    role: "GTA · Developer",
+    roleZh: "研究生助教 · 开发",
+    timeline: "2025",
+    summary: SENSOR_SUMMARY,
+    summaryZh: SENSOR_SUMMARY_ZH,
+    facts: SENSOR_FACTS,
+    factsZh: SENSOR_FACTS_ZH,
+    detailChapters: SENSOR_DETAIL_CHAPTERS,
+    detailSections: SENSOR_DETAIL_SECTIONS,
+    detailSectionsZh: SENSOR_DETAIL_SECTIONS_ZH,
   },
 ];
 
@@ -1508,6 +1585,7 @@ const LAYOUT_BY_LENS = {
     librarySections: ["three-d", "playground", "case-studies", "research"],
     threeD: [
       "triboelectrification",
+      "sensor-prototypes",
       "oscar-ar",
       "making-feelings-tangible",
       "procedural-animation",

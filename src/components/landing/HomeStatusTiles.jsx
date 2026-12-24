@@ -11,7 +11,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import useDeskEnvironment from "../../hooks/useDeskEnvironment";
 import {
   CHONGQING_TZ,
-  useHandAngles,
   useZonedLiveClock,
 } from "../../hooks/useEasternTime";
 import {
@@ -92,84 +91,23 @@ function localHour(timeZone) {
 
 const LANDS = { ohio: OHIO_LAND, chongqing: CHONGQING_LAND };
 
+/** Small line icon for the condition, drawn like the dock icons. */
+function WeatherGlyph({ kind }) {
+  const p = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true, className: "home-city__wx-icon" };
+  const cloud = "M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.2 11.1 3.5 3.5 0 0 0 7 18Z";
+  if (kind === "sunny") return <svg {...p}><circle cx="12" cy="12" r="4" /><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" /></svg>;
+  if (kind === "clear-night") return <svg {...p}><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5Z" /></svg>;
+  if (kind === "rainy") return <svg {...p}><path d="M7 15h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.2 8.1 3.5 3.5 0 0 0 7 15Z" /><path d="M9 18l-1 2.5M13 18l-1 2.5M17 18l-1 2.5" /></svg>;
+  if (kind === "snowy") return <svg {...p}><path d="M7 15h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.2 8.1 3.5 3.5 0 0 0 7 15Z" /><path d="M9 19h.01M13 20h.01M17 19h.01" strokeWidth="2.4" /></svg>;
+  return <svg {...p}><path d={cloud} /></svg>;
+}
+
 /** Minutes ahead of UTC for a time zone, right now. */
 function tzOffsetMinutes(timeZone) {
   const now = new Date();
   const local = new Date(now.toLocaleString("en-US", { timeZone }));
   const utc = new Date(now.toLocaleString("en-US", { timeZone: "UTC" }));
   return Math.round((local - utc) / 60000);
-}
-
-const SWITCH_MS = 1300;
-const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
-
-/**
- * The clock keeps running through a city switch: the hands sweep to the
- * new local time instead of jumping — forward when the new city is ahead
- * (Columbus → Chongqing: the hour hand goes the full 13 hours, past a
- * whole turn), backward when it is behind. The minute hand makes one
- * full turn along the way.
- */
-function SweepClock({ timeZone }) {
-  const raw = useHandAngles(timeZone);
-  const prevZone = useRef(timeZone);
-  const sweep = useRef(null);
-  if (prevZone.current !== timeZone) {
-    const diffHours = (tzOffsetMinutes(timeZone) - tzOffsetMinutes(prevZone.current)) / 60;
-    const sign = Math.sign(diffHours) || 1;
-    const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    sweep.current = reduce
-      ? null
-      : { start: performance.now(), hour: -diffHours * 30, minute: -sign * 360 };
-    prevZone.current = timeZone;
-  }
-  let hourOffset = 0;
-  let minuteOffset = 0;
-  if (sweep.current) {
-    const t = Math.min(1, (performance.now() - sweep.current.start) / SWITCH_MS);
-    const left = 1 - easeInOut(t);
-    hourOffset = sweep.current.hour * left;
-    minuteOffset = sweep.current.minute * left;
-    if (t >= 1) sweep.current = null;
-  }
-  const hand = (deg, len, cls, width) => (
-    <line
-      x1="60"
-      y1="60"
-      x2={60 + Math.sin((deg * Math.PI) / 180) * len}
-      y2={60 - Math.cos((deg * Math.PI) / 180) * len}
-      className={cls}
-      strokeWidth={width}
-      strokeLinecap="round"
-    />
-  );
-  return (
-    <div className="home-status__analog" aria-hidden="true">
-      <svg viewBox="0 0 120 120" className="home-status__analog-face">
-        <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" strokeOpacity="0.12" strokeWidth="1.5" />
-        {Array.from({ length: 12 }, (_, index) => {
-          const angle = (index / 12) * Math.PI * 2;
-          return (
-            <line
-              key={index}
-              x1={60 + Math.sin(angle) * 42}
-              y1={60 - Math.cos(angle) * 42}
-              x2={60 + Math.sin(angle) * 48}
-              y2={60 - Math.cos(angle) * 48}
-              stroke="currentColor"
-              strokeOpacity="0.55"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-          );
-        })}
-        {hand(raw.hour + hourOffset, 28, "home-status__hour", 3.4)}
-        {hand(raw.minute + minuteOffset, 40, "home-status__minute", 2.4)}
-        {hand(raw.second, 44, "home-status__second", 1.4)}
-        <circle cx="60" cy="60" r="3" className="home-status__hub" />
-      </svg>
-    </div>
-  );
 }
 
 /* ── Rolling text ─────────────────────────────────────────────────────
@@ -356,13 +294,21 @@ function HomeCityCard({ city, onChoose, leaving, dir, cities, place, timeZone, w
   const range = hasRange
     ? `${copy.highShort} ${Math.round(weather.highC)}° · ${copy.lowShort} ${Math.round(weather.lowC)}°`
     : null;
-  // Weekday gets its own fixed slot so "Wed" → "Fri" never shifts the date.
-  const dateParts = String(date).split(" · ");
+  // "5:42 PM" → main "5:42", suffix "PM"; 24-hour times have no suffix.
+  const timeMatch = String(time).match(/^(.*?)\s*([AaPp]\.?[Mm]\.?)$/);
+  const timeParts = timeMatch ? { main: timeMatch[1], suffix: timeMatch[2] } : { main: String(time), suffix: "" };
+  // "-1°C" → main "-1", unit "°C".
+  const tempText = hasWeather ? formatTempC(weather.temperatureC) : "";
+  const tempMatch = tempText.match(/^(-?[\d.]+)(.*)$/);
+  const tempParts = tempMatch ? { main: tempMatch[1], unit: tempMatch[2] } : { main: tempText, unit: "" };
+  const rangePos = hasRange
+    ? Math.max(0, Math.min(1, (weather.temperatureC - weather.lowC) / Math.max(1, weather.highC - weather.lowC)))
+    : 0;
 
   return (
     <article className={`bento-tile home-city home-city--${language === "zh" ? "zh" : "en"}${night ? " is-night" : ""}${leaving ? " is-leaving" : ""}`}>
       <div className="home-city__head">
-        <p className="bento-tile__kicker home-city__place"><Roll value={place} dir={dir} delay={0} /></p>
+        <p className="bento-tile__kicker home-city__place">{place}</p>
         <div className="home-city__switch" role="group" aria-label={copy.statusLabel}>
           {Object.entries(cities).map(([id, item]) => {
             const land = LANDS[id];
@@ -385,55 +331,48 @@ function HomeCityCard({ city, onChoose, leaving, dir, cities, place, timeZone, w
         </div>
       </div>
 
+      {/* Two equal heroes — local time and temperature — each with one
+          line of detail under it. Tight inside a group, open between the
+          two groups, so they read as two readings without a divider. */}
       <div className="home-city__now">
-        <div className={`home-status__clock home-city__clock${night ? " is-night" : ""}`}>
-          <SweepClock timeZone={timeZone} />
-        </div>
-        <div className="home-city__read">
-          <p className="home-city__temp">
-            {hasWeather ? (
-              <Roll value={formatTempC(weather.temperatureC)} numeric delay={90} />
-            ) : (
-              <Roll value={time} dir={dir} delay={90} />
-            )}
+        <div className="home-city__group">
+          <p className="home-city__hero">
+            <Roll value={timeParts.main} dir={dir} delay={60} />
+            {timeParts.suffix ? (
+              <span className="home-city__unit"><Roll value={timeParts.suffix} dir={dir} delay={90} /></span>
+            ) : null}
           </p>
-          {/* Fixed slots, so a longer word or an extra digit never shifts
-              what comes after it. */}
-          {hasWeather ? (
-            <p className="home-city__line">
-              <span className="hc-slot hc-slot--cond"><Roll value={condition} dir={dir} delay={180} /></span>
-              {hasRange ? (
-                <>
-                  <span className="hc-sep"> · </span>
-                  <span className="hc-slot hc-slot--temp">
-                    {copy.highShort} <span className="hc-num"><Roll value={`${Math.round(weather.highC)}°`} numeric delay={220} /></span>
-                  </span>
-                  <span className="hc-sep"> · </span>
-                  <span className="hc-slot hc-slot--temp">
-                    {copy.lowShort} <span className="hc-num"><Roll value={`${Math.round(weather.lowC)}°`} numeric delay={260} /></span>
-                  </span>
-                </>
-              ) : null}
-            </p>
-          ) : (
-            <p className="home-city__line"><Roll value={date} dir={dir} delay={180} /></p>
-          )}
-          {hasWeather ? (
-            <p className="home-city__line">
-              <span className="hc-slot hc-slot--time"><Roll value={time} dir={dir} delay={300} /></span>
-              <span className="hc-sep"> · </span>
-              {dateParts.length > 1 ? (
-                <>
-                  <span className="hc-slot hc-slot--weekday"><Roll value={dateParts[0]} dir={dir} delay={350} /></span>
-                  <span className="hc-sep"> · </span>
-                  <Roll value={dateParts.slice(1).join(" · ")} dir={dir} delay={400} />
-                </>
-              ) : (
-                <Roll value={date} dir={dir} delay={350} />
-              )}
-            </p>
-          ) : null}
+          <p className="home-city__line">
+            <Roll value={String(date).replace(" · ", ", ")} dir={dir} delay={140} />
+          </p>
         </div>
+        {hasWeather ? (
+          // Weather as one compact block: icon, temperature and condition on
+          // one line, the day's range right under it.
+          <div className="home-city__group home-city__group--weather">
+            <p className="home-city__wx">
+              <WeatherGlyph kind={clearNight ? "clear-night" : kind} />
+              <span className="home-city__wx-temp"><Roll value={`${tempParts.main}°`} numeric delay={200} /></span>
+              <span className="home-city__wx-cond"><Roll value={condition} dir={dir} delay={240} /></span>
+            </p>
+            {hasRange ? (
+              <div
+                className="home-city__range"
+                role="img"
+                aria-label={`${copy.lowShort} ${Math.round(weather.lowC)}°, ${copy.highShort} ${Math.round(weather.highC)}°`}
+              >
+                <span className="home-city__range-end"><Roll value={`${Math.round(weather.lowC)}°`} numeric delay={280} /></span>
+                <span className="home-city__range-bar">
+                  <span className="home-city__range-fill" />
+                  <span className="home-city__range-mark" style={{ left: `${rangePos * 100}%` }}>
+                    <span className="home-city__range-dot" />
+                  </span>
+                </span>
+                <span className="home-city__range-end"><Roll value={`${Math.round(weather.highC)}°`} numeric delay={310} /></span>
+              </div>
+            ) : null}
+          </div>
+        ) : null}
       </div>
 
       <div className="home-city__scene" key={`scene-${city}`}>

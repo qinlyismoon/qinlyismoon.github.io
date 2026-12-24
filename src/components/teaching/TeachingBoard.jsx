@@ -4,7 +4,9 @@
  * the course where it shows up. Courses expand downward in place.
  */
 import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import PageCopyright from "../shared/PageCopyright";
+import { withLensSearch } from "../../lib/audienceLens";
 
 /* ——— Bring an opened course to the top of the screen ———
    Opening a course closes the one that was open. If that one sat above,
@@ -156,13 +158,31 @@ function SessionArc({ steps, caption }) {
 }
 
 function DocumentCard({ card }) {
+  const navigate = useNavigate();
+  const location = useLocation();
+  // A card with a projectId opens that case study in the site's detail
+  // overlay, over Teaching (close returns here). Cards with an href still
+  // open an external page in a new tab.
+  const internal = Boolean(card.projectId);
+  const internalPath = internal
+    ? withLensSearch(`/${card.projectId}`, location.search)
+    : null;
   return (
     <a
       className="teaching-doc"
-      href={card.href}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={`Open ${card.title} on Notion`}
+      href={internal ? internalPath : card.href}
+      target={internal ? undefined : "_blank"}
+      rel={internal ? undefined : "noreferrer"}
+      onClick={
+        internal
+          ? (event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+              event.preventDefault();
+              navigate(internalPath, { state: { from: "teaching" } });
+            }
+          : undefined
+      }
+      aria-label={internal ? `Open ${card.title}` : `Open ${card.title} on Notion`}
     >
       {card.thumbnail ? (
         <img
@@ -176,7 +196,7 @@ function DocumentCard({ card }) {
       <div className="teaching-doc__body">
         <p className="teaching-doc__title">
           {card.title}
-          <span aria-hidden="true"> ↗︎</span>
+          {internal ? null : <span aria-hidden="true"> ↗︎</span>}
         </p>
         <p className="teaching-doc__desc">{card.description}</p>
         {card.tags?.length ? (

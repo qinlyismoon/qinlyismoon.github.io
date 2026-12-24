@@ -1,4 +1,4 @@
-import{P as Bh,b as sd,r as um,j as Fe,s as dm}from"./index-CCfkfL4h.js";import{r as lt}from"./react-Cd6geEgh.js";import{u as fm}from"./useWindowChromeSide-7kGVD0ff.js";import{D as pm}from"./DeskCloseButton-CR3f5BH4.js";const ts={lampToggle:"/turn on:off.mp3",pageFlip:"/page flip.mp3",cameraShutter:"/camera shutter.mp3",plantDrops:"/drops.mp3",nature:"/nature.mp3"},mm=.5;function Nh(s){return encodeURI(s)}/**
+import{P as Bh,b as sd,s as um,j as Fe,t as dm}from"./index-BGE4_sZ1.js";import{r as lt}from"./react-Cd6geEgh.js";import{u as fm}from"./useWindowChromeSide-7kGVD0ff.js";import{D as pm}from"./DeskCloseButton-IbFVtoY8.js";const ts={lampToggle:"/turn on:off.mp3",pageFlip:"/page flip.mp3",cameraShutter:"/camera shutter.mp3",plantDrops:"/drops.mp3",nature:"/nature.mp3"},mm=.5;function Nh(s){return encodeURI(s)}/**
  * @license
  * Copyright 2010-2021 Three.js Authors
  * SPDX-License-Identifier: MIT

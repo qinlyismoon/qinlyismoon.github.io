@@ -4790,3 +4790,190 @@ html, body { overflow-x: clip; }
   .seg-choice__option:hover { color: color-mix(in srgb, var(--color-text) 55%, transparent); }
   .seg-choice__option.is-selected:hover { color: var(--color-text); }
 }
+
+/* ════════ City card v4: one hero, one fact per line ════════ */
+.home-city__now { display: grid; gap: 0.32rem; margin-top: 0.3rem; justify-items: start; }
+.home-city__clock { display: none; }
+.home-city__temp {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-ui);
+  font-size: clamp(2.4rem, 5vw, 2.9rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.home-city__line {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: var(--weight-ui);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+.home-city__line--cond { color: var(--color-text); }
+.home-city__dot { white-space: pre; margin: 0 -0.15rem; }
+.home-city__clock-icon { width: 0.78rem; height: 0.78rem; flex: none; opacity: 0.8; }
+
+/* Range bar: low ——●—— high; the dot is the temperature now. */
+.home-city__range {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+}
+.home-city__range-end { min-width: 2ch; }
+.home-city__range-end:last-child { text-align: left; }
+.home-city__range-bar {
+  position: relative;
+  width: 4.6rem;
+  height: 0.25rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-text) 12%, transparent);
+}
+.home-city__range-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8fb3d9, #e6b26a);
+  opacity: 0.7;
+}
+.home-city__range-dot {
+  position: absolute;
+  top: 50%;
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 50%;
+  background: var(--color-text);
+  box-shadow: 0 0 0 2px var(--color-surface);
+  transform: translate(-50%, -50%);
+  transition: left 700ms cubic-bezier(0.22, 1, 0.36, 1) 200ms;
+}
+.home-city.is-night .home-city__range-dot { background: #f3f1ec; box-shadow: 0 0 0 2px #262b3b; }
+.home-city.is-night .home-city__line--cond { color: #f3f1ec; }
+.home-city.is-night .home-city__range-bar { background: rgba(255, 255, 255, 0.16); }
+
+/* A soft clearing behind the text, so rain or clouds never blur it. */
+.home-city::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 80% at 0% 0%, var(--color-surface) 0%, color-mix(in srgb, var(--color-surface) 70%, transparent) 38%, transparent 62%);
+}
+.home-city.is-night::before {
+  background: radial-gradient(120% 80% at 0% 0%, rgba(31, 36, 52, 0.85) 0%, rgba(31, 36, 52, 0.5) 38%, transparent 62%);
+}
+.home-city > .home-city__scene { z-index: 0; }
+.home-city::before { z-index: 0; }
+.home-city > :not(.home-city__scene) { z-index: 1; }
+/* Order: scene, then the clearing over it, then the text. */
+.home-city::before { z-index: 1; }
+.home-city > :not(.home-city__scene) { z-index: 2; }
+.home-city.is-night .home-city__range { color: rgba(243, 241, 236, 0.72); }
+/* Range marker: a quiet open ring, not a solid dot. */
+.home-city__range-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--color-text) 45%, transparent), 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.home-city.is-night .home-city__range-dot {
+  background: #262b3b;
+  box-shadow: 0 0 0 1.5px rgba(243, 241, 236, 0.6);
+}
+
+/* ════════ City card v5: time and temperature as equal heroes ════════ */
+.home-city__now { display: grid; gap: 1.05rem; margin-top: 0.55rem; justify-items: start; }
+.home-city__group { display: grid; gap: 0.28rem; justify-items: start; }
+.home-city__hero {
+  margin: 0;
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-ui);
+  font-size: clamp(2.05rem, 4.4vw, 2.45rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+.home-city__unit {
+  margin-left: 0.18em;
+  font-size: 0.42em;
+  font-weight: var(--weight-ui);
+  letter-spacing: 0;
+  color: var(--color-text-secondary);
+}
+.home-city__line { gap: 0.55rem; font-size: 0.8rem; }
+.home-city__range { gap: 0.4rem; font-size: 0.74rem; }
+.home-city__range-bar { width: 3.6rem; }
+.home-city.is-night .home-city__hero { color: #f3f1ec; }
+.home-city.is-night .home-city__unit { color: rgba(243, 241, 236, 0.62); }
+
+/* ════════ City card v6: time is the hero; temperature sits on its range ════════ */
+.home-city__group--weather { gap: 0.4rem; }
+.home-city__range { display: inline-flex; align-items: center; gap: 0.5rem; padding-top: 1.15rem; font-size: 0.74rem; }
+.home-city__range-bar { position: relative; width: 7.5rem; height: 0.22rem; }
+.home-city__range-mark {
+  position: absolute;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transition: left 700ms cubic-bezier(0.22, 1, 0.36, 1) 200ms;
+}
+.home-city__range-mark .home-city__range-dot {
+  left: 0;
+  top: 0;
+  transition: none;
+}
+.home-city__range-now {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0;
+  transform: translateX(-50%);
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.home-city.is-night .home-city__range-now { color: #f3f1ec; }
+
+/* ════════ City card v7: two clear blocks — time, then weather ════════ */
+.home-city__now { gap: 1.25rem; }
+.home-city__group--weather { gap: 0.5rem; }
+.home-city__wx {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-ui);
+  color: var(--color-text);
+}
+.home-city__wx-icon { width: 1.15rem; height: 1.15rem; flex: none; opacity: 0.85; }
+.home-city__wx-temp {
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.home-city__wx-cond {
+  font-size: 0.8rem;
+  font-weight: var(--weight-ui);
+  color: var(--color-text-secondary);
+}
+.home-city__range { padding-top: 0; gap: 0.45rem; }
+.home-city__range-bar { width: 6.4rem; }
+.home-city__range-now { display: none; }
+.home-city.is-night .home-city__wx { color: #f3f1ec; }
+.home-city.is-night .home-city__wx-cond { color: rgba(243, 241, 236, 0.72); }

@@ -8,6 +8,7 @@ import useWindowChromeSide from "../../hooks/useWindowChromeSide";
 import SiteOrgLink from "../shared/SiteOrgLink";
 import CaseStudyVideo from "./CaseStudyVideo";
 import FlowMediaRail from "./FlowMediaRail";
+import ClipRail from "./ClipRail";
 import { LEAF_NOTE_WIDGETS } from "./leafnote";
 import { MONEY_MAP_WIDGETS } from "./moneymap";
 import { EMOTION_GARDEN_WIDGETS } from "./emotiongarden";
@@ -766,6 +767,14 @@ function DetailSection({ section, index }) {
           ) : null}
         </div>
       ))}
+      {/* Recordings compared side by side (ClipRail). */}
+      {section.clips?.length ? (
+        <ClipRail
+          clips={section.clips}
+          aspect={section.clipsAspect}
+          label={isZh ? "滑动查看视频" : "Scroll through the clips"}
+        />
+      ) : null}
       {section.list?.length ? (
         // `listOrdered` numbers the points (1, 2, 3) when the copy is a
         // set of parallel reasons; plain lists keep bullets.
@@ -939,6 +948,13 @@ function DetailSection({ section, index }) {
               {item.paragraphs?.map((paragraph) => (
                 <dd key={paragraph.slice(0, 24)}>{paragraph}</dd>
               ))}
+              {item.list?.length ? (
+                <ul className="case-study__list">
+                  {item.list.map((entry) => (
+                    <li key={entry}>{entry}</li>
+                  ))}
+                </ul>
+              ) : null}
             </div>
           ) : (
             item.paragraphs?.map((paragraph) => (
@@ -946,7 +962,7 @@ function DetailSection({ section, index }) {
             ))
           )}
           {item.interactive ? <SectionWidget name={item.interactive} /> : null}
-          {item.list?.length ? (
+          {item.list?.length && !item.split ? (
             <ul className="case-study__list">
               {item.list.map((entry) => (
                 <li key={entry}>{entry}</li>
@@ -1084,6 +1100,23 @@ function DetailSection({ section, index }) {
                 <p className="case-study__table-caption">{table.caption}</p>
               ) : null}
             </div>
+          ))}
+          {/* Recordings compared side by side, under the table that
+              names them (Sensor Prototypes: five button logics). */}
+          {item.clips?.length ? (
+            <ClipRail
+              clips={item.clips}
+              aspect={item.clipsAspect}
+              numbered={item.clipsNumbered !== false}
+              label={isZh ? "滑动查看视频" : "Scroll through the clips"}
+            />
+          ) : null}
+          {/* `after`: what the evidence led to — the "so next I…" beat
+              that follows the media. */}
+          {item.after?.map((paragraph) => (
+            <dd key={paragraph.slice(0, 24)} className="case-study__after">
+              {paragraph}
+            </dd>
           ))}
         </div>
       ))}

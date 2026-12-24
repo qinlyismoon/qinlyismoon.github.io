@@ -1459,6 +1459,16 @@ Major layout frame (Hudson / Dustin pattern):
 - No page intro: the section titles carry the page.
 - A section note says what that section's work shares, never lists its
   cards (the cards already show them); about ten words.
+- **Shelf lines** (`shelfLine` / `shelfLineZh` on each project): the
+  sentence on an open shelf card is written for that card, never a longer
+  description cut off with an ellipsis. Budget: about 85 characters in
+  English, about 32 in Chinese, so it shows whole at the narrowest open
+  card (six books on a shelf, tablet width). The line clamp is only a
+  guard. The longer `description` stays for other cards.
+- Open shelf card pages use one inset on every side (`--space-3`), so
+  "Open →" sits as far from the bottom as the title from the top. A shelf
+  of six or more books narrows the cover (`--cover-share` 0.45 wide,
+  0.35 mid-width) so the pages keep a readable measure.
 
 ### Site dock: scroll behaviour (v3.4.1)
 
