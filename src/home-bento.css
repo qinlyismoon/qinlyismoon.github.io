@@ -4747,3 +4747,46 @@ a.site-org-link:focus-visible .site-org-link__mark {
 @media (prefers-reduced-motion: reduce) {
   .site-dock__bar-shell, .site-dock__bar, .site-dock__bar .site-dock__item, .site-dock__bar .site-dock__divider { transition: none !important; }
 }
+
+/* ════════ Phones & tablets ════════ */
+/* Never let anything widen the page sideways (iOS honours clip on html/
+   body more reliably than hidden). */
+html, body { overflow-x: clip; }
+.home-bento, .bento-grid { max-width: 100%; overflow-x: clip; }
+
+/* Narrow (phones + portrait tablets): playground gets its own row,
+   photography and visitors share the next one. */
+@media (max-width: 900px) {
+  .home-bento__split.home-bento__split--trio {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .home-bento__split--trio > :first-child { grid-column: 1 / -1; }
+  .home-bento__split--trio > :last-child { grid-column: auto; }
+}
+
+/* City card on phones: width is always the column; height is fixed, not
+   tied to a ratio (a ratio plus a min-height pushed it wider than the
+   screen). The scene keeps its own proportions, sitting on the bottom. */
+@media (max-width: 600px) {
+  .home-city { aspect-ratio: auto; width: 100%; min-height: 22rem; }
+  .home-city__scene > .city-scene .city-scene__art {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+  }
+}
+@media (max-width: 380px) {
+  .home-city { min-height: 21rem; }
+}
+
+/* Touch screens: no sticky hover lift after a tap. */
+@media (hover: none) {
+  .home-city:hover { transform: none; box-shadow: none; }
+  .home-city__map:hover { background: transparent; }
+  .home-city__map:hover svg { opacity: 0.16; }
+  .home-city__map.is-active:hover svg { opacity: 0.88; }
+  .seg-choice__option:hover { color: color-mix(in srgb, var(--color-text) 55%, transparent); }
+  .seg-choice__option.is-selected:hover { color: var(--color-text); }
+}

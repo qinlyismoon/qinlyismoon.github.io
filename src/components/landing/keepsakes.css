@@ -543,3 +543,9 @@
     order: 0;
   }
 }
+
+/* The calendar scales with its tile, so it fits a half-width tile on
+   phones and portrait tablets (visitors beside photography). */
+@media (max-width: 900px) {
+  .flipcal { --flap-w: min(2.6rem, 17.5cqi); }
+}

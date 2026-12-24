@@ -54,13 +54,15 @@
   aspect-ratio: 11.6 / 8.1;
 }
 
-/* Phones (≤600px): the Home trio row (folder · notebook · visitors)
-   stacks into one column. A later three-column trio rule in
-   home-bento.css was overriding the original phone breakpoint, so the
-   three tiles were squeezed side by side at phone width. One element
-   selector more specific, so it wins whatever the load order. */
-@media (max-width: 600px) {
+/* Phones and portrait tablets (≤900px): the Home trio row (folder ·
+   notebook · visitors) becomes two rows — the playground folder on its
+   own (it matters most), then photography and visitors side by side.
+   One element selector more specific than the desktop three-column rule
+   in home-bento.css, so it wins whatever the load order. */
+@media (max-width: 900px) {
   div.home-bento__split.home-bento__split--trio {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
+  div.home-bento__split.home-bento__split--trio > :first-child { grid-column: 1 / -1; }
+  div.home-bento__split.home-bento__split--trio > :last-child { grid-column: auto; }
 }
