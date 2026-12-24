@@ -226,7 +226,7 @@ column structure. The Context Column is informational,
 not navigational, and owns the shared contact links.
 
 The home page closes with a single versioned copyright line (`.home-copyright`,
-`© 2026 Longyue Qin · v3.0.0`) after the work index. It is set in the sidebar
+`© 2026 Longyue Qin · v3.4.2`) after the work index. It is set in the sidebar
 label voice (12px/500/secondary) and aligned to the documentation content
 width — a quiet colophon, never a footer bar. It is language-neutral, so
 it lives directly in `HomeIntro.jsx` rather than the localization copy.
@@ -1460,9 +1460,48 @@ Major layout frame (Hudson / Dustin pattern):
 - A section note says what that section's work shares, never lists its
   cards (the cards already show them); about ten words.
 
+### Site dock: scroll behaviour (v3.4.1)
+
+- Scrolling **down** (about 48px of travel, in whichever page-sized element
+  scrolls) collapses the dock to just the `+` button and closes Settings;
+  scrolling **up** (about 20px) brings it back. Back at the top (within
+  32px) it is always open. Small scrollers (code blocks, lists) are ignored.
+- This is transient (`scrollHidden`), separate from the saved
+  expanded/collapsed preference. A new page starts open. Tapping `+` while
+  scroll-hidden restores the dock.
+- Applies on every page, including the Design Technologist version.
+
+### Audience lens: two versions of one site (v3.4.0)
+
+The site has one default version (a product designer who also codes) and one
+hidden version, **Design Technologist**, opened with `?for=technologist`.
+
+- The URL is the only source of truth (`src/lib/audienceLens.js`:
+  `getAudienceLens`, `useAudienceLens`, `withLensSearch`). Nothing is
+  stored, so a technologist visit never changes what the default URL shows.
+  Every internal link and navigation keeps `?for=technologist`
+  (`withLensSearch`), including case-study prev/next and the sidebar
+  directory.
+- The layout per version lives in one place, `DEFAULT_LAYOUT` /
+  `LAYOUT_BY_LENS` in `src/lib/caseStudies.js` (`getHomeRails`,
+  `getLibraryOrder`). Add a version there, never with `if (lens)` in pages.
+- **Default Home:** intro, Selected work, "Spatial & physical work",
+  Playground (keepsakes row after the blocks).
+- **Technologist Home:** its own intro (no "AI products"), Selected work =
+  Triboelectrification, Emotion Garden, Color Analysis, Oscar (digital
+  products live only on Projects), then Playground, with the keepsakes row
+  inside Playground.
+- **Technologist Projects:** Spatial & physical first, then Playground, then
+  the digital case studies, then Research.
+- The first Home block is full size; later blocks are compact.
+- Copy for each version sits in `src/lib/homeBento.js`
+  (`HOME_BENTO_LENS_COPY`).
+
 ### Version
 
-The site version is v3.0.0. Bump `package.json` / `package-lock.json`,
+The site version is v3.4.2 (v3.4.0 added the audience lens, v3.4.1 the dock
+scroll behaviour and the desk flower picker, v3.4.2 the picker restyle and
+this document). Bump `package.json` / `package-lock.json`,
 the Home footer (`HomeBento.jsx`), and sidebar `Current version`
 (`pageContext.js`, EN and ZH) together.
 
