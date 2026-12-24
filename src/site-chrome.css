@@ -95,6 +95,8 @@ body:not([data-page="desk"]) .workspace-tooltip-layer {
   border: none;
   border-bottom: 1px solid var(--color-divider);
   font-family: var(--font-ui);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .site-nav__item {

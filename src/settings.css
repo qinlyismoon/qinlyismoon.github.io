@@ -265,6 +265,8 @@ html.accent-shifting *::after {
   font-family: var(--font-ui);
   font-size: 0.75rem;
   line-height: 1.5;
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .system-status.is-open > .system-status__item[aria-expanded="true"] {

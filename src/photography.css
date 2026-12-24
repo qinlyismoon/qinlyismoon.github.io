@@ -209,6 +209,8 @@
   font-size: var(--type-caption);
   text-decoration: none;
   transition: background 200ms ease, border-color 200ms ease;
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .photo-story__song:hover {

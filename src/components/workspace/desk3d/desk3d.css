@@ -36,6 +36,8 @@
   margin: 0;
   color: var(--color-text-secondary);
   font: var(--type-caption) var(--font-ui);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 /* Hover labels share the Desk tooltip face. */
@@ -53,6 +55,8 @@
   letter-spacing: 0.01em;
   white-space: nowrap;
   pointer-events: none;
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .desk3d__flash {
@@ -127,6 +131,8 @@
   font-size: var(--type-body);
   cursor: pointer;
   text-underline-offset: 4px;
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .desk3d__rearrange--right {
@@ -193,40 +199,54 @@
   }
 }
 
-/* Flower picker — opens beside the vase */
+/* Flower picker — opens beside the vase. Same panel as the dock's
+   Settings (see .site-dock__settings): 16px radius, no border, the
+   shared elevation, and the small caps-style label above the choices. */
 .desk3d__picker {
   position: absolute;
   z-index: 4;
-  width: 184px;
-  padding: 6px;
-  border: 1px solid var(--color-divider);
-  border-radius: 12px;
+  width: 13.5rem;
+  padding: var(--space-3);
+  border: 0;
+  border-radius: 16px;
   background: var(--color-surface);
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-text) 8%, transparent);
+  box-shadow: var(--elev-3);
+  color: var(--color-text);
+  display: grid;
+  gap: 0.4rem;
 }
 
 .desk3d__picker-title {
-  margin: 4px 8px 6px;
+  margin: 0;
   color: var(--color-text-secondary);
   font-family: var(--font-ui);
-  font-size: var(--type-caption);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
+/* Rows extend a little past the text column so the hover tint has room,
+   while the icons still line up with the label above. */
 .desk3d__flower {
   display: flex;
   align-items: center;
   gap: 10px;
-  width: 100%;
-  min-height: 44px;
-  padding: 0 8px;
+  width: calc(100% + 1rem);
+  margin: 0 -0.5rem;
+  min-height: 40px;
+  padding: 0 0.5rem;
   border: 0;
   border-radius: 8px;
   background: none;
   color: var(--color-text);
   font-family: var(--font-ui);
-  font-size: var(--type-body);
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
   text-align: left;
   cursor: pointer;
+  /* UI never inherits the serif reading weight. */
+  font-weight: 500;
 }
 
 .desk3d__flower svg {
@@ -240,6 +260,39 @@
   background: color-mix(in srgb, var(--color-text) 6%, transparent);
 }
 
-.desk3d__flower[aria-pressed="true"] {
-  font-weight: 600;
+/* Flower picker v4 — a list, not a segmented control. Shares the Settings
+   panel's shell and label (same width of padding, lowercase grey label,
+   type size) but keeps its own selected state: a soft natural-grey tint on
+   the chosen row, no white thumb, no track. It stays open after a pick. */
+.desk3d__picker {
+  width: 13rem;
+  padding: 0.85rem 0.95rem;
+  gap: 0.5rem;
 }
+.desk3d__picker-title {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: var(--weight-ui);
+  letter-spacing: 0;
+  text-transform: lowercase;
+}
+.desk3d__picker-title:lang(zh) { text-transform: none; }
+.desk3d__flowers { display: grid; gap: 2px; }
+.desk3d__flower {
+  gap: 0.6rem;
+  width: calc(100% + 0.8rem);
+  margin: 0 -0.4rem;
+  min-height: 2rem;
+  padding: 0 0.4rem;
+  border-radius: 8px;
+  background: none;
+  font-size: 0.8rem;
+  font-weight: var(--weight-ui);
+  letter-spacing: 0;
+  color: var(--color-text);
+  transition: background 200ms ease;
+}
+.desk3d__flower svg { width: 20px; height: 20px; }
+.desk3d__flower:hover { background: color-mix(in srgb, var(--color-text) 5%, transparent); }
+.desk3d__flower[aria-pressed="true"] { background: color-mix(in srgb, var(--color-text) 8%, transparent); }
+.desk3d__flower:focus-visible { outline: 2px solid var(--color-text); outline-offset: 1px; }

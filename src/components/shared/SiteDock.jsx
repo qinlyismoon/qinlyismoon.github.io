@@ -27,7 +27,7 @@ import {
   projectIdFromPath,
   viewIdFromPath,
 } from "../../lib/routes";
-import InlineChoice from "./InlineChoice";
+import SegmentedChoice, { MoonIcon, SoundOffIcon, SoundOnIcon, SunIcon, SystemIcon } from "./SegmentedChoice";
 
 const DOCK_COPY = {
   en: {
@@ -345,9 +345,9 @@ export default function SiteDock() {
           >
             <div className="site-dock__settings-row">
               <span className="site-dock__settings-label">
-                {language === "zh" ? "语言" : "Language"}
+                {language === "zh" ? "语言" : "language"}
               </span>
-              <InlineChoice
+              <SegmentedChoice
                 ariaLabel={labels.language}
                 value={language}
                 onChange={(id) => {
@@ -361,37 +361,39 @@ export default function SiteDock() {
             </div>
             <div className="site-dock__settings-row">
               <span className="site-dock__settings-label">{labels.mode}</span>
-              <InlineChoice
+              <SegmentedChoice
                 ariaLabel={labels.mode}
                 value={themeMode}
                 onChange={setThemeMode}
                 options={THEME_MODES.map((id) => ({
                   id,
                   label: labels.modes[id] ?? id,
+                  icon: id === "light" ? <SunIcon /> : id === "dark" ? <MoonIcon /> : <SystemIcon />,
                 }))}
               />
             </div>
             <div className="site-dock__settings-row">
               <span className="site-dock__settings-label">{labels.type}</span>
-              <InlineChoice
+              <SegmentedChoice
                 ariaLabel={labels.type}
                 value={typeVoice}
                 onChange={setTypeVoice}
                 options={TYPE_VOICES.map((id) => ({
                   id,
                   label: labels.typeVoices[id] ?? id,
+                  icon: <span className={`seg-choice__aa seg-choice__aa--${id}`}>Aa</span>,
                 }))}
               />
             </div>
             <div className="site-dock__settings-row">
               <span className="site-dock__settings-label">{labels.sound}</span>
-              <InlineChoice
+              <SegmentedChoice
                 ariaLabel={labels.sound}
                 value={isMuted ? "off" : "on"}
                 onChange={handleSound}
                 options={[
-                  { id: "on", label: labels.soundOn },
-                  { id: "off", label: labels.soundOff },
+                  { id: "on", label: labels.soundOn, icon: <SoundOnIcon /> },
+                  { id: "off", label: labels.soundOff, icon: <SoundOffIcon /> },
                 ]}
               />
             </div>

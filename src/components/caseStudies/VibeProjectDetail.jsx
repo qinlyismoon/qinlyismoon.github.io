@@ -13,6 +13,7 @@ import { MONEY_MAP_WIDGETS } from "./moneymap";
 import { EMOTION_GARDEN_WIDGETS } from "./emotiongarden";
 import EgShowcase from "./emotiongarden/EgShowcase";
 import { THESIS_WIDGETS } from "./thesis";
+import { CASE_FOCUS } from "../../lib/caseFocus";
 import { COLOR_ANALYSIS_WIDGETS } from "./coloranalysis";
 
 // Interactive blocks a case-study section can embed by name.
@@ -258,12 +259,17 @@ function ChapterProgressRing({ progress, active }) {
         strokeWidth={stroke}
       />
       {complete ? (
-        <circle
-          className="vibe-detail__sidenav-ring-fill"
-          cx={size / 2}
-          cy={size / 2}
-          r={Math.max(2.2, radius - 0.35)}
-        />
+        // Read: just the closed ring — light, no solid disc and no check
+        // (a column of filled dots pulled too much weight).
+        <g className="vibe-detail__sidenav-ring-done">
+          <circle
+            cx={size / 2}
+            cy={size / 2}
+            r={radius}
+            fill="none"
+            strokeWidth={stroke}
+          />
+        </g>
       ) : (
         <circle
           className="vibe-detail__sidenav-ring-value"
@@ -394,6 +400,19 @@ function DetailSideNav({ items, label, panelRef }) {
 
   if (!chapters.length) return null;
 
+  // Reading order of every entry (chapter, then its subsections), so each
+  // can say whether it's behind you, where you are, or still ahead.
+  const order = chapters.flatMap((item) => [
+    item.id,
+    ...(item.children ?? []).map((child) => child.id),
+  ]);
+  const activeIndex = order.indexOf(activeId);
+  const stateOf = (id) => {
+    const index = order.indexOf(id);
+    if (index === activeIndex) return "current";
+    return index < activeIndex ? "read" : "ahead";
+  };
+
   return (
     <aside ref={navRef} className="vibe-detail__sidenav" aria-label={label}>
       <ol className="vibe-detail__sidenav-list">
@@ -407,6 +426,13 @@ function DetailSideNav({ items, label, panelRef }) {
               <button
                 type="button"
                 className="vibe-detail__sidenav-link"
+                data-state={
+                  isChapterActive
+                    ? "current"
+                    : progress >= 0.995
+                      ? "read"
+                      : stateOf(item.id)
+                }
                 aria-current={
                   isChapterActive && !children.some((c) => c.id === activeId)
                     ? "true"
@@ -433,6 +459,7 @@ function DetailSideNav({ items, label, panelRef }) {
                         <button
                           type="button"
                           className="vibe-detail__sidenav-sublink"
+                          data-state={stateOf(child.id)}
                           aria-current={isChildActive ? "true" : undefined}
                           onClick={() => jump(child.id)}
                         >
@@ -1126,6 +1153,14 @@ function ProjectDetailPanel({
   // sit under the title block, before the first numbered chapter.
   const headerFacts = (isZh && project.factsZh) || project.facts || null;
   const headerSummary = (isZh && project.summaryZh) || project.summary || null;
+  // What this project shows — the first line of the facts card.
+  const focusLine = CASE_FOCUS[project.id]?.[isZh ? "zh" : "en"] ?? null;
+  // When the card already lists role and timeline, the short meta line
+  // under the title would say them twice; the card carries them.
+  const factLabels = (headerFacts ?? []).map((fact) => fact.label.toLowerCase());
+  const cardHasRoleAndTime =
+    factLabels.some((label) => label === "role" || label === "角色") &&
+    factLabels.some((label) => label === "timeline" || label === "时间" || label === "时间线");
   const showImage = project.thumbnail && !imageFailed;
   // Card may use a short loop (`heroVideo`); detail can swap in a longer
   // cut via `detailHeroVideo` (e.g. full workshop film).
@@ -1276,7 +1311,7 @@ function ProjectDetailPanel({
               {tagline ? (
                 <p className="vibe-detail__tagline">{withFaishionLink(tagline)}</p>
               ) : null}
-              {(project.timeline || project.duration || role) && (
+              {!cardHasRoleAndTime && (project.timeline || project.duration || role) && (
                 <div className="vibe-detail__intro-meta">
                   {project.timeline || project.duration ? (
                     <p className="vibe-detail__date">
@@ -1298,24 +1333,36 @@ function ProjectDetailPanel({
                 </div>
               )}
             </header>
-            {headerFacts?.length || headerSummary?.length ? (
+            {headerFacts?.length || headerSummary?.length || focusLine ? (
               <div className="vibe-detail__header-facts">
                 {headerSummary?.map((paragraph) => (
                   <p key={paragraph.slice(0, 24)} className="vibe-detail__summary">
                     {withFaishionLink(paragraph)}
                   </p>
                 ))}
-                {headerFacts?.length ? (
-                  <dl className="case-study__facts">
-                    {headerFacts.map((fact) => (
-                      <div key={fact.label} className="case-study__fact">
-                        <dt>{fact.label}</dt>
-                        {fact.lines.map((line) => (
-                          <dd key={line}>{withFaishionLink(line)}</dd>
-                        ))}
-                      </div>
-                    ))}
-                  </dl>
+                {/* Facts card: what this project shows first, then the
+                    project's own fields — one grey tile, like the rest. */}
+                {focusLine || headerFacts?.length ? (
+                  <div className="vibe-detail__facts-card">
+                    {/* One label/value grid: "focus" is just the first
+                        field, spanning the full width. */}
+                    <dl className="case-study__facts">
+                      {focusLine ? (
+                        <div className="case-study__fact case-study__fact--focus">
+                          <dt>{isZh ? "重点" : "Focus"}</dt>
+                          <dd>{focusLine}</dd>
+                        </div>
+                      ) : null}
+                      {headerFacts?.map((fact) => (
+                        <div key={fact.label} className="case-study__fact">
+                          <dt>{fact.label}</dt>
+                          {fact.lines.map((line) => (
+                            <dd key={line}>{withFaishionLink(line)}</dd>
+                          ))}
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
                 ) : null}
               </div>
             ) : null}

@@ -17,7 +17,7 @@ export const THEME_MODES = ["light", "dark", "system"];
 /** Type voices: two named presets, not a font picker. Each fills the
  *  ui / reading / display roles in styles.css.
  *  geometric (Sans) — Geist for UI, reading, and display
- *  serif            — Zalando Sans for UI chrome; STIX Two Text for reading + display
+ *  serif            — Geist for UI chrome (same as Sans); STIX Two Text for reading + display
  *  A saved "editorial" (retired) falls back to the default. */
 export const TYPE_VOICES = ["geometric", "serif"];
 
@@ -25,9 +25,9 @@ export const TYPE_VOICES = ["geometric", "serif"];
  *  switch so the new voice never arrives in a fallback face first. */
 const TYPE_VOICE_FONTS = {
   serif: [
-    '400 1em "Zalando Sans"',
-    '500 1em "Zalando Sans"',
-    '600 1em "Zalando Sans"',
+    '400 1em "Geist"',
+    '500 1em "Geist"',
+    '600 1em "Geist"',
     '400 1em "STIX Two Text"',
     '500 1em "STIX Two Text"',
     '600 1em "STIX Two Text"',

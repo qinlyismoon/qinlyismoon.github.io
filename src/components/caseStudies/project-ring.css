@@ -37,6 +37,8 @@
   font-size: var(--type-caption);
   line-height: 1.5;
   color: var(--color-text-description);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 /* The stage is wider than the page column so the ring can wrap past the
@@ -167,6 +169,8 @@
   font-size: var(--type-label, 0.75rem);
   font-variant-numeric: tabular-nums;
   color: var(--color-text-secondary);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .project-ring__desc {
@@ -175,6 +179,8 @@
   font-size: var(--type-caption);
   line-height: 1.55;
   color: var(--color-text-description);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .project-ring__open {
@@ -199,6 +205,8 @@
   transition:
     background 0.2s ease,
     opacity 0.2s ease;
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .project-ring__arrow:hover:not(:disabled) {

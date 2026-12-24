@@ -71,6 +71,8 @@
   padding: 10px 14px;
   border-radius: 10px;
   font-family: var(--font-ui);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .about-journey__moving-version {
@@ -165,7 +167,7 @@
   border-left: 2px solid var(--color-accent);
   font-family: var(--font-reading);
   font-style: normal;
-  font-weight: 400;
+  font-weight: var(--weight-regular);
   font-size: clamp(1.125rem, 1.5vw, 1.25rem);
   line-height: 1.6;
   color: var(--color-text);

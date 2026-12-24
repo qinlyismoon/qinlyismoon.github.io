@@ -49,12 +49,44 @@ export const COLOR_ANALYSIS_SUMMARY_ZH = [
 ];
 
 export const COLOR_ANALYSIS_DETAIL_CHAPTERS = [
-  { id: "challenge", label: "Challenge", labelZh: "挑战", sections: ["challenge"] },
+  { id: "challenge", label: "Problem", labelZh: "问题", sections: ["challenge"] },
   {
-    id: "design",
-    label: "Design & decisions",
-    labelZh: "设计与决策",
-    sections: ["ai-role", "flow", "guidance", "details", "drapes", "drape-final", "seasons", "report"],
+    id: "line",
+    label: "Where the line sits",
+    labelZh: "界线在哪里",
+    lead: "Before designing screens, I decided which judgments belong to the model and which stay with the user.",
+    leadZh: "设计界面之前，我先决定哪些判断交给模型，哪些留给用户。",
+    sections: ["ai-role"],
+  },
+  {
+    id: "credible",
+    label: "Credible without an expert",
+    labelZh: "没有专家，也可信",
+    lead: "No one stands beside the user, so the flow has to show what an expert would point out.",
+    leadZh: "身边没有专家，流程要替专家指出该看什么。",
+    sections: ["guidance", "drapes", "drape-final"],
+  },
+  {
+    id: "minutes",
+    label: "Minutes, not an hour",
+    labelZh: "几分钟，而不是一小时",
+    lead: "An expert tries dozens of drapes. The phone flow drops options at every step.",
+    leadZh: "专家会试几十块色布。手机上的流程，每一步都在减少选项。",
+    sections: ["details", "attributes", "seasons"],
+  },
+  {
+    id: "chat",
+    label: "Living inside the chat",
+    labelZh: "放进对话里",
+    lead: "The test lives in a chat with the AI stylist, alongside the feed and outfits.",
+    leadZh: "测试放在和 AI 造型师的对话里，旁边还有瀑布流和穿搭。",
+    sections: ["flow"],
+  },
+  {
+    id: "result",
+    label: "A result people can use",
+    labelZh: "用得上的结果",
+    sections: ["report"],
   },
   { id: "process", label: "Role & reflection", labelZh: "角色与反思", sections: ["role", "reflection", "next"] },
 ];
@@ -85,6 +117,7 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
       "My first board in FigJam still gave the model most of the judgments. Testing what it could actually read changed the split at every stage:",
     ],
     interactive: "ca-line",
+    closingQuote: "Testing decided the model's role.",
   },
   {
     id: "flow",
@@ -129,6 +162,7 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
         },
       },
     ],
+    closingQuote: "The chat explains; the cards do the work.",
   },
   {
     id: "guidance",
@@ -180,22 +214,30 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
   {
     id: "drape-final",
     label: "The final drape",
-    lead: "Full-screen color, one attribute at a time.",
-    listOrdered: true,
+    lead: "The drape's light falls on your own face.",
     paragraphs: [
       "The final version uses the live front camera. The face sits in the same outline as the photo step; the rest of the screen fills with the drape color so its light falls on the face the way fabric reflects in a real session. Controls stay light and semi-transparent so they barely tint that light; swipe switches the two colors.",
       "Before each attribute, a short guide shows where to look — under-eye shadows, fine lines, how even the skin looks. When people still hesitate between two drapes, an AI hint sits beside the choice, labeled as a recommendation; the user still picks. The prototype has an early version of it.",
-      "Each attribute now ends with its own result and the seasons still possible. That helps on three levels:",
-    ],
-    list: [
-      "Users: they can see their progress, and how each choice moves them toward a season.",
-      "Logic: it matches how the 12-season decision tree decides — one attribute at a time, dropping the seasons that no longer fit.",
-      "Engineering: each attribute is a self-contained step with its own state, easier to build and test.",
     ],
     screens: [
       scr("16-look-guide", "Where to look before comparing", [5.33, 26.04, 89.33, 47.92, 24]),
       scr("17-drape-a", "The drape color fills the screen"),
       scr("18-drape-b-ai", "Swipe to compare; an early AI hint", [4.17, 82.74, 91.67, 7.16, 12]),
+    ],
+    closingQuote: "People believe what they can see on their own face.",
+  },
+  {
+    id: "attributes",
+    label: "One attribute at a time",
+    lead: "Each attribute ends with its own result.",
+    listOrdered: true,
+    paragraphs: [
+      "After each attribute, the flow shows its result and the seasons still possible. That helps on three levels:",
+    ],
+    list: [
+      "Users: they can see their progress, and how each choice moves them toward a season.",
+      "Logic: it matches how the 12-season decision tree decides — one attribute at a time, dropping the seasons that no longer fit.",
+      "Engineering: each attribute is a self-contained step with its own state, easier to build and test.",
     ],
   },
   {
@@ -203,6 +245,7 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
     label: "How the seasons narrow",
     lead: "One example path through the four attributes.",
     interactive: "ca-flow",
+    closingQuote: "Every step leaves fewer options.",
   },
   {
     id: "report",
@@ -284,6 +327,7 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
       "我在 FigJam 里画的第一版框架，仍然把大部分判断交给了模型。测试它实际能读出什么之后，每个阶段的分工都做了调整：",
     ],
     interactive: "ca-line",
+    closingQuote: "模型的角色，由测试决定。",
   },
   {
     id: "flow",
@@ -327,6 +371,7 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
         },
       },
     ],
+    closingQuote: "对话负责说明，卡片负责做事。",
   },
   {
     id: "guidance",
@@ -378,22 +423,30 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
   {
     id: "drape-final",
     label: "最终的色布",
-    lead: "整屏颜色，一次测一个属性。",
-    listOrdered: true,
+    lead: "色布的光，落在自己的脸上。",
     paragraphs: [
       "最终版用实时前置相机：脸落在和拍照时一样的轮廓里，其余屏幕铺满色布色，光会照到脸上，就像线下布料把颜色反射到脸上一样。控件保持偏淡、半透明，尽量不染那层光；左右滑切换两种颜色。",
       "每个属性开始前有简短指引——黑眼圈、细纹、肤色是否均匀。若两块色布仍难判断，选择旁会出现标明为建议的 AI 提示，最终仍由用户选择。原型里有它的早期版本。",
-      "现在每个属性测完就给出结果，并告诉用户还剩哪些季型。这样做有三方面的好处：",
-    ],
-    list: [
-      "对用户：能看到进度，也明白每次选择怎样一步步接近自己的季型。",
-      "对判断逻辑：和 12 季型决策树的实际判断方式一致——一次一个属性，排除不再符合的季型。",
-      "对工程：每个属性是一个独立的步骤，状态清楚，更容易实现和测试。",
     ],
     screens: [
       scr("16-look-guide", "对比前先看哪里", [5.33, 26.04, 89.33, 47.92, 24]),
       scr("17-drape-a", "色布颜色铺满屏幕"),
       scr("18-drape-b-ai", "滑动对比；早期的 AI 建议", [4.17, 82.74, 91.67, 7.16, 12]),
+    ],
+    closingQuote: "用户相信的，是在自己脸上亲眼看到的。",
+  },
+  {
+    id: "attributes",
+    label: "一次测一个属性",
+    lead: "每个属性测完，都有自己的结果。",
+    listOrdered: true,
+    paragraphs: [
+      "每个属性测完，流程都会给出结果，并显示还剩哪些季型。这样做有三方面的好处：",
+    ],
+    list: [
+      "对用户：能看到进度，也明白每次选择怎样一步步接近自己的季型。",
+      "对判断逻辑：和 12 季型决策树的实际判断方式一致——一次一个属性，排除不再符合的季型。",
+      "对工程：每个属性是一个独立的步骤，状态清楚，更容易实现和测试。",
     ],
   },
   {
@@ -401,6 +454,7 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
     label: "季型怎样一步步缩小",
     lead: "一条示例路径，走过四个属性。",
     interactive: "ca-flow",
+    closingQuote: "每一步，都让选项更少。",
   },
   {
     id: "report",

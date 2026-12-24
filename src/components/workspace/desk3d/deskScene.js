@@ -29,11 +29,24 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
 const scene=new T.Scene();
 const cam=new T.OrthographicCamera(-1,1,1,-1,0.1,100);
 const target=new T.Vector3(3.7,1.9,3.7);
-scene.add(new T.HemisphereLight(0xffffff,0xe8e4dd,0.72));
+const hemi=new T.HemisphereLight(0xffffff,0xe8e4dd,0.72);scene.add(hemi);
 /* key light from the open corner: lit tops, shaded sides, soft shadows toward the walls */
 const sun=new T.DirectionalLight(0xffffff,0.46);sun.position.set(10.5,11,8);sun.target.position.set(4,0,4);scene.add(sun,sun.target);
-sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.02;sun.shadow.radius=4;
-{const sc=sun.shadow.camera;sc.left=-8;sc.right=8;sc.top=8;sc.bottom=-8;sc.near=1;sc.far=34;}
+/* day: light from above the open corner. night: moonlight through the window on the left wall */
+/* lamp on: ceiling light almost straight above. lamp off: daylight (high) or moonlight (low) through the window */
+const SUN_DAY=new T.Vector3(8.6,13.5,8.2),WIN_NIGHT=new T.Vector3(-5.5,7.5,6.8),WIN_DAY=new T.Vector3(-3.4,8.8,6.5),winPos=WIN_NIGHT.clone(),SUN_C_DAY=new T.Color(0xffffff),SUN_C_NIGHT=new T.Color(0xc4d3ec);
+/* moonlight patch: the window projected onto the floor along the night light */
+/* four panes, split by the window's cross bars; the shadow blocker's opening uses the same outer edge */
+const PANES=[[2.3,3.52,4.5,5.37],[2.3,3.52,5.43,6.3],[3.58,4.55,4.5,5.37],[3.58,4.55,5.43,6.3]];
+function patchGeo(from){const d=new T.Vector3(4,0,4).sub(from),shapes=[];
+  PANES.forEach(([y0,y1,z0,z1])=>{const sh=new T.Shape();
+    [[y0,z0],[y0,z1],[y1,z1],[y1,z0]].forEach(([y,z],i)=>{const t=y/-d.y,px=d.x*t,pz=z+d.z*t;i?sh.lineTo(px,-pz):sh.moveTo(px,-pz)});shapes.push(sh)});
+  return new T.ShapeGeometry(shapes)}
+const moonPatch=(()=>{
+  const m=new T.Mesh(patchGeo(WIN_NIGHT),new T.MeshBasicMaterial({color:0xcfdcf5,transparent:true,opacity:0,depthWrite:false}));
+  m.rotation.x=-Math.PI/2;m.position.y=0.001;m.renderOrder=-1;m.visible=false;scene.add(m);return m})();
+sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.015;sun.shadow.radius=3;
+{const sc=sun.shadow.camera;sc.left=-8.5;sc.right=8.5;sc.top=8.5;sc.bottom=-8.5;sc.near=4;sc.far=50;}
 
 /* sounds are owned by the React layer */
 const play=n=>{if(cb.play)cb.play(n)},loopOn=id=>{if(cb.loopOn)cb.loopOn(id)},loopOff=id=>{if(cb.loopOff)cb.loopOff(id)};let stirStop=0;
@@ -90,12 +103,12 @@ scene.add(fatSegs([
   0,H,0, N,H,0,  -t,H,-t, N,H,-t,  N,0,0, N,H,0,  N,H,0, N,H,-t,  N,H,-t, N,0,-t,
   0,H,0, 0,H,N,  -t,H,-t, -t,H,N,  0,0,N, 0,H,N,  0,H,N, -t,H,N,  -t,H,N, -t,0,N
 ],roomLm));
-const floorGridM=new T.LineBasicMaterial({color:0xe2e2df});
+const floorGridM=new T.LineBasicMaterial({color:0xe2e2df,transparent:true});
 const gridM=new T.LineBasicMaterial({color:0x20201f,transparent:true,opacity:0,depthWrite:false});
 const fg=[],wb=[],wl=[];
 for(let i=1;i<16;i++){const v=i*0.5;fg.push(v,0.002,0,v,0.002,N,0,0.002,v,N,0.002,v);wb.push(v,0,0.003,v,H,0.003);wl.push(0.003,0,v,0.003,H,v)}
 for(let i=1;i<10;i++){const y=i*0.5;wb.push(0,y,0.003,N,y,0.003);wl.push(0.003,y,0,0.003,y,N)}
-scene.add(thin(fg,floorGridM));
+{const g=thin(fg,floorGridM);g.renderOrder=1;scene.add(g);}
 const grids=[thin(wb,gridM),thin(wl,gridM)];grids.forEach(g=>scene.add(g));
 
 /* window: fixed on the left wall */
@@ -112,6 +125,11 @@ const cloud=[disc(.17,0xffffff,[0.116,WY+0.37,5.05],0,1),disc(.22,0xffffff,[0.11
 add(scene,B(0.03,2.05,0.05),C.winFrame,room,[0.12,WY,WZ]);
 add(scene,B(0.03,0.05,1.65),C.winFrame,room,[0.12,WY+0.15,WZ]);
 add(scene,B(0.14,0.05,2.0),C.winFrame,room,[0.07,WY-1.17,WZ]);
+/* invisible light blocker behind the window wall: moonlight only enters through the window opening */
+{const sh=new T.Shape();sh.moveTo(-12,-1);sh.lineTo(20,-1);sh.lineTo(20,20);sh.lineTo(-12,20);sh.lineTo(-12,-1);
+  const h=new T.Path(),z0=PANES[0][2],z1=PANES[1][3],y0=PANES[0][0],y1=PANES[2][1];h.moveTo(z0,y0);h.lineTo(z1,y0);h.lineTo(z1,y1);h.lineTo(z0,y1);h.lineTo(z0,y0);sh.holes.push(h);
+  const wb=new T.Mesh(new T.ShapeGeometry(sh),new T.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:T.DoubleSide}));
+  wb.rotation.y=-Math.PI/2;wb.position.x=-0.02;wb.castShadow=true;scene.add(wb);}
 const winMeshes=scene.children.slice(winStart).filter(m=>m.isMesh);winMeshes.forEach(m=>{m.userData.id='window'});
 
 /* where things may live */
@@ -258,7 +276,7 @@ item('grid',{name:'Wire grid',surface:'wall',fw:2.0,fd:1.5},(g,x)=>{
   [-0.5,0,0.5].forEach(px=>add(g,B(0.015,1.5,0.015),C.wire,x,[px,0,0.05],{hull:false}));
   [-0.375,0,0.375].forEach(py=>add(g,B(2.0,0.015,0.015),C.wire,x,[0,py,0.05],{hull:false}));
 });
-const screenM=mat(0xe2eeed,{emissive:0x070b0b}),screenLight=new T.PointLight(0xdcecff,0,2.6,1.6);
+const screenM=mat(0xe2eeed,{emissive:0x070b0b}),screenLight=new T.PointLight(0xdcecff,0,2.1,1.8);
 item('monitor',{name:'Monitor',surface:'desk',fw:1.7,fd:0.4},(g,x)=>{
   screenLight.position.set(0,1.0,0.7);g.add(screenLight);
   add(g,B(0.6,0.04,0.36),C.white,x,[0,0.02,0]);
@@ -502,7 +520,9 @@ function activate(it,e){wake(1800);
 /* pointer */
 function setNdc(e){const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,cam)}
 function hit(){const h=ray.intersectObjects(pick,false)[0];if(!h)return null;const id=h.object.userData.id;return items[id]||(id==='window'?WIN:null)}
-function setHover(id){if(id===hover)return;const prev=hover;hover=id;loopOff(prev);if(id&&!editing)loopOn(id)}
+/* only the window has a hover ambience; every other sound plays on click */
+const HOVER_LOOPS={window:true};
+function setHover(id){if(id===hover)return;const prev=hover;hover=id;if(HOVER_LOOPS[prev])loopOff(prev);if(id&&!editing&&HOVER_LOOPS[id])loopOn(id)}
 function showTip(e,text){if(cb.tip)cb.tip(e,text)}
 function tipText(it){
   if(!it)return null;if(editing)return it.name;
@@ -559,12 +579,15 @@ addEventListener('keydown',onKey);
 const NIGHTC=new T.Color(0x1b1b1a),tmp=new T.Color(),lineCol=new T.Color();
 const LINE_D=new T.Color(0xd2d2ce),LINE_N=new T.Color(0x56564f),GRID_D=new T.Color(0xe6e6e3),GRID_N=new T.Color(0x32322f),BAD=new T.Color(0xc4574a),hsl={h:0,s:0,l:0},tmp2=new T.Color();
 function tone(c,f,n,out){c.getHSL(hsl);out.setHSL(hsl.h,Math.min(1,hsl.s*1.1),(1-n)*Math.max(0.15,hsl.l-(1-f)*0.72)+n*Math.min(0.92,hsl.l+0.2))}
-let nt=0;
+let nt=0,outDay=true,od=-1,lastOd=-1,lastPatchOd=-1;
+/* window light with the room lamp off: warm sunlight by day, faint blue moonlight by night */
+const WIN_C_SUN=new T.Color(0xfff1d6),PATCH_C_SUN=new T.Color(0xfff0cc),PATCH_C_MOON=new T.Color(0xcfdcf5),PATCH_C_LAMP=new T.Color(0xffffff),tmpL=new T.Color();
 function recolor(){
-  shadowM.opacity=0.13-0.07*nt;
-  for(const r of meshes){tmp.copy(r.base);if(r.nbase)tmp.lerp(r.nbase,nt);else if(!r.lit)tmp.lerp(NIGHTC,nt*0.58);if(r.fill)(r.m?r.m.material:r.mat).color.copy(tmp);if(r.line||r.hull)tone(tmp,r.f,nt,r.lc)}
+
+  const odr=od<0?(outDay?1:0):od;lastOd=odr;
+  for(const r of meshes){tmp.copy(r.base);if(r.nbase)tmp.lerp(r.nbase,nt*(1-0.22*odr));else if(!r.lit)tmp.lerp(NIGHTC,nt*(0.58-0.16*odr));if(r.fill)(r.m?r.m.material:r.mat).color.copy(tmp);if(r.line||r.hull)tone(tmp,r.f,nt,r.lc)}
   lineCol.copy(LINE_D).lerp(LINE_N,nt);roomLm.color.copy(lineCol);gridM.color.copy(lineCol);
-  floorGridM.color.copy(GRID_D).lerp(GRID_N,nt);
+  floorGridM.color.copy(meshes[0].mat.color).offsetHSL(0,0,-0.05+0.085*nt);
 }
 
 /* animations */
@@ -588,7 +611,7 @@ function animate(dt,t){
     }
   }
   const pt={};hmsFmt.formatToParts(new Date()).forEach(p=>{pt[p.type]=+p.value});const s=pt.second,m=pt.minute+s/60,h=(pt.hour%12)+m/60;
-  const tn=pt.hour<6||pt.hour>=18;sunD.visible=!tn;cloud.forEach(c=>{c.visible=!tn});moon.visible=tn;stars.forEach(c=>{c.visible=tn});
+  const tn=pt.hour<6||pt.hour>=18;outDay=!tn;sunD.visible=!tn;cloud.forEach(c=>{c.visible=!tn});moon.visible=tn;stars.forEach(c=>{c.visible=tn});
   skyM.color.copy(tn?SKYN:SKYD).lerp(NIGHTC,nt*0.25);
   hands[0].rotation.z=-h/12*Math.PI*2;hands[1].rotation.z=-m/60*Math.PI*2;hands[2].rotation.z=-s/60*Math.PI*2;
 }
@@ -617,7 +640,20 @@ function tick(){
   gridM.opacity+=((editing?0.22:0)-gridM.opacity)*k;grids.forEach(g=>g.visible=gridM.opacity>0.01);
   const nTarget=night?1:0;
   if(Math.abs(nTarget-nt)>0.002||nt===0&&!tick.done){nt+=(nTarget-nt)*k;if(Math.abs(nTarget-nt)<=0.002)nt=nTarget;recolor();tick.done=true}
-  screenLight.intensity+=((night?0.4:0.1)-screenLight.intensity)*k;
+  if(od<0)od=outDay?1:0;od+=((outDay?1:0)-od)*k;
+  const odChanged=Math.abs(od-lastPatchOd)>0.01;
+  winPos.lerpVectors(WIN_NIGHT,WIN_DAY,od);
+  if(odChanged){lastPatchOd=od;moonPatch.geometry.dispose();moonPatch.geometry=patchGeo(winPos)}
+  sun.position.lerpVectors(SUN_DAY,winPos,nt);
+  sun.position.sub(sun.target.position).setLength(26).add(sun.target.position);
+  tmpL.copy(SUN_C_NIGHT).lerp(WIN_C_SUN,od);sun.color.copy(SUN_C_DAY).lerp(tmpL,nt);
+  sun.intensity=0.46+nt*(od*0.22-(1-od)*0.12);
+  hemi.intensity=0.72+nt*od*0.16;
+  if(nt>0.01&&Math.abs(od-lastOd)>0.01)recolor();
+  shadowM.opacity=0.13+nt*(od*0.05-(1-od)*0.03);
+  moonPatch.material.opacity=nt*(0.09+od*0.13)+(1-nt)*od*0.16;moonPatch.visible=moonPatch.material.opacity>0.005;
+  moonPatch.material.color.copy(PATCH_C_MOON).lerp(PATCH_C_SUN,od);if(nt<0.5)moonPatch.material.color.lerp(PATCH_C_LAMP,1-nt*2);
+  screenLight.intensity+=((night?0.3:0)-screenLight.intensity)*k;
   lampLight.intensity+=((lampOn?0.18+1.32*nt:0)-lampLight.intensity)*k;
   bulbM.emissive.set(lampOn?0xffe2a8:0x000000);shadeM.emissive.set(lampOn?0x2a2214:0x000000);
   animate(dt,t);
@@ -643,6 +679,9 @@ return {
   setMusic(on){playing=!!on;wake(600)},
   setFlower(kind){setFlower(kind);size();recolor();wake(1200)},
   getFlower(){return flowerKind},
+  /* where an item sits on screen, in stage pixels (used to anchor the flower picker) */
+  screenOf(id){const it=items[id];if(!it)return null;scene.updateMatrixWorld();const v=new T.Vector3(0,0.45,0);it.g.localToWorld(v);v.project(cam);
+    return{x:(v.x+1)/2*stageEl.clientWidth,y:(1-v.y)/2*stageEl.clientHeight}},
   setEditing(on){setEdit(on);wake(1400)},
   cancel(){cancelEdit();wake(1400)},
   done(){setEdit(false);wake(1400)},

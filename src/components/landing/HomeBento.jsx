@@ -76,8 +76,9 @@ export default function HomeBento() {
     navigateToLibrary({ silent: true, section: "playground" });
   };
 
+  // Folder, visitors and the photo notebook share one row.
   const playgroundRow = (
-    <div className="home-bento__split">
+    <div className="home-bento__split home-bento__split--trio">
       <VibeFolderTile
         projects={vibeProjects}
         label={bento.vibeFolderLabel}
@@ -85,19 +86,12 @@ export default function HomeBento() {
         onOpenProject={handleOpen}
         onOpenAll={openVibeCatalogue}
       />
-      <VisitorCountTile label={bento.visitorsLabel} />
-    </div>
-  );
-
-  // The photo notebook opens the Photography page.
-  const keepsakesRow = (
-    <div className="home-bento__split home-bento__split--mirror">
-      <HobbyListTile label={bento.hobbiesLabel} items={bento.hobbies} />
       <PhotoNotebookTile
         label={bento.notebookLabel}
         openLabel={bento.notebookOpen}
         onOpen={() => navigateToPhotography({ silent: true })}
       />
+      <VisitorCountTile label={bento.visitorsLabel} />
     </div>
   );
 
@@ -183,7 +177,6 @@ export default function HomeBento() {
         {rails.blocks.map((block, index) => {
           // The first work block is full size; the rest use compact cards.
           const compact = index > 0;
-          const isLastBlock = index === rails.blocks.length - 1;
           if (block === "selected") {
             return (
               <SelectedWorkRail
@@ -215,13 +208,9 @@ export default function HomeBento() {
             <div key={block} className="home-bento__chapter">
               <p className="home-bento__bridge">{bento.vibeBridge}</p>
               {playgroundRow}
-              {isLastBlock ? keepsakesRow : null}
             </div>
           );
         })}
-        {rails.blocks[rails.blocks.length - 1] !== "playground"
-          ? keepsakesRow
-          : null}
 
         <div className="home-bento__chapter">
           <p className="home-bento__bridge">{bento.teachingBridge}</p>
@@ -235,7 +224,11 @@ export default function HomeBento() {
 
         <div className="home-bento__chapter">
           <p className="home-bento__bridge">{bento.statusBridge}</p>
-          <HomeStatusTiles language={language} copy={bento} />
+          {/* Life: what I do, and where I live. */}
+          <div className="home-bento__split home-bento__split--life">
+            <HobbyListTile label={bento.hobbiesLabel} items={bento.hobbies} />
+            <HomeStatusTiles language={language} copy={bento} />
+          </div>
         </div>
       </section>
 

@@ -400,6 +400,8 @@
   transition:
     color 0.25s ease,
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .teaching-course__toggle-label {

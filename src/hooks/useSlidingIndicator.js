@@ -23,11 +23,9 @@ export const INDICATOR_MOTION = {
   trail: { duration: 380, delay: 70, easing: "cubic-bezier(0.6, 0, 0.1, 1)" },
 };
 
-/** Snappier circle glide for the site dock — leaves on click. */
-export const DOCK_INDICATOR_MOTION = {
-  lead: { duration: 90, easing: "cubic-bezier(0.2, 0.9, 0.1, 1)" },
-  trail: { duration: 130, delay: 0, easing: "cubic-bezier(0.3, 0, 0.1, 1)" },
-};
+/** The dock uses the same glide as every other indicator (one motion
+ *  across the system); kept as a name so callers stay readable. */
+export const DOCK_INDICATOR_MOTION = INDICATOR_MOTION;
 
 function reduceMotion() {
   try {

@@ -19,6 +19,8 @@
   background: var(--color-surface);
   border-radius: 16px;
   padding: var(--space-5, 2.5rem);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 /* voices */
@@ -347,6 +349,8 @@
   font-family: var(--font-ui);
   font-size: 13px;
   fill: var(--color-text);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .vibe-detail__main .eg-loop__center--sub {
@@ -722,6 +726,8 @@
   font-size: var(--type-caption, 0.85rem);
   line-height: 1.5;
   color: var(--color-text-secondary);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 @media (max-width: 720px) {

@@ -110,6 +110,8 @@
 .bento-tile {
   font-family: var(--font-ui);
   letter-spacing: -0.01em;
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .home-bento__name-en,
@@ -120,6 +122,8 @@
 .bento-tile__kicker {
   font-family: var(--font-ui);
   letter-spacing: -0.01em;
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 /* ——— Masthead: logo + Longyue, Hudson breath ——— */
@@ -406,7 +410,7 @@
   color: var(--color-text-description);
   font-family: var(--font-reading);
   font-size: 1rem;
-  font-weight: 400;
+  font-weight: var(--weight-regular);
   line-height: 1.6;
 }
 
@@ -533,7 +537,7 @@
   /* Follows Type voice (Sans vs Serif) — no heavy lead / no bold. */
   font-family: var(--font-reading);
   font-size: 0.92rem;
-  font-weight: 400;
+  font-weight: var(--weight-regular);
   line-height: var(--reading-line-height, 1.62);
   letter-spacing: var(--reading-letter-spacing, -0.01em);
   color: var(--color-text-description);
@@ -694,6 +698,8 @@
   font-family: var(--font-ui);
   font-size: 0.72rem;
   color: var(--color-text-secondary);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .home-xp__role {
@@ -710,6 +716,8 @@
   font-family: var(--font-ui);
   font-size: 0.78rem;
   color: var(--color-text-secondary);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .home-bento__links {
@@ -723,6 +731,8 @@
   font-size: 0.78rem;
   line-height: 1.35;
   letter-spacing: 0.01em;
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .home-bento__links--masthead {
@@ -928,6 +938,8 @@
   font-size: 0.78rem;
   line-height: 1.3;
   color: var(--color-text-secondary);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 /* Time → date → weather read as one column beside the clock. */
@@ -962,6 +974,8 @@
   font-size: 0.78rem;
   font-variant-numeric: tabular-nums;
   color: var(--color-text-secondary);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 /* ——— The sky: weather as a soft wash on the warm-gray tile ———
@@ -1959,6 +1973,8 @@
   transition:
     color 0.25s ease,
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .teaching-tile__more-arrow {
@@ -2202,6 +2218,8 @@
   font-size: 0.8rem;
   line-height: 1.4;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .selected-rail__card-btn:focus-visible {
@@ -3384,7 +3402,7 @@ a.site-org-link:focus-visible .site-org-link__mark {
   margin: 0;
   font-family: var(--font-reading);
   font-size: var(--type-body);
-  font-weight: 400;
+  font-weight: var(--weight-regular);
   line-height: 1.6;
   color: var(--color-text-description);
 }
@@ -3605,4 +3623,1127 @@ a.site-org-link:focus-visible .site-org-link__mark {
   .dock-icon__knob {
     transition: none;
   }
+}
+
+/* ════════ Elevation: depth by shadow, not by outline ════════
+   The bento tiles have no outlines — they're separated by surface and,
+   when lifted, by shadow. The dock now follows the same language: its
+   hairline is gone, and how high something floats is said by one shadow
+   scale, each level softer-and-wider than the one below:
+     0  resting tiles           flat, no shadow
+     1  hovered / lifted tile   the existing tile lift
+     2  the dock                always floating above the page
+     3  the settings panel      opens above the dock */
+:root {
+  --elev-1: 0 12px 28px -6px rgba(0, 0, 0, 0.22);
+  --elev-2-filter:
+    drop-shadow(0 1px 2px rgba(0, 0, 0, 0.06))
+    drop-shadow(0 8px 22px rgba(0, 0, 0, 0.13));
+  --elev-3:
+    0 2px 6px rgba(0, 0, 0, 0.06),
+    0 22px 48px -8px rgba(0, 0, 0, 0.22);
+}
+
+[data-theme="dark"] {
+  --elev-1: 0 14px 32px -6px rgba(0, 0, 0, 0.55);
+  --elev-2-filter:
+    drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4))
+    drop-shadow(0 10px 26px rgba(0, 0, 0, 0.5));
+  --elev-3:
+    0 2px 8px rgba(0, 0, 0, 0.4),
+    0 24px 52px -8px rgba(0, 0, 0, 0.6);
+}
+
+.site-dock,
+[data-theme="dark"] .site-dock {
+  --dock-lift: var(--elev-2-filter);
+}
+
+.site-dock__plus-btn,
+.site-dock__plus-btn:hover,
+.site-dock__plus-btn:focus-visible,
+.site-dock__bar,
+.site-dock__settings {
+  border: 0;
+}
+
+.site-dock__settings {
+  box-shadow: var(--elev-3);
+}
+
+/* Portrait tablets (~600–900px) kept the phone layout: Playground and the
+   visitor counter (and hobbies + photo notebook) each took a full-width
+   row, which left wide, mostly empty tiles. They stay side by side here,
+   a little closer to even than on desktop; only phones stack them. */
+@media (min-width: 601px) and (max-width: 900px) {
+  .home-bento__split {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+}
+
+/* ════════ City scene ════════
+   Tapping a city's map mark plays its postcard over the card for ~3.6s:
+   rise, traffic moves, sink away. Then only time and weather remain. */
+.home-status__land-button {
+  all: unset;
+  display: block;
+  margin: -0.35rem;
+  padding: 0.35rem;
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+.home-status__land-button .home-status__land {
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+.home-status__land-button:hover .home-status__land,
+.home-status__land-button:focus-visible .home-status__land {
+  opacity: 0.32;
+  transform: scale(1.06);
+}
+.home-status__land-button:focus-visible {
+  outline: 2px solid var(--color-focus, currentColor);
+  outline-offset: 1px;
+}
+
+.home-status__tile > :not(.home-status__sky):not(.city-scene) {
+  transition: opacity 380ms ease;
+}
+.home-status__tile.is-scene > :not(.home-status__sky):not(.city-scene) {
+  opacity: 0;
+  transition-duration: 260ms;
+}
+
+.home-status__tile > .city-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  animation: city-scene-life 3.8s cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+.city-scene__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes city-scene-life {
+  0% { opacity: 0; transform: translateY(14%); }
+  13% { opacity: 1; transform: translateY(0); }
+  82% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(10%); }
+}
+
+/* Palette — day */
+.city-scene {
+  --sc-sky: color-mix(in srgb, #dfe6ec 60%, var(--color-surface));
+  --sc-skyline: #d3d7da;
+  --sc-cliff: #c9c2b7;
+  --sc-wall: #ece6dc;
+  --sc-window: #cbbfae;
+  --sc-roof: #6b625a;
+  --sc-eave: transparent;
+  --sc-bridge: #c45a43;
+  --sc-water: #cfd8dd;
+  --sc-ripple: #f4f6f7;
+  --sc-car: #4b4e55;
+  --sc-bus: #d9a441;
+  --sc-light: #f2b35a;
+  --sc-hull: #5d5f66;
+  --sc-cabin: #eeeae4;
+  --sc-cloud: #ffffff;
+}
+/* Palette — local night: Hongyadong is famous lit up. */
+.city-scene.is-night {
+  --sc-sky: #1f2433;
+  --sc-skyline: #2f3546;
+  --sc-cliff: #2a2c35;
+  --sc-wall: #3b3438;
+  --sc-window: #f2b35a;
+  --sc-roof: #1c1d24;
+  --sc-eave: #e9a34a;
+  --sc-bridge: #9e4636;
+  --sc-water: #1b2130;
+  --sc-car: #1a1c22;
+  --sc-hull: #15171d;
+  --sc-cabin: #2b2d36;
+  --sc-cloud: #3a4053;
+}
+[data-theme="dark"] .city-scene:not(.is-night) {
+  --sc-sky: #2a2e33;
+  --sc-skyline: #3a3f45;
+  --sc-cliff: #3d3a36;
+  --sc-wall: #57514a;
+  --sc-window: #8c8275;
+  --sc-roof: #1f1e1d;
+  --sc-water: #33393f;
+  --sc-ripple: #4b5258;
+  --sc-cabin: #6b6760;
+  --sc-cloud: #4a5058;
+}
+
+.city-scene__sky { fill: var(--sc-sky); }
+.city-scene__sun { fill: #ecc65f; }
+.city-scene__moon { fill: #e8e4d6; }
+.city-scene__cloud { fill: var(--sc-cloud); opacity: 0.9; animation: city-cloud 3.8s linear both; }
+.city-scene__cloud--far { opacity: 0.6; }
+.city-scene__skyline rect { fill: var(--sc-skyline); }
+.city-scene__mast { stroke: var(--sc-skyline); stroke-width: 1.2; }
+.city-scene__skyline-lights rect { fill: #f0c27a; opacity: 0.75; }
+.city-scene__cliff { fill: var(--sc-cliff); }
+.city-scene__wall { fill: var(--sc-wall); }
+.city-scene__window { fill: var(--sc-window); }
+.city-scene.is-night .city-scene__window {
+  animation: city-window-on 3.8s steps(1) both;
+  animation-delay: calc(var(--flicker) * 6ms);
+}
+.city-scene__roof { fill: var(--sc-roof); }
+.city-scene__eave-light { stroke: var(--sc-eave); stroke-width: 0.8; }
+.city-scene__finial { stroke: var(--sc-roof); stroke-width: 1.4; stroke-linecap: round; }
+.city-scene__stilts line { stroke: var(--sc-roof); stroke-width: 1.2; opacity: 0.7; }
+.city-scene__pylon { fill: var(--sc-bridge); }
+.city-scene__truss { fill: none; stroke: var(--sc-bridge); stroke-width: 1.5; stroke-linejoin: round; }
+.city-scene__bridge-lights circle { fill: #ffd58f; }
+.city-scene__car rect { fill: var(--sc-car); }
+.city-scene__car .city-scene__bus { fill: var(--sc-bus); }
+.city-scene__headlight { fill: transparent; }
+.city-scene.is-night .city-scene__headlight { fill: #ffe2a6; }
+.city-scene__water { fill: var(--sc-water); }
+.city-scene__ripples path { stroke: var(--sc-ripple); stroke-width: 1; stroke-linecap: round; animation: city-shimmer 1.6s ease-in-out infinite alternate; }
+.city-scene__reflections rect { fill: var(--sc-light); opacity: 0.55; animation: city-shimmer 1.2s ease-in-out infinite alternate; }
+.city-scene__hull { fill: var(--sc-hull); }
+.city-scene__cabin { fill: var(--sc-cabin); }
+.city-scene__boat-lights rect { fill: var(--sc-light); }
+.city-scene__rain line { stroke: color-mix(in srgb, #7d9fc6 80%, white); stroke-width: 0.9; stroke-linecap: round; opacity: 0.7; animation: city-rain 0.7s linear infinite; }
+.city-scene__snow circle { fill: #ffffff; opacity: 0.85; animation: city-snow 3.8s linear both; }
+
+/* Motion: the traffic and the boat cross while the scene is up. */
+.city-scene__car--a { animation: city-drive-r 3.4s cubic-bezier(0.4, 0, 0.6, 1) 0.25s both; }
+.city-scene__car--b { animation: city-drive-r 3.6s cubic-bezier(0.4, 0, 0.6, 1) 0.9s both; }
+.city-scene__car--c { animation: city-drive-l 3.2s cubic-bezier(0.4, 0, 0.6, 1) 0.5s both; }
+.city-scene__boat { animation: city-sail 3.8s cubic-bezier(0.35, 0, 0.5, 1) both; }
+
+@keyframes city-drive-r { from { transform: translateX(130px); } to { transform: translateX(340px); } }
+@keyframes city-drive-l { from { transform: translateX(330px); } to { transform: translateX(120px); } }
+@keyframes city-sail { from { transform: translateX(-30px); } to { transform: translateX(170px); } }
+@keyframes city-cloud { from { transform: translateX(-6px); } to { transform: translateX(10px); } }
+@keyframes city-rain { from { transform: translate(0, -14px); } to { transform: translate(-4px, 14px); } }
+@keyframes city-snow { from { transform: translate(0, -10px); } to { transform: translate(-6px, 22px); } }
+@keyframes city-shimmer { from { opacity: 0.25; } to { opacity: 0.7; } }
+@keyframes city-window-on { 0% { fill: #6a5a4a; } 8% { fill: var(--sc-window); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .home-status__tile > .city-scene { animation-name: city-scene-still; }
+  .city-scene *, .city-scene.is-night .city-scene__window { animation: none !important; }
+  .city-scene__car--a { transform: translateX(200px); }
+  .city-scene__car--b { transform: translateX(260px); }
+  .city-scene__car--c { transform: translateX(230px); }
+  .city-scene__boat { transform: translateX(80px); }
+}
+@keyframes city-scene-still {
+  0% { opacity: 0; } 12% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; }
+}
+.city-scene__deck { fill: var(--sc-bridge); }
+.city-scene__pier { fill: color-mix(in srgb, var(--sc-skyline) 70%, var(--sc-roof)); }
+.city-scene__truss { stroke-width: 1.1; }
+@keyframes city-drive-r { from { transform: translateX(166px); } to { transform: translateX(340px); } }
+@keyframes city-drive-l { from { transform: translateX(340px); } to { transform: translateX(170px); } }
+/* v2 cascade + monorail */
+.city-scene { --sc-rail: #b9bcbf; --sc-train: #f4f3f0; --sc-train-stripe: #3f9c7a; --sc-train-window: #5b6670; }
+.city-scene.is-night { --sc-rail: #3a3e4a; --sc-train: #d9dbe0; --sc-train-window: #ffe2a6; --sc-wall: #4a3428; --sc-window: #f7b744; --sc-roof: #241a16; --sc-eave: #f2b04a; }
+[data-theme="dark"] .city-scene:not(.is-night) { --sc-rail: #5a5f66; --sc-train: #c9c9c6; }
+.city-scene:not(.is-night) { --sc-wall: #e9dcc8; --sc-window: #b8875a; --sc-roof: #5a4438; }
+.city-scene__eave-light { fill: none; stroke-width: 0.7; }
+.city-scene__rail-beam { fill: var(--sc-rail); }
+.city-scene__rail-pier { fill: color-mix(in srgb, var(--sc-rail) 85%, black); }
+.city-scene__train-body { fill: var(--sc-train); }
+.city-scene__train-stripe { fill: var(--sc-train-stripe); }
+.city-scene__train-window { fill: var(--sc-train-window); }
+.city-scene__train { animation: city-train 3.6s cubic-bezier(0.45, 0, 0.4, 1) 0.15s both; }
+@keyframes city-train { from { transform: translateX(-110px); } to { transform: translateX(330px); } }
+@media (prefers-reduced-motion: reduce) { .city-scene__train { transform: translateX(150px); } }
+/* v4: Qiansimen pylon is white, the deck red; cliff carries green */
+.city-scene { --sc-pylon: #f1f0ec; --sc-cliff: #b9bfa9; }
+.city-scene.is-night { --sc-pylon: #c9ccd4; --sc-cliff: #262a2c; }
+[data-theme="dark"] .city-scene:not(.is-night) { --sc-pylon: #bdbdb8; --sc-cliff: #3b3f36; }
+.city-scene__pylon { fill: var(--sc-pylon); }
+.city-scene__cables { fill: none; stroke: var(--sc-pylon); stroke-width: 0.6; opacity: 0.9; }
+.city-scene__bridge-lights circle { fill: #ffd58f; }
+@keyframes city-drive-r { from { transform: translateX(212px); } to { transform: translateX(340px); } }
+@keyframes city-drive-l { from { transform: translateX(340px); } to { transform: translateX(214px); } }
+/* v5: towers with lit face, shaded side, glass grid */
+.city-scene { --sc-tower: #dfe3e6; --sc-tower-shade: #c9ced3; --sc-tower-grid: rgba(255, 255, 255, 0.55); }
+.city-scene.is-night { --sc-tower: #313849; --sc-tower-shade: #272d3c; --sc-tower-grid: rgba(255, 255, 255, 0.05); }
+[data-theme="dark"] .city-scene:not(.is-night) { --sc-tower: #454b52; --sc-tower-shade: #3a3f46; --sc-tower-grid: rgba(255, 255, 255, 0.08); }
+.city-scene__tower { fill: var(--sc-tower); }
+.city-scene__tower-shade { fill: var(--sc-tower-shade); }
+.city-scene__tower-grid { fill: none; stroke: var(--sc-tower-grid); stroke-width: 0.45; }
+.city-scene__tower-lit rect { fill: #f0c27a; opacity: 0.8; }
+.city-scene__mast { stroke: var(--sc-tower-shade); stroke-width: 0.9; }
+
+/* ════════ Chongqing diorama (v6) ════════
+   No sky fill: the card's own colour is the background, like a little
+   model standing on the tile. Light from the upper left. */
+.city-scene {
+  --cq-wall-top: #f2e3c9; --cq-wall-bottom: #dcc39d;
+  --cq-roof-top: #4a3d36; --cq-roof-bottom: #2e2622;
+  --cq-ridge: #8a7666; --cq-fascia: #c99a4b; --cq-tip: #2e2622;
+  --cq-window: #a9784c; --cq-lattice: rgba(80, 52, 30, 0.35);
+  --cq-post: #a8412f; --cq-rail: rgba(120, 70, 40, 0.55);
+  --cq-lantern: #c8402e; --cq-shade: rgba(60, 40, 20, 0.1);
+  --cq-sign: #a8412f; --cq-sign-text: #f2cf7a;
+  --cq-glass-a: #e3e9ee; --cq-glass-b: #c3ccd5; --cq-tower-shade: rgba(70, 85, 100, 0.16);
+  --cq-tower-grid: rgba(255, 255, 255, 0.5); --cq-tower-edge: rgba(255, 255, 255, 0.8);
+  --cq-cliff: #b4ae9b; --cq-trees: #8fa07a;
+  --cq-bridge: #c0453a; --cq-bridge-under: #7d2b24; --cq-pier: #b7b6b0;
+  --cq-bank: #bdb6a8; --cq-water-top: #c7d3d9; --cq-water-bottom: rgba(199, 211, 217, 0);
+  --cq-ripple: rgba(255, 255, 255, 0.8);
+  --cq-train: #f6f5f1; --cq-train-stripe: #2f9a8a; --cq-train-window: #4d5b66;
+  --cq-viaduct: #cfcdc7; --cq-viaduct-edge: #e9e7e2;
+  --cq-car: #50545c; --cq-taxi: #e8b83a; --cq-bus: #3f8f7a;
+  --cq-hull: #3f444c; --cq-boat: #f4f2ee; --cq-boat-window: #7c8a96;
+  --cq-cloud: #ffffff;
+}
+.city-scene.is-night {
+  --cq-wall-top: #5a3a24; --cq-wall-bottom: #3a251a;
+  --cq-roof-top: #1f1916; --cq-roof-bottom: #120e0c;
+  --cq-ridge: #f4b54a; --cq-fascia: #ffc75a; --cq-tip: #ffc75a;
+  --cq-window: #ffbb47; --cq-lattice: rgba(120, 60, 10, 0.45);
+  --cq-post: #d0552f; --cq-rail: rgba(255, 190, 90, 0.6);
+  --cq-lantern: #ff5a3a; --cq-shade: rgba(0, 0, 0, 0.25);
+  --cq-glass-a: #2f3850; --cq-glass-b: #1c2233; --cq-tower-shade: rgba(0, 0, 0, 0.25);
+  --cq-tower-grid: rgba(255, 255, 255, 0.04); --cq-tower-edge: rgba(150, 170, 220, 0.3);
+  --cq-cliff: #23262a; --cq-trees: #1d2a22;
+  --cq-bridge: #b8473a; --cq-bridge-under: #4a1c18; --cq-pier: #3a3d45;
+  --cq-bank: #2c2b2c; --cq-water-top: #1d2436; --cq-water-bottom: rgba(29, 36, 54, 0);
+  --cq-train: #e1e4ea; --cq-train-window: #ffe0a0;
+  --cq-viaduct: #3a3d46; --cq-viaduct-edge: #565a66;
+  --cq-car: #22252b; --cq-hull: #15171c; --cq-boat: #2b2e38; --cq-boat-window: #ffd27a;
+  --cq-cloud: #3a4053;
+}
+[data-theme="dark"] .city-scene:not(.is-night) {
+  --cq-wall-top: #6d5c48; --cq-wall-bottom: #57483a;
+  --cq-glass-a: #4a525c; --cq-glass-b: #3a4049; --cq-tower-grid: rgba(255, 255, 255, 0.08); --cq-tower-edge: rgba(255, 255, 255, 0.2);
+  --cq-cliff: #3e3d36; --cq-trees: #46523e; --cq-bank: #4a4741; --cq-water-top: #39414a; --cq-water-bottom: rgba(57, 65, 74, 0);
+  --cq-viaduct: #5a5d63; --cq-viaduct-edge: #6c6f75; --cq-train: #d6d6d2; --cq-pier: #5c5d60; --cq-boat: #8c8a84; --cq-cloud: #4a5058;
+}
+
+.cq-stop-wall-top { stop-color: var(--cq-wall-top); }
+.cq-stop-wall-bottom { stop-color: var(--cq-wall-bottom); }
+.cq-stop-roof-top { stop-color: var(--cq-roof-top); }
+.cq-stop-roof-bottom { stop-color: var(--cq-roof-bottom); }
+.cq-stop-glass-a { stop-color: var(--cq-glass-a); }
+.cq-stop-glass-b { stop-color: var(--cq-glass-b); }
+.cq-stop-water-top { stop-color: var(--cq-water-top); }
+.cq-stop-water-bottom { stop-color: var(--cq-water-bottom); }
+
+.cq-dusk { fill: #1c2131; opacity: 0.92; mask: linear-gradient(transparent, black 40%); }
+.cq-sun { fill: #ecc65f; }
+.cq-moon { fill: #ece6d4; }
+.cq-cloud { fill: var(--cq-cloud); opacity: 0.95; animation: city-cloud 3.8s linear both; }
+.cq-cloud--far { opacity: 0.6; }
+
+.cq-tower-shade { fill: var(--cq-tower-shade); }
+.cq-tower-grid { fill: none; stroke: var(--cq-tower-grid); stroke-width: 0.35; }
+.cq-tower-edge { stroke: var(--cq-tower-edge); stroke-width: 0.6; }
+.cq-tower-lit rect { fill: #f0c27a; opacity: 0.85; }
+.cq-mast { stroke: var(--cq-glass-b); stroke-width: 0.8; }
+.cq-mast-light { fill: #ff6a4a; }
+
+.cq-deck, .cq-truss { fill: var(--cq-bridge); }
+.cq-truss { fill: none; stroke: var(--cq-bridge); stroke-width: 0.9; stroke-linejoin: round; }
+.cq-deck-under { fill: var(--cq-bridge-under); }
+.cq-pier { fill: var(--cq-pier); }
+.cq-bridge-lights circle { fill: #ffe0a0; }
+
+.cq-car { fill: var(--cq-car); }
+.cq-taxi { fill: var(--cq-taxi); }
+.cq-bus { fill: var(--cq-bus); }
+.cq-car-glass { fill: rgba(200, 225, 240, 0.85); }
+.cq-bus-windows { stroke: rgba(220, 235, 240, 0.9); stroke-width: 1.4; stroke-dasharray: 2 0.8; }
+.cq-headlight { fill: transparent; }
+.city-scene.is-night .cq-headlight { fill: #ffe6ad; }
+
+.cq-cliff { fill: var(--cq-cliff); }
+.cq-trees circle { fill: var(--cq-trees); }
+
+.cq-window-band { fill: var(--cq-window); }
+.city-scene.is-night .cq-window-band {
+  animation: city-window-on 3.8s steps(1) both;
+  animation-delay: calc(var(--flicker) * 6ms);
+}
+.cq-lattice { fill: none; stroke: var(--cq-lattice); stroke-width: 0.4; }
+.cq-post { fill: none; stroke: var(--cq-post); stroke-width: 0.9; }
+.cq-rail { fill: none; stroke: var(--cq-rail); stroke-width: 0.6; }
+.cq-shade { fill: var(--cq-shade); }
+.cq-fascia { fill: none; stroke: var(--cq-fascia); stroke-width: 0.7; }
+.cq-ridge { fill: none; stroke: var(--cq-ridge); stroke-width: 0.6; }
+.cq-tip { fill: none; stroke: var(--cq-tip); stroke-width: 1; stroke-linecap: round; }
+.cq-lantern line { stroke: var(--cq-roof-bottom); stroke-width: 0.3; }
+.cq-lantern ellipse { fill: var(--cq-lantern); }
+.city-scene.is-night .cq-lantern ellipse { filter: drop-shadow(0 0 1.2px #ff7a4a); }
+.cq-finial { fill: none; stroke: var(--cq-fascia); stroke-width: 0.8; stroke-linecap: round; }
+.cq-sign { fill: var(--cq-sign); }
+.cq-sign-text { fill: none; stroke: var(--cq-sign-text); stroke-width: 0.7; }
+
+.cq-bank { fill: var(--cq-bank); }
+.cq-bank-line { stroke: rgba(255, 255, 255, 0.35); stroke-width: 0.5; }
+.cq-ripples { stroke: var(--cq-ripple); stroke-width: 0.8; stroke-linecap: round; animation: city-shimmer 1.6s ease-in-out infinite alternate; }
+.cq-reflections rect { fill: #ffb847; opacity: 0.6; animation: city-shimmer 1.2s ease-in-out infinite alternate; }
+
+.cq-hull { fill: var(--cq-hull); }
+.cq-deck-1, .cq-deck-2 { fill: var(--cq-boat); }
+.cq-boat-windows { stroke: var(--cq-boat-window); stroke-width: 1.2; stroke-dasharray: 2 1; }
+
+.cq-viaduct-beam { fill: var(--cq-viaduct); }
+.cq-viaduct-pier { fill: color-mix(in srgb, var(--cq-viaduct) 85%, black); }
+.cq-viaduct-edge { stroke: var(--cq-viaduct-edge); stroke-width: 0.6; }
+.cq-train-body { fill: var(--cq-train); }
+.cq-train-stripe { fill: var(--cq-train-stripe); }
+.cq-train-window { fill: var(--cq-train-window); }
+.cq-train-door { stroke: rgba(0, 0, 0, 0.12); stroke-width: 0.4; }
+
+@keyframes city-drive-r { from { transform: translateX(186px); } to { transform: translateX(336px); } }
+@keyframes city-drive-l { from { transform: translateX(336px); } to { transform: translateX(188px); } }
+@keyframes city-sail { from { transform: translateX(300px); } to { transform: translateX(120px); } }
+@keyframes city-train { from { transform: translateX(-125px); } to { transform: translateX(330px); } }
+/* v7 cliff: rock face */
+.city-scene { --cq-cliff: #b9ad98; --cq-cliff-shade: rgba(70, 55, 40, 0.16); --cq-strata: rgba(90, 70, 50, 0.3); --cq-trees: #7f9467; }
+.city-scene.is-night { --cq-cliff: #2a2826; --cq-cliff-shade: rgba(0, 0, 0, 0.3); --cq-strata: rgba(255, 255, 255, 0.05); --cq-trees: #1f2b22; }
+[data-theme="dark"] .city-scene:not(.is-night) { --cq-cliff: #4a453d; --cq-strata: rgba(255, 255, 255, 0.07); --cq-trees: #4c5a40; }
+.cq-cliff-shade { fill: var(--cq-cliff-shade); }
+.cq-strata { fill: none; stroke: var(--cq-strata); stroke-width: 0.6; stroke-linecap: round; }
+.cq-trees path { fill: var(--cq-trees); }
+/* v8: white arch bridge, rail through the middle deck */
+.city-scene { --cq-arch: #f3f2ee; --cq-arch-edge: #c9cbcd; --cq-pier: #d9d7d1; }
+.city-scene.is-night { --cq-arch: #d8dce6; --cq-arch-edge: #8e95a6; --cq-pier: #3c3f48; }
+[data-theme="dark"] .city-scene:not(.is-night) { --cq-arch: #c8c8c4; --cq-arch-edge: #8a8c8e; }
+.cq-arch { fill: none; stroke: var(--cq-arch); stroke-width: 2.2; stroke-linejoin: round; filter: drop-shadow(0 0.4px 0 var(--cq-arch-edge)); }
+.cq-arch--inner { stroke-width: 1.4; }
+.cq-arch-web, .cq-hangers { fill: none; stroke: var(--cq-arch); stroke-width: 0.6; }
+.cq-hangers { stroke-width: 0.45; }
+.cq-deck-top, .cq-deck-rail { fill: var(--cq-arch); stroke: var(--cq-arch-edge); stroke-width: 0.3; }
+.cq-side-truss { fill: none; stroke: var(--cq-arch); stroke-width: 0.7; opacity: 0.9; }
+.city-scene.is-night .cq-arch { filter: drop-shadow(0 0 1.5px rgba(200, 215, 255, 0.6)); }
+@keyframes city-train { from { transform: translateX(322px); } to { transform: translateX(84px); } }
+@keyframes city-drive-r { from { transform: translateX(196px); } to { transform: translateX(326px); } }
+@keyframes city-drive-l { from { transform: translateX(326px); } to { transform: translateX(196px); } }
+@media (prefers-reduced-motion: reduce) { .city-scene__train { transform: translateX(220px); } }
+/* v9: Qiansimen — white Y pylon, fanned cables, red double-deck truss */
+.city-scene { --cq-pylon: #f4f3ef; --cq-pylon-shade: rgba(90, 100, 110, 0.18); --cq-cable: rgba(240, 240, 236, 0.95); --cq-deck-inside: rgba(120, 40, 30, 0.18); }
+.city-scene.is-night { --cq-pylon: #d9dde6; --cq-pylon-shade: rgba(0, 0, 0, 0.3); --cq-cable: rgba(220, 225, 240, 0.6); --cq-deck-inside: rgba(0, 0, 0, 0.35); }
+[data-theme="dark"] .city-scene:not(.is-night) { --cq-pylon: #c9c9c5; --cq-cable: rgba(200, 200, 196, 0.8); }
+.cq-pylon { fill: var(--cq-pylon); }
+.cq-pylon-shade { fill: var(--cq-pylon-shade); }
+.cq-cables { fill: none; stroke: var(--cq-cable); stroke-width: 0.45; }
+.city-scene:not(.is-night) .cq-cables { stroke: rgba(150, 155, 160, 0.7); }
+.cq-deck-inside { fill: var(--cq-deck-inside); }
+.cq-truss { stroke-width: 0.8; }
+.city-scene.is-night .cq-pylon { filter: drop-shadow(0 0 1.4px rgba(200, 215, 255, 0.55)); }
+.cq-pylon { stroke: rgba(120, 128, 136, 0.45); stroke-width: 0.4; }
+
+/* ════════ Home rows v3.5 ════════
+   Row 1: folder · visitors · photo notebook. Row 2 (end): hobbies · city. */
+.home-bento__split.home-bento__split--trio {
+  grid-template-columns: minmax(0, 1.15fr) minmax(10.5rem, 0.72fr) minmax(0, 1fr);
+}
+.home-bento__split.home-bento__split--life {
+  grid-template-columns: minmax(13rem, 0.85fr) minmax(0, 1.15fr);
+}
+.home-bento__split--life > .home-status__tile { min-width: 0; }
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .home-bento__split.home-bento__split--trio {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+  .home-bento__split--trio > :last-child { grid-column: 1 / -1; }
+  .home-bento__split.home-bento__split--life {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+}
+@media (max-width: 600px) {
+  .home-bento__split.home-bento__split--trio,
+  .home-bento__split.home-bento__split--life {
+    grid-template-columns: 1fr;
+  }
+  .home-bento__split--trio > :last-child { grid-column: auto; }
+}
+
+/* City switch: a small segmented control in the card's corner. */
+.home-status__switch {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-text) 7%, transparent);
+  position: relative;
+  z-index: 3;
+}
+.home-status__switch-option {
+  all: unset;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: var(--weight-ui);
+  color: color-mix(in srgb, var(--color-text) 60%, transparent);
+  cursor: pointer;
+  transition: background 200ms ease, color 200ms ease;
+}
+.home-status__switch-option:hover { color: var(--color-text); }
+.home-status__switch-option.is-active {
+  background: var(--color-bg, #fff);
+  color: var(--color-text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+[data-theme="dark"] .home-status__switch-option.is-active { background: #3a3a3a; }
+.home-status__switch-option:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+/* The switch stays usable while the scene plays. */
+.home-status__tile.is-scene > .home-status__head { opacity: 1; }
+.home-status__tile.is-scene > .home-status__head > :not(.home-status__switch) { opacity: 0; transition: opacity 260ms ease; }
+.home-status__tile > .home-status__head { z-index: 3; }
+.home-status__tile.is-scene > .home-status__head:not(.home-status__sky):not(.city-scene) { opacity: 1; }
+
+/* ════════ City card v2 ════════
+   Same surface as every tile. Head: place + the two map shapes as the
+   switch. Then time and weather, and the city's scene in the lower half. */
+.home-city {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-height: 19rem;
+  padding: 1.1rem 1.2rem 0;
+  box-sizing: border-box;
+  border-radius: 1rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  overflow: hidden;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease;
+}
+.home-city:hover,
+.home-city:has(:focus-visible) {
+  transform: translateY(-0.22rem);
+  box-shadow: var(--elev-1);
+}
+.home-city__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.home-city__place { margin: 0; }
+.home-city__switch { display: flex; align-items: flex-end; gap: 0.35rem; margin: -0.3rem -0.35rem 0 0; }
+.home-city__map {
+  all: unset;
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.3rem;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  transition: background 200ms ease;
+}
+.home-city__map svg {
+  width: 1.55rem;
+  height: 1.75rem;
+  fill: var(--color-text);
+  opacity: 0.16;
+  transition: opacity 220ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.home-city__map:hover { background: color-mix(in srgb, var(--color-text) 6%, transparent); }
+.home-city__map:hover svg { opacity: 0.45; transform: scale(1.08); }
+.home-city__map.is-active svg { opacity: 0.88; }
+.home-city__map.is-active::after {
+  content: "";
+  position: absolute;
+}
+.home-city__map { position: relative; }
+.home-city__map.is-active::before {
+  content: "";
+  position: absolute;
+  bottom: -0.2rem;
+  width: 0.28rem;
+  height: 0.28rem;
+  border-radius: 50%;
+  background: var(--color-text);
+}
+.home-city__map:focus-visible { outline: 2px solid var(--color-text); outline-offset: 1px; }
+
+.home-city__now { display: flex; align-items: center; gap: 1rem; }
+.home-city__clock { width: 4.4rem; flex-shrink: 0; }
+.home-city__read { display: grid; gap: 0.2rem; min-width: 0; }
+.home-city__temp {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 1.9rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.home-city__line {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: var(--weight-ui);
+  color: var(--color-text-secondary);
+}
+
+/* Scene: fills the rest of the card, bleeding to its edges. */
+.home-city__scene {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 9.5rem;
+  margin: 0 -1.2rem;
+  animation: home-city-scene-in 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.home-city__scene > .city-scene { position: absolute; inset: 0; }
+@keyframes home-city-scene-in {
+  from { opacity: 0; transform: translateY(10%); }
+  to { opacity: 1; transform: none; }
+}
+/* Placed scene: traffic loops slowly instead of crossing once. */
+.city-scene--placed .city-scene__car--a { animation: city-drive-r 7s linear infinite; }
+.city-scene--placed .city-scene__car--b { animation: city-drive-r 9s linear 2.5s infinite backwards; }
+.city-scene--placed .city-scene__car--c { animation: city-drive-l 8s linear 1s infinite backwards; }
+.city-scene--placed .city-scene__train { animation: city-train 10s linear infinite; }
+.city-scene--placed .city-scene__boat { animation: city-sail 18s linear infinite; }
+.city-scene--placed .cq-cloud { animation: none; }
+.city-scene--placed.is-night .cq-window-band { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .home-city__scene { animation: none; }
+}
+@media (max-width: 600px) {
+  .home-city { min-height: 0; }
+  .home-city__scene { min-height: 11rem; }
+}
+
+/* Trio: narrower folder column; order folder · notebook · visitors. */
+.home-bento__split.home-bento__split--trio {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr) minmax(10rem, 0.72fr);
+}
+.home-bento__split--trio .vibe-folder .vibe-folder__shell { --folder-scale: 0.86; }
+@media (min-width: 601px) and (max-width: 900px) {
+  .home-bento__split.home-bento__split--trio { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+/* v10 Chongqing: varied tower glass, name board */
+.city-scene {
+  --t-blue-a: #dbe6f1; --t-blue-b: #a9bfd6;
+  --t-teal-a: #d6ebe7; --t-teal-b: #9fc4bd;
+  --t-warm-a: #efe6da; --t-warm-b: #cdbba4;
+  --t-grey-a: #e6e7e9; --t-grey-b: #b9bdc3;
+}
+.city-scene.is-night {
+  --t-blue-a: #2e3a58; --t-blue-b: #1b2238;
+  --t-teal-a: #24403f; --t-teal-b: #15282a;
+  --t-warm-a: #3d3530; --t-warm-b: #26201d;
+  --t-grey-a: #33363e; --t-grey-b: #1f2127;
+}
+[data-theme="dark"] .city-scene:not(.is-night) {
+  --t-blue-a: #4a5668; --t-blue-b: #3a4454;
+  --t-teal-a: #44585a; --t-teal-b: #354648;
+  --t-warm-a: #5a5249; --t-warm-b: #48413a;
+  --t-grey-a: #4d5056; --t-grey-b: #3d4045;
+}
+.cq-stop-blue-a { stop-color: var(--t-blue-a); } .cq-stop-blue-b { stop-color: var(--t-blue-b); }
+.cq-stop-teal-a { stop-color: var(--t-teal-a); } .cq-stop-teal-b { stop-color: var(--t-teal-b); }
+.cq-stop-warm-a { stop-color: var(--t-warm-a); } .cq-stop-warm-b { stop-color: var(--t-warm-b); }
+.cq-stop-grey-a { stop-color: var(--t-grey-a); } .cq-stop-grey-b { stop-color: var(--t-grey-b); }
+.cq-nameboard-frame { fill: #c99a4b; }
+.cq-nameboard-face { fill: #a8322a; }
+.cq-nameboard-text {
+  fill: #f6d27a;
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.city-scene.is-night .cq-nameboard-face { fill: #c23a2c; }
+.city-scene.is-night .cq-nameboard-text { fill: #ffe39a; filter: drop-shadow(0 0 1px #ffb34a); }
+.home-city__scene { -webkit-mask-image: linear-gradient(transparent, #000 16%); mask-image: linear-gradient(transparent, #000 16%); }
+
+/* ════════ Columbus scene ════════ */
+.city-scene {
+  --cb-stone-a: #f4ecdc; --cb-stone-b: #ddd0b8; --cb-shade: rgba(90, 70, 40, 0.12);
+  --cb-piers: rgba(120, 100, 70, 0.28); --cb-ledge: #e9dfcb;
+  --t-rhodes-a: #8e98a4; --t-rhodes-b: #6c7682;
+  --cb-park: #a9bf8e; --cb-tree: #7fa060; --cb-tree-b: #94b073; --cb-trunk: #7b6a55;
+  --cb-arch: #f6f5f2; --cb-arch-edge: #c8cacc; --cb-deck: #d9d7d2;
+}
+.city-scene.is-night {
+  --cb-stone-a: #6b604f; --cb-stone-b: #3e372f; --cb-shade: rgba(0, 0, 0, 0.25);
+  --cb-piers: rgba(255, 230, 180, 0.12); --cb-ledge: #7a6d58;
+  --t-rhodes-a: #3a404a; --t-rhodes-b: #262a31;
+  --cb-park: #1f2a20; --cb-tree: #1b261c; --cb-tree-b: #223025; --cb-trunk: #2a2a26;
+  --cb-arch: #e2e6ef; --cb-arch-edge: #7c8395; --cb-deck: #3a3d46;
+}
+[data-theme="dark"] .city-scene:not(.is-night) {
+  --cb-stone-a: #7a7265; --cb-stone-b: #625b50; --cb-ledge: #857c6e;
+  --t-rhodes-a: #4c535c; --t-rhodes-b: #3d434a;
+  --cb-park: #44523c; --cb-tree: #4a5d3f; --cb-tree-b: #556a48;
+  --cb-arch: #cfcfcb; --cb-deck: #5a5d63;
+}
+.cb-stop-stone-a { stop-color: var(--cb-stone-a); } .cb-stop-stone-b { stop-color: var(--cb-stone-b); }
+.cb-stop-blue-a { stop-color: var(--t-blue-a); } .cb-stop-blue-b { stop-color: var(--t-blue-b); }
+.cb-stop-teal-a { stop-color: var(--t-teal-a); } .cb-stop-teal-b { stop-color: var(--t-teal-b); }
+.cb-stop-warm-a { stop-color: var(--t-warm-a); } .cb-stop-warm-b { stop-color: var(--t-warm-b); }
+.cb-stop-grey-a { stop-color: var(--t-grey-a); } .cb-stop-grey-b { stop-color: var(--t-grey-b); }
+.cb-stop-rhodes-a { stop-color: var(--t-rhodes-a); } .cb-stop-rhodes-b { stop-color: var(--t-rhodes-b); }
+.cb-shade { fill: var(--cb-shade); }
+.cb-piers { fill: none; stroke: var(--cb-piers); stroke-width: 0.5; }
+.cb-ledge { fill: var(--cb-ledge); }
+.cb-mast { stroke: var(--cb-stone-b); stroke-width: 0.9; stroke-linecap: round; }
+.cb-crown-glow { fill: rgba(255, 236, 190, 0.35); filter: drop-shadow(0 0 3px rgba(255, 220, 150, 0.8)); }
+.cb-tower-shade { fill: rgba(60, 75, 90, 0.16); }
+.city-scene.is-night .cb-tower-shade { fill: rgba(0, 0, 0, 0.25); }
+.cb-rhodes-fins { fill: none; stroke: rgba(255, 255, 255, 0.28); stroke-width: 0.6; }
+.cb-park { fill: var(--cb-park); }
+.cb-tree { fill: var(--cb-tree); }
+.cb-tree--b { fill: var(--cb-tree-b); }
+.cb-trunk { stroke: var(--cb-trunk); stroke-width: 0.9; }
+.cb-arch { fill: none; stroke: var(--cb-arch); stroke-width: 2.4; stroke-linecap: round; filter: drop-shadow(0 0.5px 0 var(--cb-arch-edge)); }
+.cb-hangers { fill: none; stroke: var(--cb-arch-edge); stroke-width: 0.4; }
+.cb-deck { fill: var(--cb-deck); }
+.cb-deck-under { fill: rgba(0, 0, 0, 0.15); }
+.cb-pier { fill: var(--cq-pier); }
+.cb-cota { fill: #f5f5f3; }
+.cb-cota-band { fill: #2f6fb3; }
+.cb-car-red { fill: #b9493b; }
+.city-scene.is-night .cb-arch { filter: drop-shadow(0 0 1.6px rgba(200, 215, 255, 0.6)); }
+
+@keyframes cb-drive-r { from { transform: translateX(176px); } to { transform: translateX(360px); } }
+@keyframes cb-drive-l { from { transform: translateX(360px); } to { transform: translateX(176px); } }
+.city-scene--placed .cb-car--a { animation: cb-drive-r 7s linear infinite; }
+.city-scene--placed .cb-car--b { animation: cb-drive-r 10s linear 3s infinite backwards; }
+.city-scene--placed .cb-car--c { animation: cb-drive-l 8s linear 1s infinite backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .city-scene--placed .cb-car--a { animation: none; transform: translateX(220px); }
+  .city-scene--placed .cb-car--b { animation: none; transform: translateX(270px); }
+  .city-scene--placed .cb-car--c { animation: none; transform: translateX(300px); }
+  .city-scene--placed .city-scene__train, .city-scene--placed .city-scene__boat, .city-scene--placed .city-scene__car { animation: none; }
+}
+
+/* ════════ City card v3: scene fills the card behind the text ════════ */
+.home-city { padding-bottom: 1.1rem; }
+.home-city > :not(.home-city__scene) { position: relative; z-index: 1; }
+.home-city__scene {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  min-height: 0;
+  z-index: 0;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.home-city__now { margin-top: 0.4rem; }
+/* Night: the card darkens with the scene, so the text turns light. */
+.home-city.is-night { color: #f3f1ec; }
+.home-city.is-night .home-city__place,
+.home-city.is-night .home-city__line { color: rgba(243, 241, 236, 0.72); }
+.home-city.is-night .home-city__map svg { fill: #f3f1ec; }
+.home-city.is-night .home-city__map.is-active::before { background: #f3f1ec; }
+.home-city.is-night .home-city__map:hover { background: rgba(255, 255, 255, 0.1); }
+.home-city.is-night .home-city__clock { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); border-radius: 50%; }
+.city-scene--placed .cq-dusk { fill: #1d2232; opacity: 1; mask: none; -webkit-mask: none; }
+.card-water { fill: var(--cq-water-top); }
+.card-ripples { fill: none; stroke: var(--cq-ripple); stroke-width: 0.8; stroke-linecap: round; }
+.card-reflections rect { fill: #ffbe5a; opacity: 0.35; }
+
+/* Traffic loops across the bridge deck; train through the truss. */
+@keyframes card-drive-r { from { transform: translateX(-30px); } to { transform: translateX(240px); } }
+@keyframes card-drive-l { from { transform: translateX(240px); } to { transform: translateX(-30px); } }
+@keyframes card-train { from { transform: translateX(-130px); } to { transform: translateX(240px); } }
+@keyframes card-boat { from { transform: translateX(410px); } to { transform: translateX(-60px); } }
+.city-scene--placed .card-car--a { animation: card-drive-r 7s linear infinite; }
+.city-scene--placed .card-car--b { animation: card-drive-r 10s linear 3s infinite backwards; }
+.city-scene--placed .card-car--c { animation: card-drive-l 8s linear 1s infinite backwards; }
+.city-scene--placed .card-train { animation: card-train 9s linear infinite; }
+.city-scene--placed .card-boat { animation: card-boat 22s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .city-scene--placed .card-car--a { animation: none; transform: translateX(40px); }
+  .city-scene--placed .card-car--b { animation: none; transform: translateX(110px); }
+  .city-scene--placed .card-car--c { animation: none; transform: translateX(170px); }
+  .city-scene--placed .card-train { animation: none; transform: translateX(10px); }
+  .city-scene--placed .card-boat { animation: none; transform: translateX(150px); }
+}
+
+/* ════════ City card motion ════════
+   Each part enters the way it is built: towers and halls rise from the
+   ground, decks and banks run across, the arch draws itself, trees and
+   the name board pop, and traffic arrives last. Leaving reverses it fast. */
+.city-scene--placed .part-rise,
+.city-scene--placed .part-wipe,
+.city-scene--placed .part-pop { transform-box: fill-box; }
+.city-scene--placed .part-rise {
+  transform-origin: 50% 100%;
+  animation: part-rise 620ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both;
+}
+.city-scene--placed .part-rise--slow { animation-duration: 900ms; }
+.city-scene--placed .part-wipe {
+  transform-origin: 0% 50%;
+  animation: part-wipe 700ms cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0ms) both;
+}
+.city-scene--placed .part-pop {
+  transform-origin: 50% 100%;
+  animation: part-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0ms) both;
+}
+.city-scene--placed .part-fade { animation: part-fade 420ms ease var(--d, 0ms) both; }
+.city-scene--placed .part-draw {
+  stroke-dasharray: 1;
+  animation: part-draw 820ms cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0ms) both;
+}
+@keyframes part-rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes part-wipe { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes part-pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes part-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes part-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* Leaving. */
+.home-city.is-leaving .city-scene--placed .part-rise { animation: part-sink 260ms cubic-bezier(0.55, 0, 1, 0.45) both; }
+.home-city.is-leaving .city-scene--placed :is(.part-wipe, .part-pop, .part-fade, .part-draw) { animation: part-out 220ms ease both; }
+.home-city.is-leaving .home-city__swap { animation: home-city-text-out 200ms ease both; }
+@keyframes part-sink { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+@keyframes part-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* Text: the place and the numbers swap with a short lift. */
+.home-city__swap { animation: home-city-text-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both; }
+@keyframes home-city-text-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes home-city-text-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-4px); } }
+/* The whole-scene rise is no longer used. */
+.home-city__scene { animation: none; }
+
+/* Map switch micro-interaction: press, and a small settle when chosen. */
+.home-city__map:active svg { transform: scale(0.92); }
+.home-city__map.is-active svg { animation: map-chosen 380ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes map-chosen { 0% { transform: scale(0.9); } 100% { transform: scale(1); } }
+.home-city__map.is-active::before { animation: part-fade 300ms ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .city-scene--placed :is(.part-rise, .part-wipe, .part-pop, .part-fade, .part-draw),
+  .home-city__swap, .home-city__map.is-active svg { animation: none !important; }
+  .city-scene--placed .part-draw { stroke-dasharray: none; }
+}
+/* Jiefangbei */
+.city-scene { --jfb: #f3eee4; --jfb-shade: rgba(110, 95, 70, 0.16); --jfb-step: #b9b3a7; --jfb-groove: rgba(120, 100, 70, 0.22); }
+.city-scene.is-night { --jfb: #efe4cc; --jfb-shade: rgba(120, 90, 40, 0.25); --jfb-step: #4a4642; --jfb-groove: rgba(150, 110, 50, 0.3); }
+[data-theme="dark"] .city-scene:not(.is-night) { --jfb: #c9c4ba; --jfb-step: #6a665f; }
+.cq-jfb-body { fill: var(--jfb); }
+.cq-jfb-shade { fill: var(--jfb-shade); }
+.cq-jfb-step { fill: var(--jfb-step); }
+.cq-jfb-grooves { fill: none; stroke: var(--jfb-groove); stroke-width: 0.4; }
+.cq-jfb-ledge { fill: var(--jfb); stroke: var(--jfb-step); stroke-width: 0.3; }
+.cq-jfb-rail { fill: none; stroke: var(--jfb-step); stroke-width: 0.45; }
+.cq-jfb-clock { fill: #fbfaf6; stroke: var(--jfb-step); stroke-width: 0.5; }
+.cq-jfb-hands { fill: none; stroke: #3a3530; stroke-width: 0.5; stroke-linecap: round; }
+.cq-jfb-pole { stroke: var(--jfb-step); stroke-width: 0.6; }
+.cq-jfb-flowers { fill: #6f9a52; }
+.cq-jfb-flowers-red { fill: #d0533d; }
+.cq-jfb-glow { fill: rgba(255, 230, 170, 0.18); filter: blur(4px); }
+.city-scene.is-night .cq-jfb-clock { fill: #fff3cf; }
+/* Bridges build like bridges: deck closes in from both banks, or grows
+   out of the pylon; the arch rises from both ends to meet at the top. */
+.city-scene--placed .part-join,
+.city-scene--placed .part-grow-out { transform-box: fill-box; }
+.city-scene--placed .part-join {
+  transform-origin: 50% 50%;
+  animation: part-join 640ms cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0ms) both;
+}
+.city-scene--placed .part-grow-out {
+  animation: part-wipe 720ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both;
+}
+@keyframes part-join {
+  from { clip-path: inset(0 50% 0 50%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+.city-scene--placed .part-draw { animation-duration: 560ms; animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1); }
+.home-city.is-leaving .city-scene--placed :is(.part-join, .part-grow-out) { animation: part-out 220ms ease both; }
+.card-reflections rect { fill: #ffbe5a; }
+@media (prefers-reduced-motion: reduce) {
+  .city-scene--placed :is(.part-join, .part-grow-out) { animation: none !important; }
+}
+.cq-jfb-edge { stroke: rgba(255, 255, 255, 0.6); stroke-width: 0.5; }
+.city-scene.is-night .cq-jfb-edge { stroke: rgba(255, 240, 200, 0.4); }
+
+/* ════════ Softer palette ════════
+   Distance fades into the card's own colour (far towers), one muted warm
+   family for everything else, and no near-black. */
+.city-scene--placed .layer-far { opacity: 0.5; }
+.city-scene--placed .layer-mid { opacity: 0.86; }
+.city-scene--placed.is-night .layer-far { opacity: 0.62; }
+.city-scene--placed {
+  --cq-roof-top: #75665b; --cq-roof-bottom: #5b4f47;
+  --cq-ridge: #a8968a; --cq-fascia: #cfae78; --cq-tip: #5b4f47;
+  --cq-wall-top: #f1e6d4; --cq-wall-bottom: #e0ceb2;
+  --cq-window: #bf9a77; --cq-post: #b86a58; --cq-lantern: #cf6a55;
+  --cq-bridge: #c7796b; --cq-bridge-under: #9c5a4f;
+  --cq-sign: #b8574a; --cq-nameboard-face: #b8574a;
+  --cq-train-stripe: #6fa69b; --cq-bus: #79a596; --cq-taxi: #e2c06e; --cq-car: #77797e;
+  --cq-water-top: #dde3e5; --cq-bank: #cfcabf; --cq-hull: #6c6f75;
+  --cb-park: #bccaa7; --cb-tree: #9db488; --cb-tree-b: #aec29a;
+  --cb-stone-a: #f3ebdd; --cb-stone-b: #e1d6c2;
+}
+.city-scene--placed.is-night {
+  --cq-roof-top: #3a3029; --cq-roof-bottom: #2c241f;
+  --cq-wall-top: #5e4634; --cq-wall-bottom: #463427;
+  --cq-window: #e9b469; --cq-fascia: #f0c27c; --cq-ridge: #e0ad6a; --cq-tip: #e0ad6a;
+  --cq-bridge: #a95a4e; --cq-water-top: #262c3c; --cq-bank: #34333a;
+  --cq-car: #3a3c44; --cq-hull: #2a2c33;
+}
+.city-scene--placed .cq-nameboard-face { fill: var(--cq-nameboard-face); }
+.city-scene--placed .cq-nameboard-frame { fill: #d2b27c; }
+.city-scene--placed .cq-nameboard-text { fill: #f7e1a8; }
+.city-scene--placed .cq-jfb-flowers { fill: #9db488; }
+.city-scene--placed .cq-jfb-flowers-red { fill: #d98b78; }
+.city-scene--placed .cb-car-red { fill: #c9786b; }
+.city-scene--placed .cb-cota-band { fill: #6f93bf; }
+.city-scene--placed .cq-tower-lit rect { opacity: 0.7; }
+.city-scene--placed .cq-dusk { fill: #262b3b; }
+.home-city.is-night { background: #262b3b; }
+/* Continuous precipitation. */
+.card-rain line { stroke: rgba(170, 195, 225, 0.55); stroke-width: 0.8; stroke-linecap: round; }
+.city-scene:not(.is-night) .card-rain line { stroke: rgba(110, 140, 175, 0.45); }
+.card-snow circle { fill: rgba(255, 255, 255, 0.85); }
+.city-scene:not(.is-night) .card-snow circle { fill: #ffffff; stroke: rgba(150, 165, 180, 0.35); stroke-width: 0.3; }
+.card-rain .card-precip-sheet { animation: card-rain-fall 1.5s linear infinite; }
+.card-snow .card-precip-sheet { animation: card-snow-fall 12s linear infinite; }
+@keyframes card-rain-fall { from { transform: translate(0, 0); } to { transform: translate(-100px, 300px); } }
+@keyframes card-snow-fall { from { transform: translate(0, 0); } to { transform: translate(-40px, 300px); } }
+@media (prefers-reduced-motion: reduce) {
+  .card-precip-sheet { animation: none !important; }
+}
+
+/* ════════ Night light ════════ */
+.city-scene--placed.is-night .cq-tower-lit { filter: drop-shadow(0 0 1.4px rgba(255, 196, 110, 0.9)); }
+.city-scene--placed.is-night .cq-tower-lit rect { fill: #ffd28a; opacity: 0.9; }
+.city-scene--placed.is-night .card-hyd { filter: drop-shadow(0 0 2.4px rgba(255, 176, 80, 0.55)); }
+.city-scene--placed.is-night .cq-window-band { fill: #ffc66e; }
+.city-scene--placed.is-night .cq-lantern ellipse { fill: #ff7a52; filter: drop-shadow(0 0 1.6px #ff8a5a); }
+.card-halo { fill: #ffae55; opacity: 0.2; filter: blur(18px); }
+.cb-crown-halo { fill: #ffe0a8; opacity: 0.35; filter: blur(7px); }
+.city-scene--placed.is-night .cb-crown-glow { fill: rgba(255, 236, 196, 0.55); filter: drop-shadow(0 0 4px rgba(255, 214, 150, 0.95)); }
+.city-scene--placed.is-night .cq-bridge-lights { filter: drop-shadow(0 0 1.5px rgba(255, 220, 150, 1)); }
+.city-scene--placed.is-night .cq-bridge-lights circle { fill: #ffe6b0; }
+.city-scene--placed.is-night .cb-arch { filter: drop-shadow(0 0 2.4px rgba(205, 222, 255, 0.85)); }
+.city-scene--placed.is-night .cq-jfb-glow { fill: rgba(255, 228, 170, 0.32); filter: blur(6px); }
+.city-scene--placed.is-night .cq-headlight { filter: drop-shadow(0 0 1.5px #ffe6ad); }
+.city-scene--placed.is-night .card-water { fill: #262b3e; }
+.city-scene--placed.is-night .card-reflections { filter: blur(0.6px) drop-shadow(0 0 1.2px rgba(255, 190, 100, 0.8)); }
+.city-scene--placed.is-night .card-reflections rect { fill: #ffc677; }
+.city-scene--placed.is-night .cq-train-window,
+.city-scene--placed.is-night .cq-boat-windows { filter: drop-shadow(0 0 1.2px rgba(255, 210, 130, 0.9)); }
+
+/* Rain: each drop on its own clock. Snow: slow, drifting. */
+.card-drop { stroke: rgba(176, 198, 226, 0.9); stroke-width: 0.7; stroke-linecap: round; animation: card-drop var(--dur) linear var(--delay) infinite; }
+.city-scene:not(.is-night) .card-drop { stroke: rgba(110, 138, 170, 0.75); }
+@keyframes card-drop { from { transform: translate(0, -14px); } to { transform: translate(-4px, 304px); } }
+.card-flake { fill: rgba(255, 255, 255, 0.9); animation: card-flake var(--dur) linear var(--delay) infinite; }
+.city-scene:not(.is-night) .card-flake { stroke: rgba(150, 165, 180, 0.4); stroke-width: 0.3; }
+@keyframes card-flake {
+  0% { transform: translate(0, -6px); }
+  25% { transform: translate(5px, 72px); }
+  50% { transform: translate(-3px, 150px); }
+  75% { transform: translate(6px, 228px); }
+  100% { transform: translate(0, 306px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-drop, .card-flake { animation: none !important; }
+}
+/* LeVeque at night: a soft wash up the lit face instead of a box. */
+.city-scene--placed.is-night .cb-leveque { filter: drop-shadow(0 0 3px rgba(255, 210, 140, 0.35)); }
+.city-scene--placed.is-night { --cb-stone-a: #8a7a62; --cb-stone-b: #4a4034; }
+
+/* Rolling values: old slides out, new slides in, by direction. */
+.roll { position: relative; display: inline-grid; vertical-align: bottom; overflow: hidden; }
+.roll > span { grid-area: 1 / 1; white-space: nowrap; }
+.roll__in { animation: roll-in-up 480ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.roll__out { animation: roll-out-up 480ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.roll--down .roll__in { animation-name: roll-in-down; }
+.roll--down .roll__out { animation-name: roll-out-down; }
+@keyframes roll-in-up { from { transform: translateY(100%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes roll-out-up { from { transform: none; opacity: 1; } to { transform: translateY(-100%); opacity: 0; } }
+@keyframes roll-in-down { from { transform: translateY(-100%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes roll-out-down { from { transform: none; opacity: 1; } to { transform: translateY(100%); opacity: 0; } }
+.home-city.is-leaving .home-city__swap { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .roll__in, .roll__out { animation: none !important; }
+  .roll__out { display: none; }
+}
+
+/* Rolling text v2: per-token cells. */
+.home-city__temp, .home-city__line, .home-city__place { font-variant-numeric: tabular-nums; }
+.roll { display: inline; overflow: visible; }
+.roll__same { white-space: pre; }
+.roll__cell {
+  position: relative;
+  display: inline-grid;
+  vertical-align: bottom;
+  overflow: hidden;
+  white-space: pre;
+}
+.roll__cell > span { grid-area: 1 / 1; white-space: pre; justify-self: start; }
+.roll__cell .roll__in { animation: roll-in-up 460ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms) both; }
+.roll__cell .roll__out { animation: roll-out-up 460ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms) both; }
+.roll--down .roll__cell .roll__in { animation-name: roll-in-down; }
+.roll--down .roll__cell .roll__out { animation-name: roll-out-down; }
+@media (prefers-reduced-motion: reduce) {
+  .roll__cell > span { animation: none !important; }
+  .roll__cell .roll__out { display: none; }
+}
+
+/* Fixed slots on the weather and time lines. */
+.home-city__line { white-space: nowrap; }
+.hc-slot { display: inline-block; white-space: nowrap; }
+.hc-slot--cond { min-width: 3.7em; }
+.hc-slot--time { min-width: 4.7em; }
+.hc-num { display: inline-block; min-width: 2.4ch; }
+.home-city--zh .hc-slot--cond { min-width: 2.2em; }
+.home-city--zh .hc-slot--time { min-width: 2.9em; }
+.hc-sep { white-space: pre; }
+/* LeVeque at night: dark body, only the crown is floodlit. */
+.city-scene--placed.is-night .cb-leveque { filter: none; }
+.city-scene--placed.is-night { --cb-stone-a: #4a4339; --cb-stone-b: #2e2a25; --cb-piers: rgba(255, 230, 180, 0.06); --cb-ledge: #5a5145; }
+.cb-lev-windows rect { fill: #ffd28a; opacity: 0.75; }
+.city-scene--placed.is-night .cb-lev-windows { filter: drop-shadow(0 0 1px rgba(255, 200, 120, 0.8)); }
+.city-scene--placed.is-night .cb-crown-glow { fill: rgba(255, 232, 186, 0.78); filter: drop-shadow(0 0 3px rgba(255, 214, 150, 0.9)); }
+.cb-crown-halo { opacity: 0.28; filter: blur(6px); }
+.cb-lit-piers { fill: none; stroke: rgba(255, 224, 170, 0.75); stroke-width: 0.45; filter: drop-shadow(0 0 0.8px rgba(255, 210, 140, 0.9)); }
+.cb-beacon { fill: #ff7a5a; filter: drop-shadow(0 0 1.5px #ff7a5a); }
+.hc-slot--weekday { min-width: 2.1em; }
+.home-city--zh .hc-slot--weekday { min-width: 2.2em; }
+.hc-slot--time { min-width: 4.9em; }
+
+/* Stacked (one column): keep the city card close to the scene's 4 : 3,
+   never a short strip, so the drawing stays below the text. */
+@media (max-width: 600px) {
+  .home-city { min-height: 21rem; aspect-ratio: 4 / 3.3; }
+}
+@media (max-width: 380px) {
+  .home-city { min-height: 20rem; aspect-ratio: auto; }
+}
+
+/* ════════ Settings panel v2: label left, segmented control right ════════ */
+.site-dock__settings {
+  width: min(calc(100vw - 1.25rem), 17.5rem);
+  padding: 0.85rem 0.95rem;
+  gap: 0.7rem;
+}
+.site-dock__settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.site-dock__settings-label {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: var(--weight-ui);
+  letter-spacing: 0;
+  text-transform: lowercase;
+  color: var(--color-text-secondary);
+}
+:root[lang="zh"] .site-dock__settings-label,
+.site-dock__settings-label:lang(zh) { text-transform: none; }
+
+.seg-choice {
+  position: relative;
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-text) 7%, transparent);
+  isolation: isolate;
+}
+.seg-choice__thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  z-index: 0;
+  border-radius: 999px;
+  background: var(--color-bg, #fff);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  pointer-events: none;
+}
+[data-theme="dark"] .seg-choice__thumb { background: #3b3b3b; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }
+.seg-choice__option {
+  all: unset;
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.1rem;
+  height: 1.75rem;
+  padding: 0 0.6rem;
+  box-sizing: border-box;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: var(--weight-ui);
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+.seg-choice__option:hover { color: var(--color-text); }
+.seg-choice__option.is-selected { color: var(--color-text); }
+.seg-choice__option:focus-visible { outline: 2px solid var(--color-text); outline-offset: 1px; }
+.seg-choice__aa { font-size: 0.86rem; line-height: 1; }
+.seg-choice__aa--geometric { font-family: "Geist", var(--font-ui); }
+.seg-choice__aa--serif { font-family: "STIX Two Text", Georgia, serif; font-size: 0.95rem; }
+
+/* City map switch: no scaling on hover, press or select. */
+.home-city__map:hover svg,
+.home-city__map:active svg { transform: none; }
+.home-city__map.is-active svg { animation: none; }
+/* Clouds drift a little, each at its own pace. */
+.card-cloud { animation: card-cloud-drift 11s ease-in-out infinite alternate; }
+.card-cloud--b { animation-duration: 15s; animation-delay: -6s; }
+.card-cloud--c { animation-duration: 9s; animation-delay: -3s; }
+@keyframes card-cloud-drift { from { transform: translateX(-5px); } to { transform: translateX(6px); } }
+.city-scene--placed .cq-cloud { animation: none; }
+[data-theme="dark"] .city-scene:not(.is-night) .cq-cloud { fill: #55595f; }
+@media (prefers-reduced-motion: reduce) { .card-cloud { animation: none; } }
+/* Boat mast light: soft by day, glowing red at night. */
+.card-boat-mast { stroke: var(--cq-hull); stroke-width: 0.5; }
+.card-boat-light { filter: none; opacity: 0.85; }
+.city-scene.is-night .card-boat-light { opacity: 1; filter: drop-shadow(0 0 1.4px #ff7a5a); }
+.city-scene:not(.is-night) .cb-beacon { filter: none; }
+
+/* ════════ Dock open / close: the same unhurried pace as the glides ════════
+   The bar widens over ~0.6s; its contents fade up slightly later, one
+   after another, and leave in reverse (quicker) when it tucks away. */
+.site-dock__bar-shell {
+  transition: grid-template-columns 620ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.site-dock__bar {
+  transition:
+    opacity 420ms ease,
+    transform 620ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.site-dock__bar .site-dock__item,
+.site-dock__bar .site-dock__divider {
+  transition:
+    color 200ms ease,
+    opacity 360ms ease,
+    transform 520ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.site-dock__bar-shell:not(.is-open) .site-dock__item,
+.site-dock__bar-shell:not(.is-open) .site-dock__divider {
+  opacity: 0;
+  transform: translateX(-6px);
+  transition-delay: 0ms;
+}
+.site-dock__bar-shell.is-open .site-dock__bar > :nth-child(2) { transition-delay: 0ms, 120ms, 120ms; }
+.site-dock__bar-shell.is-open .site-dock__bar > :nth-child(3) { transition-delay: 0ms, 170ms, 170ms; }
+.site-dock__bar-shell.is-open .site-dock__bar > :nth-child(4) { transition-delay: 0ms, 220ms, 220ms; }
+.site-dock__bar-shell.is-open .site-dock__bar > .site-dock__divider { transition-delay: 0ms, 260ms, 260ms; }
+.site-dock__bar-shell.is-open .site-dock__bar > .site-dock__item--settings { transition-delay: 0ms, 300ms, 300ms; }
+.site-dock__bar-shell.is-open .site-dock__item:hover { transition-delay: 0ms; }
+.site-dock__plus::before,
+.site-dock__plus::after {
+  transition:
+    opacity 620ms ease,
+    transform 620ms cubic-bezier(0.32, 0.72, 0, 1),
+    height 620ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-dock__bar-shell, .site-dock__bar, .site-dock__bar .site-dock__item, .site-dock__bar .site-dock__divider { transition: none !important; }
 }

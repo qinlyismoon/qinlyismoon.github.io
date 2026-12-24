@@ -88,11 +88,11 @@ const localize = (items, zh) =>
   }));
 
 export const EMOTION_GARDEN_SUMMARY = [
-  "Most mood trackers end in a score, as if the app had decided what your week meant. Emotion Garden keeps that judgment with the person. It turns the moments you record into a garden: each moment grows a flower, its petals show the feeling, its size how long it lasted, and the sky shows the weather of the whole period. I designed the idea, the mapping from feelings to flowers, and every interaction, then built the live app in code, motion and visual system included, through more than a hundred iterations. AI wrote first passes; I decided what stayed.",
+  "Emotion Garden is a web app for looking back on how you have felt. I designed the idea, the visual language and every interaction, then built the live app in code, motion and visual system included, over more than a hundred iterations. AI wrote first passes; I decided what stayed.",
 ];
 
 export const EMOTION_GARDEN_SUMMARY_ZH = [
-  "很多情绪记录工具最后只给一个分数，好像应用替你判断了这一周意味着什么。Emotion Garden 把这个判断留在人手里。它把你记录下的时刻种成一座花园：每个时刻长成一朵花，花瓣形状代表感受，花开多大代表持续多久，天空是这段时间整体的天气。想法本身、从感受到花的映射，以及每一个交互，都是我设计的；可运行的应用也由我用代码做出来，包括动效和视觉系统，前后迭代了一百多次。AI 负责写第一版，留下什么由我决定。",
+  "Emotion Garden 是一个回看情绪的网页应用。想法、视觉语言和每一个交互都由我设计，可运行的应用也由我用代码做出来，包括动效和视觉系统，前后迭代了一百多次。AI 负责写第一版，留下什么由我决定。",
 ];
 
 export const EMOTION_GARDEN_FACTS = [
@@ -144,12 +144,10 @@ const SECTIONS = [
     lead: "Three views help you spot patterns.",
     body: [
       "Feelings over time shows how your mood rose and fell. What you lived most shows which feelings came most, and when and where they tend to happen. What helped lists what you did before a feeling eased, but only once it has happened on at least three different days.",
-      "The garden points out the pattern. What it means, and what to do, is up to you.",
     ],
     leadZh: "三个视图，帮你看出规律。",
     bodyZh: [
       "Feelings over time 看心情怎么起落；What you lived most 看哪些感受最多，常在什么时候、什么地方出现；What helped 列出感受好转前你做过的事，但至少要在三个不同的日子里出现过才会列出。",
-      "花园只负责把规律指出来，它意味着什么、要怎么做，由你决定。",
     ],
     showcase: "patterns",
   },
@@ -160,9 +158,7 @@ const SECTIONS = [
     label: "Drag the timeline",
     labelZh: "拖动时间轴",
     lead: "While you drag, the whole garden slides as one picture.",
-    body: "Flowers, hills and dates all follow the same \"which day sits where\", so they move together when you drag and never drift apart. Change direction mid-drag and the picture carries its speed into the turn instead of stopping and starting again.",
     leadZh: "拖动时，整座花园作为一幅画面一起滑动。",
-    bodyZh: "花、山丘和日期都按同一套“哪天在哪个位置”来摆，所以拖动时它们一起移动，不会错开。拖到一半换了方向，画面会顺着原来的速度转过去，不会卡一下再走。",
     interactive: "eg-window",
   },
   {
@@ -170,9 +166,7 @@ const SECTIONS = [
     label: "A reading head that glides",
     labelZh: "会滑行的读数线",
     lead: "As you move across the chart, a line glides from day to day.",
-    body: "As the line glides between days, a dot tracks each curve. In the card beside it, each feeling stays in a fixed row instead of re-sorting every day: empty rows fold away, and only the numbers update.",
     leadZh: "在图上移动时，竖线从一天滑到下一天。",
-    bodyZh: "竖线在日子之间平滑滑过，每条曲线上都有圆点跟着曲线起伏移动。旁边的浮窗不再每天重新排序：每种感受固定在同一行，当天没有的收起来，只更新数字。",
     interactive: "eg-reading",
   },
   {
@@ -180,9 +174,7 @@ const SECTIONS = [
     label: "Look closer at a stretch of days",
     labelZh: "选一段日子，看近一点",
     lead: "Pick a stretch of days and the chart zooms smoothly into it.",
-    body: "Drag across the chart to pick some days. The pick stays on the chart with a short summary and a Look closer button, and you can still adjust it. Press the button and the chart zooms smoothly into those days, instead of re-cutting itself at every step of the drag.",
     leadZh: "选一段日子，图表平滑地推近到那里。",
-    bodyZh: "在图上拖出一段日子，它会停在图上，附一行摘要和一个「看近一点」按钮，还能继续微调。点按钮后，图表平滑地推近到这几天，不会像早期版本那样，拖一步就重画一次。",
     interactive: "eg-brush",
   },
   {
@@ -190,15 +182,7 @@ const SECTIONS = [
     label: "Rows that re-sort and unfold",
     labelZh: "列表的排序与展开",
     lead: "When a list re-sorts or a row opens, the motion keeps your place.",
-    body: [
-      "When a list re-sorts, each row slides to its new rank, so you can follow where it went. Before, the list was redrawn and rows simply appeared in new places. A moving row has a solid background, so when two rows pass each other their text never overlaps into a mess.",
-      "Open a row and its details unfold smoothly from under the name, then appear in reading order. Before, rows snapped open and shut. Closing is quicker than opening.",
-    ],
     leadZh: "列表重新排序或展开一行时，动效让你不丢失位置。",
-    bodyZh: [
-      "列表重新排序时，每一行会滑到新的位置，你能看清它去了哪里；早期版本是整块重画，行直接出现在新位置。移动中的行带着实色背景，两行交错经过时，文字不会叠在一起显得杂乱。",
-      "点开一行，详情从名字下方平滑展开，再按阅读顺序依次出现；早期版本是直接弹开、直接合上。收起比展开更快。",
-    ],
     interactive: "eg-pass",
   },
   {
@@ -206,9 +190,7 @@ const SECTIONS = [
     label: "A week of weather",
     labelZh: "一周的天气",
     lead: "Switching days reads as one continuous change, not a reset.",
-    body: "Pick another day and the whole panel moves as one: the marker slides along the week, the date rolls forward or back in the direction of time, and the ring and bars glide to their new values. The legend re-sorts so the biggest weather stays first, rows passing each other. Before, everything swapped in place, so you had to compare the numbers yourself to see what changed.",
     leadZh: "换一天时，整个面板连续地变化，而不是重置。",
-    bodyZh: "选另一天，整个面板一起动：选中框滑过一周，日期按时间的方向向前或向后滚动，圆环和比例条平滑地变到新的值。图例按占比重新排序，占比最大的天气始终在第一行，行与行错开经过。早期版本是直接换成新值，要靠自己对比数字才看得出变了什么。",
     interactive: "eg-weather",
   },
 ];
@@ -219,8 +201,8 @@ export const EMOTION_GARDEN_DETAIL_CHAPTERS = [
     id: "details",
     label: "Interaction details",
     labelZh: "交互细节",
-    lead: "Each demo is a simplified version built for this page: try it, switch to the early version to compare, and read the real code behind it.",
-    leadZh: "每个演示都是为这个页面做的简化版本：可以亲手试，可以切换到早期版本对比，也能看到背后的真实代码。",
+    lead: "Each detail compares the early version with the refined one and says why it changed, then lets you try a simplified demo and read the real code.",
+    leadZh: "每一处先对比早期版本和打磨后的体验，说明为什么这样改，再给出可以亲手试的简化演示和真实代码。",
     sections: ["window", "reading", "brush", "pass", "weather"],
   },
 ];
@@ -233,7 +215,7 @@ const build = (zh) =>
     label: zh ? labelZh : section.label,
     lead: zh ? leadZh : section.lead,
     // `body` may be one string or an array of paragraphs.
-    paragraphs: [].concat(zh ? bodyZh : body),
+    paragraphs: [].concat(zh ? bodyZh : body).filter(Boolean),
     ...(showcase ? { showcase: localize(MEDIA[showcase], zh) } : {}),
   }));
 

@@ -202,15 +202,35 @@ function tokenize(code) {
  * A short excerpt of real code. `mark` lists 1-based line numbers to
  * highlight — the lines the section is about.
  */
+/**
+ * Real code from the app. Folded by default to a single bar, so the
+ * section reads: what changed → why → try it → (optionally) the code.
+ */
 export function CodeBlock({ file = "index.html", title, code, mark = [] }) {
+  const zh = useZh();
+  const [open, setOpen] = useState(false);
   const lines = tokenize(code.replace(/^\n+|\s+$/g, ""));
   const marked = new Set(mark);
   return (
-    <figure className="eg-code">
-      <figcaption className="eg-code__head">
-        <span className="eg-code__file">{file}</span>
-        {title ? <span className="eg-code__title">{title}</span> : null}
+    <figure className={`eg-code${open ? " is-open" : ""}`}>
+      <figcaption>
+        <button type="button" className="eg-code__head" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+          <svg className="eg-code__icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5" />
+          </svg>
+          <span className="eg-code__label">{zh ? "代码" : "Code"}</span>
+          <span className="eg-code__file">{file}</span>
+          {title ? <span className="eg-code__title">{title}</span> : null}
+          <span className="eg-code__toggle">
+            {open ? (zh ? "收起代码" : "Hide code") : zh ? "查看代码" : "View code"}
+            <svg viewBox="0 0 10 10" aria-hidden="true">
+              <path d="M2.5 4l2.5 2.5L7.5 4" />
+            </svg>
+          </span>
+        </button>
       </figcaption>
+      <div className="eg-code__fold">
+      <div className="eg-code__clip">
       <pre className="eg-code__body">
         <code>
           {lines.map((line, i) => (
@@ -232,6 +252,8 @@ export function CodeBlock({ file = "index.html", title, code, mark = [] }) {
           ))}
         </code>
       </pre>
+      </div>
+      </div>
     </figure>
   );
 }

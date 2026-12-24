@@ -1,0 +1,66 @@
+/* Playground folder proportions — closer to a real (macOS) folder.
+ *
+ * The front panel was 56% of the folder's height, so it read as a short
+ * pocket with a tall back behind it. A real folder's front covers about
+ * three quarters of the back. The front is now 75% tall; the project
+ * covers move up with it (cover bottom 18% → 27.5% of the folder) so
+ * they still peek out above the front (~28px at desktop size) and stay
+ * inside the back. The fan-out on hover keeps its own offsets, so it
+ * simply opens from the new resting height.
+ *
+ * Kept in its own file (imported by VibeFolderTile) so it doesn't collide
+ * with parallel edits to home-bento.css. Selectors are one class more
+ * specific than the base rules there, so load order doesn't matter.
+ */
+.vibe-folder .vibe-folder__body {
+  height: 75%;
+}
+
+.vibe-folder .vibe-folder__cover {
+  bottom: 27.5%;
+}
+
+/* Overall size. With the taller front the folder reads as one large,
+   solid block of colour, heavier than the objects around it (the flip
+   calendar beside it is far lighter). Scale the whole folder down
+   (base 1.22 → 1.0; phones 1.08 → 0.92) so it sits at the same visual
+   weight as the other Home keepsakes. Covers scale with it (they are
+   sized in % of the folder). */
+.vibe-folder .vibe-folder__shell {
+  --folder-scale: 1;
+}
+
+@media (max-width: 640px) {
+  .vibe-folder .vibe-folder__shell {
+    --folder-scale: 0.92;
+  }
+}
+
+/* Smaller folder: centre it in its stage (it used to sit on the bottom
+   edge to fill the tile). Its middle now lines up with the flip calendar
+   in the tile beside it, so the row reads as one line of objects. */
+.vibe-folder .vibe-folder__stage {
+  place-items: center;
+}
+
+/* Responsive: the folder never grows past its tile. Its size was a fixed
+   rem box (base × scale), so in a narrow column it spilled over the next
+   tile. Width now caps at the stage's width and the height follows the
+   folder's own proportions (11.6 : 8.1). Any --folder-scale set by the
+   layout (e.g. the trio row) still applies below the cap. */
+.vibe-folder .vibe-folder__shell {
+  width: min(var(--folder-w), 100%);
+  height: auto;
+  aspect-ratio: 11.6 / 8.1;
+}
+
+/* Phones (≤600px): the Home trio row (folder · notebook · visitors)
+   stacks into one column. A later three-column trio rule in
+   home-bento.css was overriding the original phone breakpoint, so the
+   three tiles were squeezed side by side at phone width. One element
+   selector more specific, so it wins whatever the load order. */
+@media (max-width: 600px) {
+  div.home-bento__split.home-bento__split--trio {
+    grid-template-columns: 1fr;
+  }
+}

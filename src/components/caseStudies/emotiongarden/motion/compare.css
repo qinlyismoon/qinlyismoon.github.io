@@ -1,0 +1,408 @@
+/* ——— Before / after (EgCompare) ———————————————————————————————
+   Two quiet cards side by side: the early experience (✗) and the refined
+   one (✓), each a small looping sketch with one line; then one line on
+   why. Early sketches move in jumps (steps), refined ones glide. */
+
+.eg-cmp {
+  display: grid;
+  gap: 1.5rem;
+  margin: 2rem 0 0;
+}
+
+.eg-cmp__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.eg-cmp__card {
+  margin: 0;
+  padding: 0.6rem 0.6rem 1.15rem;
+  border-radius: 16px;
+  background: var(--eg-paper);
+}
+
+.eg-cmp__vis {
+  display: grid;
+  place-items: center;
+  height: 9.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgb(59 58 53 / 0.05);
+}
+
+.eg-cmp__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.eg-cmp__card figcaption {
+  display: grid;
+  gap: 0.45rem;
+  padding: 1rem 0.5rem 0;
+}
+
+.eg-cmp__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--eg-ink-2);
+}
+
+.eg-cmp__card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--eg-ink);
+}
+
+/* Early version recedes: a faint clay tint, a washed-out sketch, muted
+   text. Refined comes forward: a sage tint, a thin sage edge, a soft
+   lift, the sketch in full colour. One glance tells which is better. */
+.eg-cmp__card.is-before {
+  background: #f6f0ed;
+}
+
+.eg-cmp__card.is-before .eg-cmp__vis {
+  background: #fbf8f6;
+  box-shadow: inset 0 0 0 1px rgb(150 110 100 / 0.08);
+}
+
+.eg-cmp__card.is-before .eg-cmp__svg {
+  filter: saturate(0.35);
+  opacity: 0.7;
+}
+
+.eg-cmp__card.is-before .eg-cmp__tag {
+  color: #a5776d;
+}
+
+.eg-cmp__card.is-before p {
+  color: #8f817c;
+}
+
+.eg-cmp__card.is-after {
+  background: #eef3ea;
+  box-shadow:
+    inset 0 0 0 1px rgb(127 159 114 / 0.35),
+    0 10px 24px -12px rgb(70 95 60 / 0.25);
+}
+
+.eg-cmp__card.is-after .eg-cmp__vis {
+  box-shadow: inset 0 0 0 1px rgb(127 159 114 / 0.18);
+}
+
+.eg-cmp__card.is-after .eg-cmp__tag {
+  color: #5b7d50;
+}
+
+.eg-cmp__card.is-after p {
+  color: var(--eg-ink);
+}
+
+.eg-cmp__mark {
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.eg-cmp__mark circle {
+  stroke: none;
+}
+
+.eg-cmp__mark path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.eg-cmp__mark.is-no circle {
+  fill: #cfa69d;
+}
+
+.eg-cmp__mark.is-ok circle {
+  fill: #7f9f72;
+}
+
+/* Why: its own quiet block, set off by a rule. */
+.eg-cmp__why {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.1rem 0 0.1rem 1rem;
+  border-left: 2px solid #dedbd2;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--color-text, var(--eg-ink));
+}
+
+.eg-cmp .eg-cmp__why span,
+.eg-cmp .eg-cmp__try span {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--eg-ink-3);
+}
+
+/* Label before the hands-on demo, so the two parts don't run together. */
+/* Try it: label + how to interact, right above the demo. */
+.eg-cmp .eg-cmp__try {
+  display: grid;
+  gap: 0.3rem;
+  margin: 1.25rem 0 -0.6rem;
+}
+
+.eg-cmp .eg-cmp__try span {
+  line-height: 1.2;
+}
+
+.eg-cmp .eg-cmp__try p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--color-text, var(--eg-ink));
+}
+
+@media (max-width: 640px) {
+  .eg-cmp__pair {
+    grid-template-columns: 1fr;
+  }
+
+  .eg-cmp__vis {
+    height: 8.5rem;
+  }
+}
+
+/* ——— sketches ——— */
+.eg-cmp__svg * {
+  transform-box: fill-box;
+}
+
+/* Window — early: jumps, re-rolled hills, flicker. Refined: one glide. */
+.cmp-win-b {
+  transform-box: view-box;
+  animation:
+    cmpWinBMove 5s steps(1, end) infinite,
+    cmpFlick 0.8333s ease-out infinite;
+}
+.cmp-win-b__a { animation: cmpOn 5s steps(1, end) infinite; }
+.cmp-win-b__b { animation: cmpOff 5s steps(1, end) infinite; }
+.cmp-win-b__knob { transform-box: view-box; animation: cmpKnobB 5s steps(1, end) infinite; }
+.cmp-win-a { transform-box: view-box; animation: cmpWinA 6s ease-in-out infinite; }
+.cmp-win-a__knob { transform-box: view-box; animation: cmpKnobA 6s ease-in-out infinite; }
+
+@keyframes cmpWinBMove {
+  0% { transform: translateX(0); }
+  16.66% { transform: translateX(-32px); }
+  33.33% { transform: translateX(-64px); }
+  50% { transform: translateX(-96px); }
+  66.66% { transform: translateX(-64px); }
+  83.33% { transform: translateX(-32px); }
+}
+@keyframes cmpKnobB {
+  0% { transform: translateX(0); }
+  16.66% { transform: translateX(22px); }
+  33.33% { transform: translateX(44px); }
+  50% { transform: translateX(66px); }
+  66.66% { transform: translateX(44px); }
+  83.33% { transform: translateX(22px); }
+}
+@keyframes cmpOn {
+  0%, 33.33%, 66.66% { opacity: 1; }
+  16.66%, 50%, 83.33% { opacity: 0; }
+}
+@keyframes cmpOff {
+  0%, 33.33%, 66.66% { opacity: 0; }
+  16.66%, 50%, 83.33% { opacity: 1; }
+}
+@keyframes cmpFlick {
+  0% { opacity: 0.12; }
+  22% { opacity: 1; }
+  100% { opacity: 1; }
+}
+@keyframes cmpWinA {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-160px); }
+}
+@keyframes cmpKnobA {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(110px); }
+}
+
+/* Reading head — early: the line jumps, rows trade places. */
+.cmp-read-b__line { transform-box: view-box; animation: cmpReadLine 4s steps(1, end) infinite; }
+.cmp-read-b__r1 { transform-box: view-box; animation: cmpReadR1 4s steps(1, end) infinite; }
+.cmp-read-b__r2 { transform-box: view-box; animation: cmpReadR2 4s steps(1, end) infinite; }
+.cmp-read-b__r3 { transform-box: view-box; animation: cmpReadR3 4s steps(1, end) infinite; }
+.cmp-read-b__wr1, .cmp-read-b__wr2, .cmp-read-b__wr3 { transform-origin: left center; }
+.cmp-read-b__wr1 { animation: cmpW1 4s steps(1, end) infinite; }
+.cmp-read-b__wr2 { animation: cmpW2 4s steps(1, end) infinite; }
+.cmp-read-b__wr3 { animation: cmpW3 4s steps(1, end) infinite; }
+
+@keyframes cmpReadLine {
+  0% { transform: translateX(20px); }
+  25% { transform: translateX(65px); }
+  50% { transform: translateX(110px); }
+  75% { transform: translateX(155px); }
+}
+@keyframes cmpReadR1 {
+  0% { transform: translateY(0); }
+  25% { transform: translateY(40px); }
+  50% { transform: translateY(20px); }
+  75% { transform: translateY(0); }
+}
+@keyframes cmpReadR2 {
+  0% { transform: translateY(20px); }
+  25% { transform: translateY(0); }
+  50% { transform: translateY(40px); }
+  75% { transform: translateY(40px); }
+}
+@keyframes cmpReadR3 {
+  0% { transform: translateY(40px); }
+  25% { transform: translateY(20px); }
+  50% { transform: translateY(0); }
+  75% { transform: translateY(20px); }
+}
+@keyframes cmpW1 {
+  0%, 100% { transform: scaleX(0.8); }
+  25% { transform: scaleX(0.3); }
+  50% { transform: scaleX(0.55); }
+  75% { transform: scaleX(0.9); }
+}
+@keyframes cmpW2 {
+  0%, 100% { transform: scaleX(0.4); }
+  25% { transform: scaleX(0.9); }
+  50% { transform: scaleX(0.2); }
+  75% { transform: scaleX(0.5); }
+}
+@keyframes cmpW3 {
+  0%, 100% { transform: scaleX(0.6); }
+  25% { transform: scaleX(0.5); }
+  50% { transform: scaleX(0.85); }
+  75% { transform: scaleX(0.3); }
+}
+
+/* Brush — early: the strip grows in steps and the chart re-cuts each time.
+   Refined: pick, summary, then one smooth zoom. */
+.cmp-brush-b__bars { transform-box: view-box; transform-origin: 74px 0; animation: cmpBrushBBars 4s steps(1, end) infinite; }
+.cmp-brush-a__sel { animation: cmpBrushASel 7s ease-out infinite; }
+.cmp-brush-a__pill { animation: cmpBrushAPill 7s ease infinite; }
+.cmp-brush-a__bars { transform-box: view-box; transform-origin: 102px 0; animation: cmpBrushABars 7s infinite; }
+
+@keyframes cmpBrushBBars {
+  0% { transform: scaleX(1); }
+  25% { transform: scaleX(1.5); }
+  50% { transform: scaleX(2.2); }
+  75% { transform: scaleX(1.25); }
+}
+@keyframes cmpBrushASel {
+  0%, 58% { opacity: 1; }
+  66%, 100% { opacity: 0; }
+}
+@keyframes cmpBrushAPill {
+  0%, 22% { opacity: 0; transform: translateY(3px); }
+  28%, 56% { opacity: 1; transform: none; }
+  62%, 100% { opacity: 0; transform: none; }
+}
+@keyframes cmpBrushABars {
+  0%, 58% { transform: scaleX(1); animation-timing-function: cubic-bezier(0.33, 0.08, 0.2, 1); }
+  78%, 90% { transform: scaleX(3.2); animation-timing-function: ease-in-out; }
+  100% { transform: scaleX(1); }
+}
+
+/* List re-sort — early: rows jump. Refined: rows slide; the rising
+   one is drawn last, so it passes in front. */
+.cmp-pass-b__a, .cmp-pass-b__b, .cmp-pass-b__c,
+.cmp-pass-a__a, .cmp-pass-a__b, .cmp-pass-a__c { transform-box: view-box; }
+.cmp-pass-b__a, .cmp-pass-b__b { animation: cmpPassDown 4s steps(1, end) infinite; }
+.cmp-pass-b__c { animation: cmpPassUp 4s steps(1, end) infinite; }
+.cmp-pass-a__a, .cmp-pass-a__b { animation: cmpPassDownA 5s infinite; }
+.cmp-pass-a__c { animation: cmpPassUpA 5s infinite; }
+
+@keyframes cmpPassDown {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(28px); }
+}
+@keyframes cmpPassUp {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-56px); }
+}
+@keyframes cmpPassDownA {
+  0%, 15% { transform: translateY(0); animation-timing-function: cubic-bezier(0.33, 0.08, 0.2, 1); }
+  35%, 65% { transform: translateY(28px); animation-timing-function: cubic-bezier(0.33, 0.08, 0.2, 1); }
+  85%, 100% { transform: translateY(0); }
+}
+@keyframes cmpPassUpA {
+  0%, 15% { transform: translateY(0); animation-timing-function: cubic-bezier(0.33, 0.08, 0.2, 1); }
+  35%, 65% { transform: translateY(-56px); animation-timing-function: cubic-bezier(0.33, 0.08, 0.2, 1); }
+  85%, 100% { transform: translateY(0); }
+}
+
+/* Weather — early: bars jump, order fixed. Refined: bars glide and the
+   largest moves to the top (rain rises, drawn last). */
+.cmp-wx-b__wa, .cmp-wx-b__wb, .cmp-wx-b__wc,
+.cmp-wx-a__wa, .cmp-wx-a__wb, .cmp-wx-a__wc { transform-origin: left center; }
+.cmp-wx-a__a, .cmp-wx-a__b, .cmp-wx-a__c { transform-box: view-box; }
+.cmp-wx-b__wa { animation: cmpWxBa 4s steps(1, end) infinite; }
+.cmp-wx-b__wb { animation: cmpWxBb 4s steps(1, end) infinite; }
+.cmp-wx-b__wc { animation: cmpWxBc 4s steps(1, end) infinite; }
+.cmp-wx-a__wa { animation: cmpWxAa 5s infinite; }
+.cmp-wx-a__wb { animation: cmpWxAb 5s infinite; }
+.cmp-wx-a__wc { animation: cmpWxAc 5s infinite; }
+.cmp-wx-a__a { animation: cmpWxRowA 5s infinite; }
+.cmp-wx-a__b { animation: cmpWxRowB 5s infinite; }
+.cmp-wx-a__c { animation: cmpWxRowC 5s infinite; }
+
+@keyframes cmpWxBa { 0% { transform: scaleX(0.6); } 50% { transform: scaleX(0.2); } }
+@keyframes cmpWxBb { 0% { transform: scaleX(0.25); } 50% { transform: scaleX(0.55); } }
+@keyframes cmpWxBc { 0% { transform: scaleX(0.15); } 50% { transform: scaleX(0.25); } }
+
+@keyframes cmpWxAa {
+  0%, 15% { transform: scaleX(0.6); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+  35%, 65% { transform: scaleX(0.2); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+  85%, 100% { transform: scaleX(0.6); }
+}
+@keyframes cmpWxAb {
+  0%, 15% { transform: scaleX(0.25); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+  35%, 65% { transform: scaleX(0.55); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+  85%, 100% { transform: scaleX(0.25); }
+}
+@keyframes cmpWxAc {
+  0%, 15% { transform: scaleX(0.15); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+  35%, 65% { transform: scaleX(0.25); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+  85%, 100% { transform: scaleX(0.15); }
+}
+/* DOM rows: a (clear) 0 · c (mist) 28 · b (rain) 56.
+   Day 1 order clear, rain, mist; day 2 rain, mist, clear. */
+@keyframes cmpWxRowA {
+  0%, 15% { transform: translateY(0); animation-timing-function: cubic-bezier(0.33, 0.08, 0.2, 1); }
+  35%, 65% { transform: translateY(56px); animation-timing-function: cubic-bezier(0.33, 0.08, 0.2, 1); }
+  85%, 100% { transform: translateY(0); }
+}
+@keyframes cmpWxRowB {
+  0%, 15% { transform: translateY(-28px); animation-timing-function: cubic-bezier(0.33, 0.08, 0.2, 1); }
+  35%, 65% { transform: translateY(-56px); animation-timing-function: cubic-bezier(0.33, 0.08, 0.2, 1); }
+  85%, 100% { transform: translateY(-28px); }
+}
+@keyframes cmpWxRowC {
+  0%, 15% { transform: translateY(28px); animation-timing-function: cubic-bezier(0.33, 0.08, 0.2, 1); }
+  35%, 65% { transform: translateY(0); animation-timing-function: cubic-bezier(0.33, 0.08, 0.2, 1); }
+  85%, 100% { transform: translateY(28px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eg-cmp__svg *,
+  .eg-cmp__svg {
+    animation: none !important;
+  }
+}

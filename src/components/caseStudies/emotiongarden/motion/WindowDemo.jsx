@@ -287,7 +287,6 @@ export default function WindowDemo() {
           stopAuto();
           setEarly(on);
         }}
-        controls={<span className="eg-demo__cue">{zh ? "拖动下方的时间窗口" : "Drag the window on the strip"}</span>}
       >
         <div ref={wrapRef} className="eg-window">
           <canvas ref={canvasRef} style={{ width: "100%", height: H }} aria-hidden="true" />

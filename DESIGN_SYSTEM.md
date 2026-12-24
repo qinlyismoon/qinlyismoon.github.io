@@ -904,7 +904,33 @@ timeline, 82% on details). Phones step reading body and section titles to
 
 Words separated by middle dots; chosen = primary text + `1px` accent rule
 that slides between words with the sliding-indicator motion;
-radiogroup semantics with roving focus. Used by Settings. New choice UI must use it — no pills or segmented controls.
+radiogroup semantics with roving focus. For choices that live inside
+reading content (case-study widgets, the status panel).
+
+### Segmented Choice (`SegmentedChoice.jsx`, `.seg-choice`)
+
+For settings-style options inside a floating panel (the dock Settings:
+language, mode, type, sound). A grey track (`7%` of text colour, `2px`
+padding, pill) holding options of `1.75rem` height at `0.78rem`; the
+unselected tone is `55%` text, the chosen one full text. One white thumb
+(`--color-bg`, `0 1px 2px` shadow plus a `0.5px` hairline; `#3b3b3b` in dark
+mode) glides to the chosen option with the sliding-indicator motion.
+Radiogroup semantics, arrow keys move and select. Options can be words or
+icons (icon-only ones carry a label for tooltip and screen readers).
+The panel label beside it is `0.8rem`, lowercase, secondary tone (no
+casing change in Chinese).
+
+The desk flower picker is deliberately *not* this control. It is a list of
+pictures, so it shares only the panel shell and label (same padding, lowercase
+grey `0.8rem` label) and has its own selected state: a soft natural-grey
+tint (`8%` of text colour, `8px` row radius) on the chosen row — no white
+thumb, no track. It stays open after a pick and closes on Escape or a click
+elsewhere.
+
+Rule of thumb: choice inside the page's reading flow → Inline Choice;
+choice inside a floating panel → Segmented Choice. Don't invent another
+selected style; folder-style tabs (Teaching) are a deliberate exception
+because the metaphor is a file.
 
 ### Desk framing (`useDeskFraming`, `deskLayout.js`)
 
@@ -1414,6 +1440,25 @@ Major layout frame (Hudson / Dustin pattern):
   lists show all steps at once (no fake progress tracking).
 - **Identity:** role line stays a quiet caption; rotating trait chips
   carry muted per-trait color.
+
+### Projects: one view (shelves)
+
+- The Ring view and its Shelf | Ring switch were retired (Dec 2026). The
+  page's job is to scan and open a project; the shelves do that on every
+  screen size, and a second arrangement of the same cards put a control,
+  not the work, at the top of the page and doubled the layout upkeep.
+- The page is just the title, then the shelves (title → first shelf
+  32px).
+- `ProjectRing.jsx` / `project-ring.css` stay in the repo, unused. Idea
+  for later: a Playground experiment, "Project Ring", that explains how
+  the cylinder wall is built with CSS 3D (perspective, per-card
+  rotateY + translateZ, the ring pulled toward the viewer by its radius).
+
+### Projects copy
+
+- No page intro: the section titles carry the page.
+- A section note says what that section's work shares, never lists its
+  cards (the cards already show them); about ten words.
 
 ### Version
 

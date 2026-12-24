@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useAppSettings } from "../../../context/AppSettingsContext";
 import { useMusic } from "../../../context/MusicContext";
 import useWindowChromeSide from "../../../hooks/useWindowChromeSide";
@@ -188,6 +188,22 @@ export default function Desk3D({ isNight, isLampOn, onLampToggle, isActive }) {
   const [failed, setFailed] = useState(false);
   const [picker, setPicker] = useState(null);
   const pickerRef = useRef(null);
+  const [pickerPos, setPickerPos] = useState(null);
+
+  /* keep the picker beside the vase, inside a 16px margin, and re-place it whenever the stage
+     changes size (window resize, iPad rotation); flip to the vase's left when the right is short */
+  const placePicker = useCallback(() => {
+    const stage = stageRef.current, el = pickerRef.current, api = sceneRef.current;
+    if (!stage || !el || !api) return;
+    const anchor = api.screenOf("lilies");
+    if (!anchor) return;
+    const W = stage.clientWidth, H = stage.clientHeight, pw = el.offsetWidth, ph = el.offsetHeight, M = 16, GAP = 18;
+    let left = anchor.x + GAP;
+    if (left + pw > W - M) left = anchor.x - GAP - pw;
+    left = Math.max(M, Math.min(left, W - M - pw));
+    const top = Math.max(M, Math.min(anchor.y - ph / 2, H - M - ph));
+    setPickerPos({ left, top });
+  }, []);
 
   useEffect(() => {
     const a = {};
@@ -234,10 +250,7 @@ export default function Desk3D({ isNight, isLampOn, onLampToggle, isActive }) {
       onCameraFlash: () => setFlash((n) => n + 1),
       onEditChange: setEditing,
       onError: () => setFailed(true),
-      onFlowerPick: ({ x, y, current }) => {
-        const r = stage.getBoundingClientRect();
-        setPicker({ x: x - r.left, y: y - r.top, current, w: r.width, h: r.height });
-      },
+      onFlowerPick: ({ current }) => setPicker({ current }),
       tip: (e, text) => {
         if (!e || !text) { setTip(null); return; }
         const r = stage.getBoundingClientRect();
@@ -264,9 +277,25 @@ export default function Desk3D({ isNight, isLampOn, onLampToggle, isActive }) {
     return () => { clearTimeout(id); document.removeEventListener("pointerdown", away, true); document.removeEventListener("keydown", esc); };
   }, [picker]);
   useEffect(() => { if (editing) setPicker(null); }, [editing]);
+  useLayoutEffect(() => {
+    if (picker) placePicker();
+    else setPickerPos(null);
+  }, [picker, placePicker]);
+  useEffect(() => {
+    if (!picker || !stageRef.current) return undefined;
+    let raf = 0;
+    const ro = new ResizeObserver(() => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(placePicker); // after the scene has re-fitted its camera
+    });
+    ro.observe(stageRef.current);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
+  }, [picker, placePicker]);
+  /* The vase changes at once and the picker stays open (the tint moves to the
+     new flower); it closes on Escape or a click elsewhere. */
   const chooseFlower = (id) => {
     sceneRef.current?.setFlower(id);
-    setPicker(null);
+    setPicker({ current: id });
   };
   useEffect(() => {
     if (isActive) return;
@@ -308,15 +337,17 @@ export default function Desk3D({ isNight, isLampOn, onLampToggle, isActive }) {
           className="desk3d__picker"
           role="dialog"
           aria-label={t.flowers}
-          style={{ left: Math.max(8, Math.min(picker.x + 12, picker.w - 196)), top: Math.max(8, Math.min(picker.y + 12, picker.h - 250)) }}
+          style={pickerPos ? { left: pickerPos.left, top: pickerPos.top } : { left: 0, top: 0, visibility: "hidden" }}
         >
           <p className="desk3d__picker-title">{t.flowers}</p>
-          {FLOWERS.map((f) => (
-            <button key={f.id} type="button" className="desk3d__flower" aria-pressed={picker.current === f.id} onClick={() => chooseFlower(f.id)}>
-              <FlowerIcon id={f.id} />
-              {language === "zh" ? f.zh : f.en}
-            </button>
-          ))}
+          <div className="desk3d__flowers">
+            {FLOWERS.map((f) => (
+              <button key={f.id} type="button" className="desk3d__flower" aria-pressed={picker.current === f.id} onClick={() => chooseFlower(f.id)}>
+                <FlowerIcon id={f.id} />
+                {language === "zh" ? f.zh : f.en}
+              </button>
+            ))}
+          </div>
         </div>
       ) : null}
 

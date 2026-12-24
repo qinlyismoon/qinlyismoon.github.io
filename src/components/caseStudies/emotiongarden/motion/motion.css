@@ -28,6 +28,8 @@
   background: var(--eg-paper);
   color: var(--eg-ink);
   font-family: "Hanken Grotesk", var(--font-ui);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 /* The one thing to look at — the demo's highlight. */
@@ -107,6 +109,8 @@
   font-family: var(--font-ui);
   font-size: 0.75rem;
   color: var(--eg-ink-3);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 /* Before | Now: small and quiet — it is a side-by-side, not the point. */
@@ -133,6 +137,8 @@
   transition:
     background 0.2s ease,
     color 0.2s ease;
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .eg-compare button:hover {
@@ -172,6 +178,8 @@
   transition:
     background 0.2s ease,
     color 0.2s ease;
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .eg-seg button:hover {
@@ -207,24 +215,105 @@
   border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
 }
 
+.eg-code figcaption {
+  margin: 0;
+}
+
 .eg-code__head {
   display: flex;
   gap: 0.6rem;
-  align-items: baseline;
-  padding: 0.65rem 1rem 0;
+  align-items: center;
+  width: 100%;
+  padding: 0.6rem 0.6rem 0.6rem 1rem;
+  border: 0;
+  background: transparent;
   font-family: var(--font-ui);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   color: var(--color-text-secondary);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
+}
+
+.eg-code__head:hover {
+  background: color-mix(in srgb, var(--color-text) 3%, transparent);
+}
+
+.eg-code__icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.eg-code__label {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+/* The call to action: a filled pill while folded, a quiet one when open. */
+.eg-code__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+  padding: 0.4rem 0.75rem 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: var(--color-text);
+  color: var(--color-background, #fff);
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.eg-code.is-open .eg-code__toggle {
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+  color: var(--color-text);
+}
+
+.eg-code__toggle svg {
+  width: 0.65rem;
+  height: 0.65rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s cubic-bezier(0.33, 0.08, 0.2, 1);
+}
+
+.eg-code.is-open .eg-code__toggle svg {
+  transform: rotate(180deg);
+}
+
+.eg-code__fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.eg-code.is-open .eg-code__fold {
+  grid-template-rows: 1fr;
+  transition-duration: 0.5s;
+}
+
+.eg-code__clip {
+  min-height: 0;
+  overflow: hidden;
 }
 
 .eg-code__file {
-  color: var(--color-text);
-  font-weight: 500;
+  color: var(--color-text-secondary);
 }
 
 .eg-code__body {
   margin: 0;
-  padding: 0.6rem 0 0.9rem;
+  padding: 0 0 0.9rem;
   overflow-x: auto;
   font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
   font-size: 0.76rem;
@@ -360,6 +449,8 @@
   font-family: "Hanken Grotesk", var(--font-ui);
   font-size: 11px;
   fill: var(--eg-ink-2);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .eg-ridge__tip {
@@ -718,6 +809,8 @@
   white-space: nowrap;
   cursor: pointer;
   transition: color 0.2s ease;
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .eg-wk__day:hover,

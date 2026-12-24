@@ -468,9 +468,9 @@ export const SELECTED_PROJECTS = [
     title: "Leaf Note",
     subtitle: "Shared Plant Care · Coded Prototype",
     tagline:
-      "A working prototype for shared plant care: suggested checks, a handoff that carries what to do next, and a way for the owner to follow along without chasing updates.",
+      "A working prototype for handing off plant care: the caregiver knows when and how to act, and both people always know whose job the next check is.",
     taglineZh:
-      "能跑的共享植物照料原型：今天该查什么、交接时带上下一步怎么做，主人也能跟着看进度，不用一直追问。",
+      "交接植物照料的可运行原型：照料者知道什么时候、怎么做，两个人随时清楚下一次检查归谁。",
     description:
       "Shared plant care, done end to end on my own: research, design, and a live coded prototype the person covering can actually use.",
     descriptionZh:
@@ -479,7 +479,9 @@ export const SELECTED_PROJECTS = [
     // Exact sage wash from the UI boards (#eef2e9) so media sits flush
     // on the same ground as the case-study page.
     panelBackground: "#eef2e9",
-    liveUrl: "https://qinlyismoon.github.io/leaf-note/",
+    liveUrl: "https://qinlyismoon.github.io/leaf-note/?user=maya&reset=1",
+    liveLabel: "Try the prototype",
+    liveLabelZh: "试用原型",
     // Detail / contents-bar still; home card uses the video first frame.
     thumbnail: "/work/leaf-note/cover.webp",
     cardPoster: "/work/leaf-note/cover-poster.webp",
@@ -504,8 +506,8 @@ export const SELECTED_PROJECTS = [
     durationZh: "约 1 个月",
     facts: LEAF_NOTE_FACTS,
     factsZh: LEAF_NOTE_FACTS_ZH,
-    // Full case study (research, screen walkthrough, live handoff try-it,
-    // managing + system, evaluation) — see leafNoteCaseStudy.js.
+    // Full case study, told around how responsibility moves in a handoff —
+    // see leafNoteCaseStudy.js.
     detailChapters: LEAF_NOTE_DETAIL_CHAPTERS,
     detailSections: LEAF_NOTE_DETAIL_SECTIONS,
     detailSectionsZh: LEAF_NOTE_DETAIL_SECTIONS_ZH,

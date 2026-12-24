@@ -64,6 +64,8 @@
   font-size: var(--type-caption);
   line-height: 1.5;
   color: var(--color-text-description);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .project-shelf__row {
@@ -518,4 +520,15 @@
     background: color-mix(in srgb, var(--color-text) 6%, transparent);
     color: var(--color-text);
   }
+}
+
+/* Projects page header: just the title now (no intro paragraph, no view
+   switch), so the title's old gap to the intro is dropped and the title
+   sits 32px above the first shelf. */
+.projects-page .projects-page__title {
+  margin-bottom: 0;
+}
+
+.projects-page .projects-page__header {
+  margin-bottom: 0.5rem;
 }

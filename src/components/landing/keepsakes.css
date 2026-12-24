@@ -78,6 +78,8 @@
   font-size: 0.75rem;
   color: var(--color-text-secondary);
   transform-origin: right center;
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .keepsake-tile__more-arrow {
@@ -527,5 +529,17 @@
 @media (prefers-reduced-motion: reduce) {
   .keepsake-tile--notebook.is-previewing {
     transform: none;
+  }
+}
+
+/* Portrait tablets: hobbies and the photo notebook side by side too,
+   like the row above it; only phones stack them (notebook first). */
+@media (min-width: 601px) and (max-width: 900px) {
+  .home-bento__split.home-bento__split--mirror {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+
+  .home-bento__split--mirror .keepsake-tile--notebook {
+    order: 0;
   }
 }

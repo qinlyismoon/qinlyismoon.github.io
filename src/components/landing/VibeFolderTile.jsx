@@ -6,6 +6,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { useAppSettings } from "../../context/AppSettingsContext";
+import "./vibe-folder-proportions.css";
 
 const FINE_HOVER_QUERY = "(hover: hover) and (pointer: fine)";
 

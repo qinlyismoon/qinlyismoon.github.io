@@ -4,7 +4,6 @@ import { useAppSettings } from "../context/AppSettingsContext";
 import { useSidebarOverride } from "../context/SidebarOverrideContext";
 import HomeLayout from "../components/layouts/HomeLayout";
 import ProjectShelf from "../components/caseStudies/ProjectShelf";
-import ProjectRing from "../components/caseStudies/ProjectRing";
 import {
   VIBE_PROJECTS,
   SELECTED_PROJECTS,
@@ -128,53 +127,30 @@ function projectSidebarItems(project, isZh) {
   return items;
 }
 
-const VIEW_STORAGE_KEY = "projects-view";
-/** How long the outgoing view takes to fade before the next comes in. */
-const VIEW_OUT_MS = 220;
-/** Ring view needs room to wrap: tablets and up. */
-const RING_MEDIA = "(min-width: 768px)";
-
 const LABELS = {
   en: {
     pageTitle: "Projects",
-    viewLabel: "View",
-    viewShelf: "Shelf",
-    viewRing: "Ring",
-    pageNote:
-      "Some of this was built inside a real product team, some I carried from first sketch to working code on my own, and some is me picking up a new medium to see how far it goes. Each card opens into how I got there—and each time I thought it through, I grew.",
-    // Technologist entry link: Spatial leads and product design is no
-    // longer the frame, so the opening clause changes; the rest is shared.
-    pageNoteTechnologist:
-      "Some of this is built with hardware and in space, some I carried from first sketch to working code on my own, and some is me picking up a new medium to see how far it goes. Each card opens into how I got there—and each time I thought it through, I grew.",
     caseStudies: "Digital product design",
-    caseStudiesNote:
-      "Internship and 0→1 product work—flows you can poke at.",
+    // Section notes say what a section's work shares, never list its
+    // cards (the cards already do); about ten words each.
+    caseStudiesNote: "Product work from my internship and my own 0→1 builds.",
     research: "Design research",
-    researchNote: "Research with people—co-design workshops, and an A/B test that shaped a design.",
+    researchNote: "Workshops and tests run with people.",
     threeD: "Spatial & physical",
-    threeDNote:
-      "Beyond the flat screen: AR on a printed page, a VR lesson from inside the body, motion built from rules in Houdini, and an installation you turn by hand.",
+    threeDNote: "Beyond the flat screen: AR, VR, motion, and hardware.",
     playground: "Playground",
-    playgroundNote:
-      "Quick experiments with AI coding tools—start curious, end with something you can play with.",
+    playgroundNote: "Small things built fast with AI coding tools.",
   },
   zh: {
     pageTitle: "作品",
-    viewLabel: "查看方式",
-    viewShelf: "书架",
-    viewRing: "环绕",
-    pageNote:
-      "有些是在真实的产品团队里做出来的，有些是我一个人从草图做到能跑的代码，还有一些，是我拿起一种新媒介，试试它能走多远。每张卡片点开，都是我一路怎么想过来的——每一次思考，都有成长。",
-    pageNoteTechnologist:
-      "有些是用硬件和空间做出来的，有些是我一个人从草图做到能跑的代码，还有一些，是我拿起一种新媒介，试试它能走多远。每张卡片点开，都是我一路怎么想过来的——每一次思考，都有成长。",
     caseStudies: "数字产品设计",
-    caseStudiesNote: "实习与 0→1 产品：能上手戳的流程。",
+    caseStudiesNote: "实习中的产品工作，以及我自己从 0 到 1 做的项目。",
     research: "设计研究",
-    researchNote: "和人一起做研究——共创工作坊，以及一次影响设计的 A/B 测试。",
+    researchNote: "和人一起做的工作坊与测试。",
     threeD: "空间与实体",
-    threeDNote: "走出平面屏幕：在纸页上展开的 AR、从身体内部学习的 VR、在 Houdini 里用规则做出来的运动，以及一个用手转动的装置。",
+    threeDNote: "走出平面屏幕：AR、VR、动态与硬件。",
     playground: "Playground",
-    playgroundNote: "和 AI 编程工具一起快速试——先好奇，再做出能玩的东西。",
+    playgroundNote: "用 AI 编程工具快速做出来的小东西。",
   },
 };
 
@@ -321,32 +297,11 @@ export default function LibraryPage({ embedded = false }) {
         ]
       : null;
 
-  // Ring view: computers and tablets only (it needs the width to wrap).
-  // The choice is remembered on this device.
-  const [ringAvailable, setRingAvailable] = useState(false);
-  const [preferredView, setPreferredView] = useState(() => {
-    try {
-      return window.localStorage.getItem(VIEW_STORAGE_KEY) === "ring"
-        ? "ring"
-        : "shelf";
-    } catch {
-      return "shelf";
-    }
-  });
-  useEffect(() => {
-    const query = window.matchMedia(RING_MEDIA);
-    const sync = () => setRingAvailable(query.matches);
-    sync();
-    query.addEventListener?.("change", sync);
-    return () => query.removeEventListener?.("change", sync);
-  }, []);
-  const view = ringAvailable && !embedded ? preferredView : "shelf";
-
   // Deep-link /library#playground (and siblings): shelf scrolls to the
-  // section; ring turns via its own hash listener. Home "all" links set
-  // the hash through navigateToLibrary({ section }).
+  // section. Home "all" links set the hash through
+  // navigateToLibrary({ section }).
   useEffect(() => {
-    if (embedded || view === "ring") return undefined;
+    if (embedded) return undefined;
     const id = location.hash.replace(/^#/, "");
     if (!id) return undefined;
     const reduceMotion = window.matchMedia(
@@ -359,47 +314,7 @@ export default function LibraryPage({ embedded = false }) {
       });
     }, 80);
     return () => window.clearTimeout(timer);
-  }, [embedded, location.hash, view]);
-
-  // Switching views is a motion, not a cut: the current view sinks and
-  // fades, then the other one comes in (shelves rise row by row; ring
-  // walls swing in along the arc).
-  const [switching, setSwitching] = useState(false);
-  const switchTimer = useRef(null);
-  const [arriving, setArriving] = useState(false);
-  const arriveTimer = useRef(null);
-  useEffect(
-    () => () => {
-      window.clearTimeout(switchTimer.current);
-      window.clearTimeout(arriveTimer.current);
-    },
-    [],
-  );
-  const chooseView = (value) => {
-    if (value === view || switching) return;
-    setSwitching(true);
-    window.clearTimeout(switchTimer.current);
-    switchTimer.current = window.setTimeout(() => {
-      setPreferredView(value);
-      try {
-        window.localStorage.setItem(VIEW_STORAGE_KEY, value);
-      } catch {
-        /* private mode: the choice just isn't remembered */
-      }
-      setSwitching(false);
-      // The incoming view plays its arrival (shelves rise, the wall
-      // swings in) only after a Shelf ↔ Ring switch — never when the
-      // page itself is opened from the dock, where the page-turn already
-      // brought it in. Replaying it there made the page flash twice.
-      setArriving(true);
-      window.clearTimeout(arriveTimer.current);
-      arriveTimer.current = window.setTimeout(() => setArriving(false), 1500);
-      // Each view starts at its top: the ring fills the screen from the
-      // first frame instead of opening below the page intro.
-      const scroller = getScroller();
-      if (scroller) scroller.scrollTop = 0;
-    }, VIEW_OUT_MS);
-  };
+  }, [embedded, location.hash]);
 
   const sectionCopy = {
     "case-studies": { title: labels.caseStudies, note: labels.caseStudiesNote },
@@ -418,65 +333,25 @@ export default function LibraryPage({ embedded = false }) {
       className={
         embedded
           ? "home-work"
-          : `projects-page${view === "ring" ? " is-ring" : ""}${
-              switching ? " is-switching" : ""
-            }${arriving ? " is-arriving" : ""}`
+          : "projects-page"
       }
     >
       {!embedded ? (
         <header className="projects-page__header">
           <h1 className="projects-page__title">{labels.pageTitle}</h1>
-          <p className="projects-page__note">
-            {lens === "technologist" ? labels.pageNoteTechnologist : labels.pageNote}
-          </p>
-          {ringAvailable ? (
-            <div
-              className="projects-view"
-              data-view={view}
-              role="radiogroup"
-              aria-label={labels.viewLabel}
-            >
-              {[
-                ["shelf", labels.viewShelf],
-                ["ring", labels.viewRing],
-              ].map(([value, label]) => (
-                <button
-                  key={value}
-                  type="button"
-                  role="radio"
-                  aria-checked={view === value}
-                  className={`projects-view__option${
-                    view === value ? " is-active" : ""
-                  }`}
-                  onClick={() => chooseView(value)}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          ) : null}
         </header>
       ) : null}
-      {/* The library: one shelf per section, or every project on one ring
-          (categories stand together; the front card's category is named). */}
-      {view === "ring" ? (
-        <ProjectRing
-          animateIn={arriving}
-          label={labels.pageTitle}
-          groups={sections}
+      {/* The library: one shelf per section. (The ring view was retired
+          in Dec 2026; ProjectRing stays in the repo for a possible
+          Playground experiment, "Project Ring".) */}
+      {sections.map((section) => (
+        <ProjectShelf
+          key={section.id}
+          {...section}
           onOpen={handleCardOpen}
           onHover={handleCardHover}
         />
-      ) : (
-        sections.map((section) => (
-          <ProjectShelf
-            key={section.id}
-            {...section}
-            onOpen={handleCardOpen}
-            onHover={handleCardHover}
-          />
-        ))
-      )}
+      ))}
 
       {!embedded ? <PageCopyright /> : null}
     </div>

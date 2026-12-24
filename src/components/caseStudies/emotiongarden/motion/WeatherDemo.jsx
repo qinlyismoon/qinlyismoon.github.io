@@ -236,7 +236,6 @@ export default function WeatherDemo() {
             : "Early version: the date and numbers are swapped in place, the ring jumps, and the legend keeps a fixed order.",
         }}
         onCompare={onCompare}
-        controls={<span className="eg-demo__cue">{zh ? "点一天，或用两端的箭头" : "Tap a day, or use the arrows"}</span>}
       >
         <div ref={wrapRef} className={`eg-wk${animate ? "" : " is-snap"}`}>
           <div className="eg-wk__week" role="group" aria-label={zh ? "这一周" : "This week"}>

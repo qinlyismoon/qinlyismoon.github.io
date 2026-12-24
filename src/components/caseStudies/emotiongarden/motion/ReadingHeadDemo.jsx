@@ -207,7 +207,6 @@ export default function ReadingHeadDemo() {
           before: zh ? "早期版本：竖线一天一跳，没有圆点；标签每天重建，行按数值重新排，位置一直在换。" : "Early version: the line jumps day to day with no dots; the label is rebuilt and re-sorted each day, so rows keep trading places.",
         }}
         onCompare={onCompare}
-        controls={<span className="eg-demo__cue">{zh ? "在图上左右滑动" : "Move across the chart"}</span>}
       >
         <div
           ref={wrapRef}

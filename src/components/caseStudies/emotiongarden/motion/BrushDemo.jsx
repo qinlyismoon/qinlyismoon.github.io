@@ -343,15 +343,6 @@ export default function BrushDemo() {
             : "Early version: a separate strip under the chart; every step of the drag re-cuts the chart at once, and there is no adjusting after.",
         }}
         onCompare={onCompare}
-        controls={
-          <span className="eg-demo__cue">
-            <Swap
-              show={early}
-              a={zh ? "在图上拖出一段日子" : "Drag across the chart"}
-              b={zh ? "在下方的条上拖动" : "Drag on the strip below"}
-            />
-          </span>
-        }
       >
         <div ref={wrapRef} className={`eg-brush${early ? " is-early" : ""}`}>
           <div className="eg-brush__bar">

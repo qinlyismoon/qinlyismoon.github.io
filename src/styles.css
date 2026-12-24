@@ -28,7 +28,9 @@ html {
 /* Serif: chrome stays quiet sans; reading + display go true serif so the
    voice is obvious the moment you switch (not just a heading swap). */
 :root[data-type-voice="serif"] {
-  --font-ui: "Zalando Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* UI is the same sans in both voices (it used to swap to the wider
+     Zalando Sans here, which re-wrapped labels, dates and figures). */
+  --font-ui: "Geist", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-reading: "STIX Two Text", "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
   --font-display: "STIX Two Text", "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
   --reading-letter-spacing: 0.005em;
@@ -4929,6 +4931,8 @@ body {
   font-family: var(--font-ui);
   --object-hover-shadow: drop-shadow(0 8px 16px rgba(72, 58, 42, 0.09));
   --object-focus-shadow: drop-shadow(0 8px 14px rgba(72, 58, 42, 0.07));
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 /* Scene background — fills the right content area; the illustration holds no backdrop.
@@ -5065,6 +5069,8 @@ body {
   /* Instant show/hide — CSS transitions were restarting and freezing at opacity 0. */
   transform: translateY(4px);
   -webkit-transform: translateY(4px);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .workspace-tooltip-layer.is-visible {
@@ -5462,6 +5468,8 @@ body {
 .workspace-scene,
 .workspace-tooltip-layer {
   font-family: var(--font-ui);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .app-layout {
@@ -5533,6 +5541,8 @@ body {
 .about-hero__personality,
 .about-journey__support {
   font-family: var(--font-ui);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .about-stage__copy,
@@ -7750,6 +7760,8 @@ body[data-project-detail="open"] .app-content-layer {
   box-shadow: none;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
     transform 0.15s ease;
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .vibe-detail__tool:hover,
@@ -8035,6 +8047,8 @@ body[data-project-detail="open"] .app-content-layer {
   font-family: var(--font-ui);
   font-size: var(--type-caption);
   color: var(--color-text-secondary);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 /* Inline org / text links in case-study prose — inherit reading color;
@@ -8856,6 +8870,8 @@ a.site-org-link:focus-visible {
 .case-study__list--ordered li::marker {
   font-family: var(--font-ui);
   color: var(--color-text-secondary);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .case-study__table-wrap {
@@ -8874,6 +8890,8 @@ a.site-org-link:focus-visible {
   font-size: var(--type-caption);
   line-height: 1.45;
   color: var(--color-text);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .case-study__table th,
@@ -8928,6 +8946,8 @@ a.site-org-link:focus-visible {
   font-family: var(--font-ui);
   font-size: 0.95rem;
   line-height: 1.45;
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 @media (max-width: 720px) {
@@ -9766,7 +9786,7 @@ a.site-org-link:focus-visible {
   margin: 0 0 var(--space-4);
   font-family: var(--font-reading);
   font-size: clamp(2.5rem, 7vw, 5.75rem);
-  font-weight: 400;
+  font-weight: var(--weight-regular);
   line-height: 0.98;
   letter-spacing: -0.04em;
 }
@@ -9817,8 +9837,14 @@ a.site-org-link:focus-visible {
 
 .log-process__flow li + li { padding-left: var(--space-3); }
 .log-process__flow li:last-child { border-right: 0; }
-.log-process__flow span { font: 500 var(--type-caption) var(--font-ui); color: var(--color-accent); }
-.log-process__flow h3 { min-height: 2.6em; margin: var(--space-2) 0; font: 500 1rem/1.3 var(--font-ui); }
+.log-process__flow span { font: 500 var(--type-caption) var(--font-ui); color: var(--color-accent);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
+}
+.log-process__flow h3 { min-height: 2.6em; margin: var(--space-2) 0; font: 500 1rem/1.3 var(--font-ui);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
+}
 .log-process__flow p { margin: 0; font-size: var(--type-caption); line-height: 1.6; color: var(--color-text-secondary); }
 
 .log-collage-heading {
@@ -9932,6 +9958,8 @@ a.site-org-link:focus-visible {
   font-family: var(--font-ui);
   font-style: normal;
   font-variant-emoji: text;
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .editorial-thread__marker {
@@ -10059,6 +10087,8 @@ body:not([data-page="home"]) .editorial-thread {
 
 .log-process .about-principles__pill {
   font-family: var(--font-ui);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 @media (max-width: 680px) {
@@ -10274,6 +10304,8 @@ body:not([data-page="home"]) .editorial-thread {
   padding: 0 var(--space-1);
   font-family: var(--font-ui);
   opacity: 0.6;
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .home-identity__name-row .about-aka__name {
@@ -10475,7 +10507,7 @@ body:not([data-page="home"]) .editorial-thread {
   border-left: 2px solid var(--color-accent);
   font-family: var(--font-reading);
   font-style: normal;
-  font-weight: 400;
+  font-weight: var(--weight-regular);
   font-size: var(--type-body);
   line-height: var(--reading-line-height, 1.65);
   color: var(--color-text);
@@ -10507,6 +10539,8 @@ body:not([data-page="home"]) .editorial-thread {
 
 .log-essay__diagram .about-principles__pill {
   font-family: var(--font-ui);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 /* Detail body is the scroller — no inset padding, or the scrollbar
@@ -10603,6 +10637,8 @@ body:not([data-page="home"]) .editorial-thread {
   background: var(--color-surface);
   border-radius: 20px;
   padding: var(--space-3);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .vibe-detail__main .mm-widget--split {
@@ -10911,6 +10947,8 @@ body:not([data-page="home"]) .editorial-thread {
 .vibe-detail__main .mm-widget label,
 .vibe-detail__main .mm-widget button {
   font-family: var(--font-ui);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 /* Money Map — live prototype embeds (phone + task list) */
@@ -11342,6 +11380,8 @@ body:not([data-page="home"]) .editorial-thread {
   height: auto;
   font-family: var(--font-ui);
   overflow: visible;
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 /* Diagram left, result card right — see the change and read it together. */
@@ -12086,6 +12126,8 @@ body:not([data-page="home"]) .editorial-thread {
 .vibe-detail__main .mm-widget em,
 .vibe-detail__main .mm-widget li {
   font-family: var(--font-ui);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .vibe-detail__main .mm-thresholds__pin {
@@ -12110,7 +12152,7 @@ body:not([data-page="home"]) .editorial-thread {
   width: 100%;
   aspect-ratio: 16 / 10;
   border-radius: 1rem;
-  background: #eef2e9;
+  background: #f4f5f2;
 }
 
 .vibe-detail__main .ln-film__bar {
@@ -12123,6 +12165,8 @@ body:not([data-page="home"]) .editorial-thread {
   font-family: var(--font-ui);
   font-size: var(--type-caption);
   color: var(--color-text-secondary);
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .vibe-detail__main .ln-film__try {
@@ -12144,6 +12188,8 @@ body:not([data-page="home"]) .editorial-thread {
 .vibe-detail__main .mm-moves__result .mm-moves__detail * {
   font-family: var(--font-ui);
   letter-spacing: 0;
+  /* UI never inherits the serif reading weight. */
+  font-weight: var(--weight-ui);
 }
 
 .vibe-detail__main .mm-moves__result .mm-moves__detail {
@@ -12260,4 +12306,217 @@ body:not([data-page="home"]) .editorial-thread {
    scroll it); it is a reading surface, not a control — no ring. */
 [data-detail-scroll]:focus {
   outline: none;
+}
+
+/* ════════ Case study contents: a quieter guide ════════
+   The contents column is a guide, not content: lighter text, the current
+   place marked by colour rather than weight, and finished chapters as a
+   light ring with a check instead of a solid disc. */
+.vibe-detail__sidenav-link {
+  color: color-mix(in srgb, var(--color-text) 46%, transparent);
+  font-size: 0.8rem;
+}
+
+.vibe-detail__sidenav-link[aria-current="true"] {
+  color: color-mix(in srgb, var(--color-text) 82%, transparent);
+  font-weight: 400;
+}
+
+.vibe-detail__sidenav-sublink {
+  color: color-mix(in srgb, var(--color-text) 36%, transparent);
+  font-size: 0.74rem;
+}
+
+.vibe-detail__sidenav-sublink[aria-current="true"] {
+  color: color-mix(in srgb, var(--color-text) 72%, transparent);
+  font-weight: 400;
+}
+
+.vibe-detail__sidenav-link:hover,
+.vibe-detail__sidenav-link:focus-visible,
+.vibe-detail__sidenav-sublink:hover,
+.vibe-detail__sidenav-sublink:focus-visible {
+  color: var(--color-text);
+}
+
+.vibe-detail__sidenav-ring {
+  color: color-mix(in srgb, var(--color-text) 22%, transparent);
+}
+
+.vibe-detail__sidenav-link[aria-current="true"] .vibe-detail__sidenav-ring,
+.vibe-detail__sidenav-ring[data-active="true"] {
+  color: color-mix(in srgb, var(--color-text) 62%, transparent);
+}
+
+.vibe-detail__sidenav-ring[data-complete="true"] {
+  color: color-mix(in srgb, var(--color-text) 38%, transparent);
+}
+
+.vibe-detail__sidenav-ring-done {
+  stroke: currentColor;
+  transform-origin: center;
+  animation: vibe-detail-ring-fill 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vibe-detail__sidenav-ring-done {
+    animation: none;
+  }
+}
+
+/* The contents rail uses the system's own grey, not a new one: it is a
+   tile — the same surface (--color-surface) and 1rem radius as every
+   bento tile and every figure panel in the reading column — inset from
+   the panel's edges. Before, a separate grey ran flush to the edge as a
+   hard band (with a white notch above it), a third grey beside the white
+   page and the figure panels. Now there are only the two system tones,
+   page and tile, and the rail reads as one more tile. */
+.vibe-detail__sidenav {
+  background: var(--color-surface);
+  border-radius: 1rem;
+  margin: 0 0 0.9rem 0.9rem;
+  height: calc(100% - 0.9rem);
+}
+
+
+/* Read vs. ahead, by tone only (no weight — bolding widens the text and
+   adds back the weight the contents just shed). Like the rings filling,
+   the text darkens as you pass it:
+     ahead    lightest
+     read     a step darker
+     current  darkest */
+.vibe-detail__sidenav-link[data-state="ahead"] {
+  color: color-mix(in srgb, var(--color-text) 34%, transparent);
+}
+
+.vibe-detail__sidenav-link[data-state="read"] {
+  color: color-mix(in srgb, var(--color-text) 58%, transparent);
+}
+
+.vibe-detail__sidenav-link[data-state="current"] {
+  color: color-mix(in srgb, var(--color-text) 86%, transparent);
+}
+
+.vibe-detail__sidenav-sublink[data-state="ahead"] {
+  color: color-mix(in srgb, var(--color-text) 30%, transparent);
+}
+
+.vibe-detail__sidenav-sublink[data-state="read"] {
+  color: color-mix(in srgb, var(--color-text) 52%, transparent);
+}
+
+.vibe-detail__sidenav-sublink[data-state="current"] {
+  color: color-mix(in srgb, var(--color-text) 86%, transparent);
+}
+
+.vibe-detail__sidenav-link[data-state]:hover,
+.vibe-detail__sidenav-link[data-state]:focus-visible,
+.vibe-detail__sidenav-sublink[data-state]:hover,
+.vibe-detail__sidenav-sublink[data-state]:focus-visible {
+  color: var(--color-text);
+}
+
+/* Serif voice reads lighter than the sans: STIX Two Text has fine
+   strokes and a small x-height, and the body sits in the secondary grey
+   — two lightenings on top of each other, next to bold sans subheads.
+   In the serif voice only: the reading weight goes up a little (the font
+   is loaded as a variable range, so 450 is a real weight, not a jump to
+   500). The grey stays as it was: the site emphasises by tone (grey
+   text, darker key words), and darkening the grey flattened that. */
+:root[data-type-voice="serif"] {
+  --weight-regular: 450;
+}
+
+/* ════════ Type roles: every heading follows the voice ════════
+   The voice switch used to move only some headings (page and big section
+   titles) to serif, while the titles inside tiles, rails, courses and case
+   study subheads stayed in the UI sans — so in Serif the page mixed two
+   kinds of heading. The rule now:
+     heading  (any title of content, big or small)  → follows the voice
+     reading  (body text)                            → follows the voice
+     UI       (kickers, labels, meta, buttons, nav,
+               chips, and text inside product mockups) → always sans
+   In Sans these are already Geist; only Serif changes. Each title keeps
+   its own size and weight (the serif is loaded as a 400–700 range). */
+:root[data-type-voice="serif"] :is(
+  .selected-rail__title,
+  .shared-layout--v3 .case-studies__section-title,
+  .about-tile__title,
+  .teaching-course__title,
+  .teaching-file__title,
+  .teaching-work__title,
+  .case-study__decision h4,
+  .vibe-detail__next-title,
+  .project-shelf__title,
+  .project-ring__title,
+  .project-ring__group
+) {
+  font-family: var(--font-display);
+  letter-spacing: -0.005em;
+}
+
+/* Two more headings by role, not by size:
+   - the name's parts: "(Phoebe)" and 秦珑月 belong to the name, so they
+     take the name's voice (in Serif: STIX / Songti), not the UI sans;
+   - a square tile's title ("Make a wish", "Phoebe's Desk") is a content
+     title, like a rail card's; its small label above stays UI. */
+:root[data-type-voice="serif"] :is(
+  .home-bento__name-en,
+  .home-identity__name-row .about-aka__name,
+  .home-bento__name-row .about-aka__name,
+  .bento-tile__square-title
+) {
+  font-family: var(--font-display);
+  letter-spacing: -0.005em;
+}
+
+/* UI text weight is the same in both voices; only reading text gets the
+   serif's slightly fuller weight. */
+:root {
+  --weight-ui: 400;
+}
+
+/* ════════ Facts card ════════
+   One grey tile in the system's surface and radius, no rules inside.
+   Focus is the first field of the same label/value grid, spanning the
+   full width — same labels, same type, just one step darker. */
+.vibe-detail__header-facts:has(> .vibe-detail__facts-card:first-child) {
+  margin-top: 0;
+}
+
+.vibe-detail__facts-card {
+  padding: 1.25rem 1.4rem 1.35rem;
+  border-radius: 1rem;
+  background: var(--color-surface);
+}
+
+.vibe-detail__facts-card .case-study__facts {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  gap: 1.1rem var(--space-4);
+}
+
+.vibe-detail__facts-card .case-study__fact dt {
+  margin: 0 0 0.3rem;
+  font-size: var(--type-caption);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-text-secondary);
+}
+
+.vibe-detail__facts-card .case-study__fact dd {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.vibe-detail__facts-card .case-study__fact--focus {
+  grid-column: 1 / -1;
+}
+
+.vibe-detail__facts-card .case-study__fact--focus dd {
+  max-width: 44rem;
+  font-size: 0.98rem;
+  color: var(--color-text);
 }
