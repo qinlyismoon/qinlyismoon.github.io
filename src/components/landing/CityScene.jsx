@@ -814,23 +814,6 @@ function ChongqingCard({ kind, night }) {
           </g>
         ) : null}
       </g>
-      <g className="card-traffic part-fade" style={{ "--d": "760ms" }}>
-        <g className="card-car card-car--a">
-          <rect className="cq-car" x="0" y={deckTop - 4.4} width="8" height="4" rx="1.4" />
-          <circle className="cq-headlight" cx="8.2" cy={deckTop - 1.7} r="0.7" />
-        </g>
-        <g className="card-car card-car--b">
-          <rect className="cq-bus" x="0" y={deckTop - 5.4} width="15" height="5" rx="1.2" />
-          <path className="cq-bus-windows" d={`M2 ${deckTop - 4} h11`} />
-          <circle className="cq-headlight" cx="15.2" cy={deckTop - 1.7} r="0.7" />
-        </g>
-        <g className="card-car card-car--c">
-          <rect className="cq-taxi" x="0" y={deckTop - 4.4} width="8" height="4" rx="1.4" />
-          <circle className="cq-headlight" cx="-0.2" cy={deckTop - 1.7} r="0.7" />
-        </g>
-      </g>
-
-      {night ? <ellipse className="card-halo" cx="300" cy="226" rx="120" ry="70" /> : null}
       {/* Hongyadong on the right, its tallest pagoda reaching up. */}
       <g className="card-hyd" transform={`translate(${386 - 238 * 0.86} ${GROUND - 166 * 0.86}) scale(0.86)`}>
         {CQ_TERRACES.map((t, i) => (

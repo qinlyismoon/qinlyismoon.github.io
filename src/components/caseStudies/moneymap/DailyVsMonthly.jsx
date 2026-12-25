@@ -80,7 +80,7 @@ export default function DailyVsMonthly() {
         </div>
 
         {t.rows.map((r) => (
-          <div key={r.id} className="mm-daily__row">
+          <div key={r.id} className={`mm-daily__row mm-daily__row--${r.id}`}>
             <p className="mm-daily__label">{r.label}</p>
             <div className="mm-daily__cells" aria-hidden="true">
               {Array.from({ length: DAYS }, (_, i) => (

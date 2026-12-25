@@ -6,6 +6,12 @@ import { ChangePlanFlow, CreateGoalFlow } from "./LiveFlow";
 import MoneyPlaces from "./MoneyPlaces";
 import StatusThresholds from "./StatusThresholds";
 import DailyVsMonthly from "./DailyVsMonthly";
+import StatusCompare from "./StatusCompare";
+import AmountCompare from "./AmountCompare";
+import FlowSteps from "./FlowSteps";
+import MethodLanes from "./MethodLanes";
+import ThreeStates from "./ThreeStates";
+import GoalStages from "./GoalStages";
 
 // Case-study sections reference these by name: `interactive: "mm-journey"`.
 export const MONEY_MAP_WIDGETS = {
@@ -18,4 +24,10 @@ export const MONEY_MAP_WIDGETS = {
   "mm-places": MoneyPlaces,
   "mm-thresholds": StatusThresholds,
   "mm-daily": DailyVsMonthly,
+  "mm-status-compare": StatusCompare,
+  "mm-amount-compare": AmountCompare,
+  "mm-steps": FlowSteps,
+  "mm-method": MethodLanes,
+  "mm-three-states": ThreeStates,
+  "mm-goal-stages": GoalStages,
 };

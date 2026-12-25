@@ -4977,3 +4977,31 @@ html, body { overflow-x: clip; }
 .home-city__range-now { display: none; }
 .home-city.is-night .home-city__wx { color: #f3f1ec; }
 .home-city.is-night .home-city__wx-cond { color: rgba(243, 241, 236, 0.72); }
+
+/* Range marker as a small frosted-glass bead: see-through white, blurred
+   backdrop, a soft top highlight and a hairline rim. */
+.home-city__range-dot {
+  width: 0.8rem;
+  height: 0.8rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.42));
+  -webkit-backdrop-filter: blur(4px) saturate(1.4);
+  backdrop-filter: blur(4px) saturate(1.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.06),
+    0 0 0 0.5px rgba(0, 0, 0, 0.14),
+    0 1px 3px rgba(0, 0, 0, 0.14);
+}
+.home-city.is-night .home-city__range-dot {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.12));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 0 0 0.5px rgba(255, 255, 255, 0.35),
+    0 1px 3px rgba(0, 0, 0, 0.4);
+}
+[data-theme="dark"] .home-city:not(.is-night) .home-city__range-dot {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.16));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 0 0 0.5px rgba(255, 255, 255, 0.3), 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+/* Equal-width options (language: EN | 中). */
+.seg-choice--equal .seg-choice__option { width: 2.5rem; min-width: 0; padding: 0; }

@@ -1,3 +1,13 @@
+/* Color Analysis theme: a muted terracotta, from the warm drape colors
+   and the cover. Only for key buttons and interactive states (the
+   before/after switch and its next button); text, markers and lines
+   stay neutral. */
+.vibe-detail[data-project="color-analysis"] {
+  --ca-accent: #a9553a;
+  --ca-accent-soft: #f7ebe5;
+  --case-accent: var(--ca-accent);
+}
+
 /* Color Analysis case-study widgets. Same site primitives as Emotion
    Garden / Money Map: surface panel, UI/reading/mono voices, hairline
    dividers, accent sparingly. Real prototype screens carry each
@@ -891,10 +901,55 @@
   background: var(--color-surface);
 }
 
+/* Sticky switch inside the scrolling detail panel: only the pill
+   itself floats, sized to its two labels. */
+.ca-line__bar {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 3;
+  width: fit-content;
+  margin-bottom: var(--space-4);
+}
+
+.ca-line__bar .ca-line__toggle {
+  margin-bottom: 0;
+  box-shadow: 0 6px 18px -10px rgb(0 0 0 / 0.25);
+}
+
+.ca-line__next {
+  display: flex;
+  width: fit-content;
+  margin-top: var(--space-3);
+  margin-left: auto;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--color-divider);
+  border-radius: 999px;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.ca-line__next.is-primary {
+  border-color: var(--ca-accent);
+  background: var(--ca-accent);
+  color: #fff;
+}
+
+.ca-line__next:hover {
+  border-color: var(--ca-accent);
+}
+
+.ca-line__next:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
 .ca-line__toggle {
   display: inline-flex;
   gap: 2px;
-  margin-bottom: var(--space-4);
   padding: 3px;
   border-radius: 999px;
   background: var(--color-background);
@@ -916,8 +971,8 @@
 }
 
 .ca-line__tab.is-active {
-  background: var(--color-text);
-  color: var(--color-background);
+  background: var(--ca-accent);
+  color: #fff;
 }
 
 .ca-line__tab:focus-visible {
@@ -1078,4 +1133,179 @@
   font-weight: 400;
   line-height: 1.4;
   color: var(--color-text-secondary);
+}
+
+/* AI / user as two kinds of box, like Money Map's person / app lanes:
+   AI in a soft terracotta box, the user in a white outlined box; an empty
+   box is dashed so "nothing here" reads at a glance. */
+.ca-line__grid {
+  column-gap: 0.6rem;
+}
+
+.ca-line__head svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ca-line__head--ai svg {
+  color: var(--ca-accent);
+}
+
+.ca-line__head i {
+  display: none;
+}
+
+.ca-line__cell {
+  align-self: stretch;
+  padding: 0.7rem 0.85rem;
+  border-radius: 12px;
+}
+
+.ca-line__cell--ai {
+  background: var(--ca-accent-soft);
+}
+
+.ca-line__cell--ai .ca-line__items {
+  color: color-mix(in srgb, var(--ca-accent) 55%, var(--color-text));
+}
+
+.ca-line__cell--user {
+  background: var(--color-background);
+  box-shadow: 0 0 0 1px var(--color-divider);
+}
+
+.ca-line__cell.is-empty {
+  background: transparent;
+  box-shadow: none;
+  border: 1px dashed var(--color-divider);
+}
+
+.ca-line__cell.is-empty .ca-line__empty {
+  opacity: 0.6;
+}
+
+/* Change shown in place (final view). */
+.ca-line__items li {
+  transition: opacity 240ms ease, color 240ms ease;
+}
+
+.ca-line__items li.is-new {
+  position: relative;
+  padding-left: 0.85rem;
+}
+
+.ca-line__items li.is-new::before,
+.ca-line__dot {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--ca-accent);
+}
+
+.ca-line__items li.is-removed {
+  color: var(--color-text-secondary);
+  opacity: 0.55;
+  font-weight: 400;
+}
+
+.ca-line__items li.is-removed s {
+  text-decoration-thickness: 1px;
+}
+
+.ca-line__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  color: var(--color-text-secondary);
+}
+
+.ca-line__legend span {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ca-line__legend .ca-line__dot {
+  position: static;
+  display: inline-block;
+  margin-right: 0.4rem;
+}
+
+
+/* Fixed height across views: each cell, caption and button holds both
+   views stacked in one grid area; the shown one fades and rises in. */
+.ca-line__cell,
+.ca-line__captions,
+.ca-line__next {
+  display: grid;
+}
+
+.ca-line__layer {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition:
+    opacity 280ms ease,
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 280ms;
+}
+
+.ca-line__layer.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 280ms ease 60ms,
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1) 60ms,
+    visibility 0s;
+}
+
+/* The button's labels swap without the rise, so the pill feels steady. */
+.ca-line__next .ca-line__layer {
+  transform: none;
+  justify-self: center;
+}
+
+/* Cell boxes change color gently instead of snapping. */
+.ca-line__cell {
+  transition: background-color 280ms ease, box-shadow 280ms ease, border-color 280ms ease;
+}
+
+/* Reasons and legend keep their space in the initial view, faded out. */
+.ca-line__why,
+.ca-line__legend {
+  transition: opacity 280ms ease;
+}
+
+.ca-line.is-initial .ca-line__why,
+.ca-line.is-initial .ca-line__legend {
+  opacity: 0;
+}
+
+.ca-line__captions {
+  margin-top: var(--space-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ca-line__layer,
+  .ca-line__layer.is-shown,
+  .ca-line__cell,
+  .ca-line__why,
+  .ca-line__legend {
+    transition: none;
+    transform: none;
+  }
 }

@@ -1,5 +1,5 @@
-import { useRef } from "react";
-import useSlidingIndicator from "../../hooks/useSlidingIndicator";
+import { useLayoutEffect, useRef } from "react";
+import { INDICATOR_MOTION } from "../../hooks/useSlidingIndicator";
 
 /**
  * SegmentedChoice — a small pill of options with one white thumb that
@@ -12,14 +12,51 @@ export default function SegmentedChoice({ options, value, onChange, ariaLabel, c
   const selectedIndex = Math.max(0, options.findIndex((option) => option.id === value));
   const groupRef = useRef(null);
   const thumbRef = useRef(null);
-  useSlidingIndicator({
-    containerRef: groupRef,
-    indicatorRef: thumbRef,
-    getActive: () => groupRef.current?.querySelectorAll(".seg-choice__option")[selectedIndex] ?? null,
-    activeKey: value,
-    layoutKey: options.map((option) => option.label).join("|"),
-    awaitPageTurn: false,
-  });
+  // The thumb places itself whenever the choice changes (no waiting on a
+  // page transition — switching language starts one, and the thumb used
+  // to stay behind). Same inchworm glide as the other indicators: the
+  // leading edge goes first, the trailing edge follows a beat later.
+  const placed = useRef(false);
+  useLayoutEffect(() => {
+    const group = groupRef.current;
+    const thumb = thumbRef.current;
+    if (!group || !thumb) return undefined;
+    const apply = () => {
+      const active = group.querySelectorAll(".seg-choice__option")[selectedIndex];
+      if (!active) return;
+      const left = active.offsetLeft;
+      const right = group.clientWidth - (active.offsetLeft + active.offsetWidth);
+      const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      const prevLeft = parseFloat(thumb.style.left || "0");
+      if (!placed.current || reduce) {
+        thumb.style.transition = "none";
+      } else {
+        const { lead, trail } = INDICATOR_MOTION;
+        const movingRight = left > prevLeft;
+        const leadSide = movingRight ? "right" : "left";
+        const trailSide = movingRight ? "left" : "right";
+        thumb.style.transition = `${leadSide} ${lead.duration}ms ${lead.easing}, ${trailSide} ${trail.duration}ms ${trail.easing} ${trail.delay}ms`;
+      }
+      thumb.style.left = `${left}px`;
+      thumb.style.right = `${right}px`;
+      placed.current = true;
+    };
+    // Switching language runs a page transition that freezes transitions;
+    // wait for it to finish, then glide (instead of jumping or staying put).
+    const root = document.documentElement;
+    if (placed.current && root.classList.contains("page-transitioning")) {
+      const observer = new MutationObserver(() => {
+        if (!root.classList.contains("page-transitioning")) {
+          observer.disconnect();
+          requestAnimationFrame(apply);
+        }
+      });
+      observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+      return () => observer.disconnect();
+    }
+    apply();
+    return undefined;
+  }, [selectedIndex, options.length]);
 
   const move = (event, index) => {
     let next = null;

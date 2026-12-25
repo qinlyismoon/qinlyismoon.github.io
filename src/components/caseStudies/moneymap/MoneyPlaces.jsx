@@ -7,9 +7,8 @@ const T = {
     saved: "Counts as saved",
     before: { name: "New money", desc: "Not saved yet" },
     inside: [
-      { name: "In a goal", desc: "Counts toward the goal" },
-      { name: "Paused goal", desc: "Kept, nothing due" },
-      { name: "Free to assign", desc: "Saved, no goal yet" },
+      { name: "In a goal", desc: "Counts toward the goal", states: ["Active", "Paused · nothing due"] },
+      { name: "Free to assign", desc: "Saved, no goal yet · can be taken out", tag: "Added" },
     ],
     after: { name: "Taken out", desc: "Back to you" },
   },
@@ -17,24 +16,29 @@ const T = {
     saved: "都算已存下",
     before: { name: "新的钱", desc: "还没存下" },
     inside: [
-      { name: "在目标里", desc: "计入目标进度" },
-      { name: "暂停的目标", desc: "保留，暂不要求存" },
-      { name: "Free to assign", desc: "已存下，还没分配" },
+      { name: "在目标里", desc: "计入目标进度", states: ["进行中", "已暂停 · 不要求存"] },
+      { name: "Free to assign", desc: "已存下，还没分配；可直接取出", tag: "新增" },
     ],
     after: { name: "已取出", desc: "回到你手上" },
   },
 };
 
-function Place({ name, desc }) {
+function Place({ name, desc, states, tag }) {
   return (
-    <div className="mm-places__node">
+    <div className={`mm-places__node${tag ? " is-new" : ""}`}>
+      {tag ? <span className="mm-places__tag">{tag}</span> : null}
       <p className="mm-places__name">{name}</p>
       <p className="mm-places__desc">{desc}</p>
+      {states ? (
+        <div className="mm-places__states">
+          {states.map((x, i) => <span key={x} className={i ? "is-paused" : ""}>{x}</span>)}
+        </div>
+      ) : null}
     </div>
   );
 }
 
-/** The five places money can be. */
+/** The four places money can be; pausing is a state of a goal, not a place. */
 export default function MoneyPlaces() {
   const t = T[useLang()];
   return (

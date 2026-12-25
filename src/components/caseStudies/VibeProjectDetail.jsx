@@ -933,6 +933,7 @@ function DetailSection({ section, index }) {
             item.split && item.splitTop ? " case-study__decision--split-top" : ""
           }`}
         >
+          {item.tag ? <p className="case-study__tag">{item.tag}</p> : null}
           <h4>{item.title}</h4>
           {item.lead ? <p className="vibe-detail__lead">{item.lead}</p> : null}
           {/* Media-first items give the artwork its own row under the

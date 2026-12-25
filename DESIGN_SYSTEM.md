@@ -226,7 +226,7 @@ column structure. The Context Column is informational,
 not navigational, and owns the shared contact links.
 
 The home page closes with a single versioned copyright line (`.home-copyright`,
-`© 2026 Longyue Qin · v3.4.2`) after the work index. It is set in the sidebar
+`© 2026 Longyue Qin · v3.4.3`) after the work index. It is set in the sidebar
 label voice (12px/500/secondary) and aligned to the documentation content
 width — a quiet colophon, never a footer bar. It is language-neutral, so
 it lives directly in `HomeIntro.jsx` rather than the localization copy.
@@ -1240,6 +1240,15 @@ Media rules:
   full-screen screens (camera, drape) where the whole screen is the point.
 - Screens inside widgets use the same corners and ring as rail screens
   (`border-radius: 7% / 3.2%`, 1px divider ring); no heavy drop shadows.
+- Each case study may carry one theme color, set as `--case-accent`
+  (and `--case-accent-ink` when text on it must be dark): Color Analysis
+  terracotta `#a9553a`, Emotion Garden sun ochre `#9a7b2c`, Leaf Note
+  leaf green `#3a5a3c`, Money Map lime `#dbe76c` with ink `#1c1d1f`.
+  The top-right primary action (live site / prototype) takes it
+  automatically; without a theme it stays the text color. Set as a CSS
+  variable on `.vibe-detail[data-project="<id>"]`. Use it only for key
+  buttons and interactive effects (a selected switch, the primary next
+  button). Text, closing lines, markers and dividers stay neutral.
 - One topic, one section: keep related steps (e.g. how the drape
   works and why results come per attribute) in one section so its
   screens form one continuous set; split only when each part has its
@@ -1509,9 +1518,10 @@ hidden version, **Design Technologist**, opened with `?for=technologist`.
 
 ### Version
 
-The site version is v3.4.2 (v3.4.0 added the audience lens, v3.4.1 the dock
+The site version is v3.4.3 (v3.4.0 added the audience lens, v3.4.1 the dock
 scroll behaviour and the desk flower picker, v3.4.2 the picker restyle and
-this document). Bump `package.json` / `package-lock.json`,
+this document, v3.4.3 the Money Map rewrite, Color Analysis updates and the
+desk Flower Studio). Bump `package.json` / `package-lock.json`,
 the Home footer (`HomeBento.jsx`), and sidebar `Current version`
 (`pageContext.js`, EN and ZH) together.
 

@@ -10825,7 +10825,7 @@ body:not([data-page="home"]) .editorial-thread {
 
 .vibe-detail__main .mm-chip--behind {
   background: rgba(201, 181, 42, 0.2);
-  color: #6f6200;
+  color: #9a5f00;
 }
 
 .vibe-detail__main .mm-status__strip {
@@ -11709,7 +11709,7 @@ body:not([data-page="home"]) .editorial-thread {
 .vibe-detail__main .mm-thresholds,
 .vibe-detail__main .mm-daily {
   --mm-on: #3f7a4a;
-  --mm-behind: #b3a01c;
+  --mm-behind: #e09a1a;
   --mm-risk: #c2493d;
   padding: var(--space-4);
 }
@@ -11855,7 +11855,7 @@ body:not([data-page="home"]) .editorial-thread {
 }
 
 .vibe-detail__main .mm-thresholds__seg--on { border-left: 0; border-radius: 8px 0 0 8px; background: color-mix(in srgb, var(--mm-on) 22%, transparent); color: var(--mm-on); }
-.vibe-detail__main .mm-thresholds__seg--behind { background: color-mix(in srgb, var(--mm-behind) 26%, transparent); color: #6f6200; }
+.vibe-detail__main .mm-thresholds__seg--behind { background: color-mix(in srgb, var(--mm-behind) 26%, transparent); color: #9a5f00; }
 .vibe-detail__main .mm-thresholds__seg--risk { border-radius: 0 8px 8px 0; background: color-mix(in srgb, var(--mm-risk) 20%, transparent); color: var(--mm-risk); }
 
 .vibe-detail__main .mm-thresholds__pin {
@@ -11950,7 +11950,7 @@ body:not([data-page="home"]) .editorial-thread {
 }
 
 .vibe-detail__main .mm-thresholds__row--on .mm-thresholds__chip { background: color-mix(in srgb, var(--mm-on) 14%, transparent); color: var(--mm-on); }
-.vibe-detail__main .mm-thresholds__row--behind .mm-thresholds__chip { background: color-mix(in srgb, var(--mm-behind) 20%, transparent); color: #6f6200; }
+.vibe-detail__main .mm-thresholds__row--behind .mm-thresholds__chip { background: color-mix(in srgb, var(--mm-behind) 20%, transparent); color: #9a5f00; }
 .vibe-detail__main .mm-thresholds__row--risk .mm-thresholds__chip { background: color-mix(in srgb, var(--mm-risk) 14%, transparent); color: var(--mm-risk); }
 
 .vibe-detail__main .mm-thresholds__when {
@@ -12000,7 +12000,7 @@ body:not([data-page="home"]) .editorial-thread {
 
 .vibe-detail__main .mm-daily__grid {
   display: grid;
-  grid-template-columns: 9.5rem minmax(0, 1fr);
+  grid-template-columns: 5.5rem minmax(0, 1fr);
   column-gap: 0.75rem;
   row-gap: 0.3rem;
   align-items: start;
@@ -12043,8 +12043,8 @@ body:not([data-page="home"]) .editorial-thread {
 }
 
 .vibe-detail__main .mm-daily__savedbar.is-full {
-  background: color-mix(in srgb, var(--mm-lime) 55%, transparent);
-  color: var(--mm-ink);
+  background: var(--mm-ink);
+  color: #fff;
 }
 
 .vibe-detail__main .mm-daily__grid {
@@ -12057,9 +12057,9 @@ body:not([data-page="home"]) .editorial-thread {
   position: absolute;
   top: 0;
   bottom: 1.1rem;
-  left: calc(10.25rem + (100% - 10.25rem) * var(--mm-pay));
+  left: calc(6.25rem + (100% - 6.25rem) * var(--mm-pay));
   z-index: 1;
-  border-left: 2px dashed var(--mm-ink);
+  border-left: 1.5px dashed color-mix(in srgb, var(--mm-ink) 70%, transparent);
   pointer-events: none;
 }
 
@@ -12089,6 +12089,9 @@ body:not([data-page="home"]) .editorial-thread {
 
 .vibe-detail__main .mm-daily__cell--on { background: color-mix(in srgb, var(--mm-on) 55%, transparent); }
 .vibe-detail__main .mm-daily__cell--behind { background: color-mix(in srgb, var(--mm-behind) 60%, transparent); }
+
+.vibe-detail__main .mm-daily__row--daily .mm-daily__note { color: #9a5f00; font-weight: 600; }
+.vibe-detail__main .mm-daily__row--monthly .mm-daily__note { color: var(--mm-on); font-weight: 600; }
 
 .vibe-detail__main .mm-daily__note {
   grid-column: 2;
@@ -12520,3 +12523,1405 @@ body:not([data-page="home"]) .editorial-thread {
   font-size: 0.98rem;
   color: var(--color-text);
 }
+
+
+/* ———————————————————————————————————————————————————————————————
+   Case-study theme colors. One color per case study, only on key
+   buttons and interactive states (a selected switch or picker);
+   text, markers, dividers and closing lines stay neutral.
+   Color Analysis sets its own in coloranalysis/color-analysis.css.
+   ——————————————————————————————————————————————————————————————— */
+
+/* Emotion Garden — sun ochre from the garden's sky. */
+.vibe-detail[data-project="emotion-garden"] {
+  --case-accent: #9a7b2c;
+}
+
+.vibe-detail[data-project="emotion-garden"] .eg-compare button[aria-pressed="true"] {
+  background: var(--case-accent);
+  color: #fff;
+}
+
+/* Leaf Note — the app's leaf green. */
+.vibe-detail[data-project="leaf-note-case"] {
+  --case-accent: #3a5a3c;
+}
+
+/* Money Map — the app's lime, with dark text. */
+.vibe-detail[data-project="money-map"] {
+  --case-accent: #dbe76c;
+  --case-accent-ink: #1c1d1f;
+}
+
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-actions__chip.is-active,
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__case.is-active,
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__cases .mm-moves__case.is-active {
+  border-color: var(--case-accent);
+  background: var(--case-accent);
+  color: #1c1d1f;
+}
+
+/* The top-right primary action (live site / prototype) takes the case
+   study's theme color when it has one; otherwise it stays the text color. */
+.vibe-detail .vibe-detail__tool.vibe-detail__tool--primary {
+  background: var(--case-accent, var(--color-text));
+  color: var(--case-accent-ink, var(--color-background));
+}
+
+.vibe-detail .vibe-detail__tool.vibe-detail__tool--primary:hover,
+.vibe-detail .vibe-detail__tool.vibe-detail__tool--primary:focus-visible {
+  background: color-mix(in srgb, var(--case-accent, var(--color-text)) 86%, #000);
+}
+
+/* Money Map — before / now comparisons (baseline) */
+.vibe-detail__main .mm-compare,
+.vibe-detail__main .mm-amount {
+  --mm-on: #3f7a4a;
+  --mm-behind: #e09a1a;
+  --mm-risk: #c2493d;
+  padding: var(--space-4);
+}
+
+.vibe-detail__main .mm-compare__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.vibe-detail__main .mm-compare__tag {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.vibe-detail__main .mm-compare__tag--now { color: var(--color-text); }
+
+.vibe-detail__main .mm-compare__card {
+  padding: 1rem 1.1rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  border-radius: 16px;
+  background: var(--color-background);
+}
+
+.vibe-detail__main .mm-compare__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.vibe-detail__main .mm-compare__goal {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.vibe-detail__main .mm-compare__pct {
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.vibe-detail__main .mm-compare__meta {
+  margin: 0.2rem 0 0.8rem;
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+}
+
+.vibe-detail__main .mm-compare__bar {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+
+.vibe-detail__main .mm-compare__bar > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: var(--mm-ink);
+}
+
+.vibe-detail__main .mm-compare__gap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--mm-risk) 45%, transparent) 0 3px, transparent 3px 6px);
+  border-radius: 0 999px 999px 0;
+}
+
+.vibe-detail__main .mm-compare__plan {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 2px;
+  background: var(--mm-ink);
+}
+
+.vibe-detail__main .mm-compare__planlabel {
+  margin: 0.45rem 0 0;
+  font-size: 0.75rem;
+  text-align: right;
+  color: var(--color-text-secondary);
+}
+
+.vibe-detail__main .mm-compare__note {
+  margin: 0.6rem 0 0;
+  font-size: 0.82rem;
+  color: var(--color-text-secondary);
+}
+
+.vibe-detail__main .mm-compare__note--strong {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.vibe-detail__main .mm-compare__chip {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.vibe-detail__main .mm-compare__chip--risk,
+.vibe-detail__main .mm-compare__band--risk .mm-compare__chip { background: color-mix(in srgb, var(--mm-risk) 14%, transparent); color: var(--mm-risk); }
+.vibe-detail__main .mm-compare__band--on .mm-compare__chip { background: color-mix(in srgb, var(--mm-on) 14%, transparent); color: var(--mm-on); }
+.vibe-detail__main .mm-compare__band--behind .mm-compare__chip { background: color-mix(in srgb, var(--mm-behind) 20%, transparent); color: #9a5f00; }
+
+.vibe-detail__main .mm-compare__scale {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+
+.vibe-detail__main .mm-compare__scalelabel {
+  margin: 0 0 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.vibe-detail__main .mm-compare__bands {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+}
+
+.vibe-detail__main .mm-compare__band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 12px;
+  background: var(--color-background);
+}
+
+.vibe-detail__main .mm-compare__band--risk {
+  box-shadow: inset 0 0 0 2px var(--mm-risk);
+}
+
+.vibe-detail__main .mm-compare__range {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.vibe-detail__main .mm-compare__here {
+  position: absolute;
+  top: calc(100% + 0.3rem);
+  right: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--mm-risk);
+  white-space: nowrap;
+}
+
+.vibe-detail__main .mm-compare__bands { margin-bottom: 1.3rem; }
+
+/* Monthly amount: three moments, before vs now */
+.vibe-detail__main .mm-amount__row {
+  display: grid;
+  grid-template-columns: 4.5rem repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.vibe-detail__main .mm-amount__label {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.vibe-detail__main .mm-amount__row.is-steady .mm-amount__label { color: var(--color-text); }
+
+.vibe-detail__main .mm-amount__stage {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.vibe-detail__main .mm-amount__val {
+  padding: 0.6rem 0.4rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  border-radius: 12px;
+  background: var(--color-background);
+  font-size: 1.05rem;
+  font-weight: 650;
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.vibe-detail__main .mm-amount__val small {
+  margin-left: 0.1rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.vibe-detail__main .mm-amount__row.is-steady .mm-amount__val {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--mm-lime) 55%, transparent);
+  color: var(--mm-ink);
+}
+
+.vibe-detail__main .mm-amount__goal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.vibe-detail__main .mm-amount__goal strong { margin-right: 0.2rem; font-size: 0.9rem; font-weight: 650; }
+
+.vibe-detail__main .mm-amount__goal span {
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--color-background);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.vibe-detail__main .mm-amount__val em {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.7rem;
+  font-style: normal;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.vibe-detail__main .mm-amount__row:not(.is-steady):not(.mm-amount__row--head) .mm-amount__val { color: var(--mm-risk); }
+
+.vibe-detail__main .mm-amount__verdict {
+  margin: 0 0 1rem 5rem;
+  font-size: 0.78rem;
+  color: var(--mm-risk);
+}
+
+.vibe-detail__main .mm-amount__verdict.is-steady { color: var(--mm-on); }
+
+@media (max-width: 760px) {
+  .vibe-detail__main .mm-amount__verdict { margin-left: 0; }
+}
+
+.vibe-detail__main .mm-amount__note {
+  margin: 0.4rem 0 0;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 760px) {
+  .vibe-detail__main .mm-compare__pair,
+  .vibe-detail__main .mm-compare__bands { grid-template-columns: 1fr; }
+  .vibe-detail__main .mm-compare__here { position: static; }
+}
+
+/* Money Map — shared arrow for every flow */
+.vibe-detail__main .mm-arrow {
+  display: block;
+  flex: none;
+  overflow: visible;
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-text) 38%, transparent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Money Map — the six steps as one flow; steps 5–6 grouped as the focus */
+.vibe-detail__main .mm-steps { padding: calc(var(--space-4) + 0.4rem) var(--space-4) var(--space-4); }
+
+.vibe-detail__main .mm-steps__row {
+  display: flex;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vibe-detail__main .mm-steps__row > .mm-steps__step { flex: 1 1 0; min-width: 0; }
+.vibe-detail__main .mm-steps__title { white-space: nowrap; }
+
+/* steps outside the group sit at the group's inner padding, so all six cards are the same height */
+.vibe-detail__main .mm-steps__row:not(.mm-steps__row--inner) > .mm-steps__step { margin-block: 0.5rem; }
+
+.vibe-detail__main .mm-steps__arrow {
+  width: 1.5rem;
+  margin: 0 0.15rem;
+  flex: none;
+  align-self: center;
+}
+
+.vibe-detail__main .mm-steps__step {
+  position: relative;
+  padding: 0.85rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  border-radius: 14px;
+  background: var(--color-background);
+}
+
+.vibe-detail__main .mm-steps__num {
+  display: inline-grid;
+  width: 1.4rem;
+  height: 1.4rem;
+  place-items: center;
+  margin-bottom: 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-text) 10%, transparent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.vibe-detail__main .mm-steps__title {
+  margin: 0 0 0.2rem;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.vibe-detail__main .mm-steps__desc {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+}
+
+.vibe-detail__main .mm-steps__focus {
+  position: relative;
+  display: flex;
+  flex: 2 1 2.8rem;
+  min-width: 0;
+  padding: 0.5rem;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--mm-lime) 45%, transparent);
+}
+
+.vibe-detail__main .mm-steps__row--inner { flex: 1; min-width: 0; }
+
+.vibe-detail__main .mm-steps__focuslabel {
+  position: absolute;
+  top: -0.7rem;
+  left: 0.75rem;
+  margin: 0;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  background: var(--mm-lime);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--mm-ink);
+}
+
+.vibe-detail__main .mm-steps__focus .mm-steps__step { border-color: transparent; }
+.vibe-detail__main .mm-steps__focus .mm-steps__num { background: var(--mm-ink); color: #fff; }
+
+@media (max-width: 900px) {
+  .vibe-detail__main .mm-steps__row { flex-direction: column; }
+  .vibe-detail__main .mm-steps__row:not(.mm-steps__row--inner) > .mm-steps__step { margin: 0 0.5rem; }
+  .vibe-detail__main .mm-steps__arrow { margin: 0.3rem auto; transform: rotate(90deg); }
+  .vibe-detail__main .mm-steps__focus { padding-top: 1rem; }
+}
+
+/* Money Map — method as two swim lanes: person ↔ app */
+.vibe-detail__main .mm-lanes {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr) 2.2rem minmax(0, 1fr) 2.2rem minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 0.6rem 0.25rem;
+  padding: var(--space-4);
+}
+
+.vibe-detail__main .mm-lanes__lane {
+  display: flex;
+  align-items: center;
+  margin: 0 0.5rem 0 0;
+  border-right: 1px dashed color-mix(in srgb, var(--color-text) 18%, transparent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.vibe-detail__main .mm-lanes__lane--user { grid-area: 1 / 1; }
+.vibe-detail__main .mm-lanes__cell--1 { grid-area: 1 / 2; }
+.vibe-detail__main .mm-lanes__link--a { grid-area: 1 / 3 / 3 / 4; }
+.vibe-detail__main .mm-lanes__gap--1 { grid-area: 1 / 4; }
+.vibe-detail__main .mm-lanes__link--b { grid-area: 1 / 5 / 3 / 6; }
+.vibe-detail__main .mm-lanes__cell--3 { grid-area: 1 / 6; }
+.vibe-detail__main .mm-lanes__lane--system { grid-area: 2 / 1; }
+.vibe-detail__main .mm-lanes__gap--2 { grid-area: 2 / 2; }
+.vibe-detail__main .mm-lanes__cell--2 { grid-area: 2 / 4; }
+.vibe-detail__main .mm-lanes__gap--3 { grid-area: 2 / 6; }
+
+.vibe-detail__main .mm-lanes__link {
+  display: grid;
+  place-items: center;
+}
+
+.vibe-detail__main .mm-lanes__link .mm-arrow { width: 1.6rem; }
+
+.vibe-detail__main .mm-lanes__cell {
+  align-self: start;
+  padding: 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  border-radius: 14px;
+  background: var(--color-background);
+}
+
+.vibe-detail__main .mm-lanes__cell--2 {
+  background: color-mix(in srgb, var(--mm-lime) 35%, var(--color-background));
+  border-color: transparent;
+}
+
+.vibe-detail__main .mm-lanes__head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.vibe-detail__main .mm-lanes__head span {
+  display: grid;
+  width: 1.35rem;
+  height: 1.35rem;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--mm-ink);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.vibe-detail__main .mm-lanes__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.vibe-detail__main .mm-lanes__chips span {
+  padding: 0.15rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  border-radius: 999px;
+  background: var(--color-surface);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.vibe-detail__main .mm-lanes__chips--limits span {
+  border-style: dashed;
+  background: var(--color-background);
+}
+
+.vibe-detail__main .mm-lanes__qs {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vibe-detail__main .mm-lanes__qs li {
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+.vibe-detail__main .mm-lanes__sub {
+  margin: 0.75rem 0 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 860px) {
+  .vibe-detail__main .mm-lanes { display: flex; flex-direction: column; }
+  .vibe-detail__main .mm-lanes__gap { display: none; }
+  .vibe-detail__main .mm-lanes__lane { border: 0; }
+  .vibe-detail__main .mm-lanes__link .mm-arrow { transform: rotate(90deg); width: 1.2rem; }
+}
+
+/* Monthly progress — how the status is worked out */
+.vibe-detail__main .mm-compare__how {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+}
+
+.vibe-detail__main .mm-compare__steps { display: flex; align-items: stretch; }
+
+.vibe-detail__main .mm-compare__step {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.75rem 0.85rem;
+  border-radius: 12px;
+  background: var(--color-background);
+}
+
+.vibe-detail__main .mm-compare__arrow { width: 1.5rem; margin: 0 0.3rem; align-self: center; }
+
+.vibe-detail__main .mm-compare__stepnum {
+  display: inline-grid;
+  width: 1.2rem;
+  height: 1.2rem;
+  place-items: center;
+  margin-bottom: 0.35rem;
+  border-radius: 999px;
+  background: var(--mm-ink);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.vibe-detail__main .mm-compare__stepk { margin: 0; font-size: 0.78rem; font-weight: 600; color: var(--color-text-secondary); }
+.vibe-detail__main .mm-compare__stepf { margin: 0.15rem 0 0.35rem; font-size: 0.75rem; color: var(--color-text-secondary); }
+.vibe-detail__main .mm-compare__stepv { margin: 0; font-size: 1.1rem; font-weight: 650; color: var(--color-text); }
+.vibe-detail__main .mm-compare__step:last-child .mm-compare__stepv { color: var(--mm-risk); }
+.vibe-detail__main .mm-compare__how + .mm-compare__scale { margin-top: var(--space-4); padding-top: 0; border-top: 0; }
+
+@media (max-width: 760px) {
+  .vibe-detail__main .mm-compare__steps { flex-direction: column; }
+  .vibe-detail__main .mm-compare__arrow { margin: 0.3rem auto; transform: rotate(90deg); }
+}
+
+/* Monthly progress — tear the percentage open against the plan */
+.vibe-detail__main .mm-reveal {
+  --mm-on: #3f7a4a;
+  --mm-behind: #e09a1a;
+  --mm-risk: #c2493d;
+  padding: var(--space-4);
+}
+
+.vibe-detail__main .mm-reveal__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.vibe-detail__main .mm-reveal__tag { margin: 0; font-size: 0.78rem; font-weight: 600; color: var(--color-text-secondary); }
+
+.vibe-detail__main .mm-reveal__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--mm-ink);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.vibe-detail__main .mm-reveal__btn:hover { transform: translateY(-1px); }
+.vibe-detail__main .mm-reveal.is-open .mm-reveal__btn { background: var(--color-background); color: var(--mm-ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 15%, transparent); }
+
+.vibe-detail__main .mm-reveal__card {
+  padding: 1rem 1.1rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  border-radius: 16px;
+  background: var(--color-background);
+}
+
+.vibe-detail__main .mm-reveal__head { display: flex; align-items: center; justify-content: space-between; }
+.vibe-detail__main .mm-reveal__goal { margin: 0; font-size: 1rem; font-weight: 600; }
+.vibe-detail__main .mm-reveal__pct { font-size: 1rem; font-weight: 650; }
+
+.vibe-detail__main .mm-reveal__chip {
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mm-risk) 14%, transparent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--mm-risk);
+  animation: mm-reveal-pop 0.35s ease;
+}
+
+@keyframes mm-reveal-pop { from { opacity: 0; transform: scale(0.85); } }
+
+.vibe-detail__main .mm-reveal__meta { margin: 0.25rem 0 0; font-size: 0.8rem; color: var(--color-text-secondary); }
+
+.vibe-detail__main .mm-reveal__track { position: relative; margin-top: 2.1rem; }
+
+.vibe-detail__main .mm-reveal__bar {
+  display: flex;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+
+.vibe-detail__main .mm-reveal__seg { display: block; height: 100%; transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.vibe-detail__main .mm-reveal__seg--saved { background: var(--mm-ink); }
+.vibe-detail__main .mm-reveal__seg--gap {
+  background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--mm-risk) 75%, transparent) 0 4px, color-mix(in srgb, var(--mm-risk) 22%, transparent) 4px 8px);
+}
+.vibe-detail__main .mm-reveal__seg--later { background: color-mix(in srgb, var(--color-text) 14%, transparent); }
+
+.vibe-detail__main .mm-reveal__plan {
+  position: absolute;
+  top: -0.35rem;
+  bottom: auto;
+  width: 2px;
+  height: calc(12px + 0.7rem);
+  margin-left: -1px;
+  background: var(--mm-ink);
+  opacity: 0;
+  transition: opacity 0.3s ease 0.35s;
+}
+
+.vibe-detail__main .mm-reveal__plan em {
+  position: absolute;
+  right: -0.2rem;
+  bottom: calc(100% + 0.25rem);
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.vibe-detail__main .mm-reveal__legend { display: flex; margin-top: 0.55rem; }
+
+.vibe-detail__main .mm-reveal__leg {
+  min-width: 0;
+  padding: 0.1rem 0.4rem 0 0.5rem;
+  border-left: 2px solid currentColor;
+  transition: opacity 0.3s ease 0.4s;
+}
+
+.vibe-detail__main .mm-reveal__leg p { margin: 0; font-size: 0.7rem; color: var(--color-text-secondary); white-space: nowrap; }
+.vibe-detail__main .mm-reveal__leg strong { font-size: 0.85rem; font-weight: 650; }
+.vibe-detail__main .mm-reveal__leg--saved { color: var(--mm-ink); }
+.vibe-detail__main .mm-reveal__leg--gap { color: var(--mm-risk); }
+.vibe-detail__main .mm-reveal__leg--later { color: color-mix(in srgb, var(--color-text) 40%, transparent); }
+.vibe-detail__main .mm-reveal__leg--later strong { color: var(--color-text-secondary); }
+.vibe-detail__main .mm-reveal__leg--later p { position: relative; right: 0; text-align: right; }
+
+.vibe-detail__main .mm-reveal__note { margin: 0.9rem 0 0; font-size: 0.8rem; color: var(--color-text-secondary); }
+
+/* closed: only the percentage, as before */
+.vibe-detail__main .mm-reveal:not(.is-open) .mm-reveal__leg--gap,
+.vibe-detail__main .mm-reveal:not(.is-open) .mm-reveal__leg--later { opacity: 0; transition-delay: 0s; }
+.vibe-detail__main .mm-reveal.is-open .mm-reveal__plan { opacity: 1; }
+.vibe-detail__main .mm-reveal.is-open .mm-reveal__note { display: none; }
+
+.vibe-detail__main .mm-reveal__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.5s ease, opacity 0.4s ease;
+}
+
+.vibe-detail__main .mm-reveal.is-open .mm-reveal__more { grid-template-rows: 1fr; opacity: 1; transition-delay: 0.25s; }
+.vibe-detail__main .mm-reveal__inner { min-height: 0; overflow: hidden; }
+
+.vibe-detail__main .mm-reveal__label { margin: 1.3rem 0 0.55rem; font-size: 0.78rem; font-weight: 600; color: var(--color-text-secondary); }
+
+.vibe-detail__main .mm-reveal__scale { position: relative; padding-top: 1.5rem; }
+
+.vibe-detail__main .mm-reveal__bands { display: flex; gap: 3px; height: 10px; }
+.vibe-detail__main .mm-reveal__band { border-radius: 999px; }
+.vibe-detail__main .mm-reveal__band--on { background: color-mix(in srgb, var(--mm-on) 45%, transparent); }
+.vibe-detail__main .mm-reveal__band--behind { background: color-mix(in srgb, var(--mm-behind) 50%, transparent); }
+.vibe-detail__main .mm-reveal__band--risk { background: color-mix(in srgb, var(--mm-risk) 55%, transparent); }
+
+.vibe-detail__main .mm-reveal__here {
+  position: absolute;
+  top: 0.2rem;
+  width: 2px;
+  height: calc(1.3rem + 14px);
+  margin-left: -1px;
+  background: var(--mm-ink);
+}
+
+.vibe-detail__main .mm-reveal__here em {
+  position: absolute;
+  bottom: calc(100% - 0.1rem);
+  left: 50%;
+  transform: translateX(-50%) translateY(-0.2rem);
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 650;
+  color: var(--mm-risk);
+  white-space: nowrap;
+}
+
+.vibe-detail__main .mm-reveal__bandlegend { display: flex; gap: 3px; margin-top: 0.45rem; }
+.vibe-detail__main .mm-reveal__bl { min-width: 0; }
+.vibe-detail__main .mm-reveal__bl strong { display: block; font-size: 0.75rem; font-weight: 650; white-space: nowrap; }
+.vibe-detail__main .mm-reveal__bl p { margin: 0; font-size: 0.7rem; color: var(--color-text-secondary); white-space: nowrap; }
+.vibe-detail__main .mm-reveal__bl--on strong { color: var(--mm-on); }
+.vibe-detail__main .mm-reveal__bl--behind strong { color: var(--mm-behind); }
+.vibe-detail__main .mm-reveal__bl--risk strong { color: var(--mm-risk); }
+
+@media (max-width: 760px) {
+  .vibe-detail__main .mm-reveal__top { flex-direction: column; align-items: flex-start; }
+}
+
+/* reveal — hierarchy: question → card (percentage as hero) → breakdown */
+.vibe-detail__main .mm-reveal__top { align-items: flex-end; margin-bottom: 1rem; }
+.vibe-detail__main .mm-reveal__tag { font-size: 0.72rem; text-transform: none; }
+.vibe-detail__main .mm-reveal__q { margin: 0.2rem 0 0; font-size: 1.05rem; font-weight: 650; color: var(--color-text); }
+.vibe-detail__main .mm-reveal.is-open .mm-reveal__q { color: var(--mm-risk); }
+.vibe-detail__main .mm-reveal__btn { background: var(--mm-lime); color: var(--mm-ink); }
+.vibe-detail__main .mm-reveal__goal { font-weight: 650; }
+.vibe-detail__main .mm-reveal__pct { font-size: 1.6rem; line-height: 1; font-weight: 700; }
+.vibe-detail__main .mm-reveal__track { margin-top: 1.1rem; transition: margin-top 0.4s ease; }
+.vibe-detail__main .mm-reveal.is-open .mm-reveal__track { margin-top: 2.1rem; }
+.vibe-detail__main .mm-reveal:not(.is-open) .mm-reveal__legend { display: none; }
+
+/* steps — one shared column grid so all six cards are exactly the same width */
+.vibe-detail__main .mm-steps__row:not(.mm-steps__row--inner) {
+  display: grid;
+  grid-template-columns: 1fr 1.8rem 1fr 1.8rem 1fr 1.8rem 1fr 1.8rem 0.5rem 1fr 1.8rem 1fr 0.5rem;
+}
+.vibe-detail__main .mm-steps__focus {
+  grid-column: 9 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  padding: 0.5rem 0;
+}
+.vibe-detail__main .mm-steps__row--inner {
+  grid-column: 2 / 5;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+.vibe-detail__main .mm-steps__arrow { justify-self: center; margin: 0; }
+.vibe-detail__main .mm-steps__title { white-space: normal; word-break: keep-all; }
+
+@media (max-width: 900px) {
+  .vibe-detail__main .mm-steps__row:not(.mm-steps__row--inner),
+  .vibe-detail__main .mm-steps__focus,
+  .vibe-detail__main .mm-steps__row--inner { display: flex; flex-direction: column; }
+  .vibe-detail__main .mm-steps__focus { padding: 1rem 0.5rem 0.5rem; }
+  .vibe-detail__main .mm-steps__arrow { align-self: center; margin: 0.3rem 0; }
+}
+
+/* method lanes — real connectors 1 → 2 → 3, with a moving dot to show the reading order */
+.vibe-detail__main .mm-lanes { position: relative; }
+.vibe-detail__main .mm-lanes__cell { position: relative; z-index: 1; }
+.vibe-detail__main .mm-lanes__wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.vibe-detail__main .mm-lanes__wire {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-text) 32%, transparent);
+  stroke-width: 1.5;
+}
+.vibe-detail__main .mm-lanes__wires marker path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-text) 45%, transparent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vibe-detail__main .mm-lanes__flow {
+  fill: none;
+  stroke: var(--mm-ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 8 200;
+  stroke-dashoffset: 8;
+  animation: mm-lane-flow 1.8s ease-in-out infinite;
+  animation-delay: var(--mm-delay, 0s);
+  opacity: 0;
+}
+@keyframes mm-lane-flow {
+  0% { stroke-dashoffset: 8; opacity: 0; }
+  8% { opacity: 1; }
+  52% { opacity: 1; }
+  60%, 100% { stroke-dashoffset: -96; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vibe-detail__main .mm-lanes__flow { display: none; }
+}
+
+/* money map diagram — only what the picked case touches stays loud */
+.vibe-detail__main .mm-map__node,
+.vibe-detail__main .mm-map__edge { transition: opacity 0.25s ease, color 0.2s ease; }
+.vibe-detail__main .mm-map.has-focus .mm-map__node:not(.is-on) { opacity: 0.38; }
+.vibe-detail__main .mm-map.has-focus .mm-map__edge:not(.is-on) { opacity: 0.3; }
+.vibe-detail__main .mm-map.has-focus .mm-map__edge:not(.is-on) text { opacity: 0; }
+.vibe-detail__main .mm-map__node.is-from rect { fill: var(--color-background); stroke: var(--mm-ink); stroke-width: 1.5; }
+.vibe-detail__main .mm-map__node.is-to rect { fill: var(--mm-lime); stroke: transparent; }
+.vibe-detail__main .mm-reveal__leg--later {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 0.1rem 0.5rem 0 0;
+  border-left: 0;
+  border-right: 2px solid currentColor;
+}
+
+/* goal state lives inside the goal: paused is a state, not a place */
+.vibe-detail__main .mm-map__state rect { fill: var(--color-background); stroke: none; }
+.vibe-detail__main .mm-map__state text { font-size: 10.5px; font-weight: 600; fill: var(--color-text-secondary); }
+.vibe-detail__main .mm-map__state--paused rect {
+  fill: color-mix(in srgb, var(--color-text) 8%, var(--color-background));
+  stroke: color-mix(in srgb, var(--color-text) 30%, transparent);
+  stroke-dasharray: 3 3;
+}
+.vibe-detail__main .mm-map__state--active text { fill: var(--mm-ink); }
+.vibe-detail__main .mm-map.has-focus .mm-map__edge.is-blocked { opacity: 1; color: var(--mm-risk); }
+.vibe-detail__main .mm-map__edge.is-blocked path { stroke-dasharray: 4 4; }
+.vibe-detail__main .mm-map.has-focus .mm-map__edge.is-blocked text { opacity: 1; fill: var(--mm-risk); }
+.vibe-detail__main .mm-map__x { font-size: 14px; font-weight: 700; }
+
+.vibe-detail__main .mm-places__states { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 0.45rem; }
+.vibe-detail__main .mm-places__states span {
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mm-lime) 55%, transparent);
+  font-size: 0.68rem;
+  color: var(--mm-ink);
+}
+.vibe-detail__main .mm-places__states span.is-paused {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 25%, transparent);
+  border: 0;
+  outline: 1px dashed transparent;
+  color: var(--color-text-secondary);
+}
+
+/* reveal legend — brackets under each part, no stray vertical rules */
+.vibe-detail__main .mm-reveal__legend { gap: 0; margin-top: 0.5rem; }
+.vibe-detail__main .mm-reveal__leg,
+.vibe-detail__main .mm-reveal__leg--later {
+  display: block;
+  padding: 0.4rem 0.5rem 0 0;
+  margin-right: 4px;
+  border: 0;
+  border-top: 2px solid currentColor;
+}
+.vibe-detail__main .mm-reveal__leg p { color: var(--color-text-secondary); }
+.vibe-detail__main .mm-reveal__end {
+  position: absolute;
+  right: 0;
+  top: calc(12px + 0.9rem);
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--color-text-secondary);
+  opacity: 0;
+  transition: opacity 0.3s ease 0.4s;
+}
+.vibe-detail__main .mm-reveal.is-open .mm-reveal__end { opacity: 1; }
+.vibe-detail__main .mm-places__group-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vibe-detail__main .mm-places { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr) minmax(0, 1fr); }
+.vibe-detail__main .mm-places__node { position: relative; }
+.vibe-detail__main .mm-places__node.is-new { box-shadow: inset 0 0 0 1.5px var(--mm-ink); }
+.vibe-detail__main .mm-places__tag {
+  position: absolute;
+  top: -0.55rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: var(--mm-ink);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* method lanes — two tinted bands (person / app), icons, steps lit in order */
+.vibe-detail__main .mm-lanes { row-gap: 0.5rem; }
+.vibe-detail__main .mm-lanes__band {
+  z-index: 0;
+  margin: -0.6rem calc(var(--space-4) * -0.5);
+  border-radius: 16px;
+}
+.vibe-detail__main .mm-lanes__band--user { grid-area: 1 / 1 / 2 / -1; background: var(--color-background); }
+.vibe-detail__main .mm-lanes__band--system { grid-area: 2 / 1 / 3 / -1; background: color-mix(in srgb, var(--mm-lime) 22%, transparent); }
+.vibe-detail__main .mm-lanes__lane,
+.vibe-detail__main .mm-lanes__lane--user,
+.vibe-detail__main .mm-lanes__lane--system {
+  position: relative;
+  z-index: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  margin: 0;
+  border: 0;
+  text-align: center;
+}
+.vibe-detail__main .mm-lanes__lane svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: var(--mm-ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.vibe-detail__main .mm-lanes__wires { z-index: 1; }
+.vibe-detail__main .mm-lanes__cell,
+.vibe-detail__main .mm-lanes__cell--2 {
+  z-index: 2;
+  background: var(--color-background);
+  border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  opacity: 0.5;
+  transition: opacity 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+  cursor: default;
+}
+.vibe-detail__main .mm-lanes__band--user ~ .mm-lanes__cell { box-shadow: none; }
+.vibe-detail__main .mm-lanes__cell.is-active {
+  opacity: 1;
+  border-color: transparent;
+  box-shadow: 0 0 0 1.5px var(--mm-ink), 0 8px 22px -14px rgba(0, 0, 0, 0.35);
+  transform: translateY(-1px);
+}
+.vibe-detail__main .mm-lanes__cell.is-active .mm-lanes__head span { background: var(--mm-lime); color: var(--mm-ink); box-shadow: inset 0 0 0 1.5px var(--mm-ink); }
+.vibe-detail__main .mm-lanes__wires g { opacity: 0.45; transition: opacity 0.3s ease; }
+.vibe-detail__main .mm-lanes__wires g.is-live { opacity: 1; }
+.vibe-detail__main .mm-lanes__flow { animation: mm-lane-flow 1.4s ease-in-out 1 forwards; animation-delay: 0s; }
+@media (prefers-reduced-motion: reduce) {
+  .vibe-detail__main .mm-lanes__cell { opacity: 1; }
+}
+@media (max-width: 860px) {
+  .vibe-detail__main .mm-lanes__band { display: none; }
+  .vibe-detail__main .mm-lanes__cell { opacity: 1; }
+}
+
+/* legend brackets line up exactly with their bar segments */
+.vibe-detail__main .mm-reveal__leg,
+.vibe-detail__main .mm-reveal__leg--later {
+  position: relative;
+  box-sizing: border-box;
+  flex: none;
+  margin: 0;
+  padding: 0.45rem 0.6rem 0 0;
+  border: 0;
+}
+.vibe-detail__main .mm-reveal__leg::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.vibe-detail__main .mm-reveal__leg--end {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-right: 0;
+  color: var(--color-text-secondary);
+  opacity: 0;
+  transition: opacity 0.3s ease 0.4s;
+}
+.vibe-detail__main .mm-reveal__leg--end::before { display: none; }
+.vibe-detail__main .mm-reveal__leg--end strong { color: var(--color-text-secondary); font-weight: 600; }
+.vibe-detail__main .mm-reveal.is-open .mm-reveal__leg--end { opacity: 1; }
+
+/* one visual system for the overview and the diagram:
+   tinted region = counts as saved · small ink tag = added · lime fill = where the money goes */
+.vibe-detail__main .mm-map__region rect { fill: color-mix(in srgb, var(--mm-lime) 30%, transparent); }
+.vibe-detail__main .mm-map__region text { font-size: 11px; font-weight: 600; fill: var(--mm-ink); opacity: 0.7; }
+.vibe-detail__main .mm-map__added rect { fill: var(--mm-ink); }
+.vibe-detail__main .mm-map__added text { font-size: 9.5px; font-weight: 700; fill: #fff; }
+.vibe-detail__main .mm-places__node.is-new { box-shadow: none; }
+.vibe-detail__main .mm-places__group { background: color-mix(in srgb, var(--mm-lime) 30%, transparent); }
+.vibe-detail__main .mm-places__states span.is-paused {
+  box-shadow: none;
+  border: 1px dashed color-mix(in srgb, var(--color-text) 30%, transparent);
+  background: color-mix(in srgb, var(--color-text) 6%, var(--color-background));
+}
+.vibe-detail__main .mm-map__state--paused rect {
+  fill: color-mix(in srgb, var(--color-text) 6%, var(--color-background));
+  stroke-dasharray: 3 2;
+}
+.vibe-detail__main .mm-map__state--active rect { fill: var(--color-background); }
+.vibe-detail__main .mm-map__region text { font-size: 13px; }
+.vibe-detail__main .mm-map__added text { font-size: 10px; }
+/* bands never touch: each hugs its own row, with a clear gap between person and app */
+.vibe-detail__main .mm-lanes { row-gap: 1.6rem; padding-block: calc(var(--space-4) + 0.4rem); }
+.vibe-detail__main .mm-lanes__band { margin: -0.6rem -0.75rem; }
+
+/* reveal — one equation line instead of three cards */
+.vibe-detail__main .mm-reveal__eq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  margin: 1.2rem 0 0;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+.vibe-detail__main .mm-reveal__eq b { font-weight: 700; color: var(--color-text); }
+.vibe-detail__main .mm-reveal__eq span:last-child b { color: var(--mm-risk); }
+.vibe-detail__main .mm-reveal__eqarrow { width: 1.2rem; }
+.vibe-detail__main .mm-reveal__meta { margin-top: 0.15rem; }
+
+.vibe-detail__main .mm-reveal__eq { align-items: flex-end; }
+.vibe-detail__main .mm-reveal__eq small { display: block; margin-bottom: 0.15rem; font-size: 0.72rem; font-weight: 600; color: var(--color-text-secondary); }
+.vibe-detail__main .mm-reveal__eq span:last-child small { color: var(--mm-risk); }
+.vibe-detail__main .mm-reveal__eqarrow { margin-bottom: 0.35rem; }
+
+.vibe-detail__main .mm-reveal__eq { align-items: flex-end; }
+.vibe-detail__main .mm-reveal__eqitem { display: flex; flex-direction: column; gap: 0.1rem; }
+.vibe-detail__main .mm-reveal__eqitem small { font-size: 0.7rem; font-weight: 600; color: var(--color-text-secondary); }
+.vibe-detail__main .mm-reveal__eqitem:last-of-type small { color: var(--mm-risk); }
+.vibe-detail__main .mm-reveal__eqitem:last-of-type b { color: var(--mm-risk); }
+.vibe-detail__main .mm-reveal__eqarrow { margin-bottom: 0.3rem; }
+.vibe-detail__main .mm-reveal__label { color: var(--color-text); font-weight: 500; }
+
+.vibe-detail__main .mm-reveal__eq > span > small { display: block; margin-bottom: 0.1rem; font-size: 0.7rem; font-weight: 600; color: var(--color-text-secondary); }
+.vibe-detail__main .mm-reveal__eq > span:last-of-type > small,
+.vibe-detail__main .mm-reveal__eq > span:last-of-type b { color: var(--mm-risk); }
+
+/* ===== Money Map — one rule for what you can press =====
+   Pressable: white pill with a border + hover; selected = ink fill.
+   Not pressable: flat text, no border, no pill.
+   Lime only ever means "where the money goes" (and the page's one CTA). */
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__case.is-active,
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__cases .mm-moves__case.is-active {
+  border-color: var(--mm-ink);
+  background: var(--mm-ink);
+  color: #fff;
+}
+.vibe-detail__main .mm-moves__case { cursor: pointer; }
+
+/* route in the detail card: a sentence, not buttons */
+.vibe-detail__main .mm-moves__tag,
+.vibe-detail__main .mm-moves__tag--note {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+.vibe-detail__main .mm-moves__tag--to {
+  padding: 0 0.15rem;
+  background: linear-gradient(transparent 55%, var(--mm-lime) 55%);
+  color: var(--mm-ink);
+}
+.vibe-detail__main .mm-moves__tag--note { color: var(--color-text); }
+
+/* lanes: the change types and limits are examples, not controls */
+.vibe-detail__main .mm-lanes__chips { gap: 0.15rem 0; }
+.vibe-detail__main .mm-lanes__chips span,
+.vibe-detail__main .mm-lanes__chips--limits span {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 0.8rem;
+  color: var(--color-text);
+}
+.vibe-detail__main .mm-lanes__chips span:not(:last-child)::after {
+  content: "·";
+  margin: 0 0.45rem;
+  color: var(--color-text-secondary);
+}
+
+/* places overview: states are words under the name */
+.vibe-detail__main .mm-places__states span,
+.vibe-detail__main .mm-places__states span.is-paused {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.7rem;
+  color: var(--color-text-secondary);
+}
+.vibe-detail__main .mm-places__states span:not(:last-child)::after { content: " /"; }
+
+/* reveal: its one action is ink, so it never competes with the lime CTA */
+.vibe-detail__main .mm-reveal__btn { background: var(--mm-ink); color: #fff; }
+.vibe-detail__main .mm-lanes__chips { flex-direction: column; gap: 0.25rem; }
+.vibe-detail__main .mm-lanes__chips span:not(:last-child)::after { content: none; }
+
+/* status colors read as a warning scale: green → amber → red */
+.vibe-detail__main .mm-reveal__band--on { background: color-mix(in srgb, var(--mm-on) 75%, transparent); }
+.vibe-detail__main .mm-reveal__band--behind { background: color-mix(in srgb, var(--mm-behind) 85%, transparent); }
+.vibe-detail__main .mm-reveal__band--risk { background: color-mix(in srgb, var(--mm-risk) 80%, transparent); }
+.vibe-detail__main .mm-reveal__bl--behind strong { color: #9a5f00; }
+.vibe-detail__main .mm-daily__cell--on { background: color-mix(in srgb, var(--mm-on) 70%, transparent); }
+.vibe-detail__main .mm-daily__cell--behind { background: color-mix(in srgb, var(--mm-behind) 80%, transparent); }
+
+/* lane cards — clear hierarchy: title › main questions › secondary examples */
+.vibe-detail__main .mm-lanes__qs { gap: 0.45rem; }
+.vibe-detail__main .mm-lanes__qs li {
+  position: relative;
+  padding-left: 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text);
+}
+.vibe-detail__main .mm-lanes__qs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--mm-ink);
+}
+.vibe-detail__main .mm-lanes__sub {
+  margin: 0.85rem 0 0.45rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-text-secondary);
+}
+.vibe-detail__main .mm-lanes__chips--limits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 0.75rem;
+}
+.vibe-detail__main .mm-lanes__chips--limits span,
+.vibe-detail__main .mm-lanes__chips span {
+  font-size: 0.76rem;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+.vibe-detail__main .mm-lanes__head { font-size: 0.95rem; font-weight: 700; color: var(--color-text); }
+.vibe-detail__main .mm-lanes__qs li { font-weight: 500; }
+.vibe-detail__main .mm-lanes__chips--limits { grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-lanes .mm-lanes__head { font-size: 0.95rem; font-weight: 700; color: var(--color-text); line-height: 1.3; }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-lanes .mm-lanes__qs li { font-weight: 450; }
+
+/* Money Map — the three states (one card each, with the bug that exposed it) */
+.vibe-detail__main .mm-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: var(--space-4);
+}
+.vibe-detail__main .mm-three__card {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  border-radius: 16px;
+  background: var(--color-background);
+}
+.vibe-detail__main .mm-three__num { margin: 0 0 0.6rem; font-size: 0.72rem; font-weight: 700; color: var(--color-text-secondary); }
+.vibe-detail__main .mm-three__name { margin: 0; font-size: 1rem; font-weight: 700; color: var(--color-text); }
+.vibe-detail__main .mm-three__q { margin: 0.15rem 0 0.75rem; font-size: 0.82rem; color: var(--color-text-secondary); }
+.vibe-detail__main .mm-three__values { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.9rem; }
+.vibe-detail__main .mm-three__v {
+  position: relative;
+  padding-left: 0.95rem;
+  font-size: 0.82rem;
+  color: var(--color-text);
+}
+.vibe-detail__main .mm-three__v::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-text) 25%, transparent);
+}
+.vibe-detail__main .mm-three__added {
+  margin-left: 0.35rem;
+  padding: 0.02rem 0.35rem;
+  border-radius: 999px;
+  background: var(--mm-ink);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #fff;
+}
+.vibe-detail__main .mm-three__v--progress-0::before { background: #3f7a4a; }
+.vibe-detail__main .mm-three__v--progress-1::before { background: #e09a1a; }
+.vibe-detail__main .mm-three__v--progress-2::before { background: #c2493d; }
+.vibe-detail__main .mm-three__bug {
+  margin-top: auto;
+  padding-top: 0.7rem;
+  border-top: 1px dashed color-mix(in srgb, var(--color-text) 18%, transparent);
+}
+.vibe-detail__main .mm-three__buglabel { margin: 0 0 0.3rem; font-size: 0.68rem; font-weight: 700; color: #c2493d; }
+.vibe-detail__main .mm-three__bugtext { margin: 0 0 0.25rem; font-size: 0.75rem; line-height: 1.4; color: var(--color-text-secondary); }
+@media (max-width: 860px) { .vibe-detail__main .mm-three { grid-template-columns: 1fr; } }
+
+/* Goal stages table */
+.vibe-detail__main .mm-stages { padding: var(--space-4); }
+.vibe-detail__main .mm-stages__row {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1.4fr 1.6fr;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.6rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.82rem;
+  color: var(--color-text);
+}
+.vibe-detail__main .mm-stages__row + .mm-stages__row { margin-top: 0.3rem; }
+.vibe-detail__main .mm-stages__row:not(.mm-stages__row--head) { background: var(--color-background); }
+.vibe-detail__main .mm-stages__row--head { padding-block: 0 0.2rem; font-size: 0.72rem; font-weight: 600; color: var(--color-text-secondary); }
+.vibe-detail__main .mm-stages__stage { font-weight: 700; }
+.vibe-detail__main .mm-stages__row--deleted { background: transparent !important; box-shadow: inset 0 0 0 1px dashed; border: 1px dashed color-mix(in srgb, var(--color-text) 20%, transparent); color: var(--color-text-secondary); }
+@media (max-width: 760px) {
+  .vibe-detail__main .mm-stages__row { grid-template-columns: 1fr 1fr; }
+  .vibe-detail__main .mm-stages__row--head { display: none; }
+}
+
+/* small state tag above a rule title */
+.vibe-detail[data-project="money-map"] .case-study__tag {
+  display: inline-block;
+  margin: 0 0 0.4rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-text) 7%, transparent);
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+/* three-state cards share row tracks, so names, lists and the bug box line up across cards */
+.vibe-detail__main .mm-three { grid-template-rows: auto auto auto 1fr auto; row-gap: 0; }
+.vibe-detail__main .mm-three__card {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  align-content: start;
+}
+.vibe-detail__main .mm-three__bug { margin-top: 0; align-self: start; }
+@media (max-width: 860px) {
+  .vibe-detail__main .mm-three__card { grid-row: auto; grid-template-rows: none; display: flex; }
+}
+/* single-phone rule shots sit at the same phone size as the two-phone ones */
+.vibe-detail[data-project="money-map"] .case-study__figure img[src*="explain-amount"],
+.vibe-detail[data-project="money-map"] .case-study__figure img[src*="explain-money"] {
+  display: block;
+  width: 50%;
+  max-width: 320px;
+  margin-inline: auto;
+}
+
+/* case card: one row per state, same labels as chapter 03 */
+.vibe-detail__main .mm-moves__states {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0 0 0.9rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-text) 4%, transparent);
+}
+.vibe-detail__main .mm-moves__states > div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.5rem; align-items: baseline; }
+.vibe-detail__main .mm-moves__states dt { margin: 0; font-size: 0.7rem; font-weight: 600; color: var(--color-text-secondary); }
+.vibe-detail__main .mm-moves__states dd { margin: 0; font-size: 0.82rem; line-height: 1.4; color: var(--color-text); }
+.vibe-detail__main .mm-moves__states .mm-moves__route { margin: 0; display: inline; }
+.vibe-detail__main .mm-moves__states .mm-moves__route > * { font-size: 0.82rem; }
+
+/* case card: no rules inside — grouping comes from the one tinted box and spacing */
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__result .mm-moves__detail dl > div,
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__result .mm-moves__detail dl > div + div {
+  border-top: 0;
+  padding-top: 0;
+}
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__result .mm-moves__detail dl:not(.mm-moves__states) {
+  display: grid;
+  gap: 0.9rem;
+}
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__result .mm-moves__detail .mm-moves__states {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.2rem 0 1.1rem;
+  padding: 0.8rem 0.9rem;
+}
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__result .mm-moves__detail .mm-moves__states > div {
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: baseline;
+}
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__states dt { font-size: 0.72rem; }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__states dd { font-size: 0.85rem; }
+
+/* diagram legend: what solid vs dashed means */
+.vibe-detail__main .mm-map__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.1rem;
+  margin-top: 0.6rem;
+  font-size: 0.72rem;
+  color: var(--color-text-secondary);
+}
+.vibe-detail__main .mm-map__legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.vibe-detail__main .mm-map__legend svg { width: 1.6rem; height: 0.5rem; overflow: visible; }
+.vibe-detail__main .mm-map__legend path { fill: none; stroke-width: 1.5; }
+.vibe-detail__main .mm-map__legend .is-path { stroke: color-mix(in srgb, var(--color-text) 30%, transparent); }
+.vibe-detail__main .mm-map__legend .is-flow { stroke: var(--mm-ink); stroke-width: 2.5; stroke-dasharray: 5 4; }
+.vibe-detail__main .mm-map__legend .is-blocked { stroke: var(--mm-risk); stroke-dasharray: 3 3; }
+
+/* case card rows stack: label above value, never squeezed */
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__result .mm-moves__detail .mm-moves__states > div {
+  display: block;
+}
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__states dt { margin-bottom: 0.1rem; }
+/* give the case card room so values don't wrap mid-phrase */
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__result { grid-template-columns: minmax(0, 1.5fr) minmax(17rem, 1fr); }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__states dd { font-size: 0.9rem; font-weight: 500; }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__states .mm-moves__route { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.35rem; }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__states .mm-moves__route > * { white-space: nowrap; font-size: 0.9rem; }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__detail dl:not(.mm-moves__states) dt { font-size: 0.72rem; }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__detail dl:not(.mm-moves__states) dd { font-size: 0.85rem; color: var(--color-text-secondary); }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__states .mm-moves__route > .mm-moves__tag--note { white-space: normal; }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__detail,
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__detail .mm-moves__stack,
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__detail .mm-moves__layer { min-width: 0; }
+.vibe-detail__main .mm-map__legend .is-blocked { stroke: #c2493d; }
+.vibe-detail__main .mm-map__legend {
+  margin-top: 2rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+.vibe-detail[data-project="money-map"] .case-study__figure img[src*="explain-amount"],
+.vibe-detail[data-project="money-map"] .case-study__figure img[src*="explain-money"] {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 560px;
+  aspect-ratio: 610 / 1248;
+  object-fit: contain;
+}
+.vibe-detail__main .mm-map__legend { border-top: 0; padding-top: 0; margin-top: 2.25rem; }

@@ -90,7 +90,7 @@ export const HOME_BENTO_COPY = {
     notebookOpen: "open",
     visitorsLabel: "visitors",
     teachingBridge:
-      "Teaching changed how I see my own process. When I explain an idea, I have to show the reasoning — what I’d do, and why. Working with students taught me to listen, adjust feedback, and leave room to experiment.",
+      "Teaching changed how I see my own process. To explain an idea, I have to make the reasoning clear: what I’d do, and why. Every student comes at a problem from a different place, so I’ve learned to look at the same question from where they stand: listen first, shape feedback to the person, and leave room to try things and get them wrong.",
     teachingNote:
       "Presentation as Thinking · Experiential Media · Design Foundations",
     statusBridge:
@@ -225,7 +225,7 @@ export const HOME_BENTO_COPY = {
     notebookOpen: "打开",
     visitorsLabel: "访客",
     teachingBridge:
-      "教学改了我对自己过程的看法。要把想法讲清楚，就得把理由摊开——怎么做、为什么。和学生一起，我更会听、会改反馈，也更敢留一点试错的空。",
+      "教学让我重新看待自己做事的方式。要把一个想法讲清楚，就得把理由说明白：怎么做，为什么这样做。每个学生的出发点都不一样，这让我学会站到不同的角度看同一个问题：先听，再按每个人调整反馈，也给尝试和犯错留出空间。",
     teachingNote: "Presentation as Thinking · 体验媒体 · 设计基础",
     statusBridge:
       "住在哥伦布，也愿意搬。重庆出生、长大。",

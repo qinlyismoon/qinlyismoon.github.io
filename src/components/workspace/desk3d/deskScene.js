@@ -20,7 +20,7 @@ const T = { ...THREE, LineSegmentsGeometry, LineMaterial, LineSegments2, Rounded
 export function createDeskScene(stageEl, cb = {}) {
 const cv=document.createElement('canvas');cv.className='desk3d__canvas';stageEl.prepend(cv);
 const LINKS={portfolio:PORTFOLIO_LINKS.portfolio,thesis:PORTFOLIO_LINKS.mfaThesis,rednote:PORTFOLIO_LINKS.rednote};
-const C={floor:0xeeedea,wallA:0xfafaf9,wallB:0xf0f0ee,oak:0xe6d2b2,deskTopW:0xe9dfce,lily:0xfcfbf7,oakD:0xd8c19c,chair:0xf6f6f4,cushion:0x9db59a,cart:0xf3f3f1,terra:0xd9a78e,pinkPot:0xe9c0b3,frame2:0xf0f0ee,steel:0xf4f4f2,deskTop:0xd6b48c,desk:0xc9a27a,handle:0x9c7a58,shelf:0xc9a27a,white:0xfafaf8,teal:0x86a8a8,tealD:0x6a8e90,pink:0xe0a396,yellow:0xf2e6bd,glass:0xe8efec,matcha:0x9db59a,frame:0xe6d5b8,cork:0xf1e6cf,note1:0xfffdf6,note3:0xebb9ad,note4:0x9db8b8,leaf:0x8fae8b,leafL:0xadc6a6,leafD:0x76957a,pot:0xe9dccb,wire:0xf1f1ef,speaker:0xdcd8d2,cone:0xc4bfb8,dark:0x3a3f42,winFrame:0xe2e6e8,skyDay:0xd9e8f4,skyNight:0x3a4c58,bush:0xa3b59e,bushL:0xb5c6b0,bushM:0x93a492,moon:0xf5d76e,bookA:0xc98a7d,bookB:0x6f9496,bookC:0xf1e7d6,bookD:0x88a9a6};
+const C={rug:0xe4dac8,rugBand:0x3d3c3a,bauBlue:0x5674a6,bauRed:0xc8604a,bauYellow:0xe2b450,bauInk:0x3d3c3a,sofaB:0x6a84ad,sofa:0xeee5d6,sofaDim:0xd9ccb7,throwB:0xd9a78e,uke:0xd9b48a,ukeNeck:0xb98d62,floor:0xeeedea,wallA:0xfafaf9,wallB:0xf0f0ee,oak:0xe6d2b2,deskTopW:0xe8e0d1,lily:0xfcfbf7,oakD:0xd8c19c,chair:0xf6f6f4,cushion:0x9db59a,cart:0xf3f3f1,terra:0xd9a78e,pinkPot:0xe9c0b3,frame2:0xf0f0ee,steel:0xf4f4f2,deskTop:0xd6b48c,desk:0xc9a27a,handle:0x9c7a58,shelf:0xc9a27a,white:0xfafaf8,teal:0x86a8a8,tealD:0x6a8e90,pink:0xe0a396,yellow:0xf2e6bd,glass:0xe8efec,matcha:0x9db59a,frame:0xe6d5b8,cork:0xf1e6cf,note1:0xfffdf6,note3:0xebb9ad,note4:0x9db8b8,leaf:0x8fae8b,leafL:0xadc6a6,leafD:0x76957a,pot:0xe9dccb,wire:0xf1f1ef,speaker:0xdcd8d2,cone:0xc4bfb8,dark:0x3a3f42,winFrame:0xe2e6e8,skyDay:0xd9e8f4,skyNight:0x3a4c58,bush:0xa3b59e,bushL:0xb5c6b0,bushM:0x93a492,moon:0xf5d76e,bookA:0xc98a7d,bookB:0x6f9496,bookC:0xf1e7d6,bookD:0x88a9a6};
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
 try{renderer=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(err){if(cb.onError)cb.onError(err);return null}
@@ -34,17 +34,26 @@ const hemi=new T.HemisphereLight(0xffffff,0xe8e4dd,0.72);scene.add(hemi);
 const sun=new T.DirectionalLight(0xffffff,0.46);sun.position.set(10.5,11,8);sun.target.position.set(4,0,4);scene.add(sun,sun.target);
 /* day: light from above the open corner. night: moonlight through the window on the left wall */
 /* lamp on: ceiling light almost straight above. lamp off: daylight (high) or moonlight (low) through the window */
-const SUN_DAY=new T.Vector3(8.6,13.5,8.2),WIN_NIGHT=new T.Vector3(-5.5,7.5,6.8),WIN_DAY=new T.Vector3(-3.4,8.8,6.5),winPos=WIN_NIGHT.clone(),SUN_C_DAY=new T.Color(0xffffff),SUN_C_NIGHT=new T.Color(0xc4d3ec);
+const SUN_DAY=new T.Vector3(8.6,13.5,8.2),WIN_NIGHT=new T.Vector3(-4.4,8.4,6.6),WIN_DAY=new T.Vector3(-3.4,8.8,6.5),winPos=WIN_NIGHT.clone(),SUN_C_DAY=new T.Color(0xffffff),SUN_C_NIGHT=new T.Color(0xc4d3ec);
 /* moonlight patch: the window projected onto the floor along the night light */
 /* four panes, split by the window's cross bars; the shadow blocker's opening uses the same outer edge */
 const PANES=[[2.3,3.52,4.5,5.37],[2.3,3.52,5.43,6.3],[3.58,4.55,4.5,5.37],[3.58,4.55,5.43,6.3]];
-function patchGeo(from){const d=new T.Vector3(4,0,4).sub(from),shapes=[];
-  PANES.forEach(([y0,y1,z0,z1])=>{const sh=new T.Shape();
-    [[y0,z0],[y0,z1],[y1,z1],[y1,z0]].forEach(([y,z],i)=>{const t=y/-d.y,px=d.x*t,pz=z+d.z*t;i?sh.lineTo(px,-pz):sh.moveTo(px,-pz)});shapes.push(sh)});
-  return new T.ShapeGeometry(shapes)}
+/* Light rule: the window light patch is traced along the current light direction onto whatever
+   flat thing it lands on. Flat items that can sit under it (the rug) are listed in patchSurfaces
+   with their footprint and top height; the patch is rebuilt whenever the light direction changes
+   or one of those items moves, so moving the rug moves the light onto or off it. */
+var patchSurfaces=[];
+function patchGeo(from){const d=new T.Vector3(4,0,4).sub(from),pos=[],idx=[],G=12;
+  const groundAt=(px,pz)=>{for(const s of patchSurfaces)if(Math.abs(px-s.x)<=s.hw&&Math.abs(pz-s.z)<=s.hd)return s.top;return 0};
+  PANES.forEach(([y0,y1,z0,z1])=>{const base=pos.length/3;
+    for(let j=0;j<=G;j++)for(let i=0;i<=G;i++){const y=y0+(y1-y0)*j/G,z=z0+(z1-z0)*i/G;
+      let t=y/-d.y,px=d.x*t,pz=z+d.z*t;const h=groundAt(px,pz);if(h){t=(y-h)/-d.y;px=d.x*t;pz=z+d.z*t}
+      pos.push(px,h,pz)}
+    for(let j=0;j<G;j++)for(let i=0;i<G;i++){const a=base+j*(G+1)+i,b=a+G+1;idx.push(a,a+1,b,a+1,b+1,b)}});
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);return g}
 const moonPatch=(()=>{
   const m=new T.Mesh(patchGeo(WIN_NIGHT),new T.MeshBasicMaterial({color:0xcfdcf5,transparent:true,opacity:0,depthWrite:false}));
-  m.rotation.x=-Math.PI/2;m.position.y=0.001;m.renderOrder=-1;m.visible=false;scene.add(m);return m})();
+  m.material.side=T.DoubleSide;m.position.y=0.002;m.renderOrder=-1;m.visible=false;scene.add(m);return m})();
 sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.015;sun.shadow.radius=3;
 {const sc=sun.shadow.camera;sc.left=-8.5;sc.right=8.5;sc.top=8.5;sc.bottom=-8.5;sc.near=4;sc.far=50;}
 
@@ -219,40 +228,47 @@ item('cart',{name:'Plant cart',surface:'floor',fw:1.3,fd:0.9,turn:true},(g0,x)=>
   /* pot with rim and a dark soil disc; returns the soil height */
   const pot=(px,y,pz,r,h,c)=>{add(g,Cy(r,r*0.78,h),c,x,[px,y+h/2,pz]);add(g,Cy(r*1.08,r*1.08,h*0.22),c,x,[px,y+h*0.89,pz],{hull:false});add(g,Cy(r*0.95,r*0.95,0.008),0x6e5443,x,[px,y+h*0.97,pz],{hull:false,edges:false});return y+h*0.97};
   const G={dark:0x4f7d5c,mid:0x6f9b72,light:0x8fb58a,sage:0x9db8a6,lily:0x3f6b50};
-  /* monstera: big split leaves on long stems */
-  const monstera=(px,y,pz)=>{const geo=shapeGeo(monsteraShape(0.3),16);
-    [[0.2,0.95,0.34],[1.6,1.05,0.3],[2.9,0.85,0.36],[4.2,1.1,0.28],[5.3,0.6,0.4]].forEach(([az,tilt,len],i)=>{
-      const ex=px+Math.sin(az)*len*0.45,ez=pz+Math.cos(az)*len*0.45,ey=y+len*0.9;
-      rod(g,x,[px,y,pz],[ex,ey,ez],0.008,G.mid);
-      leafAt(g,x,geo,i%2?G.dark:G.mid,[ex,ey,ez],az,tilt,i%2?0.25:-0.2)})};
-  /* snake plant: upright pointed blades with a pale yellow rim */
+  /* bend a flat leaf shape: cup>0 lifts the edges, curl>0 droops the tip (leaf grows along +y) */
+  const bendGeo=(geo,cup,curl)=>{geo.computeBoundingBox();const bb=geo.boundingBox,hw=Math.max(1e-3,(bb.max.x-bb.min.x)/2),h=Math.max(1e-3,bb.max.y),p=geo.attributes.position;
+    for(let i=0;i<p.count;i++){const px=p.getX(i),py=Math.max(0,p.getY(i));p.setZ(i,-cup*px*px/hw+curl*(py/h)*(py/h)*h)}geo.computeVertexNormals();return geo};
+  /* monstera: seven split leaves of different ages, drooping at the tips, plus a new leaf still rolled up */
+  const monstera=(px,y,pz)=>{
+    [[0.2,0.9,0.36,0.3],[1.1,1.05,0.4,0.27],[2.0,0.8,0.3,0.32],[2.9,1.15,0.42,0.26],[3.9,0.95,0.38,0.3],[4.8,0.7,0.3,0.24],[5.6,1.1,0.4,0.28]].forEach(([az,tilt,len,sz],i)=>{
+      const ex=px+Math.sin(az)*len*0.42,ez=pz+Math.cos(az)*len*0.42,ey=y+len*0.85;
+      const c=new T.QuadraticBezierCurve3(new T.Vector3(px,y,pz),new T.Vector3(px+Math.sin(az)*len*0.1,y+len*0.75,pz+Math.cos(az)*len*0.1),new T.Vector3(ex,ey,ez));
+      add(g,new T.TubeGeometry(c,8,0.008,5,false),G.mid,x,null,{edges:false});
+      leafAt(g,x,shapeGeo(monsteraShape(sz),16),[G.dark,G.mid,0x5d8b63][i%3],[ex,ey,ez],az,tilt,i%2?0.22:-0.18)});
+    const bud=add(g,new T.LatheGeometry([new T.Vector2(0,0),new T.Vector2(0.018,0.06),new T.Vector2(0.012,0.16),new T.Vector2(0,0.2)],10),G.light,x,[px+0.02,y+0.18,pz],{rot:[0.15,0,-0.1],hull:false})};
+  /* snake plant: thick channelled blades with a pale rim, leaning out a little */
   const snake=(px,y,pz)=>[[0,0.62,0,0],[0.045,0.52,0.7,0.14],[-0.045,0.48,-0.8,-0.16],[0.02,0.56,2.2,0.1],[-0.03,0.42,3.3,-0.12],[0.04,0.38,4.5,0.2],[-0.015,0.33,5.4,0.22]]
-    .forEach(([dx,h,az,lean],i)=>{const w=0.048;
-      leafAt(g,x,shapeGeo(bladeShape(w,h)),0xd2d59a,[px+dx,y,pz+dx*0.6],az,lean);
-      leafAt(g,x,shapeGeo(bladeShape(w*0.72,h*0.93)),i%2?G.dark:0x3f6b4c,[px+dx+Math.sin(az)*0.003,y,pz+dx*0.6+Math.cos(az)*0.003],az,lean)});
-  /* pilea: round coin leaves on thin stems */
-  const pilea=(px,y,pz)=>{const coin=new T.CircleGeometry(0.05,24);
-    for(let i=0;i<9;i++){const az=i*2.4,r=0.05+(i%3)*0.03,ex=px+Math.sin(az)*r,ez=pz+Math.cos(az)*r,ey=y+0.1+(i%4)*0.035;
-      rod(g,x,[px,y,pz],[ex,ey,ez],0.005,G.mid);
-      leafAt(g,x,coin,i%2?G.light:G.mid,[ex,ey,ez],az,1.15-(i%3)*0.25)}
-    add(g,Cy(0.008,0.01,0.12,8),G.mid,x,[px,y+0.06,pz],{hull:false,edges:false})};
-  /* echeveria: a pale rosette, inner leaves upright */
-  const echeveria=(px,y,pz)=>{const pet=shapeGeo(lanceShape(0.028,0.075),8);
-    [[5,0.25,0.0],[8,0.75,0.025],[11,1.2,0.045]].forEach(([n,tilt,r],ring)=>{for(let i=0;i<n;i++){const az=i/n*Math.PI*2+ring*0.4;
-      leafAt(g,x,pet,ring?0xa9c4b6:0xc2d7c8,[px+Math.sin(az)*r,y+0.01,pz+Math.cos(az)*r],az,tilt)}})};
+    .forEach(([dx,h,az,lean],i)=>{const w=0.05;
+      leafAt(g,x,bendGeo(shapeGeo(bladeShape(w,h)),0.35,0.02),0xd2d59a,[px+dx,y,pz+dx*0.6],az,lean);
+      leafAt(g,x,bendGeo(shapeGeo(bladeShape(w*0.74,h*0.93)),0.35,0.02),i%2?G.dark:0x3f6b4c,[px+dx+Math.sin(az)*0.004,y,pz+dx*0.6+Math.cos(az)*0.004],az,lean,0,true)});
+  /* pilea: a dome of cupped coin leaves on thin stalks from a short trunk */
+  const pilea=(px,y,pz)=>{const coins=[0.036,0.046,0.056].map(r=>{const geo=new T.CircleGeometry(r,24);geo.translate(0,r,0);return bendGeo(geo,0.35,-0.04)});
+    add(g,Cy(0.009,0.012,0.14,8),G.mid,x,[px,y+0.07,pz],{hull:false,edges:false});
+    for(let i=0;i<15;i++){const az=i*2.39996,k=i/15,r=0.04+k*0.09,ey=y+0.16-k*0.06+((i*3)%4)*0.012,ex=px+Math.sin(az)*r,ez=pz+Math.cos(az)*r;
+      rod(g,x,[px,y+0.12,pz],[ex,ey,ez],0.0035,G.mid);
+      leafAt(g,x,coins[i%3],[G.light,G.mid,0x7fa977][i%3],[ex,ey,ez],az,0.55+k*0.85,0,i%2===1)}};
+  /* echeveria: a fat pale rosette, inner leaves cupped and upright, blush on the outer tips */
+  const echeveria=(px,y,pz)=>{
+    [[6,1.3,0.05,0.034,0.07,0xa3bfb2],[7,0.95,0.035,0.031,0.064,0xb3cdbf],[6,0.6,0.02,0.027,0.056,0xc2d8cb],[5,0.3,0.008,0.022,0.045,0xd2e3d6]].forEach(([n,tilt,r,w,h,c],ring)=>{
+      const pg=petalGeo('round',w,h,0.9,-0.12,0,5,6);
+      for(let i=0;i<n;i++){const az=i/n*Math.PI*2+ring*0.45;leafAt(g,x,pg,ring===0&&i%2?0xc9b2b6:c,[px+Math.sin(az)*r,y+0.008+ring*0.006,pz+Math.cos(az)*r],az,tilt,0,ring>1)}})};
   /* columnar cactus with ribs and a small pink flower */
   const cactus=(px,y,pz)=>{add(g,Cy(0.055,0.062,0.26,8),G.mid,x,[px,y+0.13,pz],{m:{flatShading:true},th:20});
     add(g,new T.SphereGeometry(0.055,8,6,0,Math.PI*2,0,Math.PI/2),G.mid,x,[px,y+0.26,pz],{m:{flatShading:true},edges:false});
     add(g,Cy(0.03,0.034,0.1,8),G.mid,x,[px+0.07,y+0.15,pz],{m:{flatShading:true},rot:[0,0,-0.5],th:20});
-    for(let i=0;i<5;i++){const az=i/5*Math.PI*2;leafAt(g,x,shapeGeo(lanceShape(0.016,0.035),6),0xeba5b4,[px,y+0.3,pz],az,1.0)}};
-  /* peace lily: dark glossy leaves and white spathes */
-  const peaceLily=(px,y,pz)=>{const lf=shapeGeo(lanceShape(0.06,0.24),14);
-    [[0.3,0.95],[1.3,1.1],[2.3,0.9],[3.2,1.15],[4.0,0.85],[5.2,1.05],[0.9,0.55],[2.8,0.6],[5.7,0.5]].forEach(([az,tilt],i)=>{
+    const fp=petalGeo('round',0.016,0.034,0.6,0.1,0,4,4);for(let i=0;i<6;i++){const az=i/6*Math.PI*2;leafAt(g,x,fp,0xeba5b4,[px,y+0.305,pz],az,0.9,0,true)}
+    add(g,new T.SphereGeometry(0.008,8,6),0xf3d27a,x,[px,y+0.31,pz],{edges:false,hull:false})};
+  /* peace lily: arching glossy leaves and cupped white spathes */
+  const peaceLily=(px,y,pz)=>{const lf=petalGeo('lance',0.06,0.27,0.35,0.42,0,6,8),sp=petalGeo('round',0.045,0.12,1.0,-0.05,0,6,7);
+    [[0.3,0.75],[1.3,0.9],[2.3,0.7],[3.2,0.95],[4.0,0.65],[5.2,0.85],[0.9,0.35],[2.8,0.4],[5.7,0.3]].forEach(([az,tilt],i)=>{
       const ex=px+Math.sin(az)*0.03,ez=pz+Math.cos(az)*0.03;leafAt(g,x,lf,i%2?G.lily:0x4c7b5c,[ex,y+0.04,ez],az,tilt)});
-    [[-1.4,0.3,0.17],[-0.7,0.35,0.13]].forEach(([az,tilt,h])=>{const ex=px+Math.sin(az)*0.08,ez=pz+Math.cos(az)*0.08,top=[ex,y+h,ez];
-      rod(g,x,[px,y,pz],top,0.006,G.mid);
-      leafAt(g,x,shapeGeo(lanceShape(0.05,0.13),10),0xfdfcf6,top,az,tilt);
-      add(g,Cy(0.009,0.006,0.05,8),0xeadfb2,x,[ex,top[1]+0.03,ez],{hull:false,edges:false})})};
+    [[-1.4,0.25,0.2],[-0.6,0.3,0.16]].forEach(([az,tilt,h])=>{const ex=px+Math.sin(az)*0.07,ez=pz+Math.cos(az)*0.07,top=[ex,y+h,ez];
+      rod(g,x,[px,y,pz],top,0.005,G.mid);
+      leafAt(g,x,sp,0xfdfcf6,top,az+Math.PI,tilt);
+      add(g,Cy(0.009,0.006,0.055,8),0xeadfb2,x,[ex,top[1]+0.035,ez],{hull:false,edges:false})})};
   /* galvanised watering can */
   const can=(px,y,pz)=>{add(g,Cy(0.075,0.085,0.15,28),0xd3d0c9,x,[px,y+0.075,pz]);
     rod(g,x,[px,y+0.05,pz-0.07],[px,y+0.17,pz-0.19],0.012,0xd3d0c9);
@@ -304,78 +320,209 @@ item('lamp',{name:'Desk Lamp',surface:'desk',fw:0.6,fd:0.6,act:'lamp'},(g,x)=>{
   bulb.position.copy(P2).addScaledVector(open,0.24);
   lampLight.position.copy(P2).addScaledVector(open,0.5);g.add(lampLight);
 });
-item('books',{name:'MFA Thesis Research',surface:'desk',fw:0.85,fd:0.5,act:'link',href:LINKS.thesis,sound:'page'},(g,x)=>{
-  const w=[.16,.2,.14,.18,.15],h=[.62,.74,.56,.7,.66],c=[C.teal,C.bookC,C.pink,C.leafL,C.bookC];
-  let px=-0.425;w.forEach((bw,i)=>{add(g,B(bw,h[i],0.5),c[i],x,[px+bw/2,h[i]/2,0]);px+=bw+0.006});
+/* reading corner: a round rug, a round sofa, and the MFA thesis books stacked on the floor */
+item('rug',{name:'Rug',surface:'floor',fw:3.2,fd:3.2,flat:true,def:{a:1.7,b:5.5}},(g,x)=>{
+  /* plain square flat-weave in warm oat, softly rounded corners */
+  add(g,new T.RoundedBoxGeometry(3.2,0.03,3.2,2,0.012),C.rug,x,[0,0.015,0],{hull:false,th:50});
 });
-/* vase with a switchable bouquet: lily, peony, rose, daisy, hydrangea */
-const bouquet=new T.Group();let flowerKind='lily';
-item('lilies',{name:'Flowers',surface:'desk',fw:0.6,fd:0.5,act:'flowers',tip:()=>FLOWER_NAMES[flowerKind]+' · click to change'},(g,x)=>{
-  add(g,Cy(0.075,0.075,0.26,24),0xcfe0d6,x,[0,0.14,0],{hull:false,edges:false,m:{transparent:true,opacity:.55,depthWrite:false}});
-  add(g,Cy(0.11,0.09,0.46,32),C.glass,x,[0,0.23,0],{m:{transparent:true,opacity:.35,depthWrite:false}});
-  g.add(bouquet);
+item('sofa',{name:'Sofa',surface:'floor',fw:1.0,fd:2.1,def:{a:0.75,b:5.45}},(g0,x)=>{const g=new T.Group();g.rotation.y=Math.PI/2;g0.add(g);  /* back to the window wall */
+  /* Bauhaus loveseat: chrome tube sled frame, square cushions in muted cobalt, a mustard bolster */
+  const tubeR=0.026,steel=0xd9dad8;
+  const frame=(sx)=>{const P=[[0.46,0.03],[-0.44,0.03],[-0.44,0.82],[-0.36,0.82],[-0.36,0.56],[0.42,0.56],[0.46,0.5]].map(([z,y])=>new T.Vector3(sx,y,z)),path=new T.CurvePath();
+    for(let i=0;i<P.length-1;i++)path.add(new T.LineCurve3(P[i],P[i+1]));
+    add(g,new T.TubeGeometry(path,96,tubeR,10,false),steel,x,null,{edges:false})};
+  frame(-0.98);frame(0.98);
+  [[0.03,0.46],[0.03,-0.44]].forEach(([y,z])=>{const m=add(g,Cy(tubeR,tubeR,1.96,12),steel,x,[0,y,z],{rot:[0,0,Math.PI/2],edges:false})});
+  add(g,B(1.9,0.05,0.86),0x3d3c3a,x,[0,0.33,0.02],{hull:false});
+  add(g,new T.RoundedBoxGeometry(0.92,0.22,0.84,4,0.07),C.sofaB,x,[-0.465,0.47,0.04],{th:40});
+  add(g,new T.RoundedBoxGeometry(0.92,0.22,0.84,4,0.07),C.sofaB,x,[0.465,0.47,0.04],{th:40});
+  add(g,new T.RoundedBoxGeometry(0.92,0.46,0.2,4,0.07),C.sofaB,x,[-0.465,0.8,-0.34],{rot:[-0.12,0,0],th:40});
+  add(g,new T.RoundedBoxGeometry(0.92,0.46,0.2,4,0.07),C.sofaB,x,[0.465,0.8,-0.34],{rot:[-0.12,0,0],th:40});
+  add(g,roundCyl(0.11,0.11,0.52,24,0.05),C.bauYellow,x,[0.62,0.69,-0.12],{rot:[0,0,Math.PI/2]});
 });
+item('ukulele',{name:'Ukulele',surface:'floor',fw:1.2,fd:0.6,flat:true,def:{a:2.2,b:4.75}},(g0,x)=>{
+  /* soprano ukulele (~53 cm) lying on the rug beside the books */
+  const g=new T.Group();g.rotation.set(0,0.75,0);g.position.y=0.075;g0.add(g);
+  /* figure-eight outline: the union of two bouts, traced around their middle */
+  const E=[[-0.2,0,0.24,0.21],[0.1,0,0.2,0.17]],inE=(px,pz,e)=>((px-e[0])/e[2])**2+((pz-e[1])/e[3])**2<0.999,pts=[];
+  E.forEach((e,k)=>{for(let i=0;i<96;i++){const a=i/96*Math.PI*2,px=e[0]+Math.cos(a)*e[2],pz=e[1]+Math.sin(a)*e[3];if(!inE(px,pz,E[1-k]))pts.push([px,pz])}});
+  pts.sort((p,q)=>Math.atan2(p[1],p[0]+0.06)-Math.atan2(q[1],q[0]+0.06));const body=new T.Shape();pts.forEach(([px,pz],i)=>i?body.lineTo(px,pz):body.moveTo(px,pz));
+  const ex={depth:0.09,bevelEnabled:true,bevelThickness:0.012,bevelSize:0.012,bevelSegments:3,curveSegments:32};
+  const b1=new T.ExtrudeGeometry(body,ex);b1.rotateX(-Math.PI/2);add(g,b1,C.uke,x,[0,0,0],{th:40});
+  add(g,new T.CircleGeometry(0.07,24),0x5b4a3a,x,[0.0,0.103,0],{rot:[-Math.PI/2,0,0],hull:false,edges:false});
+  add(g,B(0.08,0.02,0.07),0x8a6a4c,x,[-0.27,0.11,0],{hull:false});
+  add(g,B(0.5,0.04,0.065),C.ukeNeck,x,[0.52,0.09,0]);
+  add(g,B(0.17,0.035,0.1),C.ukeNeck,x,[0.84,0.09,0],{rot:[0,0,-0.12]});
+  for(let i=0;i<4;i++){const z=-0.021+i*0.014;rod(g,x,[-0.27,0.125,z],[0.76,0.115,z],0.0022,0xf4f1ea);add(g,new T.CylinderGeometry(0.008,0.008,0.03,8),0xe9e6df,x,[0.8+((i%2)?0.04:0),0.12,(i<2?-1:1)*0.06],{hull:false,edges:false})}
+});
+item('books',{name:'MFA Thesis Research',surface:'floor',fw:0.9,fd:0.8,act:'link',href:LINKS.thesis,sound:'page',def:{a:2.6,b:6.4}},(g,x)=>{
+  const bk=[[0.62,0.1,0.46,C.teal,0.1],[0.56,0.12,0.42,C.bookC,-0.18],[0.6,0.09,0.44,C.pink,0.32],[0.52,0.11,0.4,C.leafL,0.05],[0.5,0.08,0.38,C.bookC,-0.35]];
+  let y=0;bk.forEach(([w,h,d,c,r])=>{add(g,B(w,h,d),c,x,[0,y+h/2,0],{rot:[0,r,0]});y+=h+0.004});
+});
+/* the vase and its bouquet: three vases, five flowers, three of them in several colours */
+const bouquet=new T.Group(),vaseG=new T.Group();
+item('lilies',{name:'Flowers',surface:'desk',fw:0.6,fd:0.5,act:'flowers',tip:()=>bouquetName()+' · click to arrange'},(g,x)=>{g.add(vaseG);g.add(bouquet)});
 const FLOWER_NAMES={lily:'Lilies',peony:'Peonies',rose:'Roses',daisy:'Daisies',hydrangea:'Hydrangea'};
-function buildBouquet(kind){
-  const g=bouquet,x={hull:true,f:0.66},base=[0,0.12,0];
-  const stem=(top,w)=>rod(g,x,base,top,w||0.0065,0x6f9b72);
-  const head=(top,tilt,turn,sc)=>{const f=new T.Group();f.position.set(...top);f.rotation.set(tilt,turn,0);f.scale.setScalar(sc||1);g.add(f);return f};
-  const leaves=(list,w,h,c)=>{const geo=shapeGeo(lanceShape(w,h),10);list.forEach(([az,tilt,y])=>leafAt(g,x,geo,c||0x6f9b72,[Math.sin(az)*0.04,y,Math.cos(az)*0.04],az,tilt))};
-  const petalRing=(f,n,geo,c,tilt,r,y,off,soft)=>{for(let i=0;i<n;i++){const az=i/n*Math.PI*2+(off||0);leafAt(f,x,geo,c,[Math.sin(az)*r,y||0,Math.cos(az)*r],az,tilt,0,soft)}};
-  if(kind==='lily'){
-    const pet=shapeGeo(lanceShape(0.05,0.17),10);
-    [[[0.03,1.32,-0.03],-0.3,0.3],[[0.2,1.12,0.08],-0.75,1.9],[[-0.19,1.2,0.05],-0.7,-1.6]].forEach(([top,tilt,turn])=>{stem(top);const f=head(top,tilt,turn);
-      petalRing(f,6,pet,C.lily,1.05,0.0,0,0.2);
-      add(f,new T.SphereGeometry(0.02,10,8),0xdfe8c4,x,[0,0.01,0],{edges:false,hull:false});
-      for(let i=0;i<5;i++){const a=i/5*Math.PI*2,tp=[Math.cos(a)*0.035,0.11,Math.sin(a)*0.035];rod(f,x,[0,0.01,0],tp,0.0035,0xc9d6a8);add(f,new T.SphereGeometry(0.01,6,4),0xd9895a,x,tp,{edges:false,hull:false})}});
-    [[[0.09,1.45,-0.12],0.3],[[-0.08,1.38,-0.15],-0.4]].forEach(([top,r])=>{stem(top,0.006);add(g,new T.SphereGeometry(0.03,12,8),0xe8eedc,x,top,{scale:[0.8,2.3,0.8],rot:[r,0,r*0.5],edges:false})});
-    leaves([[0.5,0.4,0.42],[-0.7,0.45,0.44],[2.3,0.35,0.42],[3.6,0.5,0.45]],0.03,0.32);
-  }else if(kind==='peony'){
-    const outer=shapeGeo(roundShape(0.05,0.11),16),inner=shapeGeo(roundShape(0.035,0.075),12);
-    [[[0.02,1.15,0],-0.25,0.2,1],[[0.19,1.0,0.07],-0.6,1.8,0.85],[[-0.18,1.05,0.04],-0.55,-1.5,0.9]].forEach(([top,tilt,turn,sc])=>{stem(top);const f=head(top,tilt,turn,sc);
-      petalRing(f,8,outer,0xf5c9cf,1.2,0.02,0,0,true);petalRing(f,7,outer,0xf1b7bf,0.8,0.015,0.012,0.4,true);petalRing(f,6,inner,0xeaa2ae,0.45,0.01,0.025,0.2,true);
-      add(f,new T.SphereGeometry(0.045,16,12),0xefb0ba,x,[0,0.035,0],{scale:[1,0.75,1],edges:false})});
-    [[0.1,1.25,-0.1],[-0.06,1.22,-0.13]].forEach(top=>{stem(top,0.006);add(g,new T.SphereGeometry(0.035,12,8),0xeab5bd,x,top,{edges:false})});
-    leaves([[0.4,0.9,0.5],[-0.9,0.95,0.48],[2.0,0.85,0.5],[3.4,1.0,0.47],[4.6,0.9,0.5]],0.035,0.14,0x5f8a62);
-  }else if(kind==='rose'){
-    const pet=shapeGeo(roundShape(0.034,0.07),12);
-    [[[0.0,1.2,0],-0.2,0],[[0.16,1.08,0.06],-0.5,1.9],[[-0.15,1.12,0.05],-0.5,-1.6],[[0.06,0.98,0.16],-0.8,0.6],[[-0.05,1.02,-0.15],-0.4,3.0]].forEach(([top,tilt,turn])=>{stem(top,0.006);const f=head(top,tilt,turn);
-      petalRing(f,6,pet,0xdc8f9a,0.85,0.02,0,0,true);petalRing(f,5,pet,0xd27d8a,0.45,0.013,0.012,0.6,true);
-      add(f,new T.SphereGeometry(0.03,14,10),0xc86b7b,x,[0,0.035,0],{scale:[1,1.1,1],edges:false});
-      add(f,Cy(0.018,0.026,0.03,10),0x6f9b72,x,[0,-0.01,0],{edges:false,hull:false})});
-    leaves([[0.6,1.0,0.6],[-0.8,1.05,0.7],[2.4,0.95,0.62],[3.8,1.05,0.68],[1.5,0.9,0.8],[5.0,1.0,0.78]],0.03,0.07,0x5f8a62);
-  }else if(kind==='daisy'){
-    const pet=shapeGeo(lanceShape(0.012,0.06),6);
-    [[0.0,1.25,0.0],[0.17,1.1,0.05],[-0.16,1.15,0.02],[0.08,1.0,0.17],[-0.08,1.05,-0.15],[0.2,0.95,-0.1],[-0.2,0.98,0.14]].forEach((top,i)=>{stem(top,0.004);const f=head(top,-0.35-(i%3)*0.2,i*1.3);
-      petalRing(f,13,pet,0xfdfcf6,1.45,0.018,0);
-      add(f,Cy(0.02,0.022,0.014,16),0xf1c654,x,[0,0.004,0],{hull:false})});
-    leaves([[0.3,0.7,0.46],[2.1,0.8,0.45],[4.0,0.75,0.46]],0.012,0.12);
-  }else if(kind==='hydrangea'){
-    const flo=new T.CircleGeometry(0.022,12);
-    [[[0.02,1.08,0],0xaebde6],[[0.18,0.95,0.06],0xc4b7e6],[[-0.17,0.98,0.03],0xb4c8ea]].forEach(([top,c],k)=>{stem(top,0.008);const f=head(top,0,0);
-      add(f,new T.SphereGeometry(0.1,16,12),c,x,[0,0,0],{edges:false});
-      for(let i=0;i<46;i++){const yv=1-(i+0.5)/46*1.6,rr=Math.sqrt(Math.max(0,1-yv*yv)),th=i*2.39996,n=new T.Vector3(Math.cos(th)*rr,yv,Math.sin(th)*rr);
-        if(n.y<-0.45)continue;const cL=new T.Color(c).lerp(new T.Color(1,1,1),0.3).getHex(),cD=new T.Color(c).multiplyScalar(0.88).getHex();const m=add(f,flo,[cL,cD,c][i%3],x,[n.x*0.101,n.y*0.101,n.z*0.101],{hull:false,edges:false,m:{side:T.DoubleSide}});m.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),n.normalize())}});
-    leaves([[0.5,1.0,0.62],[-0.9,1.05,0.6],[2.2,0.95,0.63],[3.7,1.05,0.61]],0.05,0.13,0x5f8a62);
+const FLOWER_KINDS=Object.keys(FLOWER_NAMES),PRESETS={lily:['lily','lily','lily'],peony:['peony','peony','peony'],rose:['rose','rose','rose','rose','rose'],daisy:['daisy','daisy','daisy','daisy','daisy','daisy','daisy'],hydrangea:['hydrangea','hydrangea']};
+const MAX_STEMS=9;
+/* colours, outer petal to core */
+const ROSE_C={pink:[0xe6a3ad,0xdd8d98,0xcf7a88,0xbd6072],red:[0xd66a74,0xc9505d,0xb33f4e,0x92293a],cream:[0xf8f0dd,0xf1e4c8,0xe8d5b0,0xd8c092],peach:[0xf8c4aa,0xf2ae8f,0xe8957a,0xd57b5f]};
+const PEONY_C={blush:[0xf8dde1,0xf4c9cf,0xf0b8c1,0xeba9b4,0xe597a6],coral:[0xfbd3c6,0xf8bcab,0xf3a390,0xed8d79,0xe27863],white:[0xfdfbf6,0xfaf6ee,0xf5efe3,0xefe7d7,0xf1dc9a],plum:[0xecc1d8,0xdfa4c4,0xd08bb2,0xc073a0,0xa95d8c]};
+const HYD_C={blue:0xaebde6,lilac:0xc6b6e8,pink:0xf0bdd0,white:0xe3ebd0};
+const DEF_COLOR={rose:'pink',peony:'blush',hydrangea:'blue'};
+const parseStem=s=>{const [k,c]=String(s).split(':');const pal=k==='rose'?ROSE_C:k==='peony'?PEONY_C:k==='hydrangea'?HYD_C:null;return{k,c:pal?(pal[c]!==undefined?c:DEF_COLOR[k]):null}};
+/* a petal with real curvature: u runs across (-1..1), v along (0 base .. 1 tip).
+   cup>0 rolls the edges toward the flower's centre, curl>0 bends the tip outward, ruffle waves the rim */
+var petalCache;
+function petalGeo(form,w,h,cup,curl,ruffle,nu,nv){
+  petalCache=petalCache||new Map();
+  const key=[form,w,h,cup,curl,ruffle||0,nu||7,nv||8].join();if(petalCache.has(key))return petalCache.get(key);
+  nu=nu||7;nv=nv||8;const pos=[],idx=[];
+  const width=v=>form==='lance'?w*Math.pow(Math.sin(Math.PI*v),0.8):form==='strap'?w*Math.min(1,v*5)*(v<0.8?1:Math.sqrt(Math.max(0,1-((v-0.8)/0.2)**2))):w*Math.sqrt(Math.max(0,Math.sin(Math.PI*Math.pow(v,0.62))));
+  for(let j=0;j<=nv;j++){const v=j/nv,wv=width(v);for(let i=0;i<=nu;i++){const u=i/nu*2-1,x=u*wv;
+    let z=-cup*x*x/w+curl*h*v*v;if(ruffle)z+=ruffle*w*Math.sin(u*Math.PI*2.5+v*4)*v*v;pos.push(x,v*h,z)}}
+  for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i,b=a+nu+1;idx.push(a,b,a+1,a+1,b,b+1)}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();g.userData.h=h;petalCache.set(key,g);return g}
+/* merge transformed copies into one geometry: one mesh, one outline per flower part.
+   With colours on, each part shades from c (petal base) to c1 (petal tip) */
+const dummy=new T.Object3D();
+function place(pos,az,tilt,roll,s){dummy.position.set(pos[0],pos[1],pos[2]);dummy.rotation.set(0,0,0);dummy.rotateY(az||0);dummy.rotateX(tilt||0);dummy.rotateZ(roll||0);dummy.scale.setScalar(s||1);dummy.updateMatrix();return dummy.matrix.clone()}
+function merge(parts,colors){
+  let nv=0,ni=0;parts.forEach(p=>{nv+=p.g.attributes.position.count;ni+=p.g.index.count});
+  const P=new Float32Array(nv*3),Nn=new Float32Array(nv*3),Cc=colors?new Float32Array(nv*3):null,I=new Uint32Array(ni),v=new T.Vector3(),nm=new T.Matrix3(),tc=new T.Color();let o=0,oi=0;
+  parts.forEach(p=>{const pa=p.g.attributes.position,na=p.g.attributes.normal,ix=p.g.index.array,h=p.g.userData.h||1;nm.getNormalMatrix(p.m);
+    for(let i=0;i<pa.count;i++){const y0=pa.getY(i);v.fromBufferAttribute(pa,i).applyMatrix4(p.m);P.set([v.x,v.y,v.z],(o+i)*3);v.fromBufferAttribute(na,i).applyMatrix3(nm).normalize();Nn.set([v.x,v.y,v.z],(o+i)*3);
+      if(Cc){if(p.c1)tc.copy(p.c).lerp(p.c1,Math.max(0,Math.min(1,y0/h)));else tc.copy(p.c);Cc.set([tc.r,tc.g,tc.b],(o+i)*3)}}
+    for(let i=0;i<ix.length;i++)I[oi+i]=ix[i]+o;o+=pa.count;oi+=ix.length});
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('normal',new T.BufferAttribute(Nn,3));if(Cc)g.setAttribute('color',new T.BufferAttribute(Cc,3));g.setIndex(new T.BufferAttribute(I,1));return g}
+function ring(parts,n,geo,tilt,r,y,off,jit,c,c1){for(let i=0;i<n;i++){const az=(i/n)*Math.PI*2+(off||0),j=jit?Math.sin(i*12.9898+n)*jit:0;parts.push({g:geo,m:place([Math.sin(az)*r,y||0,Math.cos(az)*r],az,tilt+j,j*0.6),c,c1})}}
+const col=h=>new T.Color(h),mixC=(a,b,t)=>col(a).lerp(col(b),t);
+/* gradient petals multiply a base colour; outlines take their tone from that base */
+const shaded=(f,x,parts,base,o)=>add(f,merge(parts,true),base,x,null,Object.assign({hull:false,th:80,m:{side:T.DoubleSide,vertexColors:true}},o||{}));
+const W=col(0xffffff);
+/* just the tonal outline of a petal ring (the petals themselves are drawn by shaded()) */
+const outlineOf=(f,x,parts,base)=>add(f,merge(parts),base,x,null,{hull:false,th:80,cast:false,m:{side:T.DoubleSide,transparent:true,opacity:0,depthWrite:false}});
+/* one flower head per kind, built at the origin facing +y; sizes follow the real flowers (1 unit ≈ 37 cm) */
+const HEAD={
+  lily(f,x){
+    /* six recurved tepals: green-cream at the throat, white at the tips, a few freckles; long stamens */
+    const outer=petalGeo('lance',0.05,0.19,0.5,1.0,0,7,10),inner=petalGeo('lance',0.058,0.185,0.45,0.9,0,7,10),a=[],b=[],throat=col(0xdfe8c0),throatI=col(0xe9efcf);
+    ring(a,3,outer,0.42,0.008,0,0,0.06,throat,W);ring(b,3,inner,0.36,0.008,0.004,Math.PI/3,0.06,throatI,W);
+    shaded(f,x,a,0xfcfbf6,{th:50});shaded(f,x,b,0xf8f6ee,{th:50});
+    const fr=new T.SphereGeometry(0.0035,5,4),fp=[];
+    for(let k=0;k<6;k++){const az=k/6*Math.PI*2+(k%2?Math.PI/3:0);for(let q=0;q<4;q++){const t=0.22+q*0.08,dx=((q%2)-0.5)*0.012;fp.push({g:fr,m:new T.Matrix4().makeTranslation(Math.sin(az)*t*0.11+Math.cos(az)*dx,0.04+t*0.09,Math.cos(az)*t*0.11-Math.sin(az)*dx)})}}
+    add(f,merge(fp),0xc48a7a,x,null,{edges:false,hull:false});
+    add(f,new T.LatheGeometry([new T.Vector2(0,0),new T.Vector2(0.012,0.005),new T.Vector2(0.026,0.05)],12),0xdfe6c0,x,null,{edges:false,hull:false,m:{side:T.DoubleSide}});
+    for(let i=0;i<6;i++){const az=i/6*Math.PI*2+0.3,tp=[Math.sin(az)*0.045,0.145,Math.cos(az)*0.045];rod(f,x,[0,0.01,0],tp,0.0026,0xd0dcae);add(f,new T.SphereGeometry(0.009,8,6),0xc0683f,x,tp,{edges:false,hull:false,scale:[1,0.6,2.2],rot:[0,az,0]})}
+    rod(f,x,[0,0.01,0],[0.004,0.165,0.004],0.0034,0xd8e2b8);add(f,new T.SphereGeometry(0.008,8,6),0xc9d7a4,x,[0.004,0.167,0.004],{edges:false,hull:false});},
+  lilybud(f,x){add(f,new T.LatheGeometry([new T.Vector2(0,0),new T.Vector2(0.02,0.03),new T.Vector2(0.03,0.1),new T.Vector2(0.02,0.15),new T.Vector2(0,0.175)],14),0xe9efd9,x,null,{hull:false});},
+  rose(f,x,c){
+    /* tight spiral of cupped petals: each petal deeper at its base, paler at the rolled rim */
+    const P=ROSE_C[c]||ROSE_C.pink,rings=[[5,petalGeo('round',0.056,0.078,0.55,0.4,0.05,7,8),1.05,0.012,0],[5,petalGeo('round',0.05,0.07,0.8,0.12,0,7,8),0.62,0.01,0.006],[4,petalGeo('round',0.042,0.062,1.05,-0.12,0,7,8),0.3,0.007,0.013],[3,petalGeo('round',0.03,0.048,1.3,-0.2,0,6,7),0.1,0.004,0.02]];
+    rings.forEach(([n,g,tilt,r,y],k)=>{const a=[];ring(a,n,g,tilt,r,y,k*0.9,0.08,mixC(P[Math.min(3,k+1)],0x000000,0.06),mixC(P[k],0xffffff,0.18));shaded(f,x,a,0xffffff,{edges:false})});
+    const o=[];ring(o,5,rings[0][1],1.05,0.012,0,0,0.08);outlineOf(f,x,o,mixC(P[0],0xffffff,0.4).getHex());
+    const s=[];ring(s,5,petalGeo('lance',0.012,0.05,0.2,-0.3),2.1,0.012,0.004,0.4);add(f,merge(s),0x6f9b72,x,null,{hull:false,edges:false,m:{side:T.DoubleSide}});
+    add(f,new T.SphereGeometry(0.02,12,8),0x6f9b72,x,[0,-0.004,0],{scale:[1,0.8,1],edges:false,hull:false});},
+  peony(f,x,c){
+    /* five layers of ruffled petals; outer guards pale and open, the middle a crumpled dome */
+    const P=PEONY_C[c]||PEONY_C.blush,rings=[[6,0.1,0.15,1.2,0.6,0.1,0.15,0.018,0],[7,0.09,0.135,0.9,0.8,0.05,0.25,0.016,0.012],[7,0.08,0.12,0.64,0.9,0,0.3,0.013,0.026],[6,0.068,0.1,0.42,1.0,-0.05,0.3,0.01,0.04],[5,0.055,0.08,0.22,1.15,-0.1,0.25,0.006,0.052],[6,0.035,0.05,0.12,1.2,-0.2,0.35,0.003,0.062]];
+    rings.forEach(([n,w,h,tilt,cup,curl,ruf,r,y],k)=>{const a=[],ci=Math.min(4,k);ring(a,n,petalGeo('round',w,h,cup,curl,ruf,7,8),tilt,r,y,k*0.7,0.1,mixC(P[Math.min(4,ci+1)],0x000000,0.05),mixC(P[ci],0xffffff,0.15));shaded(f,x,a,0xffffff,{edges:false});if(k===0)outlineOf(f,x,a,mixC(P[0],0xffffff,0.4).getHex())});
+    add(f,new T.SphereGeometry(0.03,12,8),0x6f9b72,x,[0,0,0],{scale:[1,0.7,1],edges:false,hull:false});},
+  peonybud(f,x,c){const P=PEONY_C[c]||PEONY_C.blush;add(f,new T.SphereGeometry(0.042,16,12),P[3],x,[0,0.03,0],{scale:[1,1.1,1]});const s=[];ring(s,4,petalGeo('round',0.03,0.05,0.8,0),1.2,0.01,0,0);add(f,merge(s),0x6f9b72,x,null,{hull:false,edges:false,m:{side:T.DoubleSide}});},
+  daisy(f,x){
+    /* sixteen white rays, cream at the base; a domed two-tone centre speckled with disc florets */
+    const a=[];ring(a,16,petalGeo('strap',0.011,0.06,0.35,0.25,0,4,7),1.42,0.016,0,0,0.06,col(0xf1eedc),W);shaded(f,x,a,0xfdfcf7,{th:60});
+    const b=[];ring(b,13,petalGeo('strap',0.01,0.052,0.3,0.3,0,4,6),1.55,0.014,-0.003,0.12,0.06,col(0xe9e5d2),col(0xf7f5ec));shaded(f,x,b,0xfaf9f3,{edges:false});
+    add(f,new T.SphereGeometry(0.022,16,10),0xeab94a,x,[0,0.004,0],{scale:[1,0.55,1],hull:false,th:70});
+    const dot=new T.SphereGeometry(0.0032,5,4),dp=[];for(let i=0;i<34;i++){const r=Math.sqrt((i+0.5)/34)*0.019,t=i*2.39996,yy=0.004+0.012*Math.sqrt(Math.max(0,1-(r/0.022)**2));dp.push({g:dot,m:new T.Matrix4().makeTranslation(Math.cos(t)*r,yy,Math.sin(t)*r)})}
+    add(f,merge(dp),0xd59a2c,x,null,{edges:false,hull:false});
+    const s=[];ring(s,12,petalGeo('lance',0.006,0.024,0,0.2,0,3,4),1.9,0.012,-0.004,0);add(f,merge(s),0x7fa37b,x,null,{hull:false,edges:false,m:{side:T.DoubleSide}});},
+  hydrangea(f0,x,c){
+    const base=HYD_C[c]||HYD_C.blue,f=new T.Group();f.scale.set(1.12,0.86,1.12);f.position.y=0.03;f0.add(f);
+    /* a lumpy dome of four-petal florets: lighter on top, deeper underneath, a few tinted ones mixed in */
+    const c0=new T.Color(base),top=c0.clone().lerp(new T.Color(1,1,1),0.45),deep=c0.clone().multiplyScalar(0.82),lilac=c0.clone().lerp(new T.Color(c==='white'?0xd9e8c4:0xc7b6e8),0.55);
+    const pg=petalGeo('round',0.03,0.036,0.55,-0.25,0,4,4),parts=[],R=0.16,n=150,tmpC=new T.Color();
+    for(let i=0;i<n;i++){const yv=1-(i+0.5)/n*1.5;if(yv<-0.5)continue;const rr=Math.sqrt(1-yv*yv),th=i*2.39996,nrm=new T.Vector3(Math.cos(th)*rr,yv,Math.sin(th)*rr);
+      const lump=1+0.07*Math.sin(th*3+yv*5)*Math.cos(yv*4)+0.03*Math.sin(i*7.1),q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),nrm),spin=i*1.7,sc=0.85+0.3*(Math.sin(i*4.3)*0.5+0.5);
+      tmpC.copy(deep).lerp(top,Math.max(0,Math.min(1,(yv+0.5)/1.4)));if(i%5===2)tmpC.lerp(lilac,0.6);const cc=tmpC.clone();
+      for(let k=0;k<4;k++){const pm=place([0,0,0],spin+k*Math.PI/2,1.05,0),m=new T.Matrix4().compose(nrm.clone().multiplyScalar(R*lump),q,new T.Vector3(sc,sc,sc)).multiply(pm);parts.push({g:pg,m,c:cc})}}
+    add(f,merge(parts,true),0xffffff,x,null,{hull:false,edges:false,m:{side:T.DoubleSide,vertexColors:true}});
+    add(f,new T.SphereGeometry(R*0.98,20,14),deep.getHex(),x,null,{edges:false,hull:false});
+    add(f,new T.CylinderGeometry(0.012,0.02,0.06,8),0x6f9b72,x,[0,-R*0.9,0],{edges:false,hull:false});},
+};
+const STEM={lily:{len:1.06,r:0.0065,leaf:['lance',0.028,0.26,0.4,0.5]},rose:{len:0.88,r:0.0055,leaf:['round',0.032,0.07,0.4,0.2]},peony:{len:0.84,r:0.0065,leaf:['lance',0.04,0.16,0.5,0.4]},daisy:{len:0.86,r:0.0038,leaf:['lance',0.012,0.11,0.3,0.4]},hydrangea:{len:0.94,r:0.012,leaf:['round',0.075,0.17,0.5,0.3]}};
+/* vases: where the stems start (inside), how wide the mouth is, and how tall it stands */
+const VASES={glass:{foot:0.12,mouth:0.46,r:0.07},white:{foot:0.34,mouth:0.44,r:0.06},bud:{foot:0.34,mouth:0.44,r:0.022}};
+let vaseKind='glass';
+function buildVase(kind){
+  const g=vaseG,x={hull:true,f:0.66};
+  if(kind==='white'){
+    /* white ceramic: a soft-shouldered tumbler with a thick lip */
+    const P=[[0,0],[0.085,0],[0.098,0.02],[0.105,0.12],[0.106,0.3],[0.098,0.38],[0.088,0.425],[0.088,0.44],[0.078,0.445],[0.074,0.42],[0,0.42]].map(([a,b])=>new T.Vector2(a,b));
+    add(g,new T.LatheGeometry(P,40),0xf6f4ef,x,null,{th:40});
+  }else if(kind==='bud'){
+    /* narrow-necked ceramic bottle: round belly, slim neck, a small flared lip */
+    const P=[[0,0],[0.075,0],[0.1,0.03],[0.13,0.1],[0.135,0.16],[0.12,0.24],[0.07,0.31],[0.032,0.36],[0.028,0.41],[0.036,0.44],[0.032,0.448],[0.022,0.43],[0,0.43]].map(([a,b])=>new T.Vector2(a,b));
+    add(g,new T.LatheGeometry(P,40),0xcddbd0,x,null,{th:40});
+  }else{
+    add(g,Cy(0.075,0.075,0.26,24),0xcfe0d6,x,[0,0.14,0],{hull:false,edges:false,m:{transparent:true,opacity:.55,depthWrite:false}});
+    add(g,Cy(0.11,0.09,0.46,32),C.glass,x,[0,0.23,0],{m:{transparent:true,opacity:.35,depthWrite:false}});
   }
 }
-function setFlower(kind){
-  if(!FLOWER_NAMES[kind])return;flowerKind=kind;
-  const old=new Set();bouquet.traverse(n=>old.add(n));
+let bouquetList=PRESETS.lily.slice();
+function buildBouquet(list){
+  const g=bouquet,x={hull:true,f:0.66},V=VASES[vaseKind],base=new T.Vector3(0,V.foot,0),n=list.length;
+  /* tallest stems in the middle: sort by stem length, then fan out on a golden-angle spiral */
+  const order=list.map((s,i)=>Object.assign(parseStem(s),{i})).sort((a,b)=>STEM[b.k].len-STEM[a.k].len);
+  order.forEach(({k,c},j)=>{const s=STEM[k],rnd=Math.sin((j+1)*91.7+n*3.1)*0.5+0.5,az=j*2.39996+0.6,lean=j===0?0.05:Math.min(0.36,0.14+0.07*Math.sqrt(j))*(0.85+0.3*rnd);
+    const len=s.len*(j===0?1:0.9+0.12*rnd)*(k==='hydrangea'?1-Math.min(0.12,j*0.02):1)-(V.foot-0.12),dir=new T.Vector3(Math.sin(lean)*Math.sin(az),Math.cos(lean),Math.sin(lean)*Math.cos(az)),out=new T.Vector3(Math.sin(az),0,Math.cos(az));
+    /* every stem passes through the vase mouth, then arcs out to its head */
+    const mouth=new T.Vector3(0,V.mouth+0.04,0).addScaledVector(out,V.r*(j===0?0:0.6));
+    const top=mouth.clone().addScaledVector(dir,len-(V.mouth-V.foot)),ctrl=mouth.clone().addScaledVector(dir,(len-(V.mouth-V.foot))*0.45).add(new T.Vector3(0,0.05,0)).addScaledVector(out,-0.02);
+    const curve=new T.CubicBezierCurve3(base.clone().addScaledVector(out,V.r*0.3),new T.Vector3(mouth.x*0.6,V.mouth-0.02,mouth.z*0.6),ctrl,top);
+    add(g,new T.TubeGeometry(curve,12,s.r,6,false),0x6f9b72,x,null,{edges:false});
+    const tan=curve.getTangent(1),f=new T.Group();f.position.copy(top);f.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),tan);
+    f.rotateY(az);f.rotateX(lean*0.9);g.add(f);
+    HEAD[k](f,x,c);
+    /* one or two leaves along the stem, above the rim */
+    const L=s.leaf,lg=petalGeo(L[0],L[1],L[2],L[3],L[4],0,5,7),cnt=k==='daisy'||k==='lily'?2:1;
+    for(let q=0;q<cnt;q++){const t=(k==='hydrangea'?0.66:0.5)+q*0.16,p=curve.getPoint(t),la=az+(q?2.4:-0.9);leafAt(g,x,lg,k==='rose'||k==='hydrangea'?0x5f8a62:0x6f9b72,[p.x,p.y,p.z],la,0.9+q*0.2,0,false)}
+    if(k==='lily'||k==='peony'){const bp=curve.getPoint(0.84),bdir=dir.clone().add(new T.Vector3(Math.sin(az+1.6),0.5,Math.cos(az+1.6)).multiplyScalar(0.5)).normalize(),bt=bp.clone().addScaledVector(bdir,0.16);
+      rod(g,x,[bp.x,bp.y,bp.z],[bt.x,bt.y,bt.z],s.r*0.8,0x6f9b72);const b=new T.Group();b.position.copy(bt);b.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),bdir);g.add(b);HEAD[k+'bud'](b,x,c)}
+  });
+}
+/* empty a group that was built with add(): drop its meshes, outlines and pick targets */
+function clearGroup(grp){
+  const old=new Set();grp.traverse(n=>old.add(n));
   for(let i=meshes.length-1;i>=0;i--)if(meshes[i].m&&old.has(meshes[i].m)){const r=meshes[i];if(r.line)lineMats.splice(lineMats.indexOf(r.line),1);if(r.hull)hulls.splice(hulls.indexOf(r.hull),1);meshes.splice(i,1)}
   for(let i=pick.length-1;i>=0;i--)if(old.has(pick[i]))pick.splice(i,1);
-  bouquet.traverse(n=>{if(n.geometry)n.geometry.dispose()});bouquet.clear();
-  curItem='lilies';buildBouquet(kind);curItem=null;
-  bouquet.traverse(n=>{n.userData.id='lilies';if(n.isMesh&&!n.isLineSegments2&&!(n.material instanceof T.ShaderMaterial))pick.push(n)});
+  const keep=new Set(petalCache?petalCache.values():[]);grp.traverse(n=>{if(n.geometry&&!keep.has(n.geometry))n.geometry.dispose()});grp.clear();
 }
-setFlower('lily');
+function setBouquet(list,vase){
+  list=(list||[]).filter(s=>STEM[parseStem(s).k]).slice(0,MAX_STEMS);if(!list.length)list=PRESETS.lily.slice();bouquetList=list;
+  if(vase&&VASES[vase])vaseKind=vase;
+  clearGroup(bouquet);clearGroup(vaseG);
+  curItem='lilies';buildVase(vaseKind);buildBouquet(list);curItem=null;
+  [bouquet,vaseG].forEach(grp=>grp.traverse(n=>{n.userData.id='lilies';if(n.isMesh&&!n.isLineSegments2&&!(n.material instanceof T.ShaderMaterial))pick.push(n)}));
+}
+const bouquetName=()=>{const u=[...new Set(bouquetList.map(s=>parseStem(s).k))];return u.length===1?FLOWER_NAMES[u[0]]:'Mixed bouquet'};
+setBouquet(bouquetList);
+
+
 const straw=new T.Group();
 item('mug',{name:'Matcha latte',surface:'desk',fw:0.4,fd:0.4,act:'mug'},(g,x)=>{
-  add(g,Cy(0.15,0.13,0.3),C.matcha,x,[0,0.17,0],{hull:false});
+  /* iced matcha latte: milk at the bottom, matcha on top, a few ice cubes */
+  /* one pour of liquid that blends softly from milk at the bottom to matcha at the top */
+  {const liq=new T.CylinderGeometry(0.15,0.13,0.3,32,24),lp=liq.attributes.position,cols=[],milk=new T.Color(0xf3efe3),mat=new T.Color(C.matcha),tc=new T.Color();
+    for(let i=0;i<lp.count;i++){const v=(lp.getY(i)+0.15)/0.3,a=Math.atan2(lp.getZ(i),lp.getX(i)),edge=0.42+0.06*Math.sin(a*3+1.2),k=Math.min(1,Math.max(0,(v-edge+0.2)/0.4)),sm=k*k*(3-2*k);
+      tc.copy(milk).lerp(mat,sm);cols.push(tc.r,tc.g,tc.b)}
+    liq.setAttribute('color',new T.Float32BufferAttribute(cols,3));add(g,liq,0xffffff,x,[0,0.17,0],{hull:false,edges:false,m:{vertexColors:true}});}
+  [[0.05,0.3,0.04,0.4,0.2],[-0.06,0.31,-0.02,-0.3,0.6],[0.0,0.34,-0.07,0.7,-0.2],[-0.03,0.27,0.07,0.2,0.9]].forEach(([ix,iy,iz,ra,rb])=>
+    add(g,new T.RoundedBoxGeometry(0.085,0.085,0.085,3,0.018),0xf4faf8,x,[ix,iy,iz],{rot:[ra,rb,ra*0.5],hull:false,th:30,m:{transparent:true,opacity:.7,depthWrite:false}}));
   add(g,Cy(0.19,0.16,0.5),0xfbfbf9,x,[0,0.25,0],{m:{transparent:true,opacity:.5,depthWrite:false}});
   rod(straw,x,[0.06,0.1,0],[0.14,0.72,0.05],0.022,C.pink);g.add(straw);
 });
-const vines=new T.Group(),vineSets=[],drops=[];
+const vines=new T.Group(),vineSets=[],drops=[],waterCan=new T.Group(),spoutTip=new T.Vector3();
 item('plant',{name:'Trailing plant',surface:'shelf',fw:0.55,fd:0.4,act:'plant'},(g,x)=>{
   /* golden pothos: heart-shaped leaves, a crown on the pot and vines draping over the shelf edge */
   add(g,Cy(0.2,0.16,0.34),C.pot,x,[0,0.17,0]);
@@ -398,7 +545,15 @@ item('plant',{name:'Trailing plant',surface:'shelf',fw:0.55,fd:0.4,act:'plant'},
     const stem=lmat();meshes.push({m:null,base:new T.Color(C.leafD),fill:false,f:0.66,id:'plant',lc:new T.Color(),line:stem,hull:null});const ln=fatSegs(seg,stem);vines.add(ln);vineSets.push({lv,ln});
   });
   g.add(vines);
-  for(let i=0;i<5;i++){const d=new T.Mesh(new T.SphereGeometry(0.025,8,6),new T.MeshBasicMaterial({color:0x8fbcd0}));d.visible=false;g.add(d);drops.push(d)}
+  for(let i=0;i<5;i++){const d=new T.Mesh(new T.SphereGeometry(0.022,8,6),new T.MeshBasicMaterial({color:0x8fbcd0}));d.scale.set(1,1.5,1);d.visible=false;g.add(d);drops.push(d)}
+  /* a little watering can that comes in to pour, then leaves */
+  const cc=0xb9cdc6;
+  add(waterCan,roundCyl(0.11,0.12,0.2,28,0.03),cc,x,[0,0,0]);
+  add(waterCan,Cy(0.1,0.1,0.012,24),0x9fb5ad,x,[0,0.1,0],{hull:false,edges:false});
+  rod(waterCan,x,[0.08,-0.05,0],[0.3,0.12,0],0.014,cc);
+  add(waterCan,Cy(0.035,0.018,0.04,14),cc,x,[0.31,0.135,0],{rot:[0,0,-0.9]});
+  add(waterCan,new T.TorusGeometry(0.085,0.014,8,20,Math.PI*1.1),cc,x,[-0.11,0.04,0],{rot:[0,0,0.5],edges:false});
+  waterCan.position.set(-0.46,0.95,0.12);waterCan.visible=false;g.add(waterCan);
 });
 const hands=[];
 const TZ='America/New_York',tzFmt=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit',timeZoneName:'short'}),hmFmt=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'}),hmsFmt=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'});
@@ -460,10 +615,10 @@ for(const k in items){const it=items[k],par=SF[it.surface].par;(par?items[par].g
 winMeshes.forEach(m=>pick.push(m));const WIN={id:'window',name:null};
 
 /* default layout (Phoebe's) */
-const DEF=JSON.parse(JSON.stringify(DEFAULT_LAYOUT));
+const DEF=JSON.parse(JSON.stringify(DEFAULT_LAYOUT));for(const id in items)if(!DEF[id]&&items[id].def)DEF[id]=items[id].def;
 const clone=o=>JSON.parse(JSON.stringify(o));
 let cur=clone(DEF),snapshot=null,editing=false,drag=null,hover=null,lampOn=false,night=false;
-let playing=false,growth=0,stirUntil=0,plantPhase=null,plantT=0;const VB=[6,7,5];let shown=VB.slice();
+let playing=false,growth=0,stirUntil=0,plantPhase=null,plantT=0,soundOn=false;const VB=[6,7,5];let shown=VB.slice();
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),snap=(v,s)=>+(Math.round(v/s)*s).toFixed(3),snapEdge=(v,size,s)=>+(Math.round((v-size/2)/s)*s+size/2).toFixed(3);
 const overlap=(a1,b1,w1,d1,a2,b2,w2,d2)=>Math.abs(a1-a2)<(w1+w2)/2-0.01&&Math.abs(b1-b2)<(d1+d2)/2-0.01;
 function rectsOf(it,other){const p=cur[it.id];if(it.id==='desk'){const chair={a:p.a+0.2,b:p.b+1.35,fw:1.0,fd:1.0};if(other.low)return[-2.1,2.1].map(dx=>({a:p.a+dx,b:p.b,fw:0.18,fd:1.85})).concat(chair);return[{a:p.a,b:p.b,fw:it.fw,fd:it.fd},chair]}return[p.r?{a:p.a,b:p.b,fw:it.fd,fd:it.fw}:{a:p.a,b:p.b+it.off,fw:it.fw,fd:it.fd}]}
@@ -471,7 +626,7 @@ function collides(it){
   const p=cur[it.id];
   if(it.surface==='wall'&&OBST.some(o=>o.s===p.s&&overlap(p.a,p.b+it.off,it.fw,it.fd,o.a,o.b,o.fw,o.fd)))return true;
   return Object.values(items).some(o=>{
-    if(o===it||o.surface!==it.surface)return false;const q=cur[o.id];
+    if(o===it||o.surface!==it.surface||o.flat||it.flat)return false;const q=cur[o.id];
     if(it.surface==='wall'&&q.s!==p.s)return false;
     const A=rectsOf(it,o),Bs=rectsOf(o,it);
     return A.some(r=>Bs.some(u=>overlap(r.a,r.b,r.fw,r.fd,u.a,u.b,u.fw,u.fd)));
@@ -512,8 +667,8 @@ function activate(it,e){wake(1800);
     case 'camera':{play('shutter');if(cb.onCameraFlash)cb.onCameraFlash();flashM.emissive.set(0xffffff);setTimeout(()=>flashM.emissive.set(0x000000),250);setTimeout(()=>openLink(it.href),350);break}
     case 'music':if(cb.onMusicToggle)cb.onMusicToggle();else playing=!playing;break;
     case 'mug':play('stir');clearTimeout(stirStop);stirStop=setTimeout(()=>{if(cb.stop)cb.stop('stir')},1500);stirUntil=performance.now()+1500;break;
-    case 'flowers':play('click');if(cb.onFlowerPick)cb.onFlowerPick({x:e?e.clientX:0,y:e?e.clientY:0,current:flowerKind});break;
-    case 'plant':if(plantPhase||growth>=3)break;play('drops');plantPhase='water';plantT=0;break;
+    case 'flowers':play('click');if(cb.onFlowerPick)cb.onFlowerPick({x:e?e.clientX:0,y:e?e.clientY:0,current:bouquetList.slice(),vase:vaseKind});break;
+    case 'plant':if(plantPhase||growth>=3)break;plantPhase='water';plantT=0;soundOn=false;break;
   }
 }
 
@@ -579,7 +734,7 @@ addEventListener('keydown',onKey);
 const NIGHTC=new T.Color(0x1b1b1a),tmp=new T.Color(),lineCol=new T.Color();
 const LINE_D=new T.Color(0xd2d2ce),LINE_N=new T.Color(0x56564f),GRID_D=new T.Color(0xe6e6e3),GRID_N=new T.Color(0x32322f),BAD=new T.Color(0xc4574a),hsl={h:0,s:0,l:0},tmp2=new T.Color();
 function tone(c,f,n,out){c.getHSL(hsl);out.setHSL(hsl.h,Math.min(1,hsl.s*1.1),(1-n)*Math.max(0.15,hsl.l-(1-f)*0.72)+n*Math.min(0.92,hsl.l+0.2))}
-let nt=0,outDay=true,od=-1,lastOd=-1,lastPatchOd=-1;
+let nt=0,outDay=true,od=-1,lastOd=-1,lastPatchOd=-1,lastSurfKey=null;
 /* window light with the room lamp off: warm sunlight by day, faint blue moonlight by night */
 const WIN_C_SUN=new T.Color(0xfff1d6),PATCH_C_SUN=new T.Color(0xfff0cc),PATCH_C_MOON=new T.Color(0xcfdcf5),PATCH_C_LAMP=new T.Color(0xffffff),tmpL=new T.Color();
 function recolor(){
@@ -599,8 +754,19 @@ function animate(dt,t){
   if(plantPhase){
     plantT+=dt;
     if(plantPhase==='water'){
-      drops.forEach((d,i)=>{const k=(plantT*1.6+i*0.21)%1;d.visible=plantT<1.2;d.position.set(Math.sin(i*2)*0.12,0.95-k*0.55,Math.cos(i*2)*0.08)});
-      if(plantT>1.2){plantPhase='sway';plantT=0;drops.forEach(d=>{d.visible=false})}
+      /* one timeline for picture and sound: the can eases in (0-0.35s) and tips (0.3-0.6s);
+         water falls from 0.45s to 2.65s, exactly while the drip sound plays (it fades out at the end);
+         the can tips back (2.55-2.75s) and shrinks away (2.75-3.1s) */
+      const W0=0.45,W1=2.65,ease=v=>1-(1-v)*(1-v),cl=v=>Math.min(1,Math.max(0,v));
+      const inK=cl(plantT/0.35),outK=cl((plantT-2.75)/0.35),sc=Math.max(0.001,ease(inK)*(1-ease(outK)));
+      const pour=cl((plantT-0.3)/0.3)*(1-cl((plantT-2.55)/0.2));
+      if(!soundOn&&plantT>=W0){soundOn=true;play('drops')}
+      if(soundOn&&plantT>=W1){soundOn=false;if(cb.fadeOut)cb.fadeOut('drops',350);else if(cb.stop)cb.stop('drops')}
+      waterCan.visible=plantT<3.1;waterCan.scale.setScalar(sc);waterCan.rotation.z=-0.55*pour;waterCan.position.y=0.95+(1-ease(inK))*0.12;
+      waterCan.updateMatrix();spoutTip.set(0.33,0.15,0).applyMatrix4(waterCan.matrix);
+      /* each drop leaves the spout and lands in the pot; none starts after the water stops */
+      drops.forEach((d,i)=>{const ph=(plantT-W0)*1.8+i*0.2,k=((ph%1)+1)%1,cyc=Math.floor(ph),start=W0+(cyc-i*0.2)/1.8,on=plantT>=W0&&start>=W0-1e-6&&start<W1;d.visible=on;d.position.set(spoutTip.x+Math.sin(i*2.1)*0.02+k*0.03,spoutTip.y-k*(spoutTip.y-0.38),spoutTip.z+Math.cos(i*2.1)*0.02)});
+      if(plantT>3.1){plantPhase='sway';plantT=0;waterCan.visible=false;drops.forEach(d=>{d.visible=false})}
     }else if(plantPhase==='sway'){
       vines.rotation.x=rm?0:Math.sin(plantT*5)*0.06*(1-plantT/1.6);
       if(plantT>1.6){vines.rotation.x=0;plantPhase='grow';plantT=0;growth=Math.min(3,growth+1)}
@@ -641,13 +807,16 @@ function tick(){
   const nTarget=night?1:0;
   if(Math.abs(nTarget-nt)>0.002||nt===0&&!tick.done){nt+=(nTarget-nt)*k;if(Math.abs(nTarget-nt)<=0.002)nt=nTarget;recolor();tick.done=true}
   if(od<0)od=outDay?1:0;od+=((outDay?1:0)-od)*k;
+  /* flat surfaces under the light: rebuild the patch when one of them moves */
+  const rugP=cur.rug,surfKey=rugP?rugP.a+','+rugP.b:'';
+  if(surfKey!==lastSurfKey){lastSurfKey=surfKey;patchSurfaces=rugP?[{x:rugP.a,z:rugP.b,hw:items.rug.fw/2,hd:items.rug.fd/2,top:0.032}]:[];lastPatchOd=-1}
   const odChanged=Math.abs(od-lastPatchOd)>0.01;
   winPos.lerpVectors(WIN_NIGHT,WIN_DAY,od);
   if(odChanged){lastPatchOd=od;moonPatch.geometry.dispose();moonPatch.geometry=patchGeo(winPos)}
   sun.position.lerpVectors(SUN_DAY,winPos,nt);
   sun.position.sub(sun.target.position).setLength(26).add(sun.target.position);
   tmpL.copy(SUN_C_NIGHT).lerp(WIN_C_SUN,od);sun.color.copy(SUN_C_DAY).lerp(tmpL,nt);
-  sun.intensity=0.46+nt*(od*0.22-(1-od)*0.12);
+  sun.intensity=0.34+nt*(0.12+od*0.22-(1-od)*0.12);
   hemi.intensity=0.72+nt*od*0.16;
   if(nt>0.01&&Math.abs(od-lastOd)>0.01)recolor();
   shadowM.opacity=0.13+nt*(od*0.05-(1-od)*0.03);
@@ -677,8 +846,10 @@ return {
   setNight(n,instant){wake(1800);night=!!n;screenM.emissive.set(night?0x141c1c:0x070b0b);if(instant){nt=night?1:0;recolor()}},
   setLamp(on){lampOn=!!on;wake(1800)},
   setMusic(on){playing=!!on;wake(600)},
-  setFlower(kind){setFlower(kind);size();recolor();wake(1200)},
-  getFlower(){return flowerKind},
+  setFlower(kind){if(PRESETS[kind]){setBouquet(PRESETS[kind]);size();recolor();wake(1200)}},
+  setBouquet(list,vase){setBouquet(list,vase);size();recolor();wake(1200)},
+  getBouquet(){return bouquetList.slice()},
+  getVase(){return vaseKind},
   /* where an item sits on screen, in stage pixels (used to anchor the flower picker) */
   screenOf(id){const it=items[id];if(!it)return null;scene.updateMatrixWorld();const v=new T.Vector3(0,0.45,0);it.g.localToWorld(v);v.project(cam);
     return{x:(v.x+1)/2*stageEl.clientWidth,y:(1-v.y)/2*stageEl.clientHeight}},

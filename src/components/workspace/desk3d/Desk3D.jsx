@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAppSettings } from "../../../context/AppSettingsContext";
 import { useMusic } from "../../../context/MusicContext";
 import useWindowChromeSide from "../../../hooks/useWindowChromeSide";
 import { NATURE_SOUND_VOLUME, WORKSPACE_SOUNDS, soundSrc } from "../../../lib/sounds";
 import { createDeskScene } from "./deskScene";
+import FlowerStudio from "./FlowerStudio";
 import "./desk3d.css";
 
 /** Sounds the scene asks for by name — Phoebe's own files in /public. */
@@ -16,72 +17,9 @@ const SOUND_FILES = {
   click: "/folder-click.mp3",
 };
 
-/* bouquets the vase can hold */
-const FLOWERS = [
-  { id: "lily", en: "Lily", zh: "百合", swatch: "#f4f2ea" },
-  { id: "peony", en: "Peony", zh: "粉芍药", swatch: "#f2b8c0" },
-  { id: "rose", en: "Rose", zh: "玫瑰", swatch: "#d98a95" },
-  { id: "daisy", en: "Daisy", zh: "小雏菊", swatch: "#f1c654" },
-  { id: "hydrangea", en: "Hydrangea", zh: "绣球", swatch: "#aebde6" },
-];
-
-/* small 2D drawings of each bouquet for the picker */
-const rot = (n, fn) => Array.from({ length: n }, (_, i) => fn((360 / n) * i, i));
-function FlowerIcon({ id }) {
-  const line = { stroke: "#8f8a82", strokeWidth: 0.7, strokeLinejoin: "round" };
-  let art = null;
-  if (id === "lily") {
-    art = (
-      <g>
-        {rot(6, (a) => <path key={a} d="M14 14C10.6 10.5 11.2 5.4 14 2.8 16.8 5.4 17.4 10.5 14 14Z" fill="#fbfaf4" {...line} transform={`rotate(${a} 14 14)`} />)}
-        {rot(5, (a) => <g key={a} transform={`rotate(${a + 18} 14 14)`}><path d="M14 14V8.6" stroke="#b7c48f" strokeWidth="0.7" /><circle cx="14" cy="8.2" r="0.9" fill="#d9895a" /></g>)}
-      </g>
-    );
-  } else if (id === "peony") {
-    art = (
-      <g {...line}>
-        {rot(8, (a) => <circle key={a} cx="14" cy="6.6" r="4.4" fill="#f5c9cf" transform={`rotate(${a} 14 14)`} />)}
-        {rot(6, (a) => <circle key={a} cx="14" cy="10" r="3.4" fill="#eea9b4" transform={`rotate(${a + 30} 14 14)`} />)}
-        <circle cx="14" cy="14" r="3" fill="#e5909e" />
-      </g>
-    );
-  } else if (id === "rose") {
-    art = (
-      <g {...line}>
-        <path d="M5 22C6 17 10 16 13 18 10 21 7 22 5 22Z" fill="#7fa37b" />
-        <path d="M23 22C22 17 18 16 15 18 18 21 21 22 23 22Z" fill="#6f9b72" />
-        <circle cx="14" cy="12.5" r="8" fill="#dc8f9a" />
-        <path d="M14 7.5C10 7.5 8.5 11 10 13.5S16 17 18 14 16.5 9 14 9.5 11.5 12 13 13 15.6 13.4 15.4 12" fill="none" stroke="#b9586a" strokeWidth="0.9" strokeLinecap="round" />
-      </g>
-    );
-  } else if (id === "daisy") {
-    art = (
-      <g>
-        {rot(14, (a) => <ellipse key={a} cx="14" cy="7" rx="1.6" ry="5" fill="#fdfcf6" {...line} transform={`rotate(${a} 14 14)`} />)}
-        <circle cx="14" cy="14" r="3.6" fill="#f1c654" {...line} />
-      </g>
-    );
-  } else if (id === "hydrangea") {
-    const pts = [[14, 6.5], [9.5, 9], [18.5, 9], [7.5, 14], [14, 12], [20.5, 14], [10, 18.5], [18, 18.5], [14, 20.5]];
-    const tones = ["#aebde6", "#c4b7e6", "#b4c8ea"];
-    art = (
-      <g>
-        <circle cx="14" cy="13.5" r="9.5" fill="#d7def3" {...line} />
-        {pts.map(([cx, cy], i) => (
-          <g key={i} transform={`rotate(${i * 23} ${cx} ${cy})`}>
-            {rot(4, (a) => <circle key={a} cx={cx} cy={cy - 1.4} r="1.35" fill={tones[i % 3]} transform={`rotate(${a} ${cx} ${cy})`} />)}
-            <circle cx={cx} cy={cy} r="0.5" fill="#f4f1e6" />
-          </g>
-        ))}
-      </g>
-    );
-  }
-  return <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">{art}</svg>;
-}
-
 const COPY = {
-  en: { rearrange: "Rearrange", reset: "Reset to default", save: "Save as default", saved: "Saved", cancel: "Cancel", done: "Done", cord: "Light cord: pull to switch between light and dark", noWebgl: "This browser could not draw the desk.", flowers: "Pick flowers" },
-  zh: { rearrange: "整理桌面", reset: "恢复默认", save: "存为默认", saved: "已保存", cancel: "取消", done: "完成", cord: "灯绳：拉一下切换浅色和深色", noWebgl: "这个浏览器无法绘制桌面。", flowers: "选一束花" },
+  en: { rearrange: "Rearrange", reset: "Reset to default", save: "Save as default", saved: "Saved", cancel: "Cancel", done: "Done", cord: "Light cord: pull to switch between light and dark", noWebgl: "This browser could not draw the desk." },
+  zh: { rearrange: "整理桌面", reset: "恢复默认", save: "存为默认", saved: "已保存", cancel: "取消", done: "完成", cord: "灯绳：拉一下切换浅色和深色", noWebgl: "这个浏览器无法绘制桌面。" },
 };
 
 const Icon = ({ d }) => (
@@ -186,24 +124,7 @@ export default function Desk3D({ isNight, isLampOn, onLampToggle, isActive }) {
   const [flash, setFlash] = useState(0);
   const [saved, setSaved] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [picker, setPicker] = useState(null);
-  const pickerRef = useRef(null);
-  const [pickerPos, setPickerPos] = useState(null);
-
-  /* keep the picker beside the vase, inside a 16px margin, and re-place it whenever the stage
-     changes size (window resize, iPad rotation); flip to the vase's left when the right is short */
-  const placePicker = useCallback(() => {
-    const stage = stageRef.current, el = pickerRef.current, api = sceneRef.current;
-    if (!stage || !el || !api) return;
-    const anchor = api.screenOf("lilies");
-    if (!anchor) return;
-    const W = stage.clientWidth, H = stage.clientHeight, pw = el.offsetWidth, ph = el.offsetHeight, M = 16, GAP = 18;
-    let left = anchor.x + GAP;
-    if (left + pw > W - M) left = anchor.x - GAP - pw;
-    left = Math.max(M, Math.min(left, W - M - pw));
-    const top = Math.max(M, Math.min(anchor.y - ph / 2, H - M - ph));
-    setPickerPos({ left, top });
-  }, []);
+  const [studio, setStudio] = useState(null);
 
   useEffect(() => {
     const a = {};
@@ -240,9 +161,23 @@ export default function Desk3D({ isNight, isLampOn, onLampToggle, isActive }) {
       const el = audioRef.current[key];
       if (el) { el.pause(); el.currentTime = 0; }
     };
+    /* lower the volume smoothly, then stop; used where a sound must end with its animation */
+    const fadeOut = (key, ms = 300) => {
+      const el = audioRef.current[key];
+      if (!el || el.paused) return;
+      const v0 = el.volume, t0 = performance.now();
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / ms);
+        el.volume = v0 * (1 - k);
+        if (k < 1) requestAnimationFrame(step);
+        else { el.pause(); el.currentTime = 0; el.volume = v0; }
+      };
+      requestAnimationFrame(step);
+    };
     const api = createDeskScene(gl, {
       play,
       stop,
+      fadeOut,
       loopOn: play,
       loopOff: stop,
       onLampToggle: () => latest.current.onLampToggle?.(),
@@ -250,7 +185,7 @@ export default function Desk3D({ isNight, isLampOn, onLampToggle, isActive }) {
       onCameraFlash: () => setFlash((n) => n + 1),
       onEditChange: setEditing,
       onError: () => setFailed(true),
-      onFlowerPick: ({ current }) => setPicker({ current }),
+      onFlowerPick: ({ current, vase }) => setStudio({ current, vase }),
       tip: (e, text) => {
         if (!e || !text) { setTip(null); return; }
         const r = stage.getBoundingClientRect();
@@ -266,36 +201,10 @@ export default function Desk3D({ isNight, isLampOn, onLampToggle, isActive }) {
   useEffect(() => { sceneRef.current?.setNight(isNight); }, [isNight]);
   useEffect(() => { sceneRef.current?.setLamp(isLampOn); }, [isLampOn]);
   useEffect(() => { sceneRef.current?.setMusic(isMusicPlaying); }, [isMusicPlaying]);
-  useEffect(() => {
-    if (!picker) return undefined;
-    const away = (e) => { if (!pickerRef.current?.contains(e.target)) setPicker(null); };
-    const esc = (e) => { if (e.key === "Escape") setPicker(null); };
-    // capture phase: the 3D canvas stops pointerdown from bubbling, so listen before it does
-    const id = setTimeout(() => document.addEventListener("pointerdown", away, true), 0);
-    document.addEventListener("keydown", esc);
-    pickerRef.current?.querySelector("[aria-pressed=true]")?.focus();
-    return () => { clearTimeout(id); document.removeEventListener("pointerdown", away, true); document.removeEventListener("keydown", esc); };
-  }, [picker]);
-  useEffect(() => { if (editing) setPicker(null); }, [editing]);
-  useLayoutEffect(() => {
-    if (picker) placePicker();
-    else setPickerPos(null);
-  }, [picker, placePicker]);
-  useEffect(() => {
-    if (!picker || !stageRef.current) return undefined;
-    let raf = 0;
-    const ro = new ResizeObserver(() => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(placePicker); // after the scene has re-fitted its camera
-    });
-    ro.observe(stageRef.current);
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
-  }, [picker, placePicker]);
-  /* The vase changes at once and the picker stays open (the tint moves to the
-     new flower); it closes on Escape or a click elsewhere. */
-  const chooseFlower = (id) => {
-    sceneRef.current?.setFlower(id);
-    setPicker({ current: id });
+  useEffect(() => { if (editing) setStudio(null); }, [editing]);
+  const finishBouquet = (list, vase) => {
+    sceneRef.current?.setBouquet(list, vase);
+    setStudio(null);
   };
   useEffect(() => {
     if (isActive) return;
@@ -331,24 +240,8 @@ export default function Desk3D({ isNight, isLampOn, onLampToggle, isActive }) {
         </div>
       ) : null}
       {flash ? <div key={flash} className="desk3d__flash" aria-hidden="true" /> : null}
-      {picker ? (
-        <div
-          ref={pickerRef}
-          className="desk3d__picker"
-          role="dialog"
-          aria-label={t.flowers}
-          style={pickerPos ? { left: pickerPos.left, top: pickerPos.top } : { left: 0, top: 0, visibility: "hidden" }}
-        >
-          <p className="desk3d__picker-title">{t.flowers}</p>
-          <div className="desk3d__flowers">
-            {FLOWERS.map((f) => (
-              <button key={f.id} type="button" className="desk3d__flower" aria-pressed={picker.current === f.id} onClick={() => chooseFlower(f.id)}>
-                <FlowerIcon id={f.id} />
-                {language === "zh" ? f.zh : f.en}
-              </button>
-            ))}
-          </div>
-        </div>
+      {studio ? (
+        <FlowerStudio initial={studio.current} initialVase={studio.vase} language={language} onDone={finishBouquet} onClose={() => setStudio(null)} />
       ) : null}
 
       <LightCord label={t.cord} onPull={pullCord} side={chromeSide} />

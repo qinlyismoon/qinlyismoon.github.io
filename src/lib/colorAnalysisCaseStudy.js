@@ -250,16 +250,16 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
   {
     id: "report",
     label: "The color report",
-    lead: "A clear answer, then what to wear.",
+    lead: "Try the result on your own face.",
     paragraphs: [
-      "The report gives one season, then explains it through the four attributes and the details it used. Makeup and hair previews are interactive — pick a shade, see it applied — so people can try the result on themselves.",
+      "The report goes from the four attributes to colors, accessories, makeup and hair. At makeup and hair, people can switch shades and see the change; the idea is to show it on their own face, and the prototype previews it on a sample.",
     ],
     screens: [
       scr("29-report-profile", "The four attributes and the details used"),
-      scr("30-report-palette", "Squares: recommended colors"),
-      scr("32-report-makeup", "Pick a shade, the preview changes"),
-      scr("33-report-hair", "Circles: hair shades to try"),
+      scr("30-report-palette", "Recommended colors"),
       scr("31-report-accessories", "Metals and bags for the season"),
+      scr("32-report-makeup", "Makeup: switch shades to try"),
+      scr("33-report-hair", "Hair: switch colors to try"),
     ],
   },
   {
@@ -459,16 +459,16 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
   {
     id: "report",
     label: "色彩测试结果",
-    lead: "明确的答案，然后告诉你怎么穿。",
+    lead: "把结果试在自己脸上。",
     paragraphs: [
-      "报告给出一个季型，再通过四个属性和用到的个人信息解释它。妆容和发色预览可交互——选一个色号就能看到上妆效果——用户可以直接把结果试在自己身上。",
+      "报告从四个属性讲到颜色、配饰、妆容和发色。到妆容和发色这一步，可以切换色号看效果；设想中是直接显示在用户自己脸上，原型里先用示例图预览。",
     ],
     screens: [
       scr("29-report-profile", "四个属性与用到的个人信息"),
-      scr("30-report-palette", "方形：推荐的颜色"),
-      scr("32-report-makeup", "选择色号，预览随之变化"),
-      scr("33-report-hair", "圆形：可以试的发色"),
+      scr("30-report-palette", "推荐的颜色"),
       scr("31-report-accessories", "这个季型的金属与包"),
+      scr("32-report-makeup", "妆容：切换色号试试"),
+      scr("33-report-hair", "发色：切换颜色试试"),
     ],
   },
   {

@@ -199,100 +199,215 @@
   }
 }
 
-/* Flower picker — opens beside the vase. Same panel as the dock's
-   Settings (see .site-dock__settings): 16px radius, no border, the
-   shared elevation, and the small caps-style label above the choices. */
-.desk3d__picker {
+/* Flower studio — an illustrated card for arranging the vase. Same shell as the
+   dock's Settings panel (16px radius, no border, shared elevation, lowercase
+   grey label); the illustration sits on a soft tinted ground. */
+.flower-studio {
+  --flower-studio-glow: color-mix(in srgb, var(--color-text) 3%, transparent);
+  --flower-studio-line: color-mix(in srgb, var(--color-text) 16%, transparent);
+  --flower-studio-shadow: color-mix(in srgb, var(--color-text) 8%, transparent);
+  --flower-studio-table: color-mix(in srgb, var(--color-text) 4%, transparent);
+  --flower-studio-tile: color-mix(in srgb, var(--color-text) 4%, transparent);
+  --flower-studio-glass: color-mix(in srgb, #cfe3d8 42%, transparent);
+  --flower-studio-water: color-mix(in srgb, #a9cdbb 40%, transparent);
   position: absolute;
-  z-index: 4;
-  width: 13.5rem;
-  padding: var(--space-3);
-  border: 0;
-  border-radius: 16px;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: color-mix(in srgb, var(--color-background) 40%, transparent);
+  animation: flower-studio-fade 220ms ease both;
+}
+.flower-studio__card {
+  width: min(36rem, 100%);
+  max-height: calc(100% - 8px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: 0.85rem;
+  padding: 1rem 1.15rem 1.15rem;
+  border-radius: 18px;
   background: var(--color-surface);
   box-shadow: var(--elev-3);
   color: var(--color-text);
-  display: grid;
-  gap: 0.4rem;
-}
-
-.desk3d__picker-title {
-  margin: 0;
-  color: var(--color-text-secondary);
   font-family: var(--font-ui);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: var(--weight-ui);
+  animation: flower-studio-rise 260ms cubic-bezier(.2,.8,.2,1) both;
 }
-
-/* Rows extend a little past the text column so the hover tint has room,
-   while the icons still line up with the label above. */
-.desk3d__flower {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: calc(100% + 1rem);
-  margin: 0 -0.5rem;
-  min-height: 40px;
-  padding: 0 0.5rem;
+.flower-studio__head { display: flex; align-items: center; gap: 0.6rem; }
+.flower-studio__title {
+  margin: 0;
+  flex: 1;
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+  text-transform: lowercase;
+}
+.flower-studio__title:lang(zh) { text-transform: none; }
+.flower-studio__close {
+  margin-left: 0.15rem;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -4px -6px -4px 0;
   border: 0;
   border-radius: 8px;
   background: none;
-  color: var(--color-text);
-  font-family: var(--font-ui);
-  font-size: 0.8125rem;
-  letter-spacing: 0.01em;
-  text-align: left;
+  color: var(--color-text-secondary);
   cursor: pointer;
-  /* UI never inherits the serif reading weight. */
-  font-weight: 500;
 }
-
-.desk3d__flower svg {
-  flex: none;
-  width: 28px;
-  height: 28px;
+.flower-studio__close:hover { background: color-mix(in srgb, var(--color-text) 6%, transparent); color: var(--color-text); }
+.flower-studio__scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 62dvh;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
-
-.desk3d__flower:hover,
-.desk3d__flower[aria-pressed="true"] {
-  background: color-mix(in srgb, var(--color-text) 6%, transparent);
-}
-
-/* Flower picker v4 — a list, not a segmented control. Shares the Settings
-   panel's shell and label (same width of padding, lowercase grey label,
-   type size) but keeps its own selected state: a soft natural-grey tint on
-   the chosen row, no white thumb, no track. It stays open after a pick. */
-.desk3d__picker {
-  width: 13rem;
-  padding: 0.85rem 0.95rem;
-  gap: 0.5rem;
-}
-.desk3d__picker-title {
-  margin: 0;
-  font-size: 0.8rem;
-  font-weight: var(--weight-ui);
-  letter-spacing: 0;
-  text-transform: lowercase;
-}
-.desk3d__picker-title:lang(zh) { text-transform: none; }
-.desk3d__flowers { display: grid; gap: 2px; }
-.desk3d__flower {
-  gap: 0.6rem;
-  width: calc(100% + 0.8rem);
-  margin: 0 -0.4rem;
-  min-height: 2rem;
-  padding: 0 0.4rem;
-  border-radius: 8px;
-  background: none;
-  font-size: 0.8rem;
-  font-weight: var(--weight-ui);
-  letter-spacing: 0;
-  color: var(--color-text);
+.flower-studio__stem { cursor: pointer; transform-box: view-box; transform-origin: 0 0; animation: flower-studio-sway 5s ease-in-out var(--delay) infinite alternate; }
+.flower-studio__stem.is-fresh { animation: flower-studio-in 520ms cubic-bezier(.2,.9,.25,1.15) both; }
+.flower-studio__stem:hover { filter: brightness(1.03) drop-shadow(0 1px 1.5px rgb(0 0 0 / .12)); }
+.flower-studio__stem:focus-visible { outline: none; filter: drop-shadow(0 0 2px var(--color-text)); }
+.flower-studio__card:focus { outline: none; }
+.flower-studio__stem { outline: none; }
+.flower-studio__tray { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.55rem; }
+.flower-studio__tile {
+  position: relative;
+  display: grid;
+  padding: 0.7rem 0.3rem 0.65rem;
+  border-radius: 12px;
+  background: var(--flower-studio-tile);
   transition: background 200ms ease;
 }
-.desk3d__flower svg { width: 20px; height: 20px; }
-.desk3d__flower:hover { background: color-mix(in srgb, var(--color-text) 5%, transparent); }
-.desk3d__flower[aria-pressed="true"] { background: color-mix(in srgb, var(--color-text) 8%, transparent); }
-.desk3d__flower:focus-visible { outline: 2px solid var(--color-text); outline-offset: 1px; }
+.flower-studio__tile:hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
+.flower-studio__pick {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: color 200ms ease;
+}
+.flower-studio__pick svg { width: 100%; max-width: 64px; height: auto; aspect-ratio: 68 / 82; overflow: visible; transition: transform 260ms cubic-bezier(.2,.8,.2,1); }
+.flower-studio__tile:hover .flower-studio__pick { color: var(--color-text); }
+.flower-studio__tile:hover .flower-studio__pick svg { transform: translateY(-2px) rotate(-3deg); }
+.flower-studio__pick:active { cursor: grabbing; }
+.flower-studio__pick:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+.flower-studio__pick[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+/* colour: one dot in the tile's corner shows the current colour; it opens a small palette */
+.flower-studio__colorbtn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 2.6px color-mix(in srgb, var(--color-text) 18%, transparent);
+  cursor: pointer;
+  transition: transform 160ms ease;
+}
+.flower-studio__colorbtn:hover, .flower-studio__colorbtn[aria-expanded="true"] { transform: scale(1.18); }
+.flower-studio__colorbtn:focus-visible { outline: 2px solid var(--color-text); outline-offset: 3px; }
+.flower-studio__palette {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  box-shadow: var(--elev-3);
+  transform: translateX(-50%);
+  animation: flower-studio-pop 180ms cubic-bezier(.2,.8,.2,1) both;
+}
+.flower-studio__swatch {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--color-text) 22%, transparent);
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.flower-studio__swatch:hover { transform: scale(1.12); }
+.flower-studio__swatch[aria-checked="true"] { box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 3.2px var(--color-text-secondary); }
+.flower-studio__swatch:focus-visible { outline: 2px solid var(--color-text); outline-offset: 3px; }
+@keyframes flower-studio-pop { from { opacity: 0; transform: translate(-50%, 4px) scale(.96); } }
+/* vase choice: a small pill standing on the table, just right of the vase */
+.flower-studio__stage { position: relative; }
+.flower-studio__cast { opacity: 0.16; }
+.flower-studio__cast * { fill: #3a342c !important; stroke: #3a342c !important; }
+.flower-studio__vases { position: absolute; display: flex; gap: 2px; padding: 2px; border-radius: 10px; background: color-mix(in srgb, var(--color-surface) 82%, transparent); box-shadow: 0 1px 3px rgb(0 0 0 / .08); transform: translateY(-100%); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.flower-studio__vase {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: background 200ms ease, color 200ms ease;
+}
+.flower-studio__vase:hover { color: var(--color-text); }
+.flower-studio__vase[aria-checked="true"] { background: color-mix(in srgb, var(--color-text) 9%, transparent); color: var(--color-text); }
+.flower-studio__vase:focus-visible { outline: 2px solid var(--color-text); outline-offset: 1px; }
+.flower-studio__ghost { position: fixed; z-index: 10; width: 64px; height: 128px; transform: translate(-50%, -88%); pointer-events: none; overflow: visible; filter: drop-shadow(0 6px 8px rgb(0 0 0 / .14)); }
+.flower-studio__foot { display: flex; align-items: center; gap: 0.6rem; padding-top: 0.15rem; }
+.flower-studio__slots { flex: 1; display: flex; align-items: center; gap: 6px; }
+.flower-studio__slots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-text) 12%, transparent);
+  transition: background 220ms ease, transform 220ms ease;
+}
+.flower-studio__slots i.is-on { background: var(--color-text-secondary); transform: scale(1.15); }
+.flower-studio__slots.is-nudged { animation: flower-studio-nudge 360ms ease; }
+.flower-studio__btn {
+  min-height: 2.25rem;
+  padding: 0 1.15rem;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 200ms ease, opacity 200ms ease;
+}
+.flower-studio__btn:hover { background: color-mix(in srgb, var(--color-text) 10%, transparent); }
+.flower-studio__btn--primary { background: var(--color-text); color: var(--color-surface); }
+.flower-studio__btn--primary:hover { background: color-mix(in srgb, var(--color-text) 86%, transparent); }
+.flower-studio__btn:disabled { opacity: .4; cursor: default; }
+.flower-studio__btn:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+@keyframes flower-studio-fade { from { opacity: 0; } }
+@keyframes flower-studio-rise { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+@keyframes flower-studio-sway { from { transform: rotate(calc(var(--sway) * -1)); } to { transform: rotate(var(--sway)); } }
+@keyframes flower-studio-in { 0% { transform: translateY(-40px) scale(.9); opacity: 0; } 60% { opacity: 1; } 100% { transform: none; } }
+@keyframes flower-studio-nudge { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) {
+  .flower-studio, .flower-studio__card, .flower-studio__stem, .flower-studio__stem.is-fresh,
+  .flower-studio__slots.is-nudged, .flower-studio__palette { animation: none; }
+  .flower-studio__pick svg { transition: none; }
+}

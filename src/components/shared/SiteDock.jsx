@@ -80,6 +80,14 @@ export default function SiteDock() {
   const labels = getSettingsLabels(language);
   const dockCopy = DOCK_COPY[language] ?? DOCK_COPY.en;
   const [settingsOpen, setSettingsOpen] = useState(false);
+  // When a setting reflows the page (language, type, mode), the browser
+  // nudges the scroll position to keep your place. That is not the reader
+  // scrolling, so for a moment afterwards it must not tuck the dock away
+  // or close Settings.
+  const reflowAt = useRef(0);
+  const markReflow = () => {
+    reflowAt.current = performance.now();
+  };
   const [pendingId, setPendingId] = useState(null);
   const [expanded, setExpanded] = useState(() => {
     try {
@@ -184,6 +192,10 @@ export default function SiteDock() {
       const previous = lastTop.get(target) ?? top;
       lastTop.set(target, top);
       const delta = top - previous;
+      if (performance.now() - reflowAt.current < 1200) {
+        travel = 0;
+        return;
+      }
       if (top <= TOP_ZONE) {
         travel = 0;
         setScrollHidden(false);
@@ -213,6 +225,11 @@ export default function SiteDock() {
   useEffect(() => {
     if (!settingsOpen) return undefined;
     const onPointerDown = (event) => {
+      // During a page transition (switching language) the page is covered
+      // by a snapshot; a tap there is not a tap outside the panel.
+      const root = document.documentElement;
+      if (root.classList.contains("page-transitioning") || event.target === root) return;
+      if (performance.now() - reflowAt.current < 600) return;
       if (!rootRef.current?.contains(event.target)) {
         setSettingsOpen(false);
         setPendingId(null);
@@ -348,14 +365,18 @@ export default function SiteDock() {
                 {language === "zh" ? "语言" : "language"}
               </span>
               <SegmentedChoice
+                className="seg-choice--equal"
                 ariaLabel={labels.language}
                 value={language}
                 onChange={(id) => {
-                  if (id !== language) toggleLanguage();
+                  if (id !== language) {
+                    markReflow();
+                    toggleLanguage();
+                  }
                 }}
                 options={[
                   { id: "en", label: "EN" },
-                  { id: "zh", label: "中文" },
+                  { id: "zh", label: "中" },
                 ]}
               />
             </div>
@@ -364,7 +385,10 @@ export default function SiteDock() {
               <SegmentedChoice
                 ariaLabel={labels.mode}
                 value={themeMode}
-                onChange={setThemeMode}
+                onChange={(id) => {
+                  markReflow();
+                  setThemeMode(id);
+                }}
                 options={THEME_MODES.map((id) => ({
                   id,
                   label: labels.modes[id] ?? id,
@@ -377,7 +401,10 @@ export default function SiteDock() {
               <SegmentedChoice
                 ariaLabel={labels.type}
                 value={typeVoice}
-                onChange={setTypeVoice}
+                onChange={(id) => {
+                  markReflow();
+                  setTypeVoice(id);
+                }}
                 options={TYPE_VOICES.map((id) => ({
                   id,
                   label: labels.typeVoices[id] ?? id,
