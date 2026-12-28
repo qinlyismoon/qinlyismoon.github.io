@@ -17,6 +17,7 @@ import { getHomeCopy } from "../../lib/copy";
 import { getHomeBentoCopy } from "../../lib/homeBento";
 import { PORTFOLIO_LINKS } from "../../lib/links";
 import {
+  DESK_PROJECT,
   HOME_VIBE_FOLDER_IDS,
   getHomeRails,
   getProjectById,
@@ -42,12 +43,20 @@ export default function HomeBento() {
   const rails = useMemo(() => getHomeRails(lens), [lens]);
   const furin = useMemo(() => getProjectById("onomichi-furin"), []);
   // Vibe folder uses static thumbs; the front Furin square keeps the gif.
+  // Phoebe's Desk rides along as a folder cover; it opens the desk itself.
   const vibeProjects = useMemo(
-    () => HOME_VIBE_FOLDER_IDS.map(getProjectById).filter(Boolean),
-    [],
+    () => [
+      ...HOME_VIBE_FOLDER_IDS.map(getProjectById).filter(Boolean),
+      { ...DESK_PROJECT, title: bento.deskTitle },
+    ],
+    [bento.deskTitle],
   );
 
   const handleOpen = (project) => {
+    if (project?.id === DESK_PROJECT.id) {
+      navigateToDesk({ silent: true });
+      return;
+    }
     // Furin: jump straight into the live prototype. Swim Balance (no
     // live site) opens its case study.
     if (project?.liveUrl && project.id === "onomichi-furin") {
@@ -222,13 +231,12 @@ export default function HomeBento() {
           />
         </div>
 
-        <div className="home-bento__chapter">
-          <p className="home-bento__bridge">{bento.statusBridge}</p>
-          {/* Life: what I do, and where I live. */}
-          <div className="home-bento__split home-bento__split--life">
-            <HobbyListTile label={bento.hobbiesLabel} items={bento.hobbies} />
-            <HomeStatusTiles language={language} copy={bento} />
-          </div>
+        {/* Life: what I do, and where I live. The sentence belongs to the
+            city card, so on phones it moves down to sit right above it. */}
+        <div className="home-bento__split home-bento__split--life">
+          <p className="home-bento__bridge home-bento__bridge--life">{bento.statusBridge}</p>
+          <HobbyListTile label={bento.hobbiesLabel} items={bento.hobbies} />
+          <HomeStatusTiles language={language} copy={bento} />
         </div>
       </section>
 

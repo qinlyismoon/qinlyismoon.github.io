@@ -12480,9 +12480,7 @@ body:not([data-page="home"]) .editorial-thread {
 }
 
 /* ════════ Facts card ════════
-   One grey tile in the system's surface and radius, no rules inside.
-   Focus is the first field of the same label/value grid, spanning the
-   full width — same labels, same type, just one step darker. */
+   One grey tile in the system's surface and radius, no rules inside. */
 .vibe-detail__header-facts:has(> .vibe-detail__facts-card:first-child) {
   margin-top: 0;
 }
@@ -12513,17 +12511,6 @@ body:not([data-page="home"]) .editorial-thread {
   font-size: 0.9rem;
   line-height: 1.5;
 }
-
-.vibe-detail__facts-card .case-study__fact--focus {
-  grid-column: 1 / -1;
-}
-
-.vibe-detail__facts-card .case-study__fact--focus dd {
-  max-width: 44rem;
-  font-size: 0.98rem;
-  color: var(--color-text);
-}
-
 
 /* ———————————————————————————————————————————————————————————————
    Case-study theme colors. One color per case study, only on key
@@ -13925,3 +13912,150 @@ body:not([data-page="home"]) .editorial-thread {
   object-fit: contain;
 }
 .vibe-detail__main .mm-map__legend { border-top: 0; padding-top: 0; margin-top: 2.25rem; }
+
+.vibe-detail[data-project="money-map"] .case-study__figure img[src*="preview-withdraw"] {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 560px;
+  margin-inline: auto;
+  aspect-ratio: 610 / 1248;
+  object-fit: contain;
+}
+
+/* findings: problems → the state each one points to */
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr auto auto; column-gap: 0.75rem; padding: var(--space-4); }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-groups__col { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-groups__seen { padding: 0.2rem 0.9rem; }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-groups__label { margin: 0 0 0.35rem; font-size: 0.72rem; color: var(--color-text-secondary); }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-groups__text { margin: 0 0 0.25rem; font-size: 0.85rem; line-height: 1.45; color: var(--color-text); }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-groups__arrow { width: 1.5rem; margin: 0.9rem auto; transform: rotate(90deg); }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-groups__state { padding: 0.9rem; border-radius: 14px; background: var(--color-background); text-align: center; }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-groups__name { margin: 0; font-size: 1rem; font-weight: 700; color: var(--color-text); }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-groups__q { margin: 0.15rem 0 0; font-size: 0.82rem; color: var(--color-text-secondary); }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-stages__row { grid-template-columns: 1.1fr 1.5fr 1.2fr 1.3fr; }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-stages--options .mm-stages__row { grid-template-columns: 0.6fr 1.6fr 1.2fr 1.2fr; }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-stages__open { width: fit-content; background: linear-gradient(transparent 55%, #dbe76c 55%); font-weight: 600; }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-after { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: 1.75rem; align-items: center; padding: var(--space-4); }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-after__phone { display: block; width: auto; max-width: 100%; height: auto; max-height: 520px; margin: 0 auto; aspect-ratio: 610 / 1248; object-fit: contain; }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-after__rows { display: grid; gap: 1.5rem; }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-after__when { margin: 0 0 0.45rem; font-size: 0.9rem; font-weight: 650; color: var(--color-text); }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-after__toast { display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.9rem; border-radius: 14px; background: #1c1d1f; font-size: 0.8rem; color: #fff; }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-after__toast svg { flex: none; width: 1.1rem; fill: none; stroke: #dbe76c; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-after__toast span { flex: 1; min-width: 0; color: #fff; }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-after__toast b { flex: none; font-weight: 600; color: #dbe76c; }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-after__next { margin: 0.45rem 0 0; font-size: 0.8rem; line-height: 1.45; color: var(--color-text-secondary); }
+/* case card follows the same order everywhere: goal, money, progress */
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__states > div:nth-child(2) { order: -1; }
+@media (max-width: 760px) {
+  .vibe-detail[data-project="money-map"] .vibe-detail__main .mm-groups, .vibe-detail[data-project="money-map"] .vibe-detail__main .mm-after { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 1.25rem; }
+  .vibe-detail[data-project="money-map"] .vibe-detail__main .mm-groups__col { display: block; }
+  .vibe-detail[data-project="money-map"] .vibe-detail__main .mm-stages__row, .vibe-detail[data-project="money-map"] .vibe-detail__main .mm-stages--options .mm-stages__row { grid-template-columns: 1fr 1fr; }
+}
+
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__result .mm-moves__detail .mm-moves__states { gap: 0.9rem; }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__result .mm-moves__detail .mm-moves__states > div,
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__result .mm-moves__detail .mm-moves__states > div + div { margin: 0; padding: 0; }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .case-study__figures:has(img[src*="preview-withdraw"]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .case-study__figures:has(img[src*="preview-withdraw"]) .case-study__figure { margin: 0; min-width: 0; }
+@media (max-width: 760px) { .vibe-detail[data-project="money-map"] .vibe-detail__main .case-study__figures:has(img[src*="preview-withdraw"]) { grid-template-columns: 1fr; } }
+
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-groups__text { align-self: end; margin: 0; padding: 0 0.6rem; font-size: 0.85rem; text-align: center; text-wrap: balance; color: var(--color-text-secondary); }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-groups__q { margin-top: 0.3rem; font-size: 0.85rem; text-wrap: balance; color: var(--color-text); }
+
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-stages--stages .mm-stages__row { grid-template-columns: 1.5fr 0.9fr 0.9fr 1.3fr; }
+@media (max-width: 760px) { .vibe-detail[data-project="money-map"] .vibe-detail__main .mm-stages--stages .mm-stages__row { grid-template-columns: 1fr 1fr; } }
+
+/* findings: three equal cards, question first */
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto; column-gap: 0.75rem; padding: var(--space-4); }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-trio__card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; padding: 1.1rem 1.2rem 1.2rem; border-radius: 16px; background: var(--color-background); }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-trio__name { margin: 0 0 0.6rem; font-size: 0.78rem; font-weight: 600; color: var(--color-text-secondary); }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-trio__q { margin: 0 0 0.6rem; font-size: 1.1rem; font-weight: 700; line-height: 1.3; text-wrap: balance; color: var(--color-text); }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-trio__seen { margin: 0; font-size: 0.82rem; line-height: 1.5; color: var(--color-text-secondary); }
+@media (max-width: 760px) {
+  .vibe-detail[data-project="money-map"] .vibe-detail__main .mm-trio { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 0.6rem; }
+  .vibe-detail[data-project="money-map"] .vibe-detail__main .mm-trio__card { display: block; }
+}
+
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-stages--options .mm-stages__row { grid-template-columns: 0.75fr 1.6fr 1.2fr 1.2fr; }
+@media (max-width: 760px) { .vibe-detail[data-project="money-map"] .vibe-detail__main .mm-stages--options .mm-stages__row { grid-template-columns: 1fr 1fr; } }
+
+/* trade-offs: Gain / Cost / Why it's worth it (same format as Leaf Note) */
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-trade { display: grid; padding: 0.6rem var(--space-4); }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-trade__row { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1rem; padding: 0.85rem 0; }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-trade__row + .mm-trade__row { border-top: 1px solid color-mix(in srgb, var(--color-text) 9%, transparent); }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-trade__k { display: flex; align-items: center; align-self: start; gap: 0.5rem; margin: 0; font-size: 0.85rem; font-weight: 600; line-height: 1.55; color: var(--color-text-secondary); }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-trade__k i { display: grid; place-items: center; width: 1.1rem; height: 1.1rem; border-radius: 999px; font-style: normal; font-size: 0.8rem; font-weight: 700; line-height: 1; color: #fff; }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-trade__k i.is-gain { background: #7f9f72; }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-trade__k i.is-cost { background: #cfa69d; }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-trade__v { margin: 0; font-size: 0.85rem; line-height: 1.55; color: var(--color-text); }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-trade__row--worth .mm-trade__k { color: var(--color-text); }
+.vibe-detail[data-project="money-map"] .vibe-detail__main .mm-trade__row--worth .mm-trade__v { font-weight: 600; }
+@media (max-width: 760px) { .vibe-detail[data-project="money-map"] .vibe-detail__main .mm-trade__row { grid-template-columns: 1fr; gap: 0.3rem; } }
+
+/* ════════ Case-study chapters: a clear break between, a clear title on top ════════
+   The break between chapters is more than twice any gap inside one
+   (48–64px), and the chapter title outranks every subheading below it.
+   No background bands: a grey surface already means "this is a tile".
+     L1 project title  28–34px
+     L2 chapter title  22–26px
+     L3 subheadings    16–18px */
+.vibe-detail {
+  --chapter-gap: 9rem;
+}
+
+.vibe-detail__title {
+  font-size: clamp(1.75rem, 3vw, 2.125rem);
+}
+
+.vibe-detail__sections--chapters,
+.vibe-detail__sections:has(> .vibe-detail__section > .vibe-detail__index) {
+  gap: var(--chapter-gap);
+}
+
+.case-study__section + .case-study__section {
+  margin-top: var(--chapter-gap);
+}
+
+.vibe-detail__index + .vibe-detail__chapter-title,
+.vibe-detail__index + h3,
+.vibe-detail__section > .vibe-detail__index + dt {
+  margin-top: -0.7rem;
+  margin-bottom: var(--space-4);
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2.4vw, 1.625rem);
+  font-weight: var(--weight-reading-title);
+  line-height: 1.25;
+  letter-spacing: -0.018em;
+}
+
+@media (max-width: 680px) {
+  .vibe-detail {
+    --chapter-gap: 6.5rem;
+  }
+}
+
+/* The numeral is smaller on phones, so the title tucks in less. */
+@media (max-width: 680px) {
+  .vibe-detail__index + .vibe-detail__chapter-title,
+  .vibe-detail__index + h3,
+  .vibe-detail__section > .vibe-detail__index + dt {
+    margin-top: -0.3rem;
+  }
+}
+
+/* The header (title, summary, facts) also needs a clear break before 01. */
+.vibe-detail__main .vibe-detail__sections--chapters,
+.vibe-detail__main .vibe-detail__sections:has(> .vibe-detail__section > .vibe-detail__index),
+.vibe-detail__main .case-study {
+  margin-top: 4rem;
+}
+
+@media (max-width: 680px) {
+  .vibe-detail__main .vibe-detail__sections--chapters,
+  .vibe-detail__main .vibe-detail__sections:has(> .vibe-detail__section > .vibe-detail__index),
+  .vibe-detail__main .case-study {
+    margin-top: 2.5rem;
+  }
+}

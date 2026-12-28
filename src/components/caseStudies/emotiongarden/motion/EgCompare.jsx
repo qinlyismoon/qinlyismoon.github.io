@@ -5,7 +5,8 @@ import "./compare.css";
 /* ---------------------------------------------------------------------------
  * Before / after, at a glance. For each interaction detail: the early
  * experience (✗) and the refined one (✓), each as a small looping sketch
- * with one line of text, then one line on why. The hands-on demo follows.
+ * with one line of text; the refined line also says why it is better. The
+ * hands-on demo follows.
  * ------------------------------------------------------------------------- */
 
 const COPY = {
@@ -15,34 +16,26 @@ const COPY = {
       "每拖一步，山丘重新生成、花重画一遍，画面一直在闪。",
     ],
     after: [
-      "Flowers, hills and dates slide together as one picture.",
-      "花、山丘和日期作为一幅画面一起滑动。",
+      "Flowers, hills and dates slide as one picture, so your eye can stay on the same flower.",
+      "花、山丘和日期一起滑动，眼睛能一直跟着同一朵花。",
     ],
     try: [
       "Drag the window on the strip, or just watch it play.",
       "拖动下方条上的时间窗口，或者先看它自动播放。",
     ],
-    why: [
-      "While you drag, your eye follows the same flowers. A flicker loses them.",
-      "拖动时，眼睛跟着同一批花；画面一闪，就找不到刚才看的那一朵。",
-    ],
   },
   reading: {
     before: [
-      "The line jumped from day to day, and the card re-sorted its rows every day.",
+      "The line jumped from day to day, and rows in the card kept trading places.",
       "竖线一天一跳，浮窗每天重新排序，行的位置一直在换。",
     ],
     after: [
-      "The line glides, a dot rides each curve, and every feeling keeps its row.",
-      "竖线平滑滑过，圆点沿着曲线走，每种感受固定在自己那一行。",
+      "The line glides, rows stay put and the weather follows, so days are easy to compare.",
+      "竖线平滑滑过，每种感受固定一行，天气跟着变，不同的日子一眼就能对比。",
     ],
     try: [
       "Move across the chart, or just watch it play.",
       "在图上左右移动，或者先看它自动播放。",
-    ],
-    why: [
-      "With rows in fixed places, you compare days by glancing at the numbers.",
-      "行的位置固定，扫一眼数字就能对比不同的日子。",
     ],
   },
   brush: {
@@ -51,16 +44,12 @@ const COPY = {
       "图下单独一条选择栏，拖一步，图表就重切一次。",
     ],
     after: [
-      "The pick waits on the chart with a summary, then zooms in when you confirm.",
-      "选区先停在图上给出摘要，确认后再平滑推近。",
+      "The pick waits with a summary, so you can check and adjust it before zooming in.",
+      "选区先停在图上给出摘要，看清了、调好了，再确认推近。",
     ],
     try: [
       "Drag across the chart to pick some days, then press Look closer. In the early version, drag on the strip below the chart.",
       "在图上拖出一段日子，再点「看近一点」。切到早期版本时，在图下方的条上拖动。",
-    ],
-    why: [
-      "You see what you picked before you step in, and can still adjust it.",
-      "先看清选了什么，再决定进去；没进去之前，还能随时调整。",
     ],
   },
   pass: {
@@ -69,34 +58,12 @@ const COPY = {
       "排名一变，整个列表重画，行直接出现在新位置。",
     ],
     after: [
-      "Each row slides to its new rank; the rising one passes in front.",
-      "每一行滑到新的名次，上升的那行从前面经过。",
+      "Each row slides to its new rank, so you can see what rose and what fell.",
+      "每一行滑到新的名次，看得见谁升了、谁降了。",
     ],
     try: [
       "Switch between Longest and Most often, or open a row. Or just watch it play.",
       "切换「最久」和「最常」，或者点开一行；也可以先看它自动播放。",
-    ],
-    why: [
-      "You can see where each row went, so the change itself tells you something.",
-      "看得见每一行去了哪里，排序的变化本身就是信息。",
-    ],
-  },
-  weather: {
-    before: [
-      "Numbers swapped in place and the legend kept a fixed order.",
-      "数字直接换成新值，图例顺序固定不变。",
-    ],
-    after: [
-      "Shares glide to their new values and the largest weather moves to the top.",
-      "比例平滑变到新值，占比最大的天气移到第一行。",
-    ],
-    try: [
-      "Tap a day or use the arrows at either end, or just watch it play.",
-      "点一天，或者用两端的箭头；也可以先看它自动播放。",
-    ],
-    why: [
-      "The change shows itself. You don't have to remember yesterday's numbers.",
-      "变化自己显现出来，不用记住前一天的数字。",
     ],
   },
 };
@@ -281,15 +248,15 @@ function BrushSketch({ after }) {
   );
 }
 
-function Rows({ items, prefix, bars = false }) {
-  // items: [emotion, rowClass, barScaleClass?, width]
+function Rows({ items, prefix }) {
+  // items: [emotion, rowClass, width]
   return items.map(([e, k, w], i) => (
     <g key={k} className={`${prefix}${k}`}>
       <rect x="10" y={8 + i * 28} width="180" height="24" rx="6" fill="#f7f7f5" />
       <circle cx="24" cy={20 + i * 28} r="5" fill={C(e)} />
-      <rect x="36" y={18 + i * 28} width={bars ? 40 : 46} height="4" rx="2" fill="#cfccc2" />
+      <rect x="36" y={18 + i * 28} width="46" height="4" rx="2" fill="#cfccc2" />
       <rect x="96" y={18 + i * 28} width="84" height="4" rx="2" fill="#ecebe5" />
-      <rect className={bars ? `${prefix}w${k}` : ""} x="96" y={18 + i * 28} width={bars ? 84 : w} height="4" rx="2" fill={C(e)} />
+      <rect x="96" y={18 + i * 28} width={w} height="4" rx="2" fill={C(e)} />
     </g>
   ));
 }
@@ -310,29 +277,11 @@ function PassSketch({ after }) {
   );
 }
 
-function WeatherSketch({ after }) {
-  // Day 1: clear 60 · rain 25 · mist 15. Day 2: rain 55 · mist 25 · clear 20.
-  return (
-    <svg viewBox="0 0 200 100" className="eg-cmp__svg" aria-hidden="true">
-      <Rows
-        bars
-        prefix={after ? "cmp-wx-a__" : "cmp-wx-b__"}
-        items={[
-          ["joy", "a"],
-          ["fear", "c"],
-          ["sadness", "b"],
-        ]}
-      />
-    </svg>
-  );
-}
-
 const SKETCH = {
   window: WindowSketch,
   reading: ReadingSketch,
   brush: BrushSketch,
   pass: PassSketch,
-  weather: WeatherSketch,
 };
 
 const Mark = ({ ok }) => (
@@ -375,10 +324,6 @@ export default function EgCompare({ kind }) {
           </figcaption>
         </figure>
       </div>
-      <p className="eg-cmp__why">
-        <span>{zh ? "为什么" : "Why"}</span>
-        {t(copy.why)}
-      </p>
       <div className="eg-cmp__try">
         <span>{zh ? "亲手试一下" : "Try it"}</span>
         <p>{t(copy.try)}</p>

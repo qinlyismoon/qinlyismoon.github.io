@@ -2,13 +2,13 @@ import { useLayoutEffect, useRef, useState } from "react";
 import {
   CodeBlock,
   DemoFrame,
-  EMO,
   MOVE,
   Seg,
   useAutoplay,
   useReducedMotion,
   useZh,
 } from "./MotionKit";
+import { BLEND, Bead, Bloom, Wash, madeOf, washR } from "../Marks";
 
 /* ---------------------------------------------------------------------------
  * "What you lived most" — re-sorting and opening a row.
@@ -23,22 +23,15 @@ import {
  * <details> that snap open and shut with no transition.
  * ------------------------------------------------------------------------- */
 
+// at: the days (0–29) each moment came.
 const ROWS = [
-  { e: "anticipation", h: 9.5, n: 4 },
-  { e: "sadness", h: 7.0, n: 9 },
-  { e: "joy", h: 6.2, n: 12 },
-  { e: "fear", h: 4.8, n: 7 },
-  { e: "trust", h: 3.1, n: 10 },
-  { e: "anger", h: 1.4, n: 3 },
-];
-const NAMES_ZH = {
-  anticipation: "期待",
-  sadness: "悲伤",
-  joy: "喜悦",
-  fear: "恐惧",
-  trust: "信任",
-  anger: "愤怒",
-};
+  { e: "anticipation", h: 9.5, at: [12, 13, 26, 29] },
+  { e: "remorse", h: 7.0, at: [3, 4, 9, 14, 15, 16, 21, 22, 27] },
+  { e: "joy", h: 6.2, at: [0, 2, 3, 5, 8, 9, 12, 17, 18, 23, 24, 28] },
+  { e: "anxiety", h: 4.8, at: [6, 11, 12, 19, 20, 25, 26] },
+  { e: "curiosity", h: 3.1, at: [1, 2, 3, 6, 9, 10, 15, 21, 22, 29] },
+  { e: "anger", h: 1.4, at: [7, 18, 24] },
+].map((r) => ({ ...r, n: r.at.length }));
 
 // What opens under each row: its pattern · in your words · what you did.
 const MORE = {
@@ -47,9 +40,9 @@ const MORE = {
     words: ["“Can’t stop thinking about Friday.”", "「一直在想周五的事。」"],
     did: [["went for a walk", "出去走走"], 3, 1],
   },
-  sadness: {
+  remorse: {
     where: ["home", "家里"], when: ["mostly nights", "多在夜里"], body: ["heavy", "沉"],
-    words: ["“Quiet house, long evening.”", "「家里很安静，晚上很长。」"],
+    words: ["“I should have called her back.”", "「我该给她回电话的。」"],
     did: [["called someone", "给人打电话"], 4, 2],
   },
   joy: {
@@ -57,14 +50,14 @@ const MORE = {
     words: ["“Sun on the walk to class.”", "「去上课的路上有太阳。」"],
     did: [["stayed outside", "在外面多待一会儿"], 6, 0],
   },
-  fear: {
+  anxiety: {
     where: ["work", "工作"], when: ["afternoons", "下午"], body: ["tight", "紧绷"],
     words: ["“Presenting tomorrow.”", "「明天要汇报。」"],
     did: [["wrote it down", "写下来"], 3, 1],
   },
-  trust: {
-    where: ["with friends", "和朋友一起"], when: ["weekends", "周末"], body: ["calm", "平静"],
-    words: ["“Long dinner, no phones.”", "「一顿很长的晚饭，没人看手机。」"],
+  curiosity: {
+    where: ["with friends", "和朋友一起"], when: ["weekends", "周末"], body: ["awake", "清醒"],
+    words: ["“We kept asking questions till late.”", "「我们聊到很晚，问题一个接一个。」"],
     did: [["stayed longer", "多待了一会儿"], 5, 0],
   },
   anger: {
@@ -146,16 +139,20 @@ export default function PassDemo() {
     order.forEach((k) => {
       const el = itemRefs.current[k];
       if (!el) return;
+      // drop a move still in flight before measuring the resting place
+      el.getAnimations().forEach((a) => {
+        a.onfinish = null;
+        a.cancel();
+      });
       const d = prev.get(k) - el.getBoundingClientRect().top;
       if (!d) return;
-      el.getAnimations().forEach((a) => a.cancel());
       el.style.zIndex = d > 0 ? 3 : 2;
       el.style.backgroundColor = "var(--eg-paper)";
       const a = el.animate(
         [{ transform: `translateY(${d}px)` }, { transform: "translateY(0)" }],
         { duration: 600, easing: MOVE },
       );
-      a.onfinish = a.oncancel = () => {
+      a.onfinish = () => {
         el.style.zIndex = "";
         el.style.backgroundColor = "";
       };
@@ -242,17 +239,19 @@ export default function PassDemo() {
                   aria-expanded={isOpen}
                   onClick={() => toggle(k)}
                 >
-                  <span className="eg-pass__bloom" style={{ background: EMO[k].c[1], boxShadow: `inset 0 0 0 3px ${EMO[k].c[0]}` }} />
-                  <span className="eg-pass__name">{zh ? NAMES_ZH[k] : EMO[k].n}</span>
-                  <span className="eg-pass__knots" aria-label={`${r.n}×`}>
-                    {Array.from({ length: r.n }, (_, i) => (
-                      <i key={i} style={{ background: EMO[k].k[1] }} />
+                  <Bloom feel={BLEND[k].feel} />
+                  <span className="eg-pass__name">
+                    {zh ? BLEND[k].zh : BLEND[k].en}
+                    {madeOf(BLEND[k].feel, zh) ? <small>{madeOf(BLEND[k].feel, zh)}</small> : null}
+                  </span>
+                  <span className="eg-pass__knots">
+                    {r.at.map((d) => (
+                      <Bead key={d} feel={BLEND[k].feel} style={{ left: `${(d / 29) * 100}%` }} />
                     ))}
                   </span>
+                  <span className="eg-pass__times">{zh ? `${r.n} 次` : `${r.n} times`}</span>
                   <span className="eg-pass__hours">
-                    <span className="eg-pass__track">
-                      <span className="eg-pass__bar" style={{ width: `${(r.h / max) * 100}%`, background: EMO[k].c[1] }} />
-                    </span>
+                    <Wash feel={BLEND[k].feel} r={washR(r.h, max)} />
                     <b>{r.h.toFixed(1)} h</b>
                   </span>
                 </button>

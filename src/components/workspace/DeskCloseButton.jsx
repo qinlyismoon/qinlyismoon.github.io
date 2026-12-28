@@ -4,8 +4,8 @@ import useWindowChromeSide from "../../hooks/useWindowChromeSide";
 import { getWorkspaceCopy } from "../../lib/copy";
 
 /** Fixed close control so Desk / About can return Home without the dock. */
-export default function DeskCloseButton({ label } = {}) {
-  const { navigateToHome } = usePageTransition();
+export default function DeskCloseButton({ label, returnToOrigin = false } = {}) {
+  const { navigateToHome, closeDesk } = usePageTransition();
   const { language } = useAppSettings();
   const chromeSide = useWindowChromeSide();
   const copy = getWorkspaceCopy(language);
@@ -16,7 +16,7 @@ export default function DeskCloseButton({ label } = {}) {
       type="button"
       className={`desk-close desk-close--${chromeSide}`}
       aria-label={ariaLabel}
-      onClick={() => navigateToHome({ silent: true })}
+      onClick={() => (returnToOrigin ? closeDesk : navigateToHome)({ silent: true })}
     >
       <span aria-hidden="true">×</span>
     </button>

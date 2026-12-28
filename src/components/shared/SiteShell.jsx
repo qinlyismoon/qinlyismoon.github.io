@@ -16,6 +16,7 @@ import { getDeskPalette } from "../../lib/deskPalette";
 import { getPageContext } from "../../lib/pageContext";
 import { getAllProjects } from "../../lib/caseStudies";
 import { withLensSearch } from "../../lib/audienceLens";
+import { beginDeskReturn, captureDeskOrigin } from "../../lib/deskReturn";
 import useDeskEnvironment from "../../hooks/useDeskEnvironment";
 import {
   ABOUT_PATH,
@@ -133,6 +134,8 @@ export default function SiteShell() {
   const typingSoundRef = useRef(null);
   const routeTransitionRef = useRef(false);
 
+  const deskOriginRef = useRef(null);
+
   useEffect(() => {
     if (isLegacyDeskPath(location.pathname)) {
       navigate(withLensSearch(DESK_PATH, location.search), { replace: true });
@@ -162,8 +165,18 @@ export default function SiteShell() {
       const timer = window.setTimeout(() => setViewState("library"), 700);
       return () => window.clearTimeout(timer);
     }
+    // Browser Back out of the desk lands where it was opened, too.
+    if (viewState === "workspace" && deskOriginRef.current?.view === nextView) {
+      beginDeskReturn(deskOriginRef.current);
+    }
     setViewState(nextView);
   }, [location.pathname, navigate, viewState]);
+
+  useEffect(() => {
+    if (isDeskPath(location.pathname)) {
+      deskOriginRef.current = location.state?.deskOrigin ?? null;
+    }
+  }, [location.pathname, location.state]);
 
   const transitionTo = useCallback(
     (nextView, options = {}) => {
@@ -202,6 +215,11 @@ export default function SiteShell() {
       }
 
       if (!options.silent) playSound(clickSoundRef);
+      const state =
+        nextView === "workspace" && viewState !== "workspace"
+          ? { deskOrigin: captureDeskOrigin(viewState) }
+          : undefined;
+      const deskReturn = options.deskReturn ?? null;
       routeTransitionRef.current = true;
       prepareView(nextView).then(() => {
         routeTransitionRef.current = false;
@@ -210,15 +228,16 @@ export default function SiteShell() {
 
       function run() {
       const commit = () => {
+        if (deskReturn) beginDeskReturn(deskReturn);
         flushSync(() => {
-          navigate(targetUrl);
+          navigate(targetUrl, state ? { state } : undefined);
           setViewState(nextView);
         });
         // Shared content scroller persists across routes — reset so Teaching /
         // Projects / About always open from the page head, not mid-home scroll.
         // Section deep-links scroll into place after the transition finishes.
         const scroller = document.querySelector(".shared-layout__content--v3");
-        if (scroller) scroller.scrollTop = 0;
+        if (scroller) scroller.scrollTop = deskReturn?.scrollTop ?? 0;
         window.scrollTo(0, 0);
       };
 
@@ -309,6 +328,19 @@ export default function SiteShell() {
     (options = {}) => transitionTo("workspace", options),
     [transitionTo],
   );
+  // Closing the desk goes back to where it was opened; a direct link
+  // to /desk falls back to Home.
+  const deskOrigin = location.state?.deskOrigin;
+  const closeDesk = useCallback(
+    (options = {}) => {
+      if (!deskOrigin || !VIEW_PATHS[deskOrigin.view] || deskOrigin.view === "workspace") {
+        transitionTo("landing", options);
+        return;
+      }
+      transitionTo(deskOrigin.view, { ...options, deskReturn: deskOrigin });
+    },
+    [deskOrigin, transitionTo],
+  );
   const navigateToAbout = useCallback(
     (options = {}) => transitionTo("about", options),
     [transitionTo],
@@ -334,6 +366,7 @@ export default function SiteShell() {
     goToLanding: navigateToHome,
     navigateToHome,
     navigateToDesk,
+    closeDesk,
     navigateToAbout,
     navigateToTeaching,
     navigateToPhotography,

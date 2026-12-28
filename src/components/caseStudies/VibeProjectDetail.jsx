@@ -14,7 +14,6 @@ import { MONEY_MAP_WIDGETS } from "./moneymap";
 import { EMOTION_GARDEN_WIDGETS } from "./emotiongarden";
 import EgShowcase from "./emotiongarden/EgShowcase";
 import { THESIS_WIDGETS } from "./thesis";
-import { CASE_FOCUS } from "../../lib/caseFocus";
 import { COLOR_ANALYSIS_WIDGETS } from "./coloranalysis";
 
 // Interactive blocks a case-study section can embed by name.
@@ -312,87 +311,92 @@ function DetailSideNav({ items, label, panelRef }) {
     ),
   );
 
-  useEffect(() => {
-    const panel = panelRef?.current;
-    if (!panel || !idsKey) return undefined;
-    const scrollRoot = panel.querySelector("[data-detail-scroll]");
-    const sections = idsKey
-      .split(",")
-      .map((id) => panel.querySelector(`#${CSS.escape(id)}`))
-      .filter(Boolean);
-    if (!sections.length) return undefined;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          setActiveId(entry.target.id);
-        });
-      },
-      {
-        root: scrollRoot || null,
-        rootMargin: "-18% 0px -62% 0px",
-      },
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, [idsKey, panelRef]);
+  // After a click in the contents, that entry stays current until the
+  // reader scrolls on their own: the last sections can't all be brought up
+  // to the reading line, so position alone would pick a different one.
+  const pinnedRef = useRef(false);
 
+  // One reading line decides everything (current entry, ring progress).
+  // It sits a third of the way down the screen; over the last stretch of
+  // the page it slides to the bottom edge, so short closing sections each
+  // get their turn and the end of the page always means the end is read.
   useEffect(() => {
     const panel = panelRef?.current;
     const scroller = panel?.querySelector("[data-detail-scroll]");
-    if (!scroller || !chapterIdsKey) return undefined;
+    if (!scroller || !idsKey) return undefined;
 
+    const LINE = 0.32;
+    const FINISH = 0.78;
+    const ids = idsKey.split(",");
     const chapterIds = chapterIdsKey.split(",");
     const lastId = chapterIds[chapterIds.length - 1];
+    const find = (id) => panel.querySelector(`#${CSS.escape(id)}`);
     let frame = 0;
 
-    const updateProgress = () => {
-      const scrollerRect = scroller.getBoundingClientRect();
+    const update = () => {
+      const { top } = scroller.getBoundingClientRect();
       const viewH = scroller.clientHeight;
-      const readingY = scrollerRect.top + viewH * 0.32;
-      const finishY = scrollerRect.top + viewH * 0.78;
       const maxScroll = Math.max(0, scroller.scrollHeight - viewH);
-      const atBottom =
-        maxScroll <= 4 || scroller.scrollTop >= maxScroll - 6;
+      const remaining = Math.max(0, maxScroll - scroller.scrollTop);
+      const stretch = Math.min(viewH * (1 - LINE), maxScroll);
+      const slide =
+        remaining <= 2 ? 1 : 1 - Math.min(1, remaining / Math.max(1, stretch));
+      const lineY = top + viewH * (LINE + (1 - LINE) * slide);
+      const finishY = top + viewH * FINISH;
+
       const next = {};
       chapterIds.forEach((id) => {
-        const el = panel.querySelector(`#${CSS.escape(id)}`);
-        if (!el) {
+        const rect = find(id)?.getBoundingClientRect();
+        if (!rect) {
           next[id] = 0;
           return;
         }
-        const rect = el.getBoundingClientRect();
-        const height = Math.max(rect.height, 1);
-        let raw = (readingY - rect.top) / height;
-        // Once the chapter bottom has crossed the finish line, treat as read.
-        if (rect.bottom <= finishY) raw = 1;
-        // Last chapter often can't scroll the reading line through its full
-        // height — snap complete when the page end is reached.
-        if (id === lastId && atBottom) raw = 1;
+        let raw = (lineY - rect.top) / Math.max(rect.height, 1);
+        // A chapter whose end is comfortably in view counts as read; the
+        // last one waits for the line, so its ring closes with its text.
+        if (id !== lastId && rect.bottom <= finishY) raw = 1;
+        if (id === lastId && slide === 1) raw = 1;
         next[id] = Math.min(1, Math.max(0, raw));
       });
       setChapterProgress(next);
+
+      if (pinnedRef.current) return;
+      let current = ids[0];
+      ids.forEach((id) => {
+        const el = find(id);
+        if (el && el.getBoundingClientRect().top <= lineY) current = id;
+      });
+      setActiveId(current);
     };
 
     const onScroll = () => {
       if (frame) return;
       frame = window.requestAnimationFrame(() => {
         frame = 0;
-        updateProgress();
+        update();
       });
     };
+    const unpin = () => {
+      pinnedRef.current = false;
+    };
 
-    updateProgress();
+    update();
     scroller.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", updateProgress);
+    window.addEventListener("resize", update);
+    const gestures = ["wheel", "touchmove", "pointerdown", "keydown"];
+    gestures.forEach((type) =>
+      scroller.addEventListener(type, unpin, { passive: true }),
+    );
     return () => {
       if (frame) window.cancelAnimationFrame(frame);
       scroller.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", updateProgress);
+      window.removeEventListener("resize", update);
+      gestures.forEach((type) => scroller.removeEventListener(type, unpin));
     };
-  }, [panelRef, chapterIdsKey]);
+  }, [panelRef, idsKey, chapterIdsKey]);
 
   const jump = (id) => {
+    pinnedRef.current = true;
     setActiveId(id);
     panelRef?.current
       ?.querySelector(`#${CSS.escape(id)}`)
@@ -1187,8 +1191,6 @@ function ProjectDetailPanel({
   // sit under the title block, before the first numbered chapter.
   const headerFacts = (isZh && project.factsZh) || project.facts || null;
   const headerSummary = (isZh && project.summaryZh) || project.summary || null;
-  // What this project shows — the first line of the facts card.
-  const focusLine = CASE_FOCUS[project.id]?.[isZh ? "zh" : "en"] ?? null;
   // When the card already lists role and timeline, the short meta line
   // under the title would say them twice; the card carries them.
   const factLabels = (headerFacts ?? []).map((fact) => fact.label.toLowerCase());
@@ -1367,26 +1369,17 @@ function ProjectDetailPanel({
                 </div>
               )}
             </header>
-            {headerFacts?.length || headerSummary?.length || focusLine ? (
+            {headerFacts?.length || headerSummary?.length ? (
               <div className="vibe-detail__header-facts">
                 {headerSummary?.map((paragraph) => (
                   <p key={paragraph.slice(0, 24)} className="vibe-detail__summary">
                     {withFaishionLink(paragraph)}
                   </p>
                 ))}
-                {/* Facts card: what this project shows first, then the
-                    project's own fields — one grey tile, like the rest. */}
-                {focusLine || headerFacts?.length ? (
+                {/* Facts card: the project's own fields in one grey tile. */}
+                {headerFacts?.length ? (
                   <div className="vibe-detail__facts-card">
-                    {/* One label/value grid: "focus" is just the first
-                        field, spanning the full width. */}
                     <dl className="case-study__facts">
-                      {focusLine ? (
-                        <div className="case-study__fact case-study__fact--focus">
-                          <dt>{isZh ? "重点" : "Focus"}</dt>
-                          <dd>{focusLine}</dd>
-                        </div>
-                      ) : null}
                       {headerFacts?.map((fact) => (
                         <div key={fact.label} className="case-study__fact">
                           <dt>{fact.label}</dt>

@@ -32,7 +32,7 @@ const TEACHING_COPY_EN = {
     title: "Teaching",
     paragraphs: [
       "Since January 2025 I’ve been a Graduate Teaching Associate at The Ohio State University, supporting courses in design foundations, experiential media, and visual communication.",
-      "Teaching changed how I see my own process: to explain an idea, I have to show the reasoning — what I’d do, and why.",
+      "Teaching keeps sharpening how I see my own process: to explain an idea, I have to show the reasoning — what I’d do, and why.",
     ],
   },
 
@@ -222,7 +222,7 @@ const TEACHING_COPY_ZH = {
     title: "教学",
     paragraphs: [
       "从 2025 年 1 月起，我在俄亥俄州立大学当研究生助教，带设计基础、体验媒体和视觉传达相关的课。",
-      "教学改了我对自己过程的看法：要把想法讲清楚，就得把理由摊开——怎么做、为什么。",
+      "教学让我对自己做事方式的理解不断加深：要把想法讲清楚，就得把理由摊开——怎么做、为什么。",
     ],
   },
 

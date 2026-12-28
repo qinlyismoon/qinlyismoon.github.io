@@ -3468,7 +3468,8 @@ a.site-org-link:focus-visible .site-org-link__mark {
 
 @media (max-width: 640px) {
   .vibe-folder__cover {
-    --fan-step: min(58%, calc(116% / max(var(--cover-n, 3) - 1, 1)));
+    /* The folder has its own row here, so the fan can open fully. */
+    --fan-step: min(90%, calc(180% / max(var(--cover-n, 3) - 1, 1)));
   }
 
   .bento-tile--folder.is-expanded .vibe-folder__cover {
@@ -4050,6 +4051,12 @@ a.site-org-link:focus-visible .site-org-link__mark {
   grid-template-columns: minmax(13rem, 0.85fr) minmax(0, 1.15fr);
 }
 .home-bento__split--life > .home-status__tile { min-width: 0; }
+/* The city sentence spans both columns, at the usual bridge spacing. */
+.home-bento__split.home-bento__split--life {
+  grid-template-rows: auto minmax(0, 1fr);
+  row-gap: 1.15rem;
+}
+.home-bento__bridge--life { grid-column: 1 / -1; }
 
 @media (min-width: 601px) and (max-width: 900px) {
   .home-bento__split.home-bento__split--trio {
@@ -4066,6 +4073,9 @@ a.site-org-link:focus-visible .site-org-link__mark {
     grid-template-columns: 1fr;
   }
   .home-bento__split--trio > :last-child { grid-column: auto; }
+  /* Stacked: hobbies first, then the city sentence with its card. */
+  .home-bento__split.home-bento__split--life { grid-template-rows: none; }
+  .home-bento__split--life > .hobby-stack { order: -1; height: auto; margin-bottom: 0.6rem; }
 }
 
 /* City switch: a small segmented control in the card's corner. */
@@ -4752,7 +4762,10 @@ a.site-org-link:focus-visible .site-org-link__mark {
 /* Never let anything widen the page sideways (iOS honours clip on html/
    body more reliably than hidden). */
 html, body { overflow-x: clip; }
-.home-bento, .bento-grid { max-width: 100%; overflow-x: clip; }
+/* Not on the grid itself: clipping there cut every hover shadow at the
+   column edge into a hard line. The page edge (html/body) is the only
+   clip, and nothing on the page is wider than its column. */
+.home-bento, .bento-grid { max-width: 100%; }
 
 /* Narrow (phones + portrait tablets): playground gets its own row,
    photography and visitors share the next one. */
@@ -5005,3 +5018,107 @@ html, body { overflow-x: clip; }
 }
 /* Equal-width options (language: EN | 中). */
 .seg-choice--equal .seg-choice__option { width: 2.5rem; min-width: 0; padding: 0; }
+
+/* ════════ City card v8: visual polish ════════ */
+/* Rhythm: tight inside a block, open between blocks. */
+.home-city__now { gap: 1.35rem; margin-top: 0.9rem; }
+.home-city__group { gap: 0.4rem; }
+/* Time: lighter weight, so it reads refined rather than heavy. */
+.home-city__hero {
+  font-size: clamp(2.3rem, 4.8vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+.home-city__unit { font-size: 0.38em; margin-left: 0.22em; letter-spacing: 0.02em; }
+.home-city__group:first-child > .home-city__line { font-size: 0.82rem; color: var(--color-text-secondary); }
+/* Weather: icon in its own gutter; temperature, condition and the range
+   share one inner left edge. */
+.home-city__group--weather {
+  display: grid;
+  grid-template-columns: 1.3rem auto;
+  column-gap: 0.5rem;
+  row-gap: 0.45rem;
+  align-items: center;
+}
+.home-city__group--weather > .home-city__wx-icon { grid-column: 1; grid-row: 1; width: 1.1rem; height: 1.1rem; }
+.home-city__group--weather > .home-city__wx { grid-column: 2; grid-row: 1; align-items: baseline; gap: 0.5rem; }
+.home-city__group--weather > .home-city__range { grid-column: 2; grid-row: 2; }
+.home-city__wx-temp { font-size: 1.3rem; font-weight: 500; }
+.home-city__wx-cond { font-size: 0.82rem; }
+.home-city__range { gap: 0.5rem; font-size: 0.72rem; line-height: 1; }
+.home-city__range-bar { width: 6rem; height: 0.28rem; }
+.home-city__range-fill { opacity: 0.55; }
+/* Map switch: the chosen city in deep grey, not solid black. */
+.home-city__map.is-active svg { opacity: 0.7; }
+.home-city__map.is-active::before { opacity: 0.6; }
+.home-city.is-night .home-city__group:first-child > .home-city__line { color: rgba(243, 241, 236, 0.7); }
+
+/* Date sits to the right of the time, on its baseline — one line instead
+   of two, so the weather block moves up, clear of the drawing. */
+.home-city__group:first-child {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  gap: 0.7rem;
+}
+.home-city__group:first-child > .home-city__line { white-space: nowrap; }
+.home-city__now { gap: 1.1rem; }
+
+/* ════════ City card v9: two matching rows ════════
+   time + date, then temperature + range. No icon: the word says it. */
+.home-city__group--weather {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  gap: 1rem;
+}
+.home-city__group--weather > .home-city__wx { gap: 0.45rem; white-space: nowrap; }
+.home-city__group--weather > .home-city__range { gap: 0.4rem; white-space: nowrap; }
+.home-city__range-end { min-width: 0; }
+.home-city__range-bar { width: 4.5rem; }
+/* Sized so the longest case ("12:27 PM  Wed, Dec 28") still ends before
+   the landmarks begin. */
+.home-city__hero { font-size: 2.35rem; }
+.home-city__group:first-child { gap: 0.6rem; }
+.home-city__group--weather { gap: 0.8rem; }
+.home-city__now { gap: 0.85rem; }
+
+/* Slots sized by the longest value (invisible ghosts), so the range never
+   shifts when the city changes. The live text can't widen its slot. */
+.hc-fit { display: inline-grid; }
+.hc-fit > * { grid-area: 1 / 1; white-space: nowrap; }
+.hc-fit__ghost { visibility: hidden; pointer-events: none; user-select: none; }
+.hc-fit--wx > * { display: inline-flex; align-items: baseline; gap: 0.45rem; }
+.hc-fit--wx > .hc-fit__live { width: 0; overflow: visible; }
+.hc-fit--end > * { justify-self: end; }
+
+/* Rail hover shadow: the scroller clips (overflow-x), so give it room on
+   every side the shadow reaches — 2.5rem left/right, 2.6rem below — and
+   pull it back with matching negative margins so the cards don't move.
+   The first card still lines up with the text; snapping keeps that edge. */
+.selected-rail__scroller {
+  padding: 0.85rem 2.5rem 2.6rem;
+  margin: -0.85rem -2.5rem -2.05rem;
+  scroll-padding-inline: 2.5rem;
+}
+/* The bleed would push past the page edge on narrow screens; there the
+   page gutter is the limit. */
+@media (max-width: 640px) {
+  .selected-rail__scroller {
+    padding-inline: var(--v3-page-inset, 1.1rem);
+    margin-inline: calc(-1 * var(--v3-page-inset, 1.1rem));
+    scroll-padding-inline: var(--v3-page-inset, 1.1rem);
+  }
+}
+/* The extra side room fades out, so neither a shadow nor the neighbouring
+   card ever ends in a hard edge, and nothing reads past the column. */
+.selected-rail__scroller {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 2.5rem, #000 calc(100% - 2.5rem), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 2.5rem, #000 calc(100% - 2.5rem), transparent 100%);
+}
+@media (max-width: 640px) {
+  .selected-rail__scroller {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--v3-page-inset, 1.1rem), #000 calc(100% - var(--v3-page-inset, 1.1rem)), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 var(--v3-page-inset, 1.1rem), #000 calc(100% - var(--v3-page-inset, 1.1rem)), transparent 100%);
+  }
+}

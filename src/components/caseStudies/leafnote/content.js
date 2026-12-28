@@ -112,7 +112,7 @@ export const TRADEOFFS = {
   },
   now: {
     title: T("A timeline with icons over a list of text", "带图标的时间线，代替一串文字记录"),
-    before: { shots: [["before-history-crop", [[3, 40.5, 94, 55]], "1170 / 1013"]],
+    before: { wide: true, shots: [["before-history-crop", [[3, 40.5, 94, 55]], "1170 / 1013"]],
       text: T("Records were words and dates at the bottom of the page: “Checked, 4 days ago”. You had to read every line to see a rhythm or a gap.", "记录只是页面底部的一串文字和日期，比如「Checked，4 天前」。要一行行读，才看得出节奏或者漏掉了哪天。") },
     after: { shots: [["after-calendar", [[5.1, 25.6, 89.7, 48.9]]], ["after-track", [[5.1, 51, 89.7, 42.4]]]],
       text: T("A calendar shows the rhythm and how overdue it is. Below, a dated timeline with icons shows what was done and by whom.", "日历显示照料的节奏和逾期了多久；下面是带日期和图标的时间线，做了什么、谁做的，一眼就知道。") },

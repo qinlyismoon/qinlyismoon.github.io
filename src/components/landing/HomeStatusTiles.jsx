@@ -91,17 +91,6 @@ function localHour(timeZone) {
 
 const LANDS = { ohio: OHIO_LAND, chongqing: CHONGQING_LAND };
 
-/** Small line icon for the condition, drawn like the dock icons. */
-function WeatherGlyph({ kind }) {
-  const p = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true, className: "home-city__wx-icon" };
-  const cloud = "M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.2 11.1 3.5 3.5 0 0 0 7 18Z";
-  if (kind === "sunny") return <svg {...p}><circle cx="12" cy="12" r="4" /><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" /></svg>;
-  if (kind === "clear-night") return <svg {...p}><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5Z" /></svg>;
-  if (kind === "rainy") return <svg {...p}><path d="M7 15h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.2 8.1 3.5 3.5 0 0 0 7 15Z" /><path d="M9 18l-1 2.5M13 18l-1 2.5M17 18l-1 2.5" /></svg>;
-  if (kind === "snowy") return <svg {...p}><path d="M7 15h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.2 8.1 3.5 3.5 0 0 0 7 15Z" /><path d="M9 19h.01M13 20h.01M17 19h.01" strokeWidth="2.4" /></svg>;
-  return <svg {...p}><path d={cloud} /></svg>;
-}
-
 /** Minutes ahead of UTC for a time zone, right now. */
 function tzOffsetMinutes(timeZone) {
   const now = new Date();
@@ -165,8 +154,10 @@ function RollCell({ from, to, delay }) {
   useLayoutEffect(() => {
     const el = cell.current;
     if (!el) return undefined;
-    const w0 = outRef.current ? outRef.current.offsetWidth : 0;
-    const w1 = inRef.current ? inRef.current.offsetWidth : 0;
+    // Exact (sub-pixel) widths: whole-pixel ones made the line shrink a
+    // touch while rolling and spring back when it settled.
+    const w0 = outRef.current ? outRef.current.getBoundingClientRect().width : 0;
+    const w1 = inRef.current ? inRef.current.getBoundingClientRect().width : 0;
     el.style.width = `${w0}px`;
     // eslint-disable-next-line no-unused-expressions
     el.offsetWidth;
@@ -178,6 +169,19 @@ function RollCell({ from, to, delay }) {
     <span ref={cell} className="roll__cell" style={{ "--delay": `${delay}ms` }}>
       {from ? <span ref={outRef} className="roll__out" aria-hidden="true">{from}</span> : null}
       {to ? <span ref={inRef} className="roll__in">{to}</span> : null}
+    </span>
+  );
+}
+
+/* Holds room for the longest of `options` (both cities' values), so what
+   follows keeps its place when the shown value changes length. */
+function Fit({ options, className = "", children }) {
+  return (
+    <span className={`hc-fit ${className}`.trim()}>
+      {options.map((option, index) => (
+        <span key={index} className="hc-fit__ghost" aria-hidden="true">{option}</span>
+      ))}
+      <span className="hc-fit__live">{children}</span>
     </span>
   );
 }
@@ -294,6 +298,19 @@ function HomeCityCard({ city, onChoose, leaving, dir, cities, place, timeZone, w
   const range = hasRange
     ? `${copy.highShort} ${Math.round(weather.highC)}° · ${copy.lowShort} ${Math.round(weather.lowC)}°`
     : null;
+  // "Sun, Dec 27" / "12月27日 周日" in the city's own time zone.
+  const dateText = (() => {
+    try {
+      if (language === "zh") {
+        const parts = new Intl.DateTimeFormat("zh-CN", { timeZone, month: "numeric", day: "numeric", weekday: "short" }).formatToParts(new Date());
+        const get = (type) => parts.find((p) => p.type === type)?.value ?? "";
+        return `${get("month")}月${get("day")}日 ${get("weekday")}`;
+      }
+      return new Intl.DateTimeFormat("en-US", { timeZone, weekday: "short", month: "short", day: "numeric" }).format(new Date());
+    } catch {
+      return String(date);
+    }
+  })();
   // "5:42 PM" → main "5:42", suffix "PM"; 24-hour times have no suffix.
   const timeMatch = String(time).match(/^(.*?)\s*([AaPp]\.?[Mm]\.?)$/);
   const timeParts = timeMatch ? { main: timeMatch[1], suffix: timeMatch[2] } : { main: String(time), suffix: "" };
@@ -301,6 +318,18 @@ function HomeCityCard({ city, onChoose, leaving, dir, cities, place, timeZone, w
   const tempText = hasWeather ? formatTempC(weather.temperatureC) : "";
   const tempMatch = tempText.match(/^(-?[\d.]+)(.*)$/);
   const tempParts = tempMatch ? { main: tempMatch[1], unit: tempMatch[2] } : { main: tempText, unit: "" };
+  // What each city would show, to size the slots on the weather line.
+  const readings = Object.values(cities)
+    .map((item) => item.weather)
+    .filter((w) => w && Number.isFinite(w.temperatureC))
+    .map((w) => ({
+      temp: `${formatTempC(w.temperatureC).match(/^-?[\d.]+/)?.[0] ?? ""}°`,
+      condition:
+        w.isDay === false && w.kind === "sunny"
+          ? CLEAR_NIGHT[language] ?? CLEAR_NIGHT.en
+          : weatherConditionLabel(language, w.kind),
+      low: Number.isFinite(w.lowC) ? `${Math.round(w.lowC)}°` : "",
+    }));
   const rangePos = hasRange
     ? Math.max(0, Math.min(1, (weather.temperatureC - weather.lowC) / Math.max(1, weather.highC - weather.lowC)))
     : 0;
@@ -343,17 +372,26 @@ function HomeCityCard({ city, onChoose, leaving, dir, cities, place, timeZone, w
             ) : null}
           </p>
           <p className="home-city__line">
-            <Roll value={String(date).replace(" · ", ", ")} dir={dir} delay={140} />
+            <Roll value={dateText} dir={dir} delay={140} />
           </p>
         </div>
         {hasWeather ? (
-          // Weather as one compact block: icon, temperature and condition on
-          // one line, the day's range right under it.
+          // Weather on one line, like the time row above it: the reading
+          // now (large), then the day's range (smaller, quieter).
           <div className="home-city__group home-city__group--weather">
             <p className="home-city__wx">
-              <WeatherGlyph kind={clearNight ? "clear-night" : kind} />
-              <span className="home-city__wx-temp"><Roll value={`${tempParts.main}°`} numeric delay={200} /></span>
-              <span className="home-city__wx-cond"><Roll value={condition} dir={dir} delay={240} /></span>
+              <Fit
+                className="hc-fit--wx"
+                options={readings.map((r) => (
+                  <>
+                    <span className="home-city__wx-temp">{r.temp}</span>
+                    <span className="home-city__wx-cond">{r.condition}</span>
+                  </>
+                ))}
+              >
+                <span className="home-city__wx-temp"><Roll value={`${tempParts.main}°`} numeric delay={200} /></span>
+                <span className="home-city__wx-cond"><Roll value={condition} dir={dir} delay={240} /></span>
+              </Fit>
             </p>
             {hasRange ? (
               <div
@@ -361,7 +399,11 @@ function HomeCityCard({ city, onChoose, leaving, dir, cities, place, timeZone, w
                 role="img"
                 aria-label={`${copy.lowShort} ${Math.round(weather.lowC)}°, ${copy.highShort} ${Math.round(weather.highC)}°`}
               >
-                <span className="home-city__range-end"><Roll value={`${Math.round(weather.lowC)}°`} numeric delay={280} /></span>
+                <span className="home-city__range-end">
+                  <Fit className="hc-fit--end" options={readings.map((r) => r.low)}>
+                    <Roll value={`${Math.round(weather.lowC)}°`} numeric delay={280} />
+                  </Fit>
+                </span>
                 <span className="home-city__range-bar">
                   <span className="home-city__range-fill" />
                   <span className="home-city__range-mark" style={{ left: `${rangePos * 100}%` }}>

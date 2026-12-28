@@ -62,13 +62,13 @@ export function ChangePlanFlow() {
         en: [
           "Tap Withdraw and take some money out — the preview shows what it does to this month.",
           "Open ⋯ and pause the goal. Nothing is due while it’s paused.",
-          "Open ⋯ again and end it. Its money moves to Free to assign.",
+          "Open ⋯ again and tap End goal to end it early. Its money moves to Free to assign.",
           "Go back to Goals and find Free to assign — then add it to another goal.",
         ],
         zh: [
           "点「取出」拿出一笔钱——确认前会预览它对本月的影响。",
           "打开 ⋯ 暂停目标。暂停期间不要求存钱。",
-          "再打开 ⋯ 结束它。它的钱会进入 Free to assign。",
+          "再打开 ⋯ 点 End goal，提前结束它。它的钱会进入 Free to assign。",
           "回到 Goals 找到 Free to assign，再把它存进别的目标。",
         ],
       }}

@@ -10,6 +10,7 @@ import {
   useWidth,
   useZh,
 } from "./MotionKit";
+import WeatherPanel, { WEATHER_CODE } from "./WeatherPanel";
 
 /* ---------------------------------------------------------------------------
  * "A reading head that glides" — the feelings-over-time ridgeline.
@@ -196,15 +197,44 @@ export default function ReadingHeadDemo() {
 
   // Refined: every feeling keeps its row (empty ones fold). Early version
   // (watercolour): only feelings present that day, re-sorted by value.
-  const all = FEEL.map((e, k) => ({ e, k, v: day == null ? 0 : raw[k][day] }));
+  // While the card fades out it keeps the last day, so rows don't fold away.
+  const lastDay = useRef(0);
+  if (day != null) lastDay.current = day;
+  const tipDay = lastDay.current;
+  const all = FEEL.map((e, k) => ({ e, k, v: raw[k][tipDay] }));
   const rows = mode === "snap" ? all.filter((r) => r.v > 0).sort((a, b) => b.v - a.v) : all;
+
+  // The weather follows the head: that day, or the whole period at rest.
+  const hours = Object.fromEntries(
+    FEEL.map((e, k) => [e, day == null ? raw[k].reduce((s, v) => s + v, 0) : raw[k][day]]),
+  );
+  const date = new Date(START);
+  date.setDate(date.getDate() + (day ?? 0));
+  const slots =
+    day == null
+      ? zh
+        ? [{ text: "整段", w: 2.1, right: true }, { text: "时间", w: 2.1 }]
+        : [{ text: "Whole", w: 3, right: true }, { text: "period", w: 3.1 }]
+      : zh
+        ? [{ text: `${date.getMonth() + 1}月`, w: 2.3, right: true }, { text: `${date.getDate()}日`, w: 2.2 }]
+        : [
+            { text: String(date.getDate()), w: 1.3, right: true },
+            { text: date.toLocaleDateString("en-GB", { month: "short" }).toLowerCase(), w: 2 },
+          ];
+
+  const rest = () => {
+    const h = head.current;
+    h.tx = null;
+    h.cx = null;
+    setDay(null);
+  };
 
   return (
     <div className="eg-motion">
       <DemoFrame
-        watch={zh ? "留意：竖线平滑滑过，圆点贴着曲线走；浮窗里每行位置固定，只换数字。" : "Watch the line glide and dots follow each curve — rows in the card stay put and only update numbers."}
+        watch={zh ? "留意：竖线滑到哪天，下面的天气就跟着变成哪天；移开后，回到整段时间。" : "Watch the weather below follow the line to each day. Move away and it returns to the whole period."}
         compare={{
-          before: zh ? "早期版本：竖线一天一跳，没有圆点；标签每天重建，行按数值重新排，位置一直在换。" : "Early version: the line jumps day to day with no dots; the label is rebuilt and re-sorted each day, so rows keep trading places.",
+          before: zh ? "早期版本：竖线一天一跳，标签每天重排；天气的数字直接换掉，图例顺序固定。" : "Early version: the line jumps and the label re-sorts every day; the weather swaps its numbers in place, in a fixed order.",
         }}
         onCompare={onCompare}
       >
@@ -217,6 +247,9 @@ export default function ReadingHeadDemo() {
             show(pick(e));
           }}
           onPointerMove={(e) => show(pick(e))}
+          onPointerLeave={(e) => {
+            if (e.pointerType === "mouse") rest();
+          }}
         >
           <svg ref={svgRef} viewBox={`0 0 ${VW} ${VH}`} role="img" aria-label={zh ? "情绪起伏线" : "Feelings over time"}>
             {FEEL.map((e, k) => (
@@ -278,7 +311,7 @@ export default function ReadingHeadDemo() {
             }`}
             style={mode === "snap" && day != null ? { left: `${(X(day) / VW) * 100}%` } : undefined}
           >
-            <p className="eg-ridge__date">{day == null ? "" : fmtDay(day, zh)}</p>
+            <p className="eg-ridge__date">{fmtDay(tipDay, zh)}</p>
             {rows.map(({ e, v }) => (
               <div key={e} className={`eg-ridge__row${v > 0 ? "" : " is-zero"}`}>
                 <div>
@@ -290,8 +323,10 @@ export default function ReadingHeadDemo() {
             ))}
           </div>
         </div>
+        <WeatherPanel hours={hours} slots={slots} at={day ?? -1} early={mode === "snap"} />
       </DemoFrame>
       <CodeBlock title="renderClimate() · reading head" code={CODE} mark={[6, 7, 8, 11, 13, 19]} />
+      <CodeBlock title="setWx() · weather" code={WEATHER_CODE} mark={[2, 3, 6, 7, 8, 9]} />
     </div>
   );
 }

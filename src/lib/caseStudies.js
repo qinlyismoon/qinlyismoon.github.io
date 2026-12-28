@@ -1652,6 +1652,22 @@ export const PLAYGROUND_SECTION_IDS = [
 ];
 
 /**
+ * Phoebe's Desk as a Playground entry. It has no case study: opening it
+ * goes straight to the desk, so it stays out of the detail routes and the
+ * prev / next walk.
+ */
+export const DESK_PROJECT = {
+  id: "phoebes-desk",
+  title: "Phoebe's Desk",
+  shelfLine: "My desk rebuilt in 3D: switch the lamp, arrange flowers, move things around.",
+  shelfLineZh: "用 3D 搭的我的书桌：开台灯、插花，随手挪动桌上的东西。",
+  tags: ["Three.js", "Interactive Web"],
+  timeline: "2026",
+  thumbnail: "/desk-preview.webp",
+  opensDirectly: true,
+};
+
+/**
  * Projects page "Digital product design" section, in this order — the
  * same order as Home Selected work. Swim Balance lives in Playground.
  */

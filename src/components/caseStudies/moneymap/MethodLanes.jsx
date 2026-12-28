@@ -12,16 +12,16 @@ const T = {
   en: {
     user: "Person",
     system: "App",
-    s1: { n: 1, t: "Makes a change", chips: ["Edit date / target / priority", "Add / take out / move", "Pause / resume", "End / delete"] },
-    s2: { n: 2, t: "Checks the three states", qs: ["Money: where does it go?", "Goal: does its stage change?", "Progress: how do the monthly amount and status change?"], limitsLabel: "Then pushed to the limit", limits: ["More than is saved", "More than is free", "Date already passed", "$0"] },
-    s3: { n: 3, t: "Understands and trusts it", qs: ["Do they get what just happened?", "Can they trust the next step it suggests?"] },
+    s1: { n: 1, t: "Makes a change", chips: ["Edit date / target / priority", "Add / take out / move", "Pause / resume", "End early / delete"] },
+    s2: { n: 2, t: "Updates the states", qs: ["Goal state: did the stage change?", "Money state: where did it go?", "Progress state: is it still enough?"], limitsLabel: "Also handles input that doesn’t add up", limits: ["More than is saved", "More than is free", "Date already passed", "$0"] },
+    s3: { n: 3, t: "Understands what changed", qs: ["Do they get what just happened?", "Can they trust the next step it suggests?"] },
   },
   zh: {
     user: "用户",
     system: "系统",
-    s1: { n: 1, t: "做出一个改动", chips: ["改日期 / 金额 / 优先级", "存钱 / 取钱 / 挪钱", "暂停 / 恢复", "结束 / 删除"] },
-    s2: { n: 2, t: "检查三种状态", qs: ["钱的状态：钱去哪了？", "目标的状态：阶段变了吗？", "进度的状态：每月金额和状态怎么变？"], limitsLabel: "再推到极限", limits: ["取的比存的多", "分配的比可用的多", "日期已经过了", "金额是 $0"] },
-    s3: { n: 3, t: "看懂，并且信任", qs: ["明白刚刚发生了什么吗？", "下一步建议值得信赖吗？"] },
+    s1: { n: 1, t: "做出一个改动", chips: ["改日期 / 金额 / 优先级", "存钱 / 取钱 / 挪钱", "暂停 / 恢复", "提前结束 / 删除"] },
+    s2: { n: 2, t: "更新状态", qs: ["目标的状态：阶段变了吗？", "钱的状态：钱去了哪里？", "进度的状态：还够不够？"], limitsLabel: "输入不合理时，也要能处理", limits: ["取的比存的多", "分配的比可用的多", "日期已经过了", "金额是 $0"] },
+    s3: { n: 3, t: "看懂变化", qs: ["明白刚刚发生了什么吗？", "下一步建议值得信赖吗？"] },
   },
 };
 

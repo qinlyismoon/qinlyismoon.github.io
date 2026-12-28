@@ -729,7 +729,7 @@ export const JOURNEY_STAGES = [
     period: { en: "2025–Now", zh: "2025–现在" },
     body: {
       en: [
-        "Teaching creative technology changed the way I understood my own design process. Explaining ideas to others required me to make the reasoning behind my decisions more visible—what I would do, and why.",
+        "Teaching creative technology keeps sharpening how I understand my own design process. Explaining ideas to others requires me to make the reasoning behind my decisions more visible—what I would do, and why.",
         "While supporting student projects in AR, projection mapping, physical computing, and interactive media, I learned that teaching design means understanding how students think, asking questions that open new directions, and helping them develop their own ideas with greater clarity and confidence.",
         {
           type: "teach-projects",
@@ -759,7 +759,7 @@ export const JOURNEY_STAGES = [
         },
       ],
       zh: [
-        "教创意科技，改变了我对自己设计过程的理解。要把想法讲给别人听，就得把背后的理由摊开——我会做什么，以及为什么。",
+        "教创意科技，让我对自己设计过程的理解不断加深。要把想法讲给别人听，就得把背后的理由摊开——我会做什么，以及为什么。",
         "陪学生做 AR、投影映射、实体计算和交互媒体项目时，我渐渐明白：教设计是看懂他们怎么想，问出能打开新方向的问题，帮他们把自己的想法想得更清楚、更有底气。",
         {
           type: "teach-projects",

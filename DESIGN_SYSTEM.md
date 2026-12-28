@@ -226,7 +226,7 @@ column structure. The Context Column is informational,
 not navigational, and owns the shared contact links.
 
 The home page closes with a single versioned copyright line (`.home-copyright`,
-`© 2026 Longyue Qin · v3.4.3`) after the work index. It is set in the sidebar
+`© 2026 Longyue Qin · v3.4.4`) after the work index. It is set in the sidebar
 label voice (12px/500/secondary) and aligned to the documentation content
 width — a quiet colophon, never a footer bar. It is language-neutral, so
 it lives directly in `HomeIntro.jsx` rather than the localization copy.
@@ -1516,12 +1516,28 @@ hidden version, **Design Technologist**, opened with `?for=technologist`.
 - Copy for each version sits in `src/lib/homeBento.js`
   (`HOME_BENTO_LENS_COPY`).
 
+### Phoebe's Desk in Playground (v3.4.4)
+
+- The desk is a Playground entry in the Home folder and on the Projects
+  shelf (`DESK_PROJECT` in `src/lib/caseStudies.js`). It uses the normal
+  cover and shelf-book look, has no case study, and opens `/desk` directly.
+  It is left out of the case-study prev / next walk.
+- Closing the desk returns to the page and scroll position it was opened
+  from, with the same shelf books pulled out (`src/lib/deskReturn.js`). A
+  direct visit to `/desk` closes to Home.
+
+### Home: city sentence on phones (v3.4.4)
+
+- When the hobbies and city card stack (≤ 600px), "away from the screen"
+  comes first and the Columbus / Chongqing sentence sits right above the
+  city card.
+
 ### Version
 
-The site version is v3.4.3 (v3.4.0 added the audience lens, v3.4.1 the dock
+The site version is v3.4.4 (v3.4.0 added the audience lens, v3.4.1 the dock
 scroll behaviour and the desk flower picker, v3.4.2 the picker restyle and
 this document, v3.4.3 the Money Map rewrite, Color Analysis updates and the
-desk Flower Studio). Bump `package.json` / `package-lock.json`,
+desk Flower Studio, v3.4.4 the desk in Playground and case-study updates). Bump `package.json` / `package-lock.json`,
 the Home footer (`HomeBento.jsx`), and sidebar `Current version`
 (`pageContext.js`, EN and ZH) together.
 

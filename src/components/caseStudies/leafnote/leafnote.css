@@ -300,3 +300,8 @@
   clip-path: inset(50%);
 }
 .vibe-detail__main .vibe-detail__section:has(> .case-study__widget > :is(.ln-ms, .ln-trades)) > .case-study__widget { margin-top: 0; }
+
+/* Cards in a pair share a height: shots centred, captions on one line */
+.vibe-detail__main .ln-cmp__card { display: flex; flex-direction: column; }
+.vibe-detail__main .ln-cmp__card .ln-cmp__shots { flex: 1; align-content: center; }
+.vibe-detail__main .ln-cmp__shots--wide { width: 88%; }

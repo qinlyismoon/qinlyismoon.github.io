@@ -592,9 +592,9 @@ function CardWeather({ kind, night }) {
         // Clouds in the open sky right of the text, behind the towers,
         // each drifting slowly on its own.
         <g>
-          <g className="card-cloud card-cloud--a"><path className="cq-cloud" d="M262 40 h32 a7 7 0 0 0 -4 -13 a10 10 0 0 0 -18 1 a6.5 6.5 0 0 0 -10 12 Z" /></g>
-          <g className="card-cloud card-cloud--b"><path className="cq-cloud cq-cloud--far" d="M306 64 h22 a5 5 0 0 0 -3 -9 a7 7 0 0 0 -13 1 a4.5 4.5 0 0 0 -6 8 Z" /></g>
-          <g className="card-cloud card-cloud--c"><path className="cq-cloud cq-cloud--far" d="M232 74 h16 a4 4 0 0 0 -2.4 -7 a5.5 5.5 0 0 0 -10 0.8 a3.6 3.6 0 0 0 -3.6 6.2 Z" /></g>
+          <g className="card-cloud card-cloud--a"><path className="cq-cloud" d="M238 92 h32 a7 7 0 0 0 -4 -13 a10 10 0 0 0 -18 1 a6.5 6.5 0 0 0 -10 12 Z" /></g>
+          <g className="card-cloud card-cloud--b"><path className="cq-cloud cq-cloud--far" d="M292 116 h22 a5 5 0 0 0 -3 -9 a7 7 0 0 0 -13 1 a4.5 4.5 0 0 0 -6 8 Z" /></g>
+          <g className="card-cloud card-cloud--c"><path className="cq-cloud cq-cloud--far" d="M222 128 h16 a4 4 0 0 0 -2.4 -7 a5.5 5.5 0 0 0 -10 0.8 a3.6 3.6 0 0 0 -3.6 6.2 Z" /></g>
         </g>
       ) : null}
     </g>

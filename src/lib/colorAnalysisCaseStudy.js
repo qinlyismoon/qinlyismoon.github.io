@@ -28,24 +28,24 @@ export const COLOR_ANALYSIS_FACTS = [
     lines: ["1 product manager", "1 engineer (AI APIs)", "1 color analysis expert"],
   },
   { label: "Timeline", lines: ["Aug – Sep 2026"] },
-  { label: "Status", lines: ["Framework complete", "Paused after a strategy change"] },
+  { label: "Status", lines: ["Building the MVP", "Paused after a strategy change"] },
 ];
 
 export const COLOR_ANALYSIS_FACTS_ZH = [
   { label: "角色", lines: ["产品设计师（实习）", "设计并亲手搭建，0 → 1"] },
   { label: "合作", lines: ["1 位产品经理", "1 位工程师（AI 接口）", "1 位色彩测试专家"] },
   { label: "时间", lines: ["2026 年 8 – 9 月"] },
-  { label: "状态", lines: ["已完成整体框架搭建", "因公司战略调整暂停"] },
+  { label: "状态", lines: ["MVP 搭建中", "因公司战略调整暂停"] },
 ];
 
 export const COLOR_ANALYSIS_SUMMARY = [
   "During the internship I led the design of an in-app color analysis for an AI fashion stylist. It finds which of the 12 season types a person is. Users get the clothes, makeup, and hair colors that suit them; for the product, the result gives the AI stylist and its recommendation feed a clearer picture of each user.",
-  "The core of the project was deciding which judgments the model makes and which stay with the user. I tested what the model could read reliably, set that split, and changed it as results came in. I built every version in code, so each change was tried in a working flow.",
+  "The core of the project was turning an expert's hour-long, in-person judgment into a few minutes on a phone that people can complete alone and still trust. Deciding which judgments the model makes and which the user confirms with their own eyes was one key part of that. I built every version in code, so each change was tested in a working flow.",
 ];
 
 export const COLOR_ANALYSIS_SUMMARY_ZH = [
   "实习期间我主导设计了 AI 时尚造型师应用里的色彩测试，找出用户属于 12 季型中的哪一型。用户通过测试得到真正适合自己的衣服、妆容和发色；从产品角度，测试结果让 AI 造型师和推荐流更了解每一位用户。",
-  "这个项目的核心，是决定哪些判断交给模型，哪些留给用户。我先测试模型能可靠判断什么，据此划分，再随着测试结果调整；每一版都用代码搭出来，让每次调整都在可运行的流程里检验。",
+  "这个项目的核心，是把专家在线下花一小时做的判断，变成用户在手机上几分钟内自己就能完成、也信得过的流程。其中关键的一环，是决定哪些判断交给模型、哪些由用户亲眼确认。每一版我都用代码搭出来，在可运行的流程里测试和调整。",
 ];
 
 export const COLOR_ANALYSIS_DETAIL_CHAPTERS = [
@@ -162,14 +162,13 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
         },
       },
     ],
-    closingQuote: "The chat explains; the cards do the work.",
   },
   {
     id: "guidance",
     label: "Photo guidance",
-    lead: "In the order people can act on it.",
+    lead: "The hardest requirement first, the costliest step last.",
     paragraphs: [
-      "Guidance runs from setting to person: light, then clothing, then makeup and colored contacts. Light first so people can decide whether to start at all; the hardest step waits until they are ready to shoot.",
+      "Light is the hardest requirement: without daylight, the test can't happen at all. Removing makeup and colored contacts costs the most and can't be undone for the day. If someone took off their makeup and then found it was already dark, that effort would be wasted. So the order is light → top → makeup: by the time people pay the biggest cost, they already know the test can run.",
     ],
     screens: [
       scr("04-guide1", "1. Soft window light"),
@@ -217,14 +216,19 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
     lead: "The drape's light falls on your own face.",
     paragraphs: [
       "The final version uses the live front camera. The face sits in the same outline as the photo step; the rest of the screen fills with the drape color so its light falls on the face the way fabric reflects in a real session. Controls stay light and semi-transparent so they barely tint that light; swipe switches the two colors.",
-      "Before each attribute, a short guide shows where to look — under-eye shadows, fine lines, how even the skin looks. When people still hesitate between two drapes, an AI hint sits beside the choice, labeled as a recommendation; the user still picks. The prototype has an early version of it.",
+      "Before each attribute, a short guide shows where to look — under-eye shadows, fine lines, how even the skin looks. Comparing on their own face adds up in layers:",
+    ],
+    listOrdered: true,
+    list: [
+      "More involvement: people do the comparing themselves, which makes the flow more fun and keeps them engaged to the end.",
+      "More credible: the result comes from a change they saw with their own eyes.",
+      "AI as backup: when two drapes are hard to tell apart, or a choice drifts from what to look for, an AI hint labeled as a recommendation appears beside it; the user still picks. The prototype has an early version of it.",
     ],
     screens: [
       scr("16-look-guide", "Where to look before comparing", [5.33, 26.04, 89.33, 47.92, 24]),
       scr("17-drape-a", "The drape color fills the screen"),
       scr("18-drape-b-ai", "Swipe to compare; an early AI hint", [4.17, 82.74, 91.67, 7.16, 12]),
     ],
-    closingQuote: "People believe what they can see on their own face.",
   },
   {
     id: "attributes",
@@ -245,7 +249,6 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
     label: "How the seasons narrow",
     lead: "One example path through the four attributes.",
     interactive: "ca-flow",
-    closingQuote: "Every step leaves fewer options.",
   },
   {
     id: "report",
@@ -283,9 +286,9 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
       "Three things I would carry into future work:",
     ],
     list: [
-      "Turn expert judgment into steps people can complete alone: each step should be something the user understands and can carry out accurately, in an order they can actually follow.",
+      "Turn expert judgment into steps people can complete alone: each step should be something the user understands and can carry out accurately. Order them by requirement and cost: confirm the hardest requirement first, and leave the costliest step for last.",
       "Set the split by testing. What the model can and can’t judge decides its role, and the split can change as results come in.",
-      "Give each layer of the interface one job, so people always know where they are and what to do next.",
+      "Use the information hierarchy to divide content by its logic — explanation in the chat, actions in cards, focused steps full screen — so people always know what they are doing and what comes next.",
     ],
   },
   {
@@ -371,14 +374,13 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
         },
       },
     ],
-    closingQuote: "对话负责说明，卡片负责做事。",
   },
   {
     id: "guidance",
     label: "拍照指引",
-    lead: "按用户能做到的顺序排列。",
+    lead: "最硬的要求先确认，代价最高的放最后。",
     paragraphs: [
-      "指引从环境到个人：光线、穿着，再到卸妆和取下美瞳。先确认光线，用户可以决定现在要不要开始；最费事的一步留到真正准备拍照时。",
+      "光线是最硬的要求：没有自然光，测试根本做不了。卸妆和取下美瞳代价最高，做了当天就回不去。如果先卸了妆，才发现已经是晚上，妆就白卸了。所以顺序是光线 → 上衣 → 卸妆：等用户付出最大的代价时，已经确认测试能做。",
     ],
     screens: [
       scr("04-guide1", "1. 柔和的窗边光"),
@@ -426,14 +428,19 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
     lead: "色布的光，落在自己的脸上。",
     paragraphs: [
       "最终版用实时前置相机：脸落在和拍照时一样的轮廓里，其余屏幕铺满色布色，光会照到脸上，就像线下布料把颜色反射到脸上一样。控件保持偏淡、半透明，尽量不染那层光；左右滑切换两种颜色。",
-      "每个属性开始前有简短指引——黑眼圈、细纹、肤色是否均匀。若两块色布仍难判断，选择旁会出现标明为建议的 AI 提示，最终仍由用户选择。原型里有它的早期版本。",
+      "每个属性开始前有简短指引——黑眼圈、细纹、肤色是否均匀。让用户在自己脸上对比，好处是一层一层的：",
+    ],
+    listOrdered: true,
+    list: [
+      "更有参与感：用户亲手对比，过程更有趣，也更愿意投入到最后。",
+      "更可信：结果来自自己亲眼看到的变化。",
+      "AI 在旁边接着建议：两块色布拿不准，或者判断偏离了该看的地方时，选择旁会出现标明为建议的 AI 提示，最终仍由用户选择。原型里有它的早期版本。",
     ],
     screens: [
       scr("16-look-guide", "对比前先看哪里", [5.33, 26.04, 89.33, 47.92, 24]),
       scr("17-drape-a", "色布颜色铺满屏幕"),
       scr("18-drape-b-ai", "滑动对比；早期的 AI 建议", [4.17, 82.74, 91.67, 7.16, 12]),
     ],
-    closingQuote: "用户相信的，是在自己脸上亲眼看到的。",
   },
   {
     id: "attributes",
@@ -454,7 +461,6 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
     label: "季型怎样一步步缩小",
     lead: "一条示例路径，走过四个属性。",
     interactive: "ca-flow",
-    closingQuote: "每一步，都让选项更少。",
   },
   {
     id: "report",
@@ -492,9 +498,9 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
       "有三点我会带到之后的工作里：",
     ],
     list: [
-      "把专家的判断拆成用户自己能完成的步骤：每一步都要让用户看得懂、能准确地做到，并按用户能做到的顺序排列。",
+      "把专家的判断拆成用户自己能完成的步骤：每一步都要让用户看得懂、能准确地做到。顺序按要求和代价来排：先确认最硬的要求，代价最高的一步放最后。",
       "通过测试确定分工。模型能判断什么、不能判断什么，决定了它的角色；测试结果出来，分工也可以调整。",
-      "让界面的每一层只做一件事，用户始终知道自己在哪、下一步做什么。",
+      "用好信息的层级，按逻辑划分内容——说明放在对话里，操作放进卡片，需要专注的步骤打开全屏——让用户始终知道自己在做什么、下一步是什么。",
     ],
   },
   {

@@ -11,7 +11,9 @@ import AmountCompare from "./AmountCompare";
 import FlowSteps from "./FlowSteps";
 import MethodLanes from "./MethodLanes";
 import ThreeStates from "./ThreeStates";
-import GoalStages from "./GoalStages";
+import GoalStages, { StopOptions } from "./GoalStages";
+import MoneyAfter from "./MoneyAfter";
+import { TradeConfirm, TradeFree, TradeLines, TradeMonthly } from "./TradeOff";
 
 // Case-study sections reference these by name: `interactive: "mm-journey"`.
 export const MONEY_MAP_WIDGETS = {
@@ -30,4 +32,10 @@ export const MONEY_MAP_WIDGETS = {
   "mm-method": MethodLanes,
   "mm-three-states": ThreeStates,
   "mm-goal-stages": GoalStages,
+  "mm-stop-options": StopOptions,
+  "mm-money-after": MoneyAfter,
+  "mm-trade-free": TradeFree,
+  "mm-trade-lines": TradeLines,
+  "mm-trade-monthly": TradeMonthly,
+  "mm-trade-confirm": TradeConfirm,
 };

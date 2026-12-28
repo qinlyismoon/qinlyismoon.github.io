@@ -17,7 +17,7 @@ const GROUPS = {
         { id: "target", label: "Change the target", at: "goal", risk: "The monthly amount changes, and you can’t tell why.", does: "Works out the new monthly amount from what’s left and the months left, and shows it before saving." },
         { id: "priority", label: "Change priority", at: "goal", risk: "Amounts quietly change with the order.", does: "Only the order changes. Monthly amounts stay the same." },
         { id: "entry", label: "Fix a past entry", at: "goal", risk: "Progress and status go stale.", does: "Progress, this month and status are worked out again." },
-        { id: "reach", label: "Reach the target", at: "goal", route: "Money stays in the goal — it’s marked Completed", risk: "It keeps asking for this month.", does: "Asks for nothing and moves to Completed." },
+        { id: "reach", label: "Reach the target", at: "goal", route: "Money stays in the goal — it’s marked Completed", risk: "It keeps asking for this month.", does: "Asks for nothing and moves to Completed. People spend it from their own account." },
       ],
     },
     {
@@ -37,12 +37,12 @@ const GROUPS = {
       cases: [
         { id: "pause", at: "goal", state: "paused", route: "Nothing moves — the goal just stops asking", label: "Pause", risk: "It keeps asking for money and turns At Risk.", does: "Nothing is due. The money stays, and can still be taken out or moved." },
         { id: "resume", at: "goal", state: "active", route: "Nothing moves — the goal starts asking again", label: "Resume", risk: "Missed months land as one big amount.", does: "Asks how to catch up: save more each month, or push the date back by the months it was paused." },
-        { id: "end", edge: "release", label: "End", from: "goal", to: "free", risk: "The money is lost, or stuck in a dead goal.", does: "The money goes to Free to assign. The goal stays, marked Ended." },
-        { id: "delete", edge: "release", label: "Delete", from: "goal", to: "free", risk: "The money disappears with the goal.", does: "The money moves to Free to assign first, then the goal is removed." },
+        { id: "end", edge: "release", label: "End early", from: "goal", to: "free", risk: "The money is lost, or stuck in a dead goal.", does: "The money goes to Free to assign. The goal stays, marked Ended." },
+        { id: "delete", edge: "release", label: "Delete", from: "goal", to: "free", risk: "The money disappears with the goal.", does: "The goal leaves the list. Its money is kept and moves to Free to assign." },
       ],
     },
     {
-      title: "Limits",
+      title: "Invalid input",
       cases: [
         { id: "lim-out", edge: "out", label: "Take out more than is saved", risk: "The goal drops below zero.", does: "Capped at what’s in the goal. “All” takes it to $0 and the goal stays." },
         { id: "lim-move", edge: "move", label: "Move more than either goal allows", risk: "One goal goes negative, or the other overfills.", does: "Capped at what this goal has and what the other still needs." },
@@ -61,7 +61,7 @@ const GROUPS = {
         { id: "target", label: "改目标金额", at: "goal", risk: "每月金额变了，却看不出为什么。", does: "按还差多少、剩几个月重新算出每月金额，保存前先显示。" },
         { id: "priority", label: "改优先级", at: "goal", risk: "顺序一变，金额也悄悄跟着变。", does: "只改顺序，每月金额不变。" },
         { id: "entry", label: "修改历史记录", at: "goal", risk: "进度和状态没跟着更新。", does: "重新计算进度、本月金额和状态。" },
-        { id: "reach", label: "达成目标", at: "goal", route: "钱留在目标里，标为「已完成」", risk: "还在要求本月存钱。", does: "不再要求存钱，移到「已完成」。" },
+        { id: "reach", label: "达成目标", at: "goal", route: "钱还算在这个目标名下", risk: "还在要求本月存钱。", does: "不再要求存钱，移到「已达成」。用户从自己的账户花掉就好。" },
       ],
     },
     {
@@ -81,12 +81,12 @@ const GROUPS = {
       cases: [
         { id: "pause", at: "goal", state: "paused", route: "钱不动——只是不再要求存钱", label: "暂停", risk: "还在要求存钱，最后变成 At Risk。", does: "不要求存钱；钱留在原处，仍可取出或挪走。" },
         { id: "resume", at: "goal", state: "active", route: "钱不动——重新开始要求存钱", label: "恢复", risk: "错过的几个月压成一大笔。", does: "问怎么补：之后每月多存，还是把日期顺延暂停的月数？" },
-        { id: "end", edge: "release", label: "结束", from: "goal", to: "free", risk: "钱丢了，或卡在不再用的目标里。", does: "钱进入 Free to assign；目标保留为「已结束」。" },
-        { id: "delete", edge: "release", label: "删除", from: "goal", to: "free", risk: "钱跟着目标一起消失。", does: "先把钱移到 Free to assign，再删除目标。" },
+        { id: "end", edge: "release", label: "提前结束", from: "goal", to: "free", risk: "钱丢了，或卡在不再用的目标里。", does: "钱进入 Free to assign；目标保留为「已结束」。" },
+        { id: "delete", edge: "release", label: "删除", from: "goal", to: "free", risk: "钱跟着目标一起消失。", does: "目标从列表里消失，钱保留下来，转到 Free to assign。" },
       ],
     },
     {
-      title: "极限情况",
+      title: "不合理的输入",
       cases: [
         { id: "lim-out", edge: "out", label: "取出超过已存", risk: "目标变成负数。", does: "最多取到目标里有的钱。点「全部」会取到 $0，目标保留。" },
         { id: "lim-move", edge: "move", label: "挪动超过两边允许的", risk: "一边变负数，或另一边存超了。", does: "最多挪这个目标有的、对方还需要的金额。" },
@@ -111,7 +111,7 @@ const T = {
     inBy: "Comes in by",
     outBy: "Leaves by",
     none: "—",
-    edges: { add: "Add", extra: "Extra", assign: "Assign", out: "Take out", move: "Move", release: "End · Delete", pause: "Pause", resume: "Resume", freeout: "Take out" },
+    edges: { add: "Add", extra: "Extra", assign: "Assign", out: "Take out", move: "Move", release: "Release", pause: "Pause", resume: "Resume", freeout: "Take out" },
     saved: "Counts as saved",
     legend: ["Possible paths", "Where the money goes this time", "Not allowed"],
     added: "Added",
@@ -127,7 +127,7 @@ const T = {
     inBy: "怎么进来",
     outBy: "怎么出去",
     none: "—",
-    edges: { add: "存入", extra: "多出的", assign: "分配", out: "取出", move: "挪动", release: "结束 · 删除", pause: "暂停", resume: "恢复", freeout: "取出" },
+    edges: { add: "存入", extra: "多出的", assign: "分配", out: "取出", move: "挪动", release: "释放", pause: "暂停", resume: "恢复", freeout: "取出" },
     saved: "都算已存下",
     legend: ["所有可能的路径", "这次改动钱走的路", "不允许"],
     added: "新增",
@@ -171,19 +171,19 @@ const FX = {
    "进度、本月金额和状态重算"
   ],
   "reach": [
-   "进行中 → 已完成",
+   "进行中 → 已达成",
    "不再判断"
   ],
   "add": [
-   "不变；存够则变成已完成",
+   "不变；存够则变成已达成",
    "本月还差的变少，状态可能变好"
   ],
   "assign": [
-   "不变；存够则变成已完成",
+   "不变；存够则变成已达成",
    "本月还差的变少，状态可能变好"
   ],
   "over": [
-   "进行中 → 已完成",
+   "进行中 → 已达成",
    "不再判断"
   ],
   "withdraw": [
@@ -199,7 +199,7 @@ const FX = {
    "两边各自重算"
   ],
   "lower": [
-   "进行中 → 已完成",
+   "进行中 → 已达成",
    "不再判断"
   ],
   "pause": [
@@ -211,7 +211,7 @@ const FX = {
    "恢复判断：多存，或顺延日期"
   ],
   "end": [
-   "进行中 → 已结束",
+   "进行中 → 已结束（未达成）",
    "不再判断"
   ],
   "delete": [
@@ -301,7 +301,7 @@ const FX = {
    "Judged again: save more, or push the date"
   ],
   "end": [
-   "Active → Ended",
+   "Active → Ended, not reached",
    "No longer judged"
   ],
   "delete": [

@@ -83,14 +83,14 @@ export const HOME_BENTO_COPY = {
     selectedWorkLabel: "Selected work",
     selectedWorkAll: "All projects",
     spatialLabel: "Spatial & physical work",
-    spatialAll: "All spatial work",
+    spatialAll: "See all",
     vibeBridge:
       "Side experiments I build to try an idea live — open them and play.",
     notebookLabel: "photography",
     notebookOpen: "open",
     visitorsLabel: "visitors",
     teachingBridge:
-      "Teaching changed how I see my own process. To explain an idea, I have to make the reasoning clear: what I’d do, and why. Every student comes at a problem from a different place, so I’ve learned to look at the same question from where they stand: listen first, shape feedback to the person, and leave room to try things and get them wrong.",
+      "Teaching keeps sharpening how I see my own process. To explain an idea, I have to make the reasoning clear: what I’d do, and why. Every student comes at a problem from a different place, so I’ve learned to look at the same question from where they stand: listen first, shape feedback to the person, and leave room to try things and get them wrong.",
     teachingNote:
       "Presentation as Thinking · Experiential Media · Design Foundations",
     statusBridge:
@@ -104,7 +104,7 @@ export const HOME_BENTO_COPY = {
     teachingLabel: "teaching",
     teachingMore: "more",
     vibeFolderLabel: "playground",
-    vibeFolderAll: "all 2",
+    vibeFolderAll: "all 3",
     hobbiesLabel: "away from the screen",
     hobbies: [
       {
@@ -124,7 +124,7 @@ export const HOME_BENTO_COPY = {
       {
         id: "hiking",
         title: "Hiking",
-        note: "Time outdoors",
+        note: "Connecting with nature",
         sticker: "/hobbies/hiking.webp",
         tilt: -3,
       },
@@ -218,14 +218,14 @@ export const HOME_BENTO_COPY = {
     selectedWorkLabel: "精选作品",
     selectedWorkAll: "全部作品",
     spatialLabel: "空间与实体作品",
-    spatialAll: "全部空间作品",
+    spatialAll: "查看全部",
     vibeBridge:
       "随手搭起来试想法的小实验——打开就能玩。",
     notebookLabel: "摄影",
     notebookOpen: "打开",
     visitorsLabel: "访客",
     teachingBridge:
-      "教学让我重新看待自己做事的方式。要把一个想法讲清楚，就得把理由说明白：怎么做，为什么这样做。每个学生的出发点都不一样，这让我学会站到不同的角度看同一个问题：先听，再按每个人调整反馈，也给尝试和犯错留出空间。",
+      "教学让我对自己做事方式的理解不断加深。要把一个想法讲清楚，就得把理由说明白：怎么做，为什么这样做。每个学生的出发点都不一样，这让我学会站到不同的角度看同一个问题：先听，再按每个人调整反馈，也给尝试和犯错留出空间。",
     teachingNote: "Presentation as Thinking · 体验媒体 · 设计基础",
     statusBridge:
       "住在哥伦布，也愿意搬。重庆出生、长大。",
@@ -238,7 +238,7 @@ export const HOME_BENTO_COPY = {
     teachingLabel: "教学",
     teachingMore: "更多",
     vibeFolderLabel: "playground",
-    vibeFolderAll: "全部 2",
+    vibeFolderAll: "全部 3",
     hobbiesLabel: "离开屏幕之后",
     hobbies: [
       {
@@ -258,7 +258,7 @@ export const HOME_BENTO_COPY = {
       {
         id: "hiking",
         title: "徒步",
-        note: "出去走走",
+        note: "与自然相连",
         sticker: "/hobbies/hiking.webp",
         tilt: -3,
       },

@@ -4,12 +4,12 @@
  * v3.6 — two chapters.
  *   1 · The idea: why a garden, the mapping from feelings to flowers,
  *       patterns to reflect on (recordings).
- *   2 · Interaction details: five refinements, each a demo you can try,
+ *   2 · Interaction details: four refinements, each a demo you can try,
  *       a switch to the early version (the watercolour edition, the first
  *       build of my design) and the real code from emotion-garden/index.html.
  *
  * Demos: components/caseStudies/emotiongarden/motion/ (registered as
- * `interactive: "eg-window" | "eg-reading" | "eg-brush" | "eg-pass" | "eg-weather"`).
+ * `interactive: "eg-window" | "eg-reading" | "eg-brush" | "eg-pass"`; the idea chapter uses `"eg-beads"`).
  * Media: public/emotion-garden/ (rendered by EgShowcase via `showcase`).
  */
 
@@ -138,6 +138,14 @@ const SECTIONS = [
     showcase: "mapping",
   },
   {
+    id: "beads",
+    label: "Feelings on a thread",
+    labelZh: "一条线上的感受",
+    lead: "Outside the garden, a feeling reads in layers: a line, beads, color, time.",
+    leadZh: "走出花园，一种感受一层一层读：线、珠子、颜色、时间。",
+    interactive: "eg-beads",
+  },
+  {
     id: "patterns",
     label: "Patterns to reflect on",
     labelZh: "留给你反思的规律",
@@ -165,16 +173,16 @@ const SECTIONS = [
     id: "reading",
     label: "A reading head that glides",
     labelZh: "会滑行的读数线",
-    lead: "As you move across the chart, a line glides from day to day.",
-    leadZh: "在图上移动时，竖线从一天滑到下一天。",
+    lead: "The line glides from day to day, and the weather follows it.",
+    leadZh: "竖线从一天滑到下一天，天气跟着它变。",
     interactive: "eg-reading",
   },
   {
     id: "brush",
     label: "Look closer at a stretch of days",
     labelZh: "选一段日子，看近一点",
-    lead: "Pick a stretch of days and the chart zooms smoothly into it.",
-    leadZh: "选一段日子，图表平滑地推近到那里。",
+    lead: "Pick a stretch of days, and the chart and the weather both turn to it.",
+    leadZh: "选一段日子，图表和天气一起转向那里。",
     interactive: "eg-brush",
   },
   {
@@ -185,25 +193,17 @@ const SECTIONS = [
     leadZh: "列表重新排序或展开一行时，动效让你不丢失位置。",
     interactive: "eg-pass",
   },
-  {
-    id: "weather",
-    label: "A week of weather",
-    labelZh: "一周的天气",
-    lead: "Switching days reads as one continuous change, not a reset.",
-    leadZh: "换一天时，整个面板连续地变化，而不是重置。",
-    interactive: "eg-weather",
-  },
 ];
 
 export const EMOTION_GARDEN_DETAIL_CHAPTERS = [
-  { id: "idea", label: "The idea", labelZh: "创意", sections: ["why", "mapping", "patterns"] },
+  { id: "idea", label: "The idea", labelZh: "创意", sections: ["why", "mapping", "beads", "patterns"] },
   {
     id: "details",
     label: "Interaction details",
     labelZh: "交互细节",
-    lead: "Each detail compares the early version with the refined one and says why it changed, then lets you try a simplified demo and read the real code.",
-    leadZh: "每一处先对比早期版本和打磨后的体验，说明为什么这样改，再给出可以亲手试的简化演示和真实代码。",
-    sections: ["window", "reading", "brush", "pass", "weather"],
+    lead: "Each detail compares the early version with the refined one, then lets you try a simplified demo and read the real code.",
+    leadZh: "每一处先对比早期版本和打磨后的体验，再给出可以亲手试的简化演示和真实代码。",
+    sections: ["window", "reading", "brush", "pass"],
   },
 ];
 

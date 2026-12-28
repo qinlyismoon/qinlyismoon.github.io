@@ -19,7 +19,7 @@ export default function WorkspacePage({
 
   return (
     <div className="workspace-page__content workspace-page__content--3d">
-      <DeskCloseButton />
+      <DeskCloseButton returnToOrigin />
       <Desk3D
         isNight={isNight}
         isLampOn={isLampOn}

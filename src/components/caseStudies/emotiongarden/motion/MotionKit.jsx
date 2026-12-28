@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAppSettings } from "../../../../context/AppSettingsContext";
 import "./motion.css";
 
@@ -270,51 +270,6 @@ export function useAutoplay(ref, step, ms, enabled = true) {
     return () => window.clearInterval(id);
   }, [inView, touched, ms, enabled]);
   return () => setTouched(true);
-}
-
-/**
- * FLIP for a keyed list (the app's flip() + passMove()). Call `capture()`
- * right before the order changes; after the new order renders, each row
- * slides from its old place. With `paper`, a moving row is opaque and the
- * rising one is in front, so crossing rows never show two lines of text.
- */
-export function useFlipList(order, { animate = true, paper = true, dur = 600 } = {}) {
-  const refs = useRef({});
-  const prev = useRef(null);
-  const capture = () => {
-    prev.current = new Map(
-      Object.entries(refs.current).map(([k, el]) => [k, el ? el.getBoundingClientRect().top : 0]),
-    );
-  };
-  useLayoutEffect(() => {
-    const p = prev.current;
-    prev.current = null;
-    if (!p || !animate) return;
-    order.forEach((k) => {
-      const el = refs.current[k];
-      if (!el || !p.has(k)) return;
-      const d = p.get(k) - el.getBoundingClientRect().top;
-      if (!d) return;
-      el.getAnimations().forEach((a) => a.cancel());
-      if (paper) {
-        el.style.zIndex = d > 0 ? 3 : 2;
-        el.style.backgroundColor = "var(--eg-paper)";
-      }
-      const a = el.animate(
-        [{ transform: `translateY(${d}px)` }, { transform: "translateY(0)" }],
-        { duration: dur, easing: MOVE },
-      );
-      a.onfinish = a.oncancel = () => {
-        el.style.zIndex = "";
-        el.style.backgroundColor = "";
-      };
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [order]);
-  const refFor = (k) => (node) => {
-    refs.current[k] = node;
-  };
-  return { refFor, capture };
 }
 
 /**

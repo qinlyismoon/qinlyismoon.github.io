@@ -1,7 +1,6 @@
 /* ——— Before / after (EgCompare) ———————————————————————————————
    Two quiet cards side by side: the early experience (✗) and the refined
-   one (✓), each a small looping sketch with one line; then one line on
-   why. Early sketches move in jumps (steps), refined ones glide. */
+   one (✓), each a small looping sketch with one line, the refined one saying why. Early sketches move in jumps (steps), refined ones glide. */
 
 .eg-cmp {
   display: grid;
@@ -132,29 +131,16 @@
   fill: #7f9f72;
 }
 
-/* Why: its own quiet block, set off by a rule. */
-.eg-cmp__why {
-  display: grid;
-  gap: 0.3rem;
-  margin: 0;
-  padding: 0.1rem 0 0.1rem 1rem;
-  border-left: 2px solid #dedbd2;
-  font-size: 1rem;
-  line-height: 1.55;
-  color: var(--color-text, var(--eg-ink));
-}
-
-.eg-cmp .eg-cmp__why span,
+/* Section label, same voice as Leaf Note's small caps. */
 .eg-cmp .eg-cmp__try span {
   font-family: var(--font-ui);
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--eg-ink-3);
+  color: var(--color-text-secondary);
 }
 
-/* Label before the hands-on demo, so the two parts don't run together. */
 /* Try it: label + how to interact, right above the demo. */
 .eg-cmp .eg-cmp__try {
   display: grid;
@@ -346,58 +332,6 @@
   0%, 15% { transform: translateY(0); animation-timing-function: cubic-bezier(0.33, 0.08, 0.2, 1); }
   35%, 65% { transform: translateY(-56px); animation-timing-function: cubic-bezier(0.33, 0.08, 0.2, 1); }
   85%, 100% { transform: translateY(0); }
-}
-
-/* Weather — early: bars jump, order fixed. Refined: bars glide and the
-   largest moves to the top (rain rises, drawn last). */
-.cmp-wx-b__wa, .cmp-wx-b__wb, .cmp-wx-b__wc,
-.cmp-wx-a__wa, .cmp-wx-a__wb, .cmp-wx-a__wc { transform-origin: left center; }
-.cmp-wx-a__a, .cmp-wx-a__b, .cmp-wx-a__c { transform-box: view-box; }
-.cmp-wx-b__wa { animation: cmpWxBa 4s steps(1, end) infinite; }
-.cmp-wx-b__wb { animation: cmpWxBb 4s steps(1, end) infinite; }
-.cmp-wx-b__wc { animation: cmpWxBc 4s steps(1, end) infinite; }
-.cmp-wx-a__wa { animation: cmpWxAa 5s infinite; }
-.cmp-wx-a__wb { animation: cmpWxAb 5s infinite; }
-.cmp-wx-a__wc { animation: cmpWxAc 5s infinite; }
-.cmp-wx-a__a { animation: cmpWxRowA 5s infinite; }
-.cmp-wx-a__b { animation: cmpWxRowB 5s infinite; }
-.cmp-wx-a__c { animation: cmpWxRowC 5s infinite; }
-
-@keyframes cmpWxBa { 0% { transform: scaleX(0.6); } 50% { transform: scaleX(0.2); } }
-@keyframes cmpWxBb { 0% { transform: scaleX(0.25); } 50% { transform: scaleX(0.55); } }
-@keyframes cmpWxBc { 0% { transform: scaleX(0.15); } 50% { transform: scaleX(0.25); } }
-
-@keyframes cmpWxAa {
-  0%, 15% { transform: scaleX(0.6); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
-  35%, 65% { transform: scaleX(0.2); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
-  85%, 100% { transform: scaleX(0.6); }
-}
-@keyframes cmpWxAb {
-  0%, 15% { transform: scaleX(0.25); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
-  35%, 65% { transform: scaleX(0.55); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
-  85%, 100% { transform: scaleX(0.25); }
-}
-@keyframes cmpWxAc {
-  0%, 15% { transform: scaleX(0.15); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
-  35%, 65% { transform: scaleX(0.25); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
-  85%, 100% { transform: scaleX(0.15); }
-}
-/* DOM rows: a (clear) 0 · c (mist) 28 · b (rain) 56.
-   Day 1 order clear, rain, mist; day 2 rain, mist, clear. */
-@keyframes cmpWxRowA {
-  0%, 15% { transform: translateY(0); animation-timing-function: cubic-bezier(0.33, 0.08, 0.2, 1); }
-  35%, 65% { transform: translateY(56px); animation-timing-function: cubic-bezier(0.33, 0.08, 0.2, 1); }
-  85%, 100% { transform: translateY(0); }
-}
-@keyframes cmpWxRowB {
-  0%, 15% { transform: translateY(-28px); animation-timing-function: cubic-bezier(0.33, 0.08, 0.2, 1); }
-  35%, 65% { transform: translateY(-56px); animation-timing-function: cubic-bezier(0.33, 0.08, 0.2, 1); }
-  85%, 100% { transform: translateY(-28px); }
-}
-@keyframes cmpWxRowC {
-  0%, 15% { transform: translateY(28px); animation-timing-function: cubic-bezier(0.33, 0.08, 0.2, 1); }
-  35%, 65% { transform: translateY(0); animation-timing-function: cubic-bezier(0.33, 0.08, 0.2, 1); }
-  85%, 100% { transform: translateY(28px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

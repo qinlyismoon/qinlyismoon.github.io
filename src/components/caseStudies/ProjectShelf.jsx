@@ -17,6 +17,7 @@
 // Narrow screens stack the shelf vertically (spines become rows).
 import { useEffect, useRef, useState } from "react";
 import { useAppSettings } from "../../context/AppSettingsContext";
+import { peekDeskReturn } from "../../lib/deskReturn";
 import "./project-shelf.css";
 
 /** Pause between pointer arriving and the book moving, so sweeping the
@@ -48,6 +49,7 @@ export const SHELF_FOCUS = {
   "whose-dreams": { spine: ["38%", "50%"], open: ["45%", "50%"] }, // sticky notes
   "emotion-garden": { spine: ["68%", "50%"], open: ["65%", "50%"] }, // flowers
   "onomichi-furin": { spine: ["45%", "50%"], open: ["50%", "50%"] }, // bells
+  "phoebes-desk": { spine: ["58%", "40%"], open: ["50%", "45%"] }, // the desk
   "rbc-505": { spine: ["48%", "60%"], open: ["55%", "50%"] }, // No.505 on the iPad
   "sleep-dashboard": { spine: ["82%", "22%"], open: ["80%", "45%"] }, // poster title
   triboelectrification: { spine: ["58%", "40%"], open: ["62%", "35%"] }, // glowing screen
@@ -188,7 +190,9 @@ function Book({ project, open, index, onPull, onOpen, onHover, coarse }) {
         onBlur={() => onHover?.(null)}
         aria-expanded={open}
         aria-label={
-          isZh ? `查看 ${title} 详情` : `View details for ${project.title}`
+          project.opensDirectly
+            ? isZh ? `打开 ${title}` : `Open ${project.title}`
+            : isZh ? `查看 ${title} 详情` : `View details for ${project.title}`
         }
       >
         <BookCover project={project} open={open} />
@@ -318,7 +322,10 @@ export default function ProjectShelf({
   onOpen,
   onHover,
 }) {
-  const [openIndex, setOpenIndex] = useState(0);
+  const [openIndex, setOpenIndex] = useState(() => {
+    const saved = peekDeskReturn()?.shelves?.[id];
+    return saved > 0 && saved < projects.length ? saved : 0;
+  });
   const [coarse, setCoarse] = useState(false);
   const intentTimer = useRef(null);
 

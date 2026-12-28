@@ -11,6 +11,7 @@ import {
   useWidth,
   useZh,
 } from "./MotionKit";
+import WeatherPanel from "./WeatherPanel";
 
 /* ---------------------------------------------------------------------------
  * "Look closer" — pick a stretch of days, then step into it.
@@ -22,16 +23,16 @@ import {
  * move of the drag re-cut the chart at once, with no way to adjust.
  * ------------------------------------------------------------------------- */
 
-const FEEL = ["joy", "trust", "fear", "sadness"];
+const FEEL = ["joy", "trust", "fear", "sadness", "anger"];
 const N = 56;
-const VH = 210;
+const VH = 226;
 const LW = 18;
 const TOP = 12;
-const ROW_H = 44;
-const PEAK = 38;
+const ROW_H = 37;
+const PEAK = 33;
 const MIN = 3;
 const START = new Date(2026, 8, 7); // Sep 7
-const ZH_NAME = { joy: "喜悦", trust: "信任", fear: "恐惧", sadness: "悲伤" };
+const ZH_NAME = { joy: "喜悦", trust: "信任", fear: "恐惧", sadness: "悲伤", anger: "愤怒" };
 
 function makeData() {
   const r = rng("eg-brush");
@@ -163,10 +164,12 @@ export default function BrushDemo() {
     if (!s || s.z - s.a + 1 < MIN) return;
     setSel(null);
     setZoomed(true);
+    setRange({ a: s.a, z: s.z });
     goTo({ d0: s.a, d1: s.z }, { d0: 0, d1: N - 1 }, { a: s.a, z: s.z });
   };
   const back = () => {
     setZoomed(false);
+    setRange(null);
     goTo({ d0: 0, d1: N - 1 });
   };
 
@@ -296,6 +299,7 @@ export default function BrushDemo() {
     setSel(null);
     setBand(null);
     setZoomed(false);
+    setRange(null);
     setStripSel(null);
     setView({ d0: 0, d1: N - 1 });
   };
@@ -329,18 +333,32 @@ export default function BrushDemo() {
   const s2 = sel ? sumUp(sel.a, sel.z) : null;
   const name = (e) => (zh ? ZH_NAME[e] : EMO[e].n.toLowerCase());
 
+  // The weather belongs to the days on show: everything, or the stretch
+  // once it is confirmed (early version: every step of the drag).
+  const [range, setRange] = useState(null);
+  const live = early ? (stripSel && stripSel.z > stripSel.a ? stripSel : null) : range;
+  const [ra, rz] = live ? [live.a, live.z] : [0, N - 1];
+  const hours = Object.fromEntries(
+    FEEL.map((e, k) => [e, raw[k].slice(ra, rz + 1).reduce((s, v) => s + v, 0)]),
+  );
+  const slots = live
+    ? [{ text: String(rz - ra + 1), w: 1.3, right: true }, { text: zh ? "天" : "days", w: zh ? 1.1 : 2.3 }]
+    : zh
+      ? [{ text: "整段", w: 2.1, right: true }, { text: "时间", w: 2.1 }]
+      : [{ text: "Whole", w: 3, right: true }, { text: "period", w: 3.1 }];
+
   return (
     <div className="eg-motion">
       <DemoFrame
         watch={
           zh
-            ? "留意：松手后这段日子停在图上，点“看近一点”才会平滑推近。"
-            : "Watch the pick stay on the chart — the chart zooms in smoothly only when you press Look closer."
+            ? "留意：松手后这段日子停在图上；点“看近一点”，图表推近，天气也变成这一段的。"
+            : "Watch the pick wait on the chart. Press Look closer, and the chart zooms in with the weather following."
         }
         compare={{
           before: zh
-            ? "早期版本：图下面单独一条选择栏，拖动的每一步都立刻重切图表，选好后也没法微调。"
-            : "Early version: a separate strip under the chart; every step of the drag re-cuts the chart at once, and there is no adjusting after.",
+            ? "早期版本：图下面单独一条选择栏，每拖一步，图表和天气都立刻重切，选好后也没法微调。"
+            : "Early version: a separate strip under the chart; every step of the drag re-cuts the chart and the weather, with no adjusting after.",
         }}
         onCompare={onCompare}
       >
@@ -468,6 +486,7 @@ export default function BrushDemo() {
             </div>
           ) : null}
         </div>
+        <WeatherPanel hours={hours} slots={slots} at={live ? 1 : 0} early={early} />
       </DemoFrame>
       <CodeBlock title="brush · select, then confirm" code={CODE} mark={[8, 9, 10, 15, 16, 17, 22]} />
     </div>

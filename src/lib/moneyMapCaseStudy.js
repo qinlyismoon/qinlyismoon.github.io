@@ -46,31 +46,31 @@ const PERSONA_TABLE_ZH = {
 const EVAL_TABLE_EN = {
   headers: ["What I’m aiming for", "It works if…", "I’d watch for…"],
   rows: [
-    ["Money state: people know where their money went", "After taking money out and ending a goal, they can say where each amount is, and find Free to assign.", "Looking for the money inside the goal they just left; not knowing what Free to assign is"],
-    ["Goal state: people feel safe changing the plan", "Asked to stop saving for three months, they choose Pause rather than End or Delete, and know the money is still there.", "Hesitating to tap; deleting by mistake; worrying the money is gone"],
+    ["Goal state: people feel safe changing the plan", "Asked to stop saving for three months, they choose Pause rather than ending or deleting the goal, and know the money is still there.", "Hesitating to tap; deleting by mistake; worrying the money is gone"],
+    ["Money state: people know where their money went", "After taking money out and ending a goal early, they can say where each amount is, and find Free to assign.", "Looking for the money inside the goal they just left; not knowing what Free to assign is"],
     ["Progress state: the plan stays clear after a change", "Before saving a date change, they can guess the new monthly amount.", "Surprise at the new amount; doing the math themselves"],
     ["Progress state: the status is trusted", "Checking a goal mid-month, before payday, they read On Track correctly.", "Treating Behind as a false alarm; ignoring the status"],
   ],
-  caption: "A moderated, task-based study. Most tasks are about changing a plan.",
 };
 
 const EVAL_TABLE_ZH = {
   headers: ["我想做到的", "怎样算成了", "我会看什么"],
   rows: [
-    ["钱的状态：用户知道钱去了哪", "取出一笔、再结束一个目标后，能说出每笔钱在哪，并找到 Free to assign。", "回到刚离开的目标里找钱；说不清 Free to assign 是什么"],
-    ["目标的状态：用户敢改计划", "想停三个月不存时，会选「暂停」而不是「结束」或「删除」，并知道钱还在。", "犹豫不敢点；误删；担心钱没了"],
+    ["目标的状态：用户敢改计划", "想停三个月不存时，会选「暂停」而不是「提前结束」或「删除」，并知道钱还在。", "犹豫不敢点；误删；担心钱没了"],
+    ["钱的状态：用户知道钱去了哪", "取出一笔、再提前结束一个目标后，能说出每笔钱在哪，并找到 Free to assign。", "回到刚离开的目标里找钱；说不清 Free to assign 是什么"],
     ["进度的状态：改完之后计划依然清楚", "改日期保存之前，能猜到新的每月金额。", "对新金额感到意外；需要自己算"],
     ["进度的状态：状态值得信任", "月中、发薪日之前查看目标，能正确理解 On Track。", "把 Behind 当成误报；忽略状态"],
   ],
-  caption: "有主持的任务式测试，大部分任务都和改计划有关。",
 };
 
 export const MONEY_MAP_SUMMARY = [
-  "MoneyMap is a personal finance app. I redesigned its savings goals around one aim: after a plan changes, people can still see their money and their plan. I defined three states (where the money is, what stage the goal is in, whether progress is enough), pushed every change and its edge cases through them, and landed four on-screen rules and a working prototype you can use on this page.",
+  "MoneyMap is a personal finance app. Savings goals rarely stay as they were set: money gets added, taken out and moved, and plans get delayed, paused or dropped. Each change affects the goal, but afterwards people often can’t tell where the money went, whether they’re still saving enough, or what to do next.",
+  "I mapped the whole saving flow and found that the problems fall into three kinds of state: the goal, the money and the progress. I then looked at every change and its edge cases from both the person’s and the app’s side, and organized the design around three moments of a change: pick the right action before starting, see the impact before confirming, and know where the money went and how to use it afterwards.",
 ];
 
 export const MONEY_MAP_SUMMARY_ZH = [
-  "MoneyMap 是一款个人理财 App。我重新设计了它的储蓄目标，只做一件事：计划变了之后，人仍然看得清自己的钱和计划。我先定义了三种状态（钱在哪里、目标在什么阶段、进度够不够），再用每一种改动和它的边界情况去压测，最后落成四条界面规则和一个可以操作的原型，就在这个页面里。",
+  "MoneyMap 是一款个人理财 App。储蓄目标设好之后，很少一直不变：钱会存入、取出、挪动，计划也会延期、暂停，或者干脆不要了。每次改动都会牵动目标本身，可改完之后，钱去了哪、进度还够不够、下一步该怎么做，用户往往不清楚。",
+  "我梳理了储蓄的整个流程，发现问题可以归到三类状态：目标、钱和进度。接着从用户和系统两个角度，逐一分析每种改动和边界情况，最后把设计归成一次改动的三个时刻：动手前选对操作，确认前看到影响，完成后知道钱去了哪、还能怎么用。",
 ];
 
 export const MONEY_MAP_FACTS = [
@@ -90,193 +90,189 @@ export const MONEY_MAP_FACTS_ZH = [
 // Story chapters over the sections (by section id), shared by EN + ZH.
 // The weight sits on "When plans change"; the baseline is the short setup.
 export const MONEY_MAP_DETAIL_CHAPTERS = [
-  { id: "overview", label: "Problem", labelZh: "问题", sections: ["overview", "tension"] },
+  { id: "overview", label: "Problem", labelZh: "问题", sections: ["tension", "overview"] },
   { id: "focus", label: "Focus", labelZh: "聚焦", sections: ["journey"] },
-  { id: "states", label: "Three states", labelZh: "三种状态", sections: ["three-states", "decision-money", "goal-state", "decision-time"] },
+  { id: "states", label: "Findings", labelZh: "分析发现", sections: ["three-states", "goal-state", "decision-money", "decision-time"] },
   { id: "edges", label: "Edge cases", labelZh: "边界情况", sections: ["change-method", "all-cases"] },
-  { id: "design", label: "On screen", labelZh: "落到界面", sections: ["change-rules"] },
-  { id: "testing", label: "Next", labelZh: "下一步", sections: ["evaluate", "next"] },
+  { id: "design", label: "Design", labelZh: "设计方案", sections: ["change-rules"] },
+  { id: "testing", label: "Next", labelZh: "下一步", sections: ["evaluate", "next", "learned"] },
 ];
 
 export const MONEY_MAP_DETAIL_SECTIONS = [
   {
-    id: "overview",
-    label: "Plans always change",
+    id: "tension",
+    label: "What two personas share",
     paragraphs: [
-      "Savings plans rarely stay the same. A bonus comes in, the car breaks down, a trip gets cancelled, and the goal has to change.",
-      "But in MoneyMap’s Goal Tracker, after a change you couldn’t tell where the money went, what to save this month, or whether the whole plan was still on track. Users got confused, rarely came back, and left goals unfinished.",
+      "MoneyMap is a record-keeping savings app: it tracks how much someone has saved and for which goal, but it isn’t connected to a bank and never moves real money. I was the only designer on the team, working with UX researchers. Two of their personas pointed me to the same thing, what happens when a plan changes:",
     ],
-    items: [
-      {
-        title: "Assumptions",
-        paragraphs: [
-          "The bootcamp brief described the product only in broad strokes, with no detailed scenarios. So I made a few assumptions about the current version; every “before” below refers to them:",
-        ],
-        list: [
-          "MoneyMap only records money; it isn’t connected to a bank. Adding, taking out and moving are entries the person logs, and the app never moves real money.",
-          "The goal page shows a single progress bar with the percentage saved.",
-          "Deleting is the only way to stop a goal, and its money disappears with it, with nothing on screen saying so.",
-          "Editing a goal’s date or target applies straight away, and the monthly amount changes without explanation.",
-        ],
-      },
+    list: [
+      "Rachel makes the change: she adjusts her plan when things shift, but can’t see what else it affects.",
+      "Suzie holds back: she worries that one wrong move will undo months of saving, so she leaves the plan alone even when it needs to change.",
     ],
-    closingQuote: "Goals could change. But after a change, people lost track of their money and their plan.",
+    closingQuote: "Changing a plan causes problems, and worrying about those problems keeps people from doing what they wanted to do.",
   },
   {
-    id: "tension",
-    label: "A tension in the research",
+    id: "overview",
+    label: "When the plan changes",
     paragraphs: [
-      "I was the only designer on the team, working with UX researchers. In their personas, two people wanted opposite things. Rachel changes her plans often and wants to adjust freely. Suzie worries that one wrong move will undo months of saving.",
+      "Savings plans rarely stay the same. A bonus comes in, the car breaks down, a trip gets cancelled, and the goal has to change. The current Goal Tracker works while the plan holds. Once it has to change, a few kinds of problems tend to show up:",
+    ],
+    list: [
+      "Extra money has no clear place to go, for example after adding more than needed or lowering a target below what’s saved.",
+      "Stopping a goal mostly means deleting it, and where its money goes isn’t clear.",
+      "The goal page leans on a single progress bar with the percentage saved, which can’t say whether it’s enough.",
+      "Changing the date, target or priority shifts the monthly amount, with little on screen to say why.",
     ],
     closingQuote: "Give plans room to change, and keep the whole savings plan clear after every change.",
   },
   {
     id: "journey",
-    label: "Only when plans change",
-    lead: "The research tension sits in steps 5 and 6.",
+    label: "Finding the key steps",
+    lead: "Look at the whole flow first, then at where the problems gather.",
     paragraphs: [
-      "Rachel and Suzie don’t disagree about setting a goal. They disagree about what happens after: whether to change it, and what a change might break. I walked all six steps of a goal, and the disagreement all landed in the last two: plans change, and the goal finishes or ends. So this case study only covers those two.",
-      "Designing those two steps meant answering one question first: after a change, what actually changed?",
+      "I walked all six steps of a goal, from setting it up to finishing it, to see where each persona gets stuck. The first four, setting a goal, saving each month and checking progress, follow a fairly fixed path. Most of the problems above show up in steps 5 and 6: plans change, and the goal is reached or dropped. So that’s where I focused.",
+      "The next question was: what does a change actually affect?",
     ],
     interactive: "mm-steps",
   },
   {
     id: "three-states",
-    label: "Four bugs, three states",
-    lead: "Every problem after a change pointed to a state I hadn’t defined.",
+    label: "Three kinds of problems",
+    lead: "The problems look scattered, but three questions sit behind them.",
     paragraphs: [
-      "With the scope set, I built a first prototype on the assumptions above and tried every change from steps 5 and 6 on it. Four problems came up: extra money disappeared, a difference got cut off, the monthly amount changed quietly, and the only way to stop a goal was to delete it.",
-      "They looked unrelated, but they came down to three causes: money had no clear place to go, goals had no clear stage, and progress had no single way to be judged. So instead of fixing bugs one by one, I defined those three states first. Every change after that is a change to one or more of them:",
+      "For each problem, I asked what the person was trying to figure out when they got stuck. The answers fell into three groups, and one change can affect several at once:",
     ],
     interactive: "mm-three-states",
   },
   {
-    id: "decision-money",
-    label: "Where the money is",
-    lead: "Money state: always in one of four places.",
+    id: "goal-state",
+    label: "What stage the goal is in",
+    lead: "Starting from what the person wants to do.",
     paragraphs: [
-      "The first two bugs both came from here: money that stopped belonging to a goal had nowhere to go, so it disappeared.",
-      "So I added that place: Free to assign. It still counts as saved, it isn’t tied to any goal, and from there you can put it into a goal or take it out. Money is always in one of four places. Since the app only keeps records, these are places in the ledger, not real accounts; before any change, the app shows which one the money will be recorded in.",
+      "I listed what someone might want to do once a goal is set up. Some are adjustments: changing the date or target, or shifting money to a goal that now matters more. The goals stay active and the amounts are recalculated. Others are about stopping: taking a few months off, having reached the goal, or dropping it before it’s reached. The last two both stop the goal, but they’re different things: once it’s reached, the money gets spent on what it was for; if it’s dropped, the money no longer has a purpose.",
+    ],
+    interactive: "mm-goal-stages",
+    closingQuote: "Stopping a goal can mean three different things: pausing it, reaching it, or dropping it.",
+  },
+  {
+    id: "decision-money",
+    label: "Where the money counts",
+    lead: "A goal can be dropped, but the money saved is still theirs. The app should help people manage their money, not just finish one goal.",
+    paragraphs: [
+      "MoneyMap only keeps records and never touches real money. So this isn’t about which bank account the money is in, but what it counts as in the record: not saved yet, saved toward a goal, or taken out.",
+      "If the record only follows goals, the money is left hanging once a goal is gone. Say someone has saved $1,800 and decides not to go on. They might want to give it to another goal, take it out to use, or they might not know yet. Or a goal is $200 short and someone adds $300: the extra $100 needs somewhere to go too.",
+      "So I added a fourth: Free to assign, for money that’s saved but not given to any goal yet. People don’t have to decide right away. When they’re ready, they can put it toward another goal or take it out to use:",
     ],
     interactive: "mm-places",
     items: [
       {
-        title: "Trade-off",
+        title: "Trade-off: adding Free to assign",
+        interactive: "mm-trade-free",
+      },
+      {
+        title: "Limit",
         paragraphs: [
-          "Pausing was the tempting fifth place. I kept it out: a paused goal still holds its money, it just stops asking for more. Pausing is a goal state, not a money state.",
-          "Recording only has a cost too: the app can’t see the real bank balance, so the ledger can drift from it. I accepted that for a simpler model; when they don’t match, people can fix a past entry. Real transfers would need new states, covered in What’s next.",
+          "The app can’t see the real bank balance, so the record can drift from it. When they don’t match, people can fix a past entry.",
         ],
       },
     ],
-  },
-  {
-    id: "goal-state",
-    label: "What stage the goal is in",
-    lead: "Goal state: stopping a goal is more than one thing.",
-    paragraphs: [
-      "The third bug came from here: deleting was the only way to stop a goal. Yet pausing, finishing and ending all stop a goal, and each treats the money and the progress differently. So a goal has four stages, and deleting isn’t one of them: the goal is simply gone, after its money is moved out.",
-      "The stage decides the other two states: only an active goal asks for money, and only an active goal gets a progress status.",
-    ],
-    interactive: "mm-goal-stages",
   },
   {
     id: "decision-time",
     label: "Is progress enough",
-    lead: "Progress state: measured against the plan, by the month.",
+    lead: "Last, the goals still active: is this enough?",
     paragraphs: [
-      "The fourth bug came from here: changing priority quietly changed the monthly amount, because priority was baked into it. So I split them: priority only sets the order, and the monthly amount has one rule, what’s left to save divided by the months left. And progress no longer means a percentage, which can’t say whether it’s enough; it compares what’s saved with what the plan expects by now. Only active goals get a progress status. Open the same goal up:",
+      "A percentage can’t say whether it’s enough, and the monthly amount shifted quietly with priority. So I split them: priority only sets the order, and the monthly amount has one rule, what’s left to save divided by the months left. Progress then compares what’s saved with what the plan expects by now. Only active goals get a progress status. Open the same goal up:",
     ],
     interactive: "mm-status-compare",
     items: [
       {
-        title: "Why 5% and 20%",
-        paragraphs: [
-          "Under 5% of the target behind is a missed deposit or two and easy to catch up, so it shouldn’t raise an alarm: On Track. Over 20%, a fifth of the target, is hard to make up in the months that are left: At Risk. In between is Behind: a nudge while there’s still time. Both numbers are my starting point; the usability test checks them.",
-        ],
+        title: "Trade-off: lines at 5% and 20%",
+        interactive: "mm-trade-lines",
       },
       {
-        title: "Why check by the month",
-        paragraphs: [
-          "Pay, rent and card bills all arrive monthly, so the status only looks at months that have ended. Checking every day would mark people who save on payday as Behind for most of the month.",
-        ],
-        interactive: "mm-daily",
-      },
-      {
-        title: "Trade-off",
-        paragraphs: [
-          "Checking by the month finds problems a little later. I accepted that: a label that keeps raising false alarms hurts trust more than a slightly late one.",
-        ],
+        title: "Trade-off: checking monthly, not daily",
+        interactive: "mm-trade-monthly",
       },
     ],
   },
   {
     id: "change-method",
-    label: "Testing every change",
-    lead: "Push the three states through every change.",
+    label: "What happens after a change",
+    lead: "What the person changed, what the app changed, and whether it makes sense to them.",
     paragraphs: [
-      "With the three states defined, I took every change someone can make after setting up a goal, and walked each one through the same three steps, then pushed it to the limit:",
+      "With the three kinds of state sorted out, I followed a change from both sides: the person makes it, the app updates the goal, money and progress states, and then the question is whether the person can understand what changed.",
     ],
     interactive: "mm-method",
-    closingQuote: "The question was never whether people could change a goal. It was whether all three states stayed clear after they did.",
   },
   {
     id: "all-cases",
     label: "Every case",
-    lead: "Four groups, each checked against the three states.",
+    lead: "Walking through common changes and edge cases.",
     paragraphs: [
-      "Pick one to see how each of the three states changes, what could go wrong, and what the app does.",
+      "I sorted the changes into four groups; the last is invalid input, such as taking out more than is saved. Pick one to see how the goal, money and progress states change, what could go wrong, and what the app does.",
     ],
     interactive: "mm-states",
   },
   {
     id: "change-rules",
-    label: "Rules every change follows",
-    lead: "So every change to the three states is visible.",
+    label: "Three moments of a change",
+    lead: "Before starting, before confirming, and after: each answers one question.",
     paragraphs: [
-      "On screen it comes down to four rules, each tied to one state. Each says how it was before, and how it works now.",
+      "After walking through every case, I found that people’s questions gather at three moments of a change, and each moment matches one kind of state. So I organized the design by moment:",
+    ],
+    list: [
+      "Before starting, the goal: which action should I pick?",
+      "Before confirming, the progress: what will this change do?",
+      "Afterwards, the money: where did it go, and how can I use it?",
     ],
     items: [
       {
-        tag: "Money state",
-        title: "When money moves, say where it went",
+        tag: "Before starting · Goal state",
+        title: "Pick an action by purpose",
         paragraphs: [
-          "Before (assumed): deleting a goal took its money with it, and nothing on screen said so.",
-          "Now: when money leaves a goal, a message at the top says how much went where, with a link to find it.",
+          "Before: stopping a goal mostly meant deleting it. Someone taking a few months off and someone done saving used the same button, without knowing how the money would be recorded. For someone like Suzie, who worries about a wrong move, that’s hard to tap.",
+          "Now: each purpose has its own action. To finish a more important goal first, they move money over; to stop, they can pause, end early or delete. The actions differ in whether the goal stays and where its savings count, and each one says so before asking to confirm.",
         ],
-        image: {src: "/money-map/rules/explain-money.webp", alt: "① After a goal ends, a message says $1,800 moved to Free to assign.", caption: "① After a goal ends, a message says $1,800 moved to Free to assign."},
+        interactive: "mm-stop-options",
+        image: {
+          src: "/money-map/rules/pause-end.webp",
+          alt: "① Three separate ways to stop. ② Before confirming, where the savings will count.",
+          caption: "① Three separate ways to stop. ② Before confirming, where the savings will count.",
+        },
       },
       {
-        tag: "Goal state",
-        title: "Pause, end and delete are different",
+        tag: "Before confirming · Progress state",
+        title: "See the impact, then decide",
         paragraphs: [
-          "Before (assumed): delete was the only way to stop a goal, so pausing, finishing early and throwing it away all looked the same.",
-          "Now: pause keeps the money and asks for nothing until you resume. End moves the money to Free to assign and keeps the goal as Ended. Delete moves the money out first, then removes the goal.",
+          "Taking money out: Japan Adventure has $2,250 saved and is On Track, and the person wants to take out $500. Before, the app first asked how to catch up, when they didn’t yet know what taking out $500 would do. Now they see the result first: $1,750 left, and progress becomes Behind. Then they choose how to catch up: $583 a month, or a June date.",
+          "Moving the date: someone pushes the date back so they can save less each month. Before, saving applied it straight away, and the monthly amount went from $500 to $273 without explanation. Now the old and new amounts are compared before saving, so it’s clear the date caused the change.",
         ],
-        image: {src: "/money-map/rules/pause-end.webp", alt: "① Pause, End and Delete are three separate actions. ② Before ending a goal, the app says where its money will go.", caption: "① Pause, End and Delete are three separate actions. ② Before ending a goal, the app says where its money will go."},
+        images: [
+          {
+            src: "/money-map/rules/preview-withdraw.webp",
+            alt: "Taking money out: ① the result, ② then how to catch up.",
+            caption: "Taking money out: ① the result, ② then how to catch up.",
+          },
+          {
+            src: "/money-map/rules/explain-amount.webp",
+            alt: "Moving the date: ① the new amount, the old one and the difference.",
+            caption: "Moving the date: ① the new amount, the old one and the difference.",
+          },
+        ],
       },
       {
-        tag: "Progress state",
-        title: "Show the result before you confirm",
+        tag: "Afterwards · Money state",
+        title: "Know where the money went, and how to use it",
         paragraphs: [
-          "Before: in the money sheet, the “how to catch up” choices came before the result, so people had to choose before seeing what the change would do.",
-          "Now: you enter the amount and see the result first, what’s still needed this month or what’s left in the goal, and whether the status changes. The catch-up question comes after.",
+          "Before: someone stops saving for Retirement Boost and deletes the goal, with $1,800 still in it. That money could still be useful, in another goal or for something else. But nothing on screen said so, so they didn’t know they could use it, and lost control of money they had saved.",
+          "Now: each time the record changes, a message at the top gives the amount and where it counts now, plus a next step:",
         ],
-        image: {src: "/money-map/rules/preview.webp", alt: "① Adding money: what this month still needs, and whether the status changes, show before the button. ② Taking money out: how to catch up is asked only after the result.", caption: "① Adding money: what this month still needs, and whether the status changes, show before the button. ② Taking money out: how to catch up is asked only after the result."},
+        interactive: "mm-money-after",
       },
       {
-        tag: "Progress state",
-        title: "When a number changes, say why",
-        paragraphs: [
-          "Before (assumed): editing a goal’s date or target applied straight away, and the monthly amount changed with no explanation.",
-          "Now: before saving, you see the new monthly amount, the old one and the difference.",
-        ],
-        image: {src: "/money-map/rules/explain-amount.webp", alt: "① Changing the date: the new monthly amount, the old one and the difference.", caption: "① Changing the date: the new monthly amount, the old one and the difference."},
-      },
-      {
-        title: "Trade-off",
-        paragraphs: [
-          "These rules add a confirm step to some changes, and one more idea to learn: Free to assign. I chose the extra step in exchange for always knowing where the money is, and put Free to assign on Home so it’s easy to find.",
-        ],
+        title: "Trade-off: one more step to confirm",
+        interactive: "mm-trade-confirm",
       },
       {
         title: "Try it",
@@ -288,7 +284,7 @@ export const MONEY_MAP_DETAIL_SECTIONS = [
     id: "evaluate",
     label: "What I’d test",
     paragraphs: [
-      "I planned a moderated test. Every task is about changing a plan, and the tasks follow the three states: at least one per state, to see whether people can still see clearly after a change.",
+      "I planned a moderated test. Every task is about changing a plan, and the tasks follow the goal, money and progress states: at least one for each, to see whether people can still see clearly after a change.",
     ],
     tables: [EVAL_TABLE_EN],
   },
@@ -296,191 +292,205 @@ export const MONEY_MAP_DETAIL_SECTIONS = [
     id: "next",
     label: "What’s next",
     paragraphs: [
-      "If MoneyMap moved real money, new cases would come up: transfers still processing, transfers that fail, and money that arrives after the month ends. That money would need its own place too, such as “in transfer”.",
-      "What I learned: edge cases aren’t extra work at the end. Trying every change is what showed the three undefined states behind the bugs; once the states were clear, the rules and the screens followed.",
+      "First, run the test above. Then use the results to settle two things I’m not sure about yet: whether people understand the name Free to assign, and whether 5% and 20% are the right lines.",
+    ],
+  },
+  {
+    id: "learned",
+    label: "What I learned",
+    paragraphs: [],
+    items: [
+      {
+        title: "Find what the problems share",
+        paragraphs: [
+          "When a plan changes, the problems look scattered. Side by side, they all ask three things: what stage is the goal in, where does the money count, and is progress enough? I then worked through 22 changes and edge cases, and they all fit within this framework, which supported the idea. Each pass also helped me refine how the states were divided.",
+        ],
+      },
+      {
+        title: "Define the states, and focus on the gray areas",
+        paragraphs: [
+          "Most states are easy to separate. The hard part is what sits between them. Does “ended” mean reached, or dropped? If a goal is gone, what is the money already saved? Is slightly short the same as behind? Focusing there led to separating Completed from End early, adding Free to assign, and drawing the lines at 5% and 20%.",
+        ],
+      },
     ],
   },
 ];
 
 export const MONEY_MAP_DETAIL_SECTIONS_ZH = [
   {
-    id: "overview",
-    label: "计划总会变",
+    id: "tension",
+    label: "两个 persona 的共同问题",
     paragraphs: [
-      "存钱的计划很少一成不变：发了奖金、车坏了、旅行取消了，目标就得跟着调整。",
-      "可在 MoneyMap 现有的目标追踪里，改了目标之后，钱去了哪、这个月还要存多少、整个计划还跟不跟得上，都看不清。用户看不懂，很少回来，目标也常常完不成。",
+      "MoneyMap 是一款记账式的储蓄 App：它记录用户存了多少、存给哪个目标，但不连接银行账户，也不会真的转账。我是团队里唯一的设计师，和 UX 研究员合作。他们整理的 persona 里，有两个人让我注意到同一件事，计划变动带来的影响：",
     ],
-    items: [
-      {
-        title: "前提假设",
-        paragraphs: [
-          "Bootcamp 只给了产品的大致描述，没有具体的使用情景。所以我先对现有版本做了几条假设，后面的「之前」都以它们为准：",
-        ],
-        list: [
-          "MoneyMap 只记录钱，不连接银行账户：存入、取出、挪动都是用户自己记一笔，App 不会真的转账。",
-          "目标页只有一条进度条，显示存了百分之几。",
-          "想停下一个目标，只能删除；删除时，钱跟着目标消失，界面上没有任何提示。",
-          "改目标的日期或金额会直接生效，每月金额变了也不说明。",
-        ],
-      },
+    list: [
+      "Rachel 会改：情况一变就调整计划，但看不清这一改会牵动什么。",
+      "Suzie 不敢改：担心动错一下，几个月的储蓄就白费了，所以该调整的时候也不去动。",
     ],
-    closingQuote: "目标可以改，可改完之后，人就看不清自己的钱和计划了。",
+    closingQuote: "计划变动会引发问题，而对这些问题的担心，又限制了用户本来想做的事。",
   },
   {
-    id: "tension",
-    label: "研究里的矛盾",
+    id: "overview",
+    label: "计划一变，问题就出现了",
     paragraphs: [
-      "我是团队里唯一的设计师，和 UX 研究员合作。他们做的人物画像里，有两个人想要的正好相反：Rachel 经常改计划，想随时调整；Suzie 担心动错一下，几个月的储蓄就白费了。",
+      "存钱的计划很少一成不变：发了奖金、车坏了、旅行取消了，目标就得跟着调整。现有的目标追踪在计划不变时够用，可一旦要改，就容易出现几类问题：",
+    ],
+    list: [
+      "多出来的钱没有明确的去处，比如存入超过所需，或把目标改到低于已存。",
+      "想停下一个目标，基本只能删除，钱的去向也不太清楚。",
+      "目标页主要靠一条进度条，只显示存了百分之几，看不出够不够。",
+      "改日期、金额或优先级时，每月金额会跟着变，界面却很少说明原因。",
     ],
     closingQuote: "给计划留出改变的空间，同时让人在每次改变之后，仍然看清整体的储蓄计划。",
   },
   {
     id: "journey",
-    label: "只做计划变了的时候",
-    lead: "研究里的矛盾，都出在第 5、6 步。",
+    label: "找到关键环节",
+    lead: "先看整个流程，再看问题集中在哪。",
     paragraphs: [
-      "Rachel 和 Suzie 的分歧，不在怎么设定目标，而在设好之后：要不要改，改了会不会出错。我把一个目标从设定到完成的六步都走了一遍，分歧都落在最后两步：计划变了，以及目标完成或结束。所以这个案例只做这两步。",
-      "要把这两步做好，得先回答一个问题：改动之后，到底什么变了？",
+      "我把一个目标从设定到完成的六步都走了一遍，看两个 persona 分别在哪里卡住。前四步是设定目标、按月存钱、查看进度，路径比较固定。上面那几类问题，大多出现在第 5、6 步：计划变了，以及目标达成或中途放弃。所以我把重点放在这里。",
+      "接下来要弄清楚的是：一次改动，到底牵动了什么？",
     ],
     interactive: "mm-steps",
   },
   {
     id: "three-states",
-    label: "四个问题，三种状态",
-    lead: "改动后出的问题，都指向一种没有定义的状态。",
+    label: "问题可以归成三类",
+    lead: "问题看起来零散，背后其实是三个疑问。",
     paragraphs: [
-      "确定范围之后，我按上面的假设搭了第一版原型，把第 5、6 步里的每一种改动都在上面试了一遍，出了四个问题：多出来的钱消失、差额被截掉、每月金额悄悄变、想停下目标只能删除。",
-      "它们看起来互不相关，追下去，原因只有三类：钱没有明确的去处，目标没有明确的阶段，进度没有统一的判断。所以我没有逐个修 bug，而是先把这三种状态定义清楚。之后的每一次改动，都只是在改变其中一种或几种：",
+      "我逐个追问：用户卡在这里时，最想弄清楚的是什么？答案可以归成三类，一次改动可能同时牵动其中几类：",
     ],
     interactive: "mm-three-states",
   },
   {
-    id: "decision-money",
-    label: "钱在哪里",
-    lead: "钱的状态：永远在四个地方之一。",
+    id: "goal-state",
+    label: "目标在什么阶段",
+    lead: "从用户想做什么开始看。",
     paragraphs: [
-      "前两个问题都出在这里：钱一旦不再属于某个目标，就没有地方可去，于是消失了。",
-      "所以我加了这个地方：Free to assign。它仍然算已存下，但不属于任何目标；可以从这里分给目标，也可以直接取出。钱永远在四个地方之一。因为 App 只记账，这四个地方是账本上的位置，不是真实的账户；每次改动之前，App 都会先告诉你这笔钱会记到哪一个。",
+      "我把目标设好之后，用户可能想做的事列了出来。有些是调整：改日期或金额，或者优先级变了，想把钱先给更重要的目标。这时目标都还在进行中，只是金额要重新算。有些是停下来：先歇几个月、已经达成了，或者没达成但不打算存了。后两种都会让目标停下，却是两回事：达成了，钱就按原来的用途花掉；没达成就不要了，这笔钱原来的用途也没了。",
+    ],
+    interactive: "mm-goal-stages",
+    closingQuote: "同样是停下来，其实有三种：暂停、达成、中途放弃。",
+  },
+  {
+    id: "decision-money",
+    label: "钱记在哪里",
+    lead: "目标可以不要，存下的钱还是用户的。App 要帮的不只是完成某个目标，更是让用户安排好自己的钱。",
+    paragraphs: [
+      "MoneyMap 只记账，不碰真实的钱。所以这里说的不是钱在哪个银行账户，而是它在记录里算作什么：还没存、算在某个目标名下，或已经取出。",
+      "如果只围着目标来记，目标一没，钱就没了着落。比如用户存了 $1,800，后来不打算继续了：他可能想分给另一个目标，可能想取出来用，也可能还没想好。又比如目标只差 $200，用户存了 $300，多出来的 $100 也要有地方安排。",
+      "所以我加了第四种：Free to assign（待分配），表示已经存下、但还没分给任何目标。用户不用马上决定，想好了再分给别的目标，或者取出来用：",
     ],
     interactive: "mm-places",
     items: [
       {
-        title: "取舍",
+        title: "取舍：加入 Free to assign",
+        interactive: "mm-trade-free",
+      },
+      {
+        title: "局限",
         paragraphs: [
-          "「暂停」很容易被做成第五个地方，我没有这样做。暂停的目标钱还在里面，只是暂时不要求存。暂停是目标的状态，不是钱的状态。",
-          "只记账也有代价：App 看不到真实的银行余额，账本可能和银行对不上。我选择接受这一点，换来更简单的模型；对不上时，用户可以修改历史记录来更正。如果以后接入真实转账，就需要新的状态，见「接下来」。",
+          "App 看不到真实的银行余额，记录可能和银行对不上。对不上时，用户可以修改历史记录来更正。",
         ],
       },
     ],
-  },
-  {
-    id: "goal-state",
-    label: "目标在什么阶段",
-    lead: "目标的状态：停下一个目标，不止一种方式。",
-    paragraphs: [
-      "第三个问题出在这里：想停下目标只能删除。可暂停、完成、结束都会让目标停下来，它们对钱和进度的处理完全不同。所以目标有四个阶段；删除不是阶段，钱先移走，目标就消失了。",
-      "阶段决定了另外两种状态：只有进行中的目标会要求存钱，也只有进行中的目标才判断进度。",
-    ],
-    interactive: "mm-goal-stages",
   },
   {
     id: "decision-time",
     label: "进度够不够",
-    lead: "进度的状态：和计划比，按月算。",
+    lead: "最后看进行中的目标：这样存，够不够？",
     paragraphs: [
-      "第四个问题出在这里：改优先级时，每月金额悄悄变了，因为优先级被算进了每月金额。所以我把两者分开：优先级只决定先后顺序，每月金额只有一种算法，还差多少 ÷ 剩下几个月。进度也不再只看百分比，因为百分比回答不了够不够，而是拿已存的钱和计划此时应有的金额比。只有进行中的目标才判断进度。点开看看同一个目标：",
+      "只看百分比，回答不了够不够；每月金额还会随着优先级悄悄变。所以我把两者分开：优先级只决定先后顺序，每月金额只有一种算法，还差多少 ÷ 剩下几个月。进度则拿已存的钱和计划此时应有的金额比。只有进行中的目标才判断进度。点开看看同一个目标：",
     ],
     interactive: "mm-status-compare",
     items: [
       {
-        title: "为什么是 5% 和 20%",
-        paragraphs: [
-          "落后不到目标的 5%，差一两次存款就能补上，不该报警，所以算 On Track。落后超过 20%，也就是目标的五分之一，只靠剩下的月份已经很难补回来，所以算 At Risk。中间是 Behind：提醒一下，但还来得及。这两个数是我定的起点，会在可用性测试里验证。",
-        ],
+        title: "取舍：用 5% 和 20% 划分状态",
+        interactive: "mm-trade-lines",
       },
       {
-        title: "为什么按月判断",
-        paragraphs: [
-          "工资、房租、信用卡都按月来，所以状态只看已经结束的月份。如果按天判断，发薪日才存钱的人一个月里大部分时间都会显示 Behind。",
-        ],
-        interactive: "mm-daily",
-      },
-      {
-        title: "取舍",
-        paragraphs: [
-          "按月判断会晚一点发现问题。我接受这个代价：一个总在误报的标签，比晚一点提醒更伤信任。",
-        ],
+        title: "取舍：按月判断，而不是按天",
+        interactive: "mm-trade-monthly",
       },
     ],
   },
   {
     id: "change-method",
-    label: "压测每一种改动",
-    lead: "用三种状态，检查每一种改动。",
+    label: "一次改动，会发生什么",
+    lead: "用户改了什么，系统变了什么，用户看不看得懂。",
     paragraphs: [
-      "三种状态定义好之后，我把目标设好后能做的每一种改动都拿出来，每一种都走同样的三步，再推到极限：",
+      "三类状态理清之后，我从用户和系统两个角度，看一次改动的完整来回：用户做出改动，系统更新目标、钱和进度的状态，最后看用户能不能看懂这些变化。",
     ],
     interactive: "mm-method",
-    closingQuote: "问题从来不是用户能不能改目标，而是改完之后，三种状态是否依然清楚。",
   },
   {
     id: "all-cases",
     label: "所有情况",
-    lead: "四组改动，每一种都对照三种状态。",
+    lead: "把常见的改动和边界情况都走一遍。",
     paragraphs: [
-      "选一种，看三种状态各自怎么变、可能出什么问题、App 怎么处理。",
+      "我把改动分成四组，最后一组是不合理的输入，比如取的比存的多。选一种，看目标、钱和进度的状态各自怎么变，可能出什么问题，App 怎么处理。",
     ],
     interactive: "mm-states",
   },
   {
     id: "change-rules",
-    label: "每次改动都遵守的规则",
-    lead: "让三种状态的变化，都看得见。",
+    label: "一次改动的三个时刻",
+    lead: "动手前、确认前、完成后，各解决一个问题。",
     paragraphs: [
-      "落到界面上，是四条规则，每条对应一种状态。先说之前怎样，再说现在怎样。",
+      "走完所有情况，我发现用户的疑问集中在一次改动的三个时刻，而且正好对应三类状态。所以我按时刻来组织设计：",
+    ],
+    list: [
+      "动手前，看目标：我该选哪个操作？",
+      "确认前，看进度：这样改，会有什么影响？",
+      "完成后，看钱：钱去了哪，还能怎么用？",
     ],
     items: [
       {
-        tag: "钱的状态",
-        title: "钱移动了，就说清去了哪",
+        tag: "动手前 · 目标的状态",
+        title: "按目的选择操作",
         paragraphs: [
-          "之前（前提假设）：删除目标时，钱跟着消失，界面上什么都不提。",
-          "现在：钱离开一个目标，顶部会出现提示，写明多少钱去了哪里，点一下就能找到它。",
+          "之前：停下一个目标基本只能「删除」。只想歇几个月的人，和不打算再存的人，用的是同一个按钮，也不清楚已存的钱会怎么算。像 Suzie 这样怕动错的人，自然不敢点。",
+          "现在：每种目的都有对应的操作。想先完成更重要的目标，就把钱挪过去；想停下来，可以暂停、提前结束或删除。它们的区别在于目标还在不在、已存的钱算在哪里，点进去会先说明，再让用户确认。",
         ],
-        image: {src: "/money-map/rules/explain-money.webp", alt: "① 目标结束后，提示 $1,800 进入了 Free to assign。", caption: "① 目标结束后，提示 $1,800 进入了 Free to assign。"},
+        interactive: "mm-stop-options",
+        image: {
+          src: "/money-map/rules/pause-end.webp",
+          alt: "① 停下来的三个操作分开列出。② 确认之前，先说明已存的钱会算在哪里。",
+          caption: "① 停下来的三个操作分开列出。② 确认之前，先说明已存的钱会算在哪里。",
+        },
       },
       {
-        tag: "目标的状态",
-        title: "暂停、结束、删除是三件事",
+        tag: "确认前 · 进度的状态",
+        title: "先看到影响，再做决定",
         paragraphs: [
-          "之前（前提假设）：「删除」是停下一个目标的唯一方式，所以暂停、提前结束和彻底丢掉，看起来都一样。",
-          "现在：暂停，钱留在目标里，恢复之前不要求存钱；结束，钱进入 Free to assign，目标以「已结束」留着；删除，先把钱移走，再删掉目标。",
+          "取钱的例子：日本旅行存了 $2,250，进度是 On Track，用户想取出 $500。之前，App 先问怎么补回来，可用户还不知道取出 $500 有什么影响，没有依据可以选。现在，先看到结果：剩 $1,750，进度变成 Behind；再选怎么补，每月存 $583，或推迟到 6 月。",
+          "改日期的例子：用户把日期往后推，每月可以少存一点。之前，保存就直接生效，每月金额从 $500 变成 $273，却没有说明。现在，保存前先对比新旧金额，用户知道是改日期带来的变化。",
         ],
-        image: {src: "/money-map/rules/pause-end.webp", alt: "① 暂停、结束、删除是三个独立的操作。② 结束目标之前，先说清钱会去哪。", caption: "① 暂停、结束、删除是三个独立的操作。② 结束目标之前，先说清钱会去哪。"},
+        images: [
+          {
+            src: "/money-map/rules/preview-withdraw.webp",
+            alt: "取钱：① 先看结果，② 再选怎么补。",
+            caption: "取钱：① 先看结果，② 再选怎么补。",
+          },
+          {
+            src: "/money-map/rules/explain-amount.webp",
+            alt: "改日期：① 新金额、原金额和差额。",
+            caption: "改日期：① 新金额、原金额和差额。",
+          },
+        ],
       },
       {
-        tag: "进度的状态",
-        title: "先看结果，再确认",
+        tag: "完成后 · 钱的状态",
+        title: "知道钱去了哪，还能怎么用",
         paragraphs: [
-          "之前：存取面板里，「怎么补回来」的选项排在结果前面，用户还没看到影响，就要先做选择。",
-          "现在：先填金额，先看结果，也就是本月还差多少或目标里还剩多少，以及状态会不会变，之后才问怎么补。",
+          "之前：用户不再为 Retirement Boost 存钱，删掉了这个目标，里面还有 $1,800。这笔钱本来可以继续用：分给别的目标，或者拿去做别的事。但界面没有交代，用户也就不知道它还能用，对自己存下的钱失去了掌控。",
+          "现在：每次记录变动之后，顶部的提示都会写明金额和它现在算在哪里，并给出下一步：",
         ],
-        image: {src: "/money-map/rules/preview.webp", alt: "① 存钱：本月还差多少、状态会不会变，都显示在按钮之前。② 取钱：先看结果，再问怎么补回来。", caption: "① 存钱：本月还差多少、状态会不会变，都显示在按钮之前。② 取钱：先看结果，再问怎么补回来。"},
+        interactive: "mm-money-after",
       },
       {
-        tag: "进度的状态",
-        title: "数字变了，就说清为什么",
-        paragraphs: [
-          "之前（前提假设）：改目标的日期或金额会直接生效，每月金额变了，却没有任何说明。",
-          "现在：保存前会显示新的每月金额、原来的金额和差额。",
-        ],
-        image: {src: "/money-map/rules/explain-amount.webp", alt: "① 改日期：显示新的每月金额、原来的金额和差额。", caption: "① 改日期：显示新的每月金额、原来的金额和差额。"},
-      },
-      {
-        title: "取舍",
-        paragraphs: [
-          "这些规则让一些改动多了一步确认，也多了一个要理解的概念：Free to assign。我选择多这一步，换来钱的去向永远看得见；并把 Free to assign 放在首页，方便找到。",
-        ],
+        title: "取舍：多一步确认",
+        interactive: "mm-trade-confirm",
       },
       {
         title: "试一试",
@@ -492,7 +502,7 @@ export const MONEY_MAP_DETAIL_SECTIONS_ZH = [
     id: "evaluate",
     label: "我会怎么测试",
     paragraphs: [
-      "我计划做一次有主持的测试。任务都和改计划有关，并按三种状态来设计：每种状态至少一个任务，看用户改完之后是否依然看得清。",
+      "我计划做一次有主持的测试。任务都和改计划有关，并按目标、钱和进度的状态来设计：每种至少一个任务，看用户改完之后是否依然看得清。",
     ],
     tables: [EVAL_TABLE_ZH],
   },
@@ -500,8 +510,26 @@ export const MONEY_MAP_DETAIL_SECTIONS_ZH = [
     id: "next",
     label: "接下来",
     paragraphs: [
-      "如果 MoneyMap 真的帮用户转账，会出现新的情况：转账处理中、转账失败、月底之后才到账。这些钱也需要自己的位置，比如「转账中」。",
-      "我学到的：边界情况不是最后补的工作。正是把每一种改动都试一遍，才看出那些 bug 背后是三种没有定义的状态；状态定清楚了，规则和界面也就跟着定了。",
+      "先把上面的测试做完，再根据结果调整两件我还不确定的事：用户能不能看懂 Free to assign 这个名字，以及 5% 和 20% 这两条线定得合不合适。",
+    ],
+  },
+  {
+    id: "learned",
+    label: "我学到的",
+    paragraphs: [],
+    items: [
+      {
+        title: "先找到问题的共同点",
+        paragraphs: [
+          "计划一变，冒出来的问题看起来很零散。放在一起看，它们其实都在问三件事：目标在什么阶段，钱记在哪里，进度够不够。之后我用 22 种改动和边界情况反复推导，发现它们都落在这个框架里，也印证了这个想法。每推导一次，状态的划分也会更准确一点。",
+        ],
+      },
+      {
+        title: "划分清楚状态，重点突破模糊地带",
+        paragraphs: [
+          "大部分状态很好分，难的是中间那些说不清的地方：「结束」是达成了，还是中途不要了？目标没了，已经存下的钱算什么？进度差一点，算不算落后？我把重点放在这些地方，才有了「达成」和「提前结束」的区分、Free to assign，以及 5% 和 20% 两条线。",
+        ],
+      },
     ],
   },
 ];

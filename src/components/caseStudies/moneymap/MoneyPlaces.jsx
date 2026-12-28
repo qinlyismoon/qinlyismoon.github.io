@@ -7,19 +7,19 @@ const T = {
     saved: "Counts as saved",
     before: { name: "New money", desc: "Not saved yet" },
     inside: [
-      { name: "In a goal", desc: "Counts toward the goal", states: ["Active", "Paused · nothing due"] },
+      { name: "In a goal", desc: "Counts toward the goal" },
       { name: "Free to assign", desc: "Saved, no goal yet · can be taken out", tag: "Added" },
     ],
-    after: { name: "Taken out", desc: "Back to you" },
+    after: { name: "Taken out", desc: "No longer counted" },
   },
   zh: {
     saved: "都算已存下",
     before: { name: "新的钱", desc: "还没存下" },
     inside: [
-      { name: "在目标里", desc: "计入目标进度", states: ["进行中", "已暂停 · 不要求存"] },
+      { name: "在目标里", desc: "计入目标进度" },
       { name: "Free to assign", desc: "已存下，还没分配；可直接取出", tag: "新增" },
     ],
-    after: { name: "已取出", desc: "回到你手上" },
+    after: { name: "已取出", desc: "不再算作存款" },
   },
 };
 

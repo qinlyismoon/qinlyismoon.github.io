@@ -98,7 +98,7 @@ function Tradeoff({ id, n, lang }) {
   const L = TRADE_LABELS[lang];
   const side = (which, ok) => (
     <figure className={`ln-cmp__card ${ok ? "is-after" : "is-before"}`}>
-      <div className={`ln-cmp__shots ln-cmp__shots--${t[which].shots.length}`}>
+      <div className={`ln-cmp__shots ln-cmp__shots--${t[which].shots.length}${t[which].wide ? " ln-cmp__shots--wide" : ""}`}>
         {t[which].shots.map(([name, marks, ratio]) => (
           <Phone key={name} src={img(name)} alt="" marks={marks} ratio={ratio} tone={ok ? "after" : "before"} />
         ))}

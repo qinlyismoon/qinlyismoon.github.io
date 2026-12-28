@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAppSettings } from "../context/AppSettingsContext";
+import { usePageTransition } from "../context/PageTransitionContext";
 import { useSidebarOverride } from "../context/SidebarOverrideContext";
 import HomeLayout from "../components/layouts/HomeLayout";
 import ProjectShelf from "../components/caseStudies/ProjectShelf";
@@ -13,6 +14,7 @@ import {
   getHomeRails,
   getLibraryOrder,
   PLAYGROUND_SECTION_IDS,
+  DESK_PROJECT,
   DIGITAL_PRODUCT_IDS,
   getProjectById,
 } from "../lib/caseStudies";
@@ -176,6 +178,7 @@ export default function LibraryPage({ embedded = false }) {
   const location = useLocation();
   const navigate = useNavigate();
   const lens = useAudienceLens();
+  const { navigateToDesk } = usePageTransition();
 
   useEffect(
     () => () => window.clearTimeout(hoverLeaveTimerRef.current),
@@ -269,6 +272,10 @@ export default function LibraryPage({ embedded = false }) {
     // entering effect re-asserts the identical items for the open
     // detail. Clearing it here first made the block blink on open.
     window.clearTimeout(hoverLeaveTimerRef.current);
+    if (project.id === DESK_PROJECT.id) {
+      navigateToDesk({ silent: true });
+      return;
+    }
     const scroller = getScroller();
     if (scroller) savedScrollRef.current = scroller.scrollTop;
     // Preserve entry origin across prev/next so Home Selected stays a
@@ -337,6 +344,8 @@ export default function LibraryPage({ embedded = false }) {
   };
   const sections = librarySectionGroups(lens).map((group) => ({
     ...group,
+    projects:
+      group.id === "playground" ? [...group.projects, DESK_PROJECT] : group.projects,
     ...sectionCopy[group.id],
   }));
 

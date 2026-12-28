@@ -138,8 +138,9 @@ add(scene,B(0.14,0.05,2.0),C.winFrame,room,[0.07,WY-1.17,WZ]);
 {const sh=new T.Shape();sh.moveTo(-12,-1);sh.lineTo(20,-1);sh.lineTo(20,20);sh.lineTo(-12,20);sh.lineTo(-12,-1);
   const h=new T.Path(),z0=PANES[0][2],z1=PANES[1][3],y0=PANES[0][0],y1=PANES[2][1];h.moveTo(z0,y0);h.lineTo(z1,y0);h.lineTo(z1,y1);h.lineTo(z0,y1);h.lineTo(z0,y0);sh.holes.push(h);
   const wb=new T.Mesh(new T.ShapeGeometry(sh),new T.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:T.DoubleSide}));
-  wb.rotation.y=-Math.PI/2;wb.position.x=-0.02;wb.castShadow=true;scene.add(wb);}
-const winMeshes=scene.children.slice(winStart).filter(m=>m.isMesh);winMeshes.forEach(m=>{m.userData.id='window'});
+  wb.rotation.y=-Math.PI/2;wb.position.x=-0.02;wb.castShadow=true;wb.userData.noPick=true;scene.add(wb);}
+/* the invisible blocker only shapes light: it must never count as the window for hover or clicks */
+const winMeshes=scene.children.slice(winStart).filter(m=>m.isMesh&&!m.userData.noPick);winMeshes.forEach(m=>{m.userData.id='window'});
 
 /* where things may live */
 const SF={

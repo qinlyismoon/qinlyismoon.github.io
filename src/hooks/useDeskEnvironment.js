@@ -56,6 +56,7 @@ export default function useDeskEnvironment(language = "en") {
             temperatureC: next.temperatureC,
             highC: next.highC,
             lowC: next.lowC,
+            isDay: next.isDay,
           });
         }
       } catch {
@@ -85,6 +86,9 @@ export default function useDeskEnvironment(language = "en") {
         temperatureC: weather.temperatureC,
         highC: weather.highC,
         lowC: weather.lowC,
+        // Sun up or down at the place right now (from the weather service),
+        // so the home city card turns to night at the real sunset.
+        isDay: typeof weather.isDay === "boolean" ? weather.isDay : null,
         // Single source of truth for the desk weather label — SiteShell
         // overrides the pageContext static value with this at runtime.
         label,
@@ -97,5 +101,6 @@ export default function useDeskEnvironment(language = "en") {
     weather.temperatureC,
     weather.highC,
     weather.lowC,
+    weather.isDay,
   ]);
 }
