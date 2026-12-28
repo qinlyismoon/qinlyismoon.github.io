@@ -582,6 +582,8 @@ function CardWeather({ kind, night }) {
               <stop offset="1" stopColor="#ffb257" stopOpacity="0" />
             </radialGradient>
           </defs>
+          {/* Sky above the drawing, for cards taller than the scene. */}
+          <rect x="-10" y="-600" width="420" height="602" fill="#1f2434" />
           <rect x="0" y="0" width="400" height="300" fill="url(#card-night-sky)" />
           <rect x="0" y="80" width="400" height="220" fill="url(#card-city-glow)" />
         </>

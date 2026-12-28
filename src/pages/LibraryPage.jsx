@@ -345,7 +345,11 @@ export default function LibraryPage({ embedded = false }) {
   const sections = librarySectionGroups(lens).map((group) => ({
     ...group,
     projects:
-      group.id === "playground" ? [...group.projects, DESK_PROJECT] : group.projects,
+      group.id === "playground"
+        ? group.projects.flatMap((project) =>
+            project.id === "swim-balance" ? [DESK_PROJECT, project] : [project],
+          )
+        : group.projects,
     ...sectionCopy[group.id],
   }));
 

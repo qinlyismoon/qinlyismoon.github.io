@@ -14,7 +14,8 @@
 //      above it shrinks, the page scroll is compensated frame by frame.
 //   4. Tapping the open book elsewhere does nothing — a shelf always has
 //      one book out, as on desktop.
-// Narrow screens stack the shelf vertically (spines become rows).
+// Narrow screens stack the shelf vertically (spines become rows). There
+// a click opens a row too, even with a mouse, and the row stays put.
 import { useEffect, useRef, useState } from "react";
 import { useAppSettings } from "../../context/AppSettingsContext";
 import { peekDeskReturn } from "../../lib/deskReturn";
@@ -156,15 +157,25 @@ function Book({ project, open, index, onPull, onOpen, onHover, coarse }) {
     : project.shelfLine || project.description;
   const tint = project.panelBackground;
 
+  // Stacked shelves open on a tap or click only: opening on hover would
+  // shift the rows under the pointer.
+  const tapToPull = () => coarse || isStacked(itemRef.current);
+
   const handleClick = (event) => {
-    if (coarse) {
+    if (tapToPull()) {
       if (!open) {
         onPull(index, false, itemRef.current);
         onHover?.(project);
         return;
       }
       // Open book on touch: only the cover and the Open button navigate.
-      if (!event.target.closest(".shelf-book__cover, .shelf-book__cue")) return;
+      if (
+        coarse &&
+        event.detail > 0 &&
+        !event.target.closest(".shelf-book__cover, .shelf-book__cue")
+      ) {
+        return;
+      }
     }
     onOpen(project);
   };
@@ -180,10 +191,19 @@ function Book({ project, open, index, onPull, onOpen, onHover, coarse }) {
         className="shelf-book__button"
         onClick={handleClick}
         onPointerEnter={(event) => {
+          if (tapToPull()) return;
           if (event.pointerType === "mouse") onPull(index, true);
           onHover?.(project);
         }}
-        onFocus={() => {
+        onFocus={(event) => {
+          if (tapToPull()) {
+            // A press focuses the button before its click; leave that to
+            // the click. Keyboard focus still pulls the book out.
+            if (open || !event.currentTarget.matches(":focus-visible")) return;
+            onPull(index, false, itemRef.current);
+            onHover?.(project);
+            return;
+          }
           onPull(index);
           onHover?.(project);
         }}
@@ -209,18 +229,20 @@ function Book({ project, open, index, onPull, onOpen, onHover, coarse }) {
         <span className="shelf-book__body">
           <span className="shelf-book__title">{title}</span>
           <span className="shelf-book__description">{description}</span>
-          {project.tags?.length ? (
-            <span className="shelf-book__tags">
-              {project.tags.map((tag) => (
-                <span key={tag} className="shelf-book__tag">
-                  {tag}
-                </span>
-              ))}
+          <span className="shelf-book__footer">
+            {project.tags?.length ? (
+              <span className="shelf-book__tags">
+                {project.tags.map((tag) => (
+                  <span key={tag} className="shelf-book__tag">
+                    {tag}
+                  </span>
+                ))}
+              </span>
+            ) : null}
+            <span className="shelf-book__cue">
+              {isZh ? "翻开" : "Open"}
+              <span className="shelf-book__cue-arrow" aria-hidden="true">→</span>
             </span>
-          ) : null}
-          <span className="shelf-book__cue">
-            {isZh ? "翻开" : "Open"}
-            <span className="shelf-book__cue-arrow" aria-hidden="true">→</span>
           </span>
         </span>
       </button>
@@ -240,54 +262,52 @@ function scrollParentOf(el) {
   return document.scrollingElement || document.documentElement;
 }
 
+/** Whether the shelf holding `el` is stacked vertically. */
+function isStacked(el) {
+  const row = el?.parentElement;
+  return Boolean(row) && getComputedStyle(row).flexDirection === "column";
+}
+
+let releaseHold = null;
+
 /** Keep `el` at the same spot on screen while the shelf re-lays out
  *  (the book closing above it shrinks and would drag it upward). Only
  *  matters when the shelf is stacked vertically. */
 function holdInPlace(el) {
-  const row = el.parentElement;
-  if (!row || getComputedStyle(row).flexDirection !== "column") return;
+  if (!isStacked(el)) return;
+  releaseHold?.();
   const scroller = scrollParentOf(el);
   const startTop = el.getBoundingClientRect().top;
-
-  // Where the tapped book should end up: if, once open, it would run under
-  // the bottom of the screen (or the floating dock), bring it up just
-  // enough to show all of it — never past the top margin.
-  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-  const openH =
-    (parseFloat(getComputedStyle(row).getPropertyValue("--open-h")) || 24) * rem;
-  const dock = document.querySelector(".site-dock__bar-shell, .site-dock");
-  const dockTop = dock ? dock.getBoundingClientRect().top : window.innerHeight;
-  const bottomLimit = Math.min(window.innerHeight, dockTop) - 12;
-  const topLimit =
-    (scroller === document.scrollingElement || scroller === document.documentElement
-      ? 0
-      : Math.max(0, scroller.getBoundingClientRect().top)) + 16;
-  const endTop =
-    startTop + openH > bottomLimit
-      ? Math.max(topLimit, bottomLimit - openH)
-      : startTop;
+  const previousAnchor = scroller.style.overflowAnchor;
+  scroller.style.overflowAnchor = "none";
 
   const begun = performance.now();
   let still = 0;
   let stopped = false;
+  let frame = 0;
   // The user takes over the moment they touch or scroll.
   const stop = () => {
+    if (stopped) return;
     stopped = true;
+    cancelAnimationFrame(frame);
+    scroller.style.overflowAnchor = previousAnchor;
     window.removeEventListener("touchstart", stop, true);
     window.removeEventListener("wheel", stop, true);
+    window.removeEventListener("pointerdown", stop, true);
+    if (releaseHold === stop) releaseHold = null;
   };
+  releaseHold = stop;
   window.addEventListener("touchstart", stop, { capture: true, passive: true });
   window.addEventListener("wheel", stop, { capture: true, passive: true });
+  window.addEventListener("pointerdown", stop, { capture: true, passive: true });
   const step = () => {
     if (stopped) return;
+    if (!el.isConnected) {
+      stop();
+      return;
+    }
     const elapsed = performance.now() - begun;
-    // The book's top travels from where it was tapped to where it should
-    // end, on the pull's own curve and duration — so the page scroll and
-    // the book opening read as one motion. Each frame also cancels any
-    // shift from the book closing above.
-    const t = Math.min(1, elapsed / GUIDE_MS);
-    const target = startTop + (endTop - startTop) * easeInOut(t);
-    const drift = el.getBoundingClientRect().top - target;
+    const drift = el.getBoundingClientRect().top - startTop;
     if (Math.abs(drift) > 0.5) {
       scroller.scrollTop += drift;
       still = 0;
@@ -298,21 +318,13 @@ function holdInPlace(el) {
     // few frames (the pull can run long on a busy device); never longer
     // than the cap.
     if (elapsed < HOLD_MIN_MS || (still < 4 && elapsed < HOLD_MAX_MS)) {
-      requestAnimationFrame(step);
+      frame = requestAnimationFrame(step);
     } else {
       stop();
     }
   };
-  requestAnimationFrame(step);
+  frame = requestAnimationFrame(step);
 }
-
-/** Same feel as the pull's cubic-bezier(0.4, 0, 0.2, 1). */
-function easeInOut(t) {
-  return t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
-}
-
-/** Matches the stacked shelf's --pull-dur (0.5s). */
-const GUIDE_MS = 500;
 
 export default function ProjectShelf({
   id,

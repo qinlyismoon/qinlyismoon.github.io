@@ -1478,6 +1478,10 @@ Major layout frame (Hudson / Dustin pattern):
   "Open →" sits as far from the bottom as the title from the top. A shelf
   of six or more books narrows the cover (`--cover-share` 0.45 wide,
   0.35 mid-width) so the pages keep a readable measure.
+- Stacked shelves (≤ 36rem container) use a `--space-2` inset and put tags
+  and "Open →" in a footer at the bottom of the card, with Open on the
+  right. A row opens on tap or click only (no hover), and the tapped row
+  stays where it is on screen while it opens.
 
 ### Site dock: scroll behaviour (v3.4.1)
 
@@ -1521,7 +1525,8 @@ hidden version, **Design Technologist**, opened with `?for=technologist`.
 - The desk is a Playground entry in the Home folder and on the Projects
   shelf (`DESK_PROJECT` in `src/lib/caseStudies.js`). It uses the normal
   cover and shelf-book look, has no case study, and opens `/desk` directly.
-  It is left out of the case-study prev / next walk.
+  It is left out of the case-study prev / next walk. On the Projects shelf
+  it stands before Swim Balance.
 - Closing the desk returns to the page and scroll position it was opened
   from, with the same shelf books pulled out (`src/lib/deskReturn.js`). A
   direct visit to `/desk` closes to Home.
@@ -1531,6 +1536,8 @@ hidden version, **Design Technologist**, opened with `?for=technologist`.
 - When the hobbies and city card stack (≤ 600px), "away from the screen"
   comes first and the Columbus / Chongqing sentence sits right above the
   city card.
+- At the same width the Playground folder, photography and visitors each
+  take a full row.
 
 ### Version
 

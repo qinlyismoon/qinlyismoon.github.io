@@ -4794,6 +4794,44 @@ html, body { overflow-x: clip; }
   .home-city { min-height: 21rem; }
 }
 
+/* Tablets: the card is narrower than the scene's proportions, so filling
+   it cropped the drawing and pushed the towers under the text. Sit the
+   scene on the bottom as on phones, with room for the text above it. */
+@media (min-width: 601px) and (max-width: 900px) {
+  .home-city { min-height: 22rem; }
+  .home-city__scene > .city-scene .city-scene__art {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* The sky and the weather carry on above the drawing to the card's top. */
+@media (max-width: 900px) {
+  .home-city__scene > .city-scene .city-scene__art { overflow: visible; }
+  .home-city__scene .card-drop {
+    animation-name: card-drop-tall;
+    animation-duration: calc(var(--dur) * 1.8);
+    animation-delay: calc(var(--delay) * 1.8);
+  }
+  .home-city__scene .card-flake {
+    animation-name: card-flake-tall;
+    animation-duration: calc(var(--dur) * 1.8);
+    animation-delay: calc(var(--delay) * 1.8);
+  }
+}
+@keyframes card-drop-tall { from { transform: translate(3px, -260px); } to { transform: translate(-4px, 304px); } }
+@keyframes card-flake-tall {
+  0% { transform: translate(0, -250px); }
+  20% { transform: translate(-4px, -140px); }
+  40% { transform: translate(3px, -28px); }
+  60% { transform: translate(-3px, 84px); }
+  80% { transform: translate(5px, 196px); }
+  100% { transform: translate(0, 306px); }
+}
+
 /* Touch screens: no sticky hover lift after a tap. */
 @media (hover: none) {
   .home-city:hover { transform: none; box-shadow: none; }

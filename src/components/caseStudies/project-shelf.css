@@ -252,8 +252,15 @@
   opacity: clamp(0, (var(--pull) - 0.35) / 0.45, 1);
 }
 
-.shelf-book__body > * {
+.shelf-book__body > *,
+.shelf-book__footer > * {
   flex-shrink: 0;
+}
+
+/* Only grouped for the stacked layout; on wide shelves tags and cue sit
+   straight in the pages' column. */
+.shelf-book__footer {
+  display: contents;
 }
 
 .shelf-book__title {
@@ -342,7 +349,7 @@
 @container (max-width: 36rem) {
   .project-shelf__row {
     --spine: 3.4rem;
-    --open-h: 24.5rem;
+    --open-h: 25rem;
     /* A tap expects a quicker answer than a hover. */
     --pull-dur: 0.5s;
     --thumb: 3rem;
@@ -565,9 +572,71 @@
   }
 }
 
-/* Stacked shelves open downward at full width: the usual inset. */
+/* Stacked shelves open downward at full width. The pages fill the rest of
+   the open book; tags and "Open →" form a footer at its bottom edge.
+   Open takes the right end of the last tag row when there is room, and
+   otherwise drops to its own row on the right. */
 @container (max-width: 36rem) {
   .project-shelf__row .shelf-book__body {
-    padding: var(--space-2) var(--space-3) var(--space-3);
+    height: calc(var(--open-h) - var(--cover-h));
+    padding: var(--space-2);
+  }
+
+  .project-shelf__row .shelf-book__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.3rem;
+    margin-top: auto;
+  }
+
+  .project-shelf__row .shelf-book__tags {
+    display: contents;
+  }
+
+  .project-shelf__row .shelf-book__cue {
+    align-self: center;
+    margin: 0 0 0 auto;
+    padding-left: 0.5rem;
+    white-space: nowrap;
+  }
+
+  /* Touch: the finger-sized target reaches into the space around the
+     words, so it takes no extra room in the pages. */
+  @media (hover: none) {
+    .project-shelf__row .shelf-book__cue,
+    .project-shelf__row .shelf-book.is-open .shelf-book__button:hover .shelf-book__cue,
+    .project-shelf__row .shelf-book.is-open .shelf-book__button:focus-visible .shelf-book__cue {
+      position: relative;
+      align-self: center;
+      min-height: 0;
+      margin: 0 -0.5rem 0 auto;
+    }
+
+    .project-shelf__row .shelf-book__cue::after {
+      content: "";
+      position: absolute;
+      inset: -0.6rem -0.25rem -0.8rem 0;
+    }
+  }
+}
+
+/* Wider stacked shelves wrap less, so the pages need less height. */
+@container (min-width: 19.5rem) and (max-width: 36rem) {
+  .project-shelf__row {
+    --open-h: 23.25rem;
+  }
+}
+
+@container (min-width: 20.25rem) and (max-width: 36rem) {
+  .project-shelf__row {
+    --open-h: 22rem;
+  }
+}
+
+@container (min-width: 28.5rem) and (max-width: 36rem) {
+  .project-shelf__row {
+    --open-h: 22rem;
+    --cover-h: 12.75rem;
   }
 }

@@ -54,7 +54,7 @@
   aspect-ratio: 11.6 / 8.1;
 }
 
-/* Phones and portrait tablets (≤900px): the Home trio row (folder ·
+/* Portrait tablets (601–900px): the Home trio row (folder ·
    notebook · visitors) becomes two rows — the playground folder on its
    own (it matters most), then photography and visitors side by side.
    One element selector more specific than the desktop three-column rule
@@ -65,4 +65,12 @@
   }
   div.home-bento__split.home-bento__split--trio > :first-child { grid-column: 1 / -1; }
   div.home-bento__split.home-bento__split--trio > :last-child { grid-column: auto; }
+}
+
+/* Phones (≤600px): one tile per row, so the photo notebook and the
+   visitors each get the full width. */
+@media (max-width: 600px) {
+  div.home-bento__split.home-bento__split--trio {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

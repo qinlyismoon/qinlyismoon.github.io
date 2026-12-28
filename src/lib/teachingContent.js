@@ -40,7 +40,7 @@ const TEACHING_COPY_EN = {
     title: "How I approach teaching",
     subtitle: "A way of thinking that lasts past the course.",
     paragraphs: [
-      "I teach for the moment after class ends — when someone hits a problem no assignment covered. What helps then is a habit of mind: question what you see, read the situation, trust your own judgment.",
+      "Learning beyond the classroom matters just as much, and it continues through life. I want students to build habits they can use on problems they have never practiced: question what you see, read the situation, and trust your own judgment.",
     ],
     principles: [
       {
@@ -48,7 +48,7 @@ const TEACHING_COPY_EN = {
         title: "Transferable Thinking",
         tab: "Transferable",
         description:
-          "A method sticks to one situation; the question behind it travels. I teach that question so students can rebuild a method when the assignment, the field, or the medium changes.",
+          "A specific technique often fits only one assignment. I help students understand why it works and connect it to their own field, so they can find a way forward when the brief or medium changes.",
         // Where the principle shows up — links to a course on this page.
         evidence: { courseId: "course-design-3505", label: "DESIGN 3505 · Review sessions" },
       },
@@ -57,7 +57,7 @@ const TEACHING_COPY_EN = {
         title: "Decisions, Explained",
         tab: "Decisions",
         description:
-          "In critique I ask for the why, not just the what. A choice a student can explain is one they can defend, revise, or carry into the next project — and I hold my own feedback to the same standard.",
+          "In critique I ask students why they made a design choice, so they can tell what is worth keeping and what needs to change. When I give feedback, I explain my reasons too.",
         evidence: { courseId: "course-design-fundamentals", label: "Design Fundamentals · Studio critiques" },
       },
       {
@@ -65,7 +65,7 @@ const TEACHING_COPY_EN = {
         title: "Tested by Hand",
         tab: "By Hand",
         description:
-          "Before I bring a tool or a direction into a course, I build with it myself: what it can do, where it breaks, how it behaves. What I offer students comes from practice, not assumption.",
+          "Before I bring a new tool or topic into class, I build with it myself to learn what it can do and where it tends to fail. I want to stand behind what I teach and help students from real experience when they get stuck.",
         evidence: { courseId: "course-design-3106", label: "DESIGN 3106 · Sensor prototypes" },
       },
     ],
@@ -230,25 +230,25 @@ const TEACHING_COPY_ZH = {
     title: "我怎么教",
     subtitle: "课上完了还能带走的思考方式。",
     paragraphs: [
-      "我想教的是课结束之后：碰上从没练过的问题时，还有没有用的习惯——质疑所见、读懂情境、信自己的判断。",
+      "课堂之外的学习同样重要，学习也会伴随一生。我希望学生养成质疑所见、读懂情境、相信自己判断的习惯，遇到从没练过的问题时也能用得上。",
     ],
     principles: [
       {
         title: "能带走的思考",
         description:
-          "方法常常绑在某个情境里；背后的问题可以带走。我教那个问题，换了作业、领域或媒介，学生也能自己重搭方法。",
+          "一个具体做法往往只适合某一次作业。我会带学生弄清楚为什么这样做，再联系到他们自己的专业。以后换了题目或媒介，他们也能自己找到合适的方法。",
         evidence: { label: "DESIGN 3505 · 复习课" },
       },
       {
         title: "把决定说清楚",
         description:
-          "点评时我会追问「为什么」，而不只是「做了什么」。说得清的决定，才守得住、改得动，也带得进下一个项目——我给出的反馈，也按同一个标准要求自己。",
+          "点评时，我会请学生讲讲为什么这样设计，帮他们看清哪些地方值得保留、哪些地方需要调整。我给反馈时，也会说明自己的理由。",
         evidence: { label: "Design Fundamentals · 工作室点评" },
       },
       {
         title: "先自己动手",
         description:
-          "把一种工具或方向带进课堂之前，我会先自己做一遍：它能做什么、在哪里会坏、实际怎么表现。我给学生的，来自实践，而不是假设。",
+          "把新的工具或内容带进课堂之前，我会先自己动手做一遍，弄清楚它能做什么、容易在哪里出问题。我希望对自己教的内容负责，学生遇到困难时，也能根据实际经验帮他们。",
         evidence: { label: "DESIGN 3106 · 传感器原型" },
       },
     ],
