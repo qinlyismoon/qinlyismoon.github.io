@@ -1,11 +1,39 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useAppSettings } from "../../context/AppSettingsContext";
 import useTouchPreview from "../../hooks/useTouchPreview";
 
 /**
- * Selected projects on Home — chapter-level horizontal rail
- * (bridge + kicker + peeking photo cards; no gray tray).
+ * A chapter of projects on Home, laid out flat so every project is seen
+ * while scrolling down: Selected work in two columns, the compact chapter
+ * (Spatial & physical) in three. It used to be a sideways rail, which hid
+ * the third and fourth projects. Cards rise in once as they're reached.
  */
+
+/** Rise-in, once. Only cards still below the fold at mount are held back,
+ *  so nothing on screen blinks and nothing can stay hidden. */
+function useRiseIn(ref) {
+  const [state, setState] = useState("shown");
+  useLayoutEffect(() => {
+    const node = ref.current;
+    if (!node || typeof IntersectionObserver === "undefined") return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    if (node.getBoundingClientRect().top < window.innerHeight * 0.92) return undefined;
+    setState("waiting");
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        // Reached, or already scrolled past (a jump down the page).
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+          setState("rising");
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [ref]);
+  return state;
+}
 
 function HoverCardMedia({
   video,
@@ -116,7 +144,7 @@ function HoverCardMedia({
   );
 }
 
-function SelectedWorkCard({ project, onOpen, isZh, autoplay = false }) {
+function SelectedWorkCard({ project, onOpen, isZh, autoplay = false, column = 0 }) {
   const [active, setActive] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
   // Touch / coarse pointers: ignore hover. Sticky :hover on phones was
@@ -157,11 +185,15 @@ function SelectedWorkCard({ project, onOpen, isZh, autoplay = false }) {
   // plays), second tap opens the project.
   const preview = useTouchPreview();
   const showActive = active || (preview.previewing && !reduceMotion);
+  const rise = useRiseIn(preview.ref);
 
   return (
     <article
       ref={preview.ref}
-      className={`selected-rail__card${preview.previewing ? " is-previewing" : ""}`}
+      className={`selected-rail__card${preview.previewing ? " is-previewing" : ""}${
+        rise === "shown" ? "" : ` is-${rise}`
+      }`}
+      style={{ "--column": column }}
     >
       <button
         type="button"
@@ -209,26 +241,7 @@ export default function SelectedWorkRail({
   const { language } = useAppSettings();
   const isZh = language === "zh";
   const label = frameLabel || title || (isZh ? "精选作品" : "Selected work");
-  const scrollerRef = useRef(null);
-  const scrollIdleRef = useRef(null);
-
-  // Quiet scrollbar only while moving — same pattern as project detail.
-  useEffect(() => {
-    const scroller = scrollerRef.current;
-    if (!scroller) return undefined;
-    const onScroll = () => {
-      scroller.classList.add("is-scrolling");
-      window.clearTimeout(scrollIdleRef.current);
-      scrollIdleRef.current = window.setTimeout(() => {
-        scroller.classList.remove("is-scrolling");
-      }, 900);
-    };
-    scroller.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      scroller.removeEventListener("scroll", onScroll);
-      window.clearTimeout(scrollIdleRef.current);
-    };
-  }, []);
+  const columns = compact ? 3 : 2;
 
   return (
     <section
@@ -251,22 +264,17 @@ export default function SelectedWorkRail({
         {bridge ? <p className="selected-rail__note">{bridge}</p> : null}
       </header>
 
-      <div
-        className="selected-rail__scroller"
-        ref={scrollerRef}
-        tabIndex={0}
-      >
-        <div className="selected-rail__track">
-          {projects.map((project) => (
-            <SelectedWorkCard
-              key={project.id}
-              project={project}
-              onOpen={onOpen}
-              isZh={isZh}
-              autoplay={autoplay}
-            />
-          ))}
-        </div>
+      <div className="selected-rail__grid">
+        {projects.map((project, index) => (
+          <SelectedWorkCard
+            key={project.id}
+            project={project}
+            onOpen={onOpen}
+            isZh={isZh}
+            autoplay={autoplay}
+            column={index % columns}
+          />
+        ))}
       </div>
       {onOpenAll ? (
         <div className="selected-rail__foot">

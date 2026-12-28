@@ -1,6 +1,7 @@
 import { usePageTransition } from "../../context/PageTransitionContext";
 import { useAppSettings } from "../../context/AppSettingsContext";
 import useWindowChromeSide from "../../hooks/useWindowChromeSide";
+import { CloseIcon } from "../shared/DockIcons";
 import { getWorkspaceCopy } from "../../lib/copy";
 
 /** Fixed close control so Desk / About can return Home without the dock. */
@@ -18,7 +19,7 @@ export default function DeskCloseButton({ label, returnToOrigin = false } = {}) 
       aria-label={ariaLabel}
       onClick={() => (returnToOrigin ? closeDesk : navigateToHome)({ silent: true })}
     >
-      <span aria-hidden="true">×</span>
+      <CloseIcon className="vibe-detail__tool-icon" />
     </button>
   );
 }

@@ -226,7 +226,7 @@ column structure. The Context Column is informational,
 not navigational, and owns the shared contact links.
 
 The home page closes with a single versioned copyright line (`.home-copyright`,
-`© 2026 Longyue Qin · v3.4.4`) after the work index. It is set in the sidebar
+`© 2026 Longyue Qin · v3.4.5`) after the work index. It is set in the sidebar
 label voice (12px/500/secondary) and aligned to the documentation content
 width — a quiet colophon, never a footer bar. It is language-neutral, so
 it lives directly in `HomeIntro.jsx` rather than the localization copy.
@@ -1202,7 +1202,36 @@ Media rules:
   horizontal `FlowMediaRail` (`.flow-media-rail--screens`) that peeks
   the next frame so a long sequence never reads as complete, on the
   page ground — no board, no backdrop colour, no titles, tags, or labels
-  drawn onto the image. Each screen carries one short caption under it
+  drawn onto the image.
+- A set meant to be compared side by side (versions of one screen,
+  alternative sketches, recordings of competing logics) sets
+  `screensCompare: true` or `clipsCompare: true`, or
+  `screensLayout: "compare"`. Phone screens and portrait clips then share
+  one row while each stays readable (at least 8.5rem for screens, 7.5rem
+  for clips); below that the set scrolls like a sequence. Wide frames
+  wrap, two to a row and one on phones, so the whole set stays in view.
+  A step-by-step flow stays a scrolling rail even when it happens to fit.
+- **Centre a short set.** When a row of screens, clips, or cards is small
+  enough to fit in its box, centre the group instead of leaving it on the
+  left with empty space on the right. Use `justify-content: safe center`,
+  so a row that overflows stays aligned to the first item and the rest
+  can still be reached by scrolling. This applies to `FlowMediaRail`, the
+  Leaf Note tracks, and the Money Map journey row.
+- **Sideways rails work with a mouse.** While the pointer is over an
+  overflowing rail, a vertical wheel moves the rail (down is right).
+  At either end the page keeps scrolling. Overflowing rails also carry
+  the same round prev/next tools as the case-study toolbar — icons
+  only, no caption. A set that fits shows neither the tools nor the
+  wheel mapping. This applies to `FlowMediaRail`, the Leaf Note tracks,
+  and the Money Map journey row.
+- **Keep a readable measure.** A case-study table, matrix, or diagram
+  gives up a column when that column would be too narrow for its labels
+  to wrap as phrases. On a phone, the Color Analysis split puts the
+  stage on its own line above AI and user; Leaf Note priority becomes
+  one cell per row; Money Map places stack the three zones; an Emotion
+  Garden code row keeps “View code” on one line and drops the title
+  underneath.
+- Each screen carries one short caption under it
   (`figcaption`, caption token). Explanation lives in the text and
   captions, never inside the image.
 - Spacing: media sits one `--space-6` beat away from copy on both sides
@@ -1481,7 +1510,19 @@ Major layout frame (Hudson / Dustin pattern):
 - Stacked shelves (≤ 36rem container) use a `--space-2` inset and put tags
   and "Open →" in a footer at the bottom of the card, with Open on the
   right. A row opens on tap or click only (no hover), and the tapped row
-  stays where it is on screen while it opens.
+  stays where it is on screen while it opens, including at the top of the
+  page where the list cannot scroll any higher. In that case the space
+  freed above the row stays as a gap until the reader scrolls.
+
+### Round tool buttons
+
+- The case-study toolbar (close, expand, prev, next), the photo story
+  toolbar and the desk close button share one 2.05rem round button.
+- Their icons come from the dock's icon family (`src/components/shared/DockIcons.jsx`)
+  and are drawn at 1rem with the same on-screen line weight as the dock
+  icons. Never use text glyphs (×, ‹, ›) in these buttons.
+- The live-prototype pill in that toolbar is the same height, and its
+  arrow uses the same line weight.
 
 ### Site dock: scroll behaviour (v3.4.1)
 
@@ -1539,14 +1580,29 @@ hidden version, **Design Technologist**, opened with `?for=technologist`.
 - At the same width the Playground folder, photography and visitors each
   take a full row.
 
+### Case-study rails and phone reading (v3.4.5)
+
+- Selected work and Spatial & physical work on Home are flat grids, so
+  every project is visible while scrolling down.
+- A set meant to be compared sits side by side while each frame stays
+  readable; a short set that fits is centred.
+- Overflowing case-study rails move with a mouse wheel (down is right)
+  and carry icon-only prev/next tools. At either end the page keeps
+  scrolling.
+- On a phone, stacked shelf books stay put when opened, including at the
+  top of the page. Narrow case-study tables and diagrams keep a readable
+  measure.
+- Toolbar close, expand, prev and next use the dock icon family.
+
 ### Version
 
-The site version is v3.4.4 (v3.4.0 added the audience lens, v3.4.1 the dock
+The site version is v3.4.5 (v3.4.0 added the audience lens, v3.4.1 the dock
 scroll behaviour and the desk flower picker, v3.4.2 the picker restyle and
 this document, v3.4.3 the Money Map rewrite, Color Analysis updates and the
-desk Flower Studio, v3.4.4 the desk in Playground and case-study updates). Bump `package.json` / `package-lock.json`,
-the Home footer (`HomeBento.jsx`), and sidebar `Current version`
-(`pageContext.js`, EN and ZH) together.
+desk Flower Studio, v3.4.4 the desk in Playground and case-study updates,
+v3.4.5 case-study rails, phone reading and Home grids). Bump `package.json` /
+`package-lock.json`, `src/lib/siteMeta.js`, the Home footer, and sidebar
+`Current version` (`pageContext.js`, EN and ZH) together.
 
 ## Localization
 

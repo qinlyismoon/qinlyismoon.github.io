@@ -12,7 +12,13 @@ import "./case-study-clips.css";
  * aspect: "portrait" (9:16 shorts, phone-width cards) | "landscape"
  * (16:9, two per row, no scroll).
  */
-export default function ClipRail({ clips, aspect = "portrait", numbered = true, label }) {
+export default function ClipRail({
+  clips,
+  aspect = "portrait",
+  numbered = true,
+  compare = false,
+  label,
+}) {
   const landscape = aspect === "landscape";
   return (
     <dd className="case-study__screens-wrap case-study__clips-wrap">
@@ -23,6 +29,7 @@ export default function ClipRail({ clips, aspect = "portrait", numbered = true, 
           landscape ? " flow-media-rail--clips-landscape" : ""
         }`}
         fit={landscape}
+        compare={compare && !landscape}
         label={label}
       >
         {clips.map((clip, index) => (

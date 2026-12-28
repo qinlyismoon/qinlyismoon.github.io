@@ -7743,6 +7743,7 @@ body[data-project-detail="open"] .app-content-layer {
 }
 
 .vibe-detail__tool {
+  box-sizing: border-box;
   display: inline-grid;
   place-items: center;
   min-width: 2.05rem;
@@ -7806,8 +7807,19 @@ body[data-project-detail="open"] .app-content-layer {
   line-height: 1;
 }
 
-.vibe-detail__expand-icon {
+/* Every round tool draws its icon from the dock's family at one size,
+   so the lines all have the same weight. */
+.vibe-detail__tool:has(> .vibe-detail__tool-icon) {
+  width: 2.05rem;
+  padding: 0;
+}
+
+.vibe-detail__tool-icon {
   display: block;
+  width: 1rem;
+  height: 1rem;
+  /* Same on-screen line as the dock icons (1.8 on a 1.2rem icon). */
+  stroke-width: 2.16;
 }
 
 /* Body holds the two-column frame; only the main column scrolls so the TOC
@@ -9199,11 +9211,43 @@ a.site-org-link:focus-visible {
   outline-offset: -2px;
 }
 
+/* Same round prev/next as the case-study toolbar, sitting in the
+   rail's fade so a mouse can step without a caption. */
+.rail-nudge {
+  position: absolute;
+  top: 42%;
+  z-index: 2;
+  transform: translateY(-50%);
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.rail-nudge--prev {
+  left: 0.4rem;
+}
+
+.rail-nudge--next {
+  right: 0.4rem;
+}
+
+.rail-nudge:hover,
+.rail-nudge:focus-visible {
+  transform: translateY(-50%);
+}
+
+.rail-nudge:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
 .flow-media-rail__track {
   display: flex;
   align-items: flex-start;
   gap: var(--flow-rail-gap);
   width: max-content;
+  min-width: 100%;
+  /* A short set that fits sits in the middle of the rail. */
+  justify-content: safe center;
   /* Even inset so status bars / device edges aren’t flush with the frame. */
   padding: var(--flow-rail-pad) var(--flow-rail-pad) var(--flow-rail-pad-bottom);
   box-sizing: border-box;
@@ -9257,6 +9301,14 @@ a.site-org-link:focus-visible {
   background: #fff;
 }
 
+/* Compared clips share the row the same way compared screens do. */
+.flow-media-rail--fit.flow-media-rail--clips:not(.flow-media-rail--clips-landscape)
+  .flow-media-rail__card {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+
 /* Short sets that fit in one view — no peek, no edge fade, no scroll. */
 .flow-media-rail--fit .flow-media-rail__scroller {
   overflow-x: hidden;
@@ -9271,6 +9323,24 @@ a.site-org-link:focus-visible {
   flex: 1 1 0;
   width: auto;
   min-width: 0;
+}
+
+/* Wide comparisons wrap: two frames a row, one on phones. */
+.flow-media-rail--compare-wide .flow-media-rail__track {
+  flex-wrap: wrap;
+}
+
+.flow-media-rail--compare-wide.flow-media-rail--screens .flow-media-rail__card {
+  flex: 1 1 calc((100% - var(--flow-rail-gap)) / 2);
+  width: auto;
+  max-width: calc((100% - var(--flow-rail-gap)) / 2);
+}
+
+@media (max-width: 600px) {
+  .flow-media-rail--compare-wide.flow-media-rail--screens .flow-media-rail__card {
+    flex-basis: 100%;
+    max-width: none;
+  }
 }
 
 /* Edge fade — the frames fade out on the side that still has more, as a
@@ -11174,6 +11244,8 @@ body:not([data-page="home"]) .editorial-thread {
 
 /* Money Map — journey as a screen sequence */
 .vibe-detail__main .mm-flow {
+  position: relative;
+  overflow: hidden;
   padding: var(--space-3) 0 var(--space-3) var(--space-3);
 }
 
@@ -11188,11 +11260,20 @@ body:not([data-page="home"]) .editorial-thread {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
+  /* A short set that fits sits in the middle; an overflowing one stays
+     reachable from the first step. */
+  justify-content: safe center;
 }
 
 .vibe-detail__main .mm-flow__track {
   grid-template-rows: auto auto auto auto;
   row-gap: 0;
+}
+
+.vibe-detail__main .mm-flow__track:focus-visible,
+.vibe-detail__main .ln-track:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
 }
 
 /* Each step shares the track's rows, so titles, text and the
@@ -11805,12 +11886,6 @@ body:not([data-page="home"]) .editorial-thread {
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--color-text-secondary);
-}
-
-/* Money Map: a short row of screens sits centred in its box
-   (`safe` keeps the first card reachable if the row ever overflows). */
-.vibe-detail[data-project="money-map"] .flow-media-rail--screens .flow-media-rail__track {
-  justify-content: safe center;
 }
 
 /* Money Map phone shots already carry their own rounded, transparent edge —
@@ -13430,6 +13505,31 @@ body:not([data-page="home"]) .editorial-thread {
 .vibe-detail__main .mm-reveal.is-open .mm-reveal__end { opacity: 1; }
 .vibe-detail__main .mm-places__group-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .vibe-detail__main .mm-places { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr) minmax(0, 1fr); }
+/* The three-column places diagram is overridden above; on a phone the
+   side nodes collapse to about 3rem and the labels stack letter-wise. */
+@media (max-width: 760px) {
+  .vibe-detail__main .mm-places {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .vibe-detail__main .mm-places__group-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vibe-detail__main .mm-places__node {
+    min-height: 0;
+    padding: 0.8rem 0.7rem;
+  }
+}
+@media (max-width: 480px) {
+  .vibe-detail__main .mm-places__group-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .vibe-detail__main .mm-places__node.is-new {
+    margin-top: 0.35rem;
+  }
+}
 .vibe-detail__main .mm-places__node { position: relative; }
 .vibe-detail__main .mm-places__node.is-new { box-shadow: inset 0 0 0 1.5px var(--mm-ink); }
 .vibe-detail__main .mm-places__tag {
@@ -13887,6 +13987,13 @@ body:not([data-page="home"]) .editorial-thread {
 .vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__states dt { margin-bottom: 0.1rem; }
 /* give the case card room so values don't wrap mid-phrase */
 .vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__result { grid-template-columns: minmax(0, 1.5fr) minmax(17rem, 1fr); }
+/* The 17rem card minimum above overrides the 900px stack and collapses
+   the diagram to 0 on a phone. Keep the diagram above the card. */
+@media (max-width: 900px) {
+  .vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__result {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__states dd { font-size: 0.9rem; font-weight: 500; }
 .vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__states .mm-moves__route { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.35rem; }
 .vibe-detail[data-project="money-map"] .vibe-detail__main .mm-moves__states .mm-moves__route > * { white-space: nowrap; font-size: 0.9rem; }

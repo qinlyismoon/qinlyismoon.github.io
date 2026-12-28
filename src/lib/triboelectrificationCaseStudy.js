@@ -86,6 +86,7 @@ export const TRIBO_DETAIL_SECTIONS = [
     id: "iterations",
     label: "Iterations",
     screensLayout: "wide-even",
+    screensCompare: true,
     screens: [
       { src: `${BASE}/iteration-1.jpg`, alt: "First sketch of an artistic expression of electron transfer", caption: "Artistic expression of electron transfer — but it needed structure, and a clear mapping to amplitude and frequency." },
       { src: `${BASE}/iteration-2.jpg`, alt: "Sketch of a game-like device inspired by bowling and badminton", caption: "A game-like device — but repetition and accuracy were hard to control." },
@@ -216,6 +217,7 @@ export const TRIBO_DETAIL_SECTIONS_ZH = [
     id: "iterations",
     label: "迭代",
     screensLayout: "wide-even",
+    screensCompare: true,
     screens: [
       { src: `${BASE}/iteration-1.jpg`, alt: "电子转移的艺术化表达草图", caption: "电子转移的艺术化表达——但需要结构，也需要和振幅、频率清楚对应。" },
       { src: `${BASE}/iteration-2.jpg`, alt: "受保龄球和羽毛球启发的游戏式装置草图", caption: "游戏式装置——但重复性和准确度很难控制。" },

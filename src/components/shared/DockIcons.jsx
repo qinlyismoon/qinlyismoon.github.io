@@ -77,3 +77,43 @@ export function SettingsIcon({ className }) {
     </Glyph>
   );
 }
+
+/* Round tool buttons (case-study toolbar, photo story, desk close) use the
+   same family, so ×, expand and the arrows share one line weight. */
+
+export function CloseIcon({ className }) {
+  return (
+    <Glyph className={className}>
+      <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />
+    </Glyph>
+  );
+}
+
+export function PrevIcon({ className }) {
+  return (
+    <Glyph className={className}>
+      <path d="M14.5 5.5 8 12l6.5 6.5" />
+    </Glyph>
+  );
+}
+
+export function NextIcon({ className }) {
+  return (
+    <Glyph className={className}>
+      <path d="M9.5 5.5 16 12l-6.5 6.5" />
+    </Glyph>
+  );
+}
+
+/** Four corners: pointing out to expand, turned in to shrink. */
+export function ExpandIcon({ className, expanded = false }) {
+  return (
+    <Glyph className={className}>
+      {expanded ? (
+        <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />
+      ) : (
+        <path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M4 15v3.5A1.5 1.5 0 0 0 5.5 20H9M15 20h3.5a1.5 1.5 0 0 0 1.5-1.5V15" />
+      )}
+    </Glyph>
+  );
+}

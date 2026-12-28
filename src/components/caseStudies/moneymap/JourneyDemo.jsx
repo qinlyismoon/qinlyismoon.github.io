@@ -1,3 +1,5 @@
+import useHorizontalRail from "../../../hooks/useHorizontalRail";
+import RailNudge from "../RailNudge";
 import { useLang } from "./shared";
 
 const STEPS = {
@@ -105,9 +107,26 @@ const IMAGES = {
 export default function JourneyDemo() {
   const lang = useLang();
   const steps = STEPS[lang];
+  const rail = useHorizontalRail();
   return (
-    <div className="mm-widget mm-flow">
-      <ol className="mm-flow__track">
+    <div
+      ref={rail.wrapRef}
+      className={`mm-widget mm-flow${rail.edges.start ? " has-more-start" : ""}${
+        rail.edges.end ? " has-more-end" : ""
+      }`}
+    >
+      <RailNudge
+        canPrev={rail.canPrev}
+        canNext={rail.canNext}
+        onPrev={rail.stepPrev}
+        onNext={rail.stepNext}
+      />
+      <ol
+        ref={rail.scrollerRef}
+        className="mm-flow__track"
+        tabIndex={0}
+        aria-label={lang === "zh" ? "滑动查看目标流程" : "Scroll through the goal flow"}
+      >
         {steps.map((step, i) => (
           <li key={step.id} className="mm-flow__step">
             <img

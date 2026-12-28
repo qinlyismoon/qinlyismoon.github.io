@@ -440,7 +440,7 @@ export const SELECTED_PROJECTS = [
     shelfLine: "Internship work: deciding which judgments the AI makes and which stay with the user.",
     shelfLineZh: "实习项目：决定哪些判断交给 AI、哪些留给用户，并用代码实现。",
     title: "Color Analysis",
-    subtitle: "fAIshion · Testing What a Model Can Read",
+    subtitle: "0 → 1 Internship · Human–AI Collaboration",
     tagline:
       "An expert color analysis, digitized into an 8–10 minute flow inside an AI stylist app.",
     taglineZh: "把线下专家色彩测试数字化，做成 AI 造型师应用里 8–10 分钟的流程。",
@@ -484,7 +484,7 @@ export const SELECTED_PROJECTS = [
     shelfLine: "Shared plant care, researched, designed, and coded end to end as a working prototype.",
     shelfLineZh: "共享植物照护：从调研、设计到可用的代码原型，独立完成。",
     title: "Leaf Note",
-    subtitle: "Shared Plant Care · Coded Prototype",
+    subtitle: "Plant Care Handoff · Prioritization & Design System",
     tagline:
       "A working prototype for handing off plant care: the caregiver knows when and how to act, and both people always know whose job the next check is.",
     taglineZh:
@@ -538,7 +538,7 @@ export const SELECTED_PROJECTS = [
     title: "Emotion Garden",
     // Card footer: short "subject · kind" like the other Selected cards,
     // so it never truncates on the narrower rail card.
-    subtitle: "Emotional Data · Coded Visualization",
+    subtitle: "Emotional Data Visualization · Micro-interactions",
     description:
       "A coded visualization: feelings grow as flowers, motion keeps your place in the garden, and the visual system lives in the live app.",
     descriptionZh:
@@ -579,14 +579,14 @@ export const SELECTED_PROJECTS = [
     shelfLine: "A savings-goal redesign for when plans change: withdrawals, pauses, and ended goals.",
     shelfLineZh: "储蓄目标的重新设计，关注计划改变时：取款、暂停和结束目标。",
     title: "Money Map",
-    subtitle: "Savings Goals · Product Design",
+    subtitle: "Savings Goals · Edge Cases & State Logic",
     tagline: "A savings-goal app that keeps track of your money, even when plans change.",
     taglineZh: "一个储蓄目标 App：计划怎么变，你都知道钱在哪。",
     description:
       "A savings-goal redesign focused on what happens when plans change: every withdrawal, pause, lower target or ended goal, and where the money goes in each case.",
     descriptionZh:
       "一个储蓄目标的改版，重点在计划变了之后：取钱、暂停、调低目标、结束目标，每种情况下钱都去了哪。",
-    tags: ["Product Design", "Usability Testing"],
+    tags: ["Product Design", "Edge Cases"],
     // Live prototype — the case study's "Visit live site" button opens it.
     liveUrl: "https://moneymap-destinations.vercel.app/home",
     liveLabel: "Try the prototype",
@@ -1454,7 +1454,7 @@ export const THREE_D_PROJECTS = [
       "Turn a disc by hand, and electron transfer flows across the screen.",
     descriptionZh:
       "用手转动圆盘，电子的转移就在屏幕上流动起来。",
-    tags: ["Physical Computing", "Data Visualization"],
+    tags: ["Physical Computing", "Generative Visualization"],
     thumbnail: "/research-craft/triboelectrification/cover.webp",
     // Home card: the glowing screen and the hand on the disc.
     cardObjectPosition: "45% 40%",

@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { Children, useLayoutEffect, useState } from "react";
+import useHorizontalRail from "../../hooks/useHorizontalRail";
+import RailNudge from "./RailNudge";
+
+/** Narrowest a compared phone screen or portrait clip may be drawn.
+ *  Below this the set goes back to the scrolling rail. */
+const COMPARE_MIN = { screens: 8.5, clips: 7.5 };
 
 /**
  * Horizontal rail for a multi-step flow (screens, boards).
@@ -6,69 +12,73 @@ import { useEffect, useRef, useState } from "react";
  * The frames themselves fade out at whichever edge still has more to see —
  * left once you've scrolled in, right until you reach the end — so a cut
  * frame dissolves into the rail instead of ending in a hard seam.
+ *
  * `fit`: every frame is visible — no scroll cue, no edge fade.
+ * `compare`: a set meant to be read side by side. Phone screens and
+ * portrait clips share one row while each stays at least COMPARE_MIN
+ * wide; otherwise the rail scrolls. Wide frames wrap into rows of two
+ * (one per row on phones), so the whole set stays in view.
  */
 export default function FlowMediaRail({
   children,
   className = "",
   label,
   fit = false,
+  compare = false,
 }) {
-  const scrollerRef = useRef(null);
-  const idleRef = useRef(null);
-  const [edges, setEdges] = useState({ start: false, end: true });
+  const [fits, setFits] = useState(false);
+  const wide = className.includes("flow-media-rail--wide");
+  const clips = className.includes("flow-media-rail--clips");
+  const count = Children.count(children);
+  // Wide comparisons always show the whole set; tall ones only while
+  // every frame stays readable.
+  const showAll = fit || (compare && (wide || fits));
+  const rail = useHorizontalRail(!showAll);
 
-  useEffect(() => {
-    if (fit) return undefined;
-    const scroller = scrollerRef.current;
+  useLayoutEffect(() => {
+    if (!compare || wide || fit) return undefined;
+    const scroller = rail.scrollerRef.current;
     if (!scroller) return undefined;
-
     const measure = () => {
-      const max = scroller.scrollWidth - scroller.clientWidth;
-      const x = scroller.scrollLeft;
-      const next = { start: x > 2, end: x < max - 2 };
-      setEdges((prev) =>
-        prev.start === next.start && prev.end === next.end ? prev : next,
-      );
+      const track = scroller.querySelector(".flow-media-rail__track");
+      if (!track || count < 1) return;
+      const style = getComputedStyle(track);
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      const gap = parseFloat(style.columnGap || style.gap) || 0;
+      const pad =
+        (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0);
+      const min = (clips ? COMPARE_MIN.clips : COMPARE_MIN.screens) * rem;
+      const each = (scroller.clientWidth - pad - gap * (count - 1)) / count;
+      setFits(each >= min);
     };
-
-    const onScroll = () => {
-      measure();
-      scroller.classList.add("is-scrolling");
-      window.clearTimeout(idleRef.current);
-      idleRef.current = window.setTimeout(() => {
-        scroller.classList.remove("is-scrolling");
-      }, 900);
-    };
-
     measure();
     const resize =
       typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
     resize?.observe(scroller);
-    // Images load after first paint and change the track width.
-    scroller.querySelectorAll("img").forEach((img) => {
-      if (!img.complete) img.addEventListener("load", measure, { once: true });
-    });
-    scroller.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      scroller.removeEventListener("scroll", onScroll);
-      resize?.disconnect();
-      window.clearTimeout(idleRef.current);
-    };
-  }, [fit]);
+    return () => resize?.disconnect();
+  }, [compare, wide, fit, clips, count, rail.scrollerRef]);
 
-  const edgeClass = fit
+  const edgeClass = showAll
     ? ""
-    : `${edges.start ? " has-more-start" : ""}${edges.end ? " has-more-end" : ""}`;
+    : `${rail.edges.start ? " has-more-start" : ""}${rail.edges.end ? " has-more-end" : ""}`;
 
   return (
     <div
-      className={`flow-media-rail${fit ? " flow-media-rail--fit" : ""}${edgeClass} ${className}`.trim()}
+      ref={rail.wrapRef}
+      className={`flow-media-rail${showAll ? " flow-media-rail--fit" : ""}${
+        compare && wide ? " flow-media-rail--compare-wide" : ""
+      }${edgeClass} ${className}`.trim()}
     >
+      <RailNudge
+        canPrev={rail.canPrev}
+        canNext={rail.canNext}
+        onPrev={rail.stepPrev}
+        onNext={rail.stepNext}
+      />
       <div
-        ref={scrollerRef}
+        ref={rail.scrollerRef}
         className="flow-media-rail__scroller"
-        tabIndex={fit ? undefined : 0}
+        tabIndex={showAll ? undefined : 0}
         aria-label={label}
       >
         <div className="flow-media-rail__track">{children}</div>

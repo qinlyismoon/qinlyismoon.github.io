@@ -1,10 +1,10 @@
-/* Color Analysis theme: a muted terracotta, from the warm drape colors
-   and the cover. Only for key buttons and interactive states (the
+/* Color Analysis theme: a muted violet, from the app's chat purple
+   (user bubbles and the input ring). Only for key buttons and interactive states (the
    before/after switch and its next button); text, markers and lines
    stay neutral. */
 .vibe-detail[data-project="color-analysis"] {
-  --ca-accent: #a9553a;
-  --ca-accent-soft: #f7ebe5;
+  --ca-accent: #5a5484;
+  --ca-accent-soft: #eceaf6;
   --case-accent: var(--ca-accent);
 }
 
@@ -1121,9 +1121,67 @@
   }
 }
 
+/* Narrow: the stage takes the full width, then AI and user sit
+   side by side. Three columns leave each cell too thin to read. */
+.ca-line {
+  container-type: inline-size;
+}
+
 @media (max-width: 640px) {
+  .ca-line__bar,
+  .ca-line__toggle {
+    max-width: 100%;
+  }
+
+  .ca-line__tab {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.74rem;
+  }
+
   .ca-line__grid {
-    grid-template-columns: 6rem minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .ca-line__grid > .ca-line__head:first-child {
+    display: none;
+  }
+
+  .ca-line__row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 0.5rem;
+  }
+
+  .ca-line__stage {
+    grid-column: 1 / -1;
+    padding-right: 0;
+  }
+
+  .ca-line__cell {
+    padding: 0.65rem 0.7rem;
+  }
+}
+
+@container (max-width: 28rem) {
+  .ca-line__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .ca-line__grid > .ca-line__head:first-child {
+    display: none;
+  }
+
+  .ca-line__row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 0.5rem;
+  }
+
+  .ca-line__stage {
+    grid-column: 1 / -1;
+    padding-right: 0;
+  }
+
+  .ca-line__cell {
+    padding: 0.65rem 0.7rem;
   }
 }
 

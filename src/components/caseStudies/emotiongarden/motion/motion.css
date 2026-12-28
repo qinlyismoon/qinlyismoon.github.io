@@ -253,13 +253,24 @@
 }
 
 .eg-code__label {
+  flex: none;
   font-weight: 500;
   color: var(--color-text);
+}
+
+.eg-code__file {
+  flex: none;
+  color: var(--color-text-secondary);
+}
+
+.eg-code__title {
+  min-width: 0;
 }
 
 /* The call to action: a filled pill while folded, a quiet one when open. */
 .eg-code__toggle {
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: 0.35rem;
   margin-left: auto;
@@ -268,6 +279,7 @@
   background: var(--color-text);
   color: var(--color-background, #fff);
   font-weight: 500;
+  white-space: nowrap;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -307,8 +319,16 @@
   overflow: hidden;
 }
 
-.eg-code__file {
-  color: var(--color-text-secondary);
+@media (max-width: 640px) {
+  .eg-code__head {
+    flex-wrap: wrap;
+    row-gap: 0.1rem;
+  }
+
+  .eg-code__title {
+    flex: 1 0 100%;
+    padding-left: 1.6rem;
+  }
 }
 
 .eg-code__body {

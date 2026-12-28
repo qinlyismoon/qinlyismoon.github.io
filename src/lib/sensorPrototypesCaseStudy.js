@@ -183,6 +183,7 @@ export const SENSOR_DETAIL_SECTIONS = [
       {
         title: "Five meanings for one press",
         clips: buttonClips(BUTTON_LOGICS_EN, ["What happens", "What I saw"], "Kept"),
+        clipsCompare: true,
         after: [
           "Pressing to play retriggered; holding and toggling raised whether a piece needs pause at all. Restart on each press was the steadiest and the easiest for a visitor to get, so it became the signal Arduino sends: PLAY on the first press, RESTART after.",
         ],
@@ -402,6 +403,7 @@ export const SENSOR_DETAIL_SECTIONS_ZH = [
       {
         title: "一次按下的五种含义",
         clips: buttonClips(BUTTON_LOGICS_ZH, ["怎样运作", "观察"], "采用"),
+        clipsCompare: true,
         after: [
           "“按下播放”会重复触发；“按住”和“切换”引出了作品是否需要暂停的问题。“每按一次重新开始”最稳定，观众也最容易理解，于是它成了 Arduino 发送的信号：第一次按下发送 PLAY，之后发送 RESTART。",
         ],

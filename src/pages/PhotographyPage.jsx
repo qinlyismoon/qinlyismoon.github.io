@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { useAppSettings } from "../context/AppSettingsContext";
 import { getPhotographyCopy } from "../lib/photographyContent";
 import DeskCloseButton from "../components/workspace/DeskCloseButton";
+import { CloseIcon, NextIcon, PrevIcon } from "../components/shared/DockIcons";
 import PageCopyright from "../components/shared/PageCopyright";
 import "../photography.css";
 
@@ -205,7 +206,7 @@ function PhotoStory({ photos, index, copy, onIndex, onClose }) {
               aria-label={copy.prev}
               disabled={leaving}
             >
-              ‹
+              <PrevIcon className="vibe-detail__tool-icon" />
             </button>
             <button
               type="button"
@@ -214,7 +215,7 @@ function PhotoStory({ photos, index, copy, onIndex, onClose }) {
               aria-label={copy.next}
               disabled={leaving}
             >
-              ›
+              <NextIcon className="vibe-detail__tool-icon" />
             </button>
             <button
               ref={closeRef}
@@ -223,7 +224,7 @@ function PhotoStory({ photos, index, copy, onIndex, onClose }) {
               onClick={requestClose}
               aria-label={copy.close}
             >
-              ×
+              <CloseIcon className="vibe-detail__tool-icon" />
             </button>
           </div>
           <div key={photo.id} className="photo-story__words">

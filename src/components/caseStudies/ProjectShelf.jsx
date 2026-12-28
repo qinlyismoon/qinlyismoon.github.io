@@ -12,6 +12,8 @@
 //      mis-fire.
 //   3. The row you tapped stays under your finger: when the book closing
 //      above it shrinks, the page scroll is compensated frame by frame.
+//      At the top of the page the scroll cannot go higher, so the missing
+//      room stays as a gap above the tapped row until the reader scrolls.
 //   4. Tapping the open book elsewhere does nothing — a shelf always has
 //      one book out, as on desktop.
 // Narrow screens stack the shelf vertically (spines become rows). There
@@ -190,6 +192,14 @@ function Book({ project, open, index, onPull, onOpen, onHover, coarse }) {
         type="button"
         className="shelf-book__button"
         onClick={handleClick}
+        onPointerDown={(event) => {
+          // Start holding before the click opens the book, and keep focus
+          // from scrolling the row into view — that scroll is the jump.
+          if (!tapToPull() || open) return;
+          if (event.pointerType === "mouse" && event.button !== 0) return;
+          event.currentTarget.focus({ preventScroll: true });
+          holdInPlace(itemRef.current, { fromPointer: true });
+        }}
         onPointerEnter={(event) => {
           if (tapToPull()) return;
           if (event.pointerType === "mouse") onPull(index, true);
@@ -269,13 +279,57 @@ function isStacked(el) {
 }
 
 let releaseHold = null;
+let heldEl = null;
+let heldSpacer = null;
+let releaseSpacer = null;
+
+function gapOf(el) {
+  return parseFloat(el?.style.marginTop) || 0;
+}
+
+function setGap(el, next) {
+  const height = Math.max(0, next);
+  if (!el) return;
+  el.style.marginTop = height > 0.5 ? `${height}px` : "";
+}
+
+function clearSpacer() {
+  releaseSpacer?.();
+  releaseSpacer = null;
+  if (heldSpacer) setGap(heldSpacer, 0);
+  heldSpacer = null;
+}
+
+/** After the hold, the gap can go once the reader has scrolled far enough
+ *  to absorb it. Removing it any earlier would pull the tapped row up.
+ *  The gap is margin on the row itself: a node inserted into the list
+ *  would be wiped the next time the dock re-renders on scroll. */
+function watchSpacer(scroller, row) {
+  const onScroll = () => {
+    const height = gapOf(row);
+    if (height <= 0 || scroller.scrollTop + 1 < height) return;
+    releaseSpacer?.();
+    const before = row.getBoundingClientRect().top;
+    setGap(row, 0);
+    if (heldSpacer === row) heldSpacer = null;
+    scroller.scrollTop = Math.max(0, scroller.scrollTop - height);
+    const drift = row.getBoundingClientRect().top - before;
+    if (Math.abs(drift) > 0.5) scroller.scrollTop += drift;
+  };
+  scroller.addEventListener("scroll", onScroll, { passive: true });
+  releaseSpacer = () => scroller.removeEventListener("scroll", onScroll);
+}
 
 /** Keep `el` at the same spot on screen while the shelf re-lays out
  *  (the book closing above it shrinks and would drag it upward). Only
  *  matters when the shelf is stacked vertically. */
-function holdInPlace(el) {
-  if (!isStacked(el)) return;
+function holdInPlace(el, { fromPointer = false } = {}) {
+  if (!el || !isStacked(el)) return;
+  // The opening gesture starts the hold on pointerdown; the click that
+  // follows must not restart it and lose the original position.
+  if (heldEl === el && releaseHold) return;
   releaseHold?.();
+  clearSpacer();
   const scroller = scrollParentOf(el);
   const startTop = el.getBoundingClientRect().top;
   const previousAnchor = scroller.style.overflowAnchor;
@@ -285,21 +339,70 @@ function holdInPlace(el) {
   let still = 0;
   let stopped = false;
   let frame = 0;
-  // The user takes over the moment they touch or scroll.
+  // Ignore the pointer that opened the book; a later touch or scroll
+  // means the reader has taken over.
+  let openingGesture = fromPointer;
+
+  const spacerHeight = () => gapOf(el);
+  const setSpacer = (next) => {
+    setGap(el, next);
+    heldSpacer = gapOf(el) > 0 ? el : null;
+  };
+
+  const pin = () => {
+    const drift = el.getBoundingClientRect().top - startTop;
+    if (Math.abs(drift) <= 0.5) return false;
+    if (spacerHeight() > 0) {
+      // Row too high (drift < 0): grow the gap. Too low: shrink it.
+      setSpacer(spacerHeight() - drift);
+      const rest = el.getBoundingClientRect().top - startTop;
+      if (Math.abs(rest) > 0.5 && scroller.scrollTop + rest >= 0) {
+        setSpacer(0);
+        scroller.scrollTop += el.getBoundingClientRect().top - startTop;
+      }
+      return true;
+    }
+    const target = scroller.scrollTop + drift;
+    if (target >= 0) {
+      scroller.scrollTop = target;
+    } else {
+      scroller.scrollTop = 0;
+      setSpacer(-target);
+      const rest = el.getBoundingClientRect().top - startTop;
+      if (Math.abs(rest) > 0.5) setSpacer(spacerHeight() - rest);
+    }
+    return true;
+  };
+
   const stop = () => {
     if (stopped) return;
     stopped = true;
     cancelAnimationFrame(frame);
     scroller.style.overflowAnchor = previousAnchor;
-    window.removeEventListener("touchstart", stop, true);
-    window.removeEventListener("wheel", stop, true);
-    window.removeEventListener("pointerdown", stop, true);
-    if (releaseHold === stop) releaseHold = null;
+    window.removeEventListener("pointerdown", onPointerDown, true);
+    window.removeEventListener("pointerup", onPointerUp, true);
+    window.removeEventListener("touchmove", onUserScroll, true);
+    window.removeEventListener("wheel", onUserScroll, true);
+    if (gapOf(el) > 0) watchSpacer(scroller, el);
+    if (releaseHold === stop) {
+      releaseHold = null;
+      heldEl = null;
+    }
   };
+  const onPointerUp = () => {
+    openingGesture = false;
+  };
+  const onPointerDown = () => {
+    if (!openingGesture) stop();
+  };
+  const onUserScroll = () => stop();
   releaseHold = stop;
-  window.addEventListener("touchstart", stop, { capture: true, passive: true });
-  window.addEventListener("wheel", stop, { capture: true, passive: true });
-  window.addEventListener("pointerdown", stop, { capture: true, passive: true });
+  heldEl = el;
+  window.addEventListener("pointerup", onPointerUp, true);
+  window.addEventListener("pointerdown", onPointerDown, true);
+  window.addEventListener("touchmove", onUserScroll, { capture: true, passive: true });
+  window.addEventListener("wheel", onUserScroll, { capture: true, passive: true });
+
   const step = () => {
     if (stopped) return;
     if (!el.isConnected) {
@@ -307,13 +410,8 @@ function holdInPlace(el) {
       return;
     }
     const elapsed = performance.now() - begun;
-    const drift = el.getBoundingClientRect().top - startTop;
-    if (Math.abs(drift) > 0.5) {
-      scroller.scrollTop += drift;
-      still = 0;
-    } else {
-      still += 1;
-    }
+    if (pin()) still = 0;
+    else still += 1;
     // Hold through the pull, then until the layout has been still for a
     // few frames (the pull can run long on a busy device); never longer
     // than the cap.
@@ -323,6 +421,7 @@ function holdInPlace(el) {
       stop();
     }
   };
+  pin();
   frame = requestAnimationFrame(step);
 }
 

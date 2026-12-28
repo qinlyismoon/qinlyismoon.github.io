@@ -1,16 +1,23 @@
 import { useAppSettings } from "../../../context/AppSettingsContext";
+import useHorizontalRail from "../../../hooks/useHorizontalRail";
+import RailNudge from "../RailNudge";
 import Phone from "./Phone";
 import { AVATAR, FLOW, FLOW_EDGE, FLOW_NEXT, HOOKS, MILESTONES, QUADRANT, TRADEOFFS, TRADE_LABELS, img } from "./content";
 
 const useLang = () => (useAppSettings().language === "zh" ? "zh" : "en");
+
+function trackEdgeClass(rail) {
+  return `${rail.edges.start ? " has-more-start" : ""}${rail.edges.end ? " has-more-end" : ""}`;
+}
 
 /** Priority as a 2×2 inside the usual grey panel: rows = how central to the
  *  handoff, columns = how often it comes up. */
 export function LnPriority() {
   const q = QUADRANT[useLang()];
   const [now, next, simple, not] = q.cells;
-  const Cell = ({ cell }) => (
+  const Cell = ({ cell, col, row }) => (
     <section className={`ln-quad__cell ln-quad__cell--${cell.key}`}>
+      <p className="ln-quad__where">{q.x[col]} · {q.y[row]}</p>
       <h4>{cell.title}</h4>
       <ul>{cell.items.map((item) => <li key={item}>{item}</li>)}</ul>
     </section>
@@ -21,11 +28,11 @@ export function LnPriority() {
       <span className="ln-quad__axis">{q.x[0]}</span>
       <span className="ln-quad__axis">{q.x[1]}</span>
       <span className="ln-quad__axis ln-quad__axis--row">{q.y[0]}</span>
-      <Cell cell={now} />
-      <Cell cell={next} />
+      <Cell cell={now} col={0} row={0} />
+      <Cell cell={next} col={1} row={0} />
       <span className="ln-quad__axis ln-quad__axis--row">{q.y[1]}</span>
-      <Cell cell={simple} />
-      <Cell cell={not} />
+      <Cell cell={simple} col={0} row={1} />
+      <Cell cell={not} col={1} row={1} />
     </div>
   );
 }
@@ -66,9 +73,16 @@ export const LnM3 = () => <Milestone id="m3" />;
  *  journey): screen, step, what happens, then whose job the next check is. */
 export function LnFlow() {
   const lang = useLang();
+  const track = useHorizontalRail();
   return (
-    <div className="ln-panel ln-track-wrap">
-      <ol className="ln-track">
+    <div ref={track.wrapRef} className={`ln-panel ln-track-wrap${trackEdgeClass(track)}`}>
+      <RailNudge
+        canPrev={track.canPrev}
+        canNext={track.canNext}
+        onPrev={track.stepPrev}
+        onNext={track.stepNext}
+      />
+      <ol ref={track.scrollerRef} className="ln-track" tabIndex={0} aria-label={lang === "zh" ? "滑动查看流程" : "Scroll through the flow"}>
         {FLOW[lang].map((s, i) => (
           <li key={s.title} className="ln-track__step">
             <Phone src={img(s.shot)} alt={s.title} />
@@ -150,10 +164,18 @@ export function LnTradeHandoff() {
 
 /** What comes next, pinned to where it plugs into the current build. */
 export function LnHooks() {
-  const h = HOOKS[useLang()];
+  const lang = useLang();
+  const h = HOOKS[lang];
+  const track = useHorizontalRail();
   return (
-    <div className="ln-panel ln-track-wrap">
-      <ol className="ln-track ln-track--hooks">
+    <div ref={track.wrapRef} className={`ln-panel ln-track-wrap${trackEdgeClass(track)}`}>
+      <RailNudge
+        canPrev={track.canPrev}
+        canNext={track.canNext}
+        onPrev={track.stepPrev}
+        onNext={track.stepNext}
+      />
+      <ol ref={track.scrollerRef} className="ln-track ln-track--hooks" tabIndex={0} aria-label={lang === "zh" ? "滑动查看下一步" : "Scroll through next steps"}>
         {h.items.map((item, i) => (
           <li key={item.title} className="ln-track__step">
             <Phone src={img(item.shot)} alt={item.title} marks={item.marks} tone="after" />

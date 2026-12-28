@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import { useAppSettings } from "../../context/AppSettingsContext";
 import useWindowChromeSide from "../../hooks/useWindowChromeSide";
 import SiteOrgLink from "../shared/SiteOrgLink";
+import { CloseIcon, ExpandIcon, NextIcon, PrevIcon } from "../shared/DockIcons";
 import CaseStudyVideo from "./CaseStudyVideo";
 import FlowMediaRail from "./FlowMediaRail";
 import ClipRail from "./ClipRail";
@@ -89,34 +90,6 @@ const LABELS = {
   },
 };
 
-function ExpandGlyph({ expanded }) {
-  return (
-    <svg
-      className="vibe-detail__expand-icon"
-      viewBox="0 0 16 16"
-      width="14"
-      height="14"
-      aria-hidden="true"
-    >
-      {expanded ? (
-        <>
-          <path d="M6 2.5H3.5V5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-          <path d="M10 2.5h2.5V5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-          <path d="M6 13.5H3.5V11" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-          <path d="M10 13.5h2.5V11" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-        </>
-      ) : (
-        <>
-          <path d="M6 2.5H2.5V6" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-          <path d="M10 2.5h3.5V6" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-          <path d="M6 13.5H2.5V10" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-          <path d="M10 13.5h3.5V10" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-        </>
-      )}
-    </svg>
-  );
-}
-
 function DetailToolbar({
   labels,
   expanded,
@@ -140,7 +113,7 @@ function DetailToolbar({
             onClick={onClose}
             aria-label={labels.close}
           >
-            <span aria-hidden="true">×</span>
+            <CloseIcon className="vibe-detail__tool-icon" />
           </button>
           <button
             type="button"
@@ -149,7 +122,7 @@ function DetailToolbar({
             aria-label={expanded ? labels.shrink : labels.expand}
             aria-pressed={expanded}
           >
-            <ExpandGlyph expanded={expanded} />
+            <ExpandIcon className="vibe-detail__tool-icon" expanded={expanded} />
           </button>
         </>
       ) : (
@@ -161,7 +134,7 @@ function DetailToolbar({
             aria-label={expanded ? labels.shrink : labels.expand}
             aria-pressed={expanded}
           >
-            <ExpandGlyph expanded={expanded} />
+            <ExpandIcon className="vibe-detail__tool-icon" expanded={expanded} />
           </button>
           <button
             type="button"
@@ -169,7 +142,7 @@ function DetailToolbar({
             onClick={onClose}
             aria-label={labels.close}
           >
-            <span aria-hidden="true">×</span>
+            <CloseIcon className="vibe-detail__tool-icon" />
           </button>
         </>
       )}
@@ -196,7 +169,7 @@ function DetailToolbar({
         disabled={!canPrev}
         aria-label={labels.prevProject}
       >
-        ‹
+        <PrevIcon className="vibe-detail__tool-icon" />
       </button>
       <button
         type="button"
@@ -205,7 +178,7 @@ function DetailToolbar({
         disabled={!canNext}
         aria-label={labels.nextProject}
       >
-        ›
+        <NextIcon className="vibe-detail__tool-icon" />
       </button>
     </div>
   );
@@ -776,7 +749,16 @@ function DetailSection({ section, index }) {
         <ClipRail
           clips={section.clips}
           aspect={section.clipsAspect}
-          label={isZh ? "滑动查看视频" : "Scroll through the clips"}
+          compare={Boolean(section.clipsCompare)}
+          label={
+            section.clipsCompare
+              ? isZh
+                ? "对比视频"
+                : "Clips side by side"
+              : isZh
+                ? "滑动查看视频"
+                : "Scroll through the clips"
+          }
         />
       ) : null}
       {section.list?.length ? (
@@ -807,12 +789,16 @@ function DetailSection({ section, index }) {
             className={`flow-media-rail--screens${
               section.screensLayout?.startsWith("wide") ? " flow-media-rail--wide" : ""
             }${section.screensLayout === "wide-even" ? " flow-media-rail--even" : ""}`}
-            fit={section.screensLayout === "fit"}
+            compare={Boolean(section.screensCompare) ||
+              section.screensLayout === "compare" ||
+              section.screensLayout === "fit"}
             label={
+              section.screensCompare ||
+              section.screensLayout === "compare" ||
               section.screensLayout === "fit"
                 ? isZh
-                  ? "流程截图"
-                  : "Flow screens"
+                  ? "对比截图"
+                  : "Screens side by side"
                 : isZh
                   ? "滑动查看流程截图"
                   : "Scroll through the flow"
@@ -1113,7 +1099,16 @@ function DetailSection({ section, index }) {
               clips={item.clips}
               aspect={item.clipsAspect}
               numbered={item.clipsNumbered !== false}
-              label={isZh ? "滑动查看视频" : "Scroll through the clips"}
+              compare={Boolean(item.clipsCompare)}
+              label={
+                item.clipsCompare
+                  ? isZh
+                    ? "对比视频"
+                    : "Clips side by side"
+                  : isZh
+                    ? "滑动查看视频"
+                    : "Scroll through the clips"
+              }
             />
           ) : null}
           {/* `after`: what the evidence led to — the "so next I…" beat

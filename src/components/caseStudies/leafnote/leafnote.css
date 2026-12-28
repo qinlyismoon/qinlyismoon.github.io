@@ -83,6 +83,7 @@
   border-radius: 14px;
   background: var(--color-background, #fff);
 }
+.vibe-detail__main .ln-quad__where { display: none; }
 .vibe-detail__main .ln-quad__cell ul { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; list-style: none; }
 .vibe-detail__main .ln-quad__cell li {
   padding: 0.3rem 0.7rem;
@@ -124,7 +125,38 @@
 .vibe-detail__main .ln-ms__shots--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 20rem; justify-self: center; width: 100%; }
 
 /* ——— Five states: scrollable screen sequence ——— */
-.vibe-detail__main .ln-track-wrap { padding: var(--space-3) 0 var(--space-3) var(--space-3); }
+.vibe-detail__main .ln-track-wrap {
+  --flow-fade: 3.25rem;
+  --flow-fade-start: 0px;
+  --flow-fade-end: 0px;
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-3);
+  transition:
+    --flow-fade-start 260ms ease,
+    --flow-fade-end 260ms ease;
+}
+.vibe-detail__main .ln-track-wrap.has-more-start { --flow-fade-start: var(--flow-fade); }
+.vibe-detail__main .ln-track-wrap.has-more-end { --flow-fade-end: var(--flow-fade); }
+.vibe-detail__main .ln-track {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 var(--flow-fade-start),
+    #000 calc(100% - var(--flow-fade-end)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 var(--flow-fade-start),
+    #000 calc(100% - var(--flow-fade-end)),
+    transparent 100%
+  );
+}
+@media (prefers-reduced-motion: reduce) {
+  .vibe-detail__main .ln-track-wrap { transition: none; }
+}
 .vibe-detail__main .ln-track {
   display: grid;
   grid-auto-flow: column;
@@ -132,11 +164,14 @@
   grid-template-rows: auto auto auto auto;
   gap: 0 var(--space-3);
   margin: 0;
-  padding: 0 var(--space-3) var(--space-1) 0;
+  padding: 0 0 var(--space-1);
   list-style: none;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
+  /* A set that fits sits in the middle; one that overflows stays
+     reachable from the first step. */
+  justify-content: safe center;
 }
 .vibe-detail__main .ln-track__step {
   display: grid;
@@ -288,6 +323,20 @@
   .vibe-detail__main .ln-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vibe-detail__main .ln-quad > span:first-child,
   .vibe-detail__main .ln-quad__axis--row { display: none; }
+}
+/* Phone column: two cells leave each pill about 5rem wide, so phrases
+   wrap into a clump. One cell per row keeps every label on its line. */
+@container (max-width: 28rem) {
+  .vibe-detail__main .ln-quad { grid-template-columns: minmax(0, 1fr); }
+  .vibe-detail__main .ln-quad > .ln-quad__axis { display: none; }
+  .vibe-detail__main .ln-quad__cell { min-height: 0; }
+  .vibe-detail__main .ln-quad__where {
+    display: block;
+    margin: 0;
+    font-size: var(--type-label);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+  }
 }
 
 /* Milestone and trade-off sections carry their own titles; the section
