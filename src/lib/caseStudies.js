@@ -913,12 +913,13 @@ export const THREE_D_PROJECTS = [
     // Notion page; the working-prototype video is embedded in the
     // system section, so there is no outbound action.
     // Nav/footer art still crops the marketing banner; the Selected Work
-    // card uses the video still so rest ↔ hover is one continuous shot.
+    // card uses the video still so the loop and the poster are one shot.
     thumbnail: "/oscar-ar-thumb.jpg",
     cardPoster: "/oscar-ar/cover-poster.jpg",
     cardZoom: "1.08",
     cardZoomHover: "1.14",
     heroVideo: "/oscar-ar/cover.mp4",
+    cardAutoplay: true,
     // Contents-bar crop: the vine rose from the hero's top band
     // (the spiral rose at the vine's right end), framed whole at
     // the bar's revealed right edge — the image is pushed past the
@@ -1392,8 +1393,12 @@ export const THREE_D_PROJECTS = [
       "四个运动习作——神社、火车、火锅、雪人——动起来靠的是规则和参数，而不是关键帧。",
     tags: ["Procedural Animation", "Houdini", "Motion Design"],
     thumbnail: "/research-craft/procedural/cover.jpg",
-    // Card + hero: hotpot effect reel — clean render, no Houdini chrome.
+    // Home card loop: first frame of the hotpot reel, so rest and play match.
+    // The Projects shelf keeps the tighter still.
+    homePoster: "/research-craft/procedural/cover-poster.jpg",
+    // Card + hero: hotpot effect reel. The 4:3 home crop hides the viewport chrome.
     heroVideo: "/research-craft/procedural/03-hotpot.mp4",
+    cardAutoplay: true,
     navArtPosition: "50% 45%",
     navArtSize: "auto 28rem",
     footerArtPosition: "50% 40%",
@@ -1557,9 +1562,9 @@ export const HOME_SELECTED_PROJECTS = HOME_SELECTED_IDS.map((id) =>
  * Layout per entry link (see audienceLens.js).
  * Default (product design + code): digital products as Selected work,
  * then Spatial & physical work, then Playground.
- * Technologist: Selected work becomes its own pick — physical, coded and
- * AR work, plus Color Analysis as the real-product test of a model —
- * with Playground after and no separate Spatial rail.
+ * Technologist: Selected work becomes its own pick — physical, coded,
+ * AR, Houdini and VR work, plus Color Analysis as the real-product test
+ * of a model — with Playground after and no separate Spatial rail.
  * Digital products stay reachable on Projects, where Spatial and
  * Playground shelves lead.
  */
@@ -1580,6 +1585,8 @@ const LAYOUT_BY_LENS = {
       "emotion-garden",
       "color-analysis",
       "oscar-ar",
+      "procedural-animation",
+      "rbc-505",
     ],
     spatial: [],
     librarySections: ["three-d", "playground", "case-studies", "research"],

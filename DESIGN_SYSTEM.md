@@ -1552,9 +1552,10 @@ hidden version, **Design Technologist**, opened with `?for=technologist`.
 - **Default Home:** intro, Selected work, "Spatial & physical work",
   Playground (keepsakes row after the blocks).
 - **Technologist Home:** its own intro (no "AI products"), Selected work =
-  Triboelectrification, Emotion Garden, Color Analysis, Oscar (digital
-  products live only on Projects), then Playground, with the keepsakes row
-  inside Playground.
+  Triboelectrification, Emotion Garden, Color Analysis, Oscar, Procedural
+  Animation, RBC No.505, then Playground, with the keepsakes row inside
+  Playground. Oscar and Procedural Animation covers play their loops on
+  Home (`cardAutoplay`); reduced motion keeps the poster.
 - **Technologist Projects:** Spatial & physical first, then Playground, then
   the digital case studies, then Research.
 - The first Home block is full size; later blocks are compact.

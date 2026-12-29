@@ -172,10 +172,13 @@ function SelectedWorkCard({ project, onOpen, isZh, autoplay = false, column = 0 
   }, []);
 
   const video = project.heroVideo || null;
-  const poster = project.cardPoster || project.thumbnail || null;
+  const poster =
+    project.homePoster || project.cardPoster || project.thumbnail || null;
   const subtitle = project.subtitle;
   // Autoplay still yields to reduced-motion: keep the poster.
-  const canAutoplay = autoplay && !reduceMotion;
+  // A project can ask for its own loop (`cardAutoplay`) even when the
+  // rest of the chapter stays still until hover.
+  const canAutoplay = (autoplay || project.cardAutoplay) && !reduceMotion;
 
   const setHover = (next) => {
     if (reduceMotion || !fineHover.current) return;
