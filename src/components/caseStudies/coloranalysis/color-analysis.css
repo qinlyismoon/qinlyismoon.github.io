@@ -52,7 +52,7 @@
 .ca-flow__rail {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--space-3);
+  gap: var(--space-3) var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -66,16 +66,14 @@
   min-width: 0;
 }
 
-/* Hairline arrow between steps, at screen mid-height. */
-.ca-flow__node:not(:last-child)::after {
-  content: "";
+/* Arrow between steps, at screen mid-height: the shared flow arrow. */
+.vibe-detail__main .ca-flow__arrow {
   position: absolute;
   top: 30%;
-  left: calc(100% + 3px);
-  width: calc(var(--space-3) - 6px);
-  height: 1px;
-  background: var(--color-text-secondary);
-  opacity: 0.5;
+  left: calc(100% + 2px);
+  width: calc(var(--space-4) - 4px);
+  height: auto;
+  transform: translateY(-50%);
 }
 
 .ca-flow__node .ca-shot {
@@ -315,7 +313,7 @@
     row-gap: var(--space-4);
   }
 
-  .ca-flow__node::after {
+  .vibe-detail__main .ca-flow__arrow {
     display: none;
   }
 
@@ -1365,5 +1363,231 @@
   .ca-line__legend {
     transition: none;
     transform: none;
+  }
+}
+
+/* Decision tree: merged cells, one column per attribute, read left to
+   right. Same cell language as the AI/user split (white blocks on the
+   surface panel, divider ring, small radius); the selected path takes
+   the case accent as an interactive state. */
+.ca-tree {
+  container-type: inline-size;
+  margin: 0;
+  padding: var(--space-5, 2.5rem) var(--space-4, 1.5rem);
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+
+.ca-tree__scroll {
+  /* room for the selection ring, which overflow would otherwise clip */
+  overflow-x: auto;
+  margin: -4px;
+  padding: 4px;
+}
+
+.ca-tree__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(4.25rem, 1fr)) minmax(10rem, 1.9fr);
+  gap: 6px;
+  min-width: 0;
+  font-family: var(--font-ui);
+}
+
+.ca-tree__head-short {
+  display: none;
+}
+
+.ca-tree__head {
+  position: relative;
+  padding: 0 0.2rem 0.35rem;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+/* The season column is the control: its header says so. */
+.ca-tree__head.is-pick {
+  padding-left: 0.3rem;
+  color: var(--color-text);
+}
+
+.ca-tree__season {
+  position: relative;
+}
+
+/* Attribute cells: quiet tinted blocks, read-only. */
+.ca-tree__cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.5rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-text) 5%, transparent);
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  transition: background-color 200ms ease, box-shadow 200ms ease, color 200ms ease;
+}
+
+/* Combinations with no season: dashed, faint, not clickable. */
+.ca-tree__cell.is-none,
+.ca-tree__season.is-none {
+  background: transparent;
+  border: 1px dashed color-mix(in srgb, var(--color-text) 22%, transparent);
+  box-shadow: none;
+  color: color-mix(in srgb, var(--color-text) 40%, transparent);
+  cursor: default;
+}
+
+.ca-tree__season.is-none {
+  font-size: 0.8rem;
+}
+
+.ca-tree__cell.is-hot {
+  background: var(--ca-accent-soft);
+  color: color-mix(in srgb, var(--ca-accent) 75%, var(--color-text));
+  font-weight: 500;
+}
+
+
+/* Season cells: white raised buttons with a radio mark, so they read as
+   the thing to pick. */
+.ca-tree__season {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.5rem;
+  padding: 0.45rem 0.7rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-background);
+  box-shadow: inset 0 0 0 1px var(--color-divider), 0 1px 2px rgb(0 0 0 / 0.05);
+  font: inherit;
+  text-align: left;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.ca-tree__radio {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-text) 30%, transparent);
+  transition: box-shadow 200ms ease;
+}
+
+.ca-tree__season:hover {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ca-accent) 50%, var(--color-divider)), 0 1px 3px rgb(0 0 0 / 0.08);
+}
+
+.ca-tree__season:focus-visible {
+  outline: 2px solid var(--ca-accent);
+  outline-offset: 2px;
+}
+
+.ca-tree__season.is-hot {
+  background: var(--ca-accent-soft);
+  box-shadow: inset 0 0 0 1.5px var(--ca-accent);
+}
+
+.ca-tree__season.is-hot .ca-tree__radio {
+  box-shadow: inset 0 0 0 4px var(--ca-accent);
+}
+
+.ca-tree__name {
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.ca-tree__en {
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+}
+
+.ca-tree__note {
+  flex-basis: 100%;
+  padding-left: calc(14px + 0.5rem);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+/* Phone: no sideways scroll. Attribute columns narrow to their short
+   labels, the season column takes the rest; the merged cells still read
+   as the tree. */
+@container (max-width: 30rem) {
+  .ca-tree__scroll {
+    overflow-x: hidden;
+  }
+
+  .ca-tree__grid {
+    grid-template-columns: repeat(4, 2.15rem) minmax(0, 1fr);
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .ca-tree__head {
+    padding: 0 0 0.3rem;
+    font-size: 10px;
+    text-align: center;
+  }
+
+  .ca-tree__head.is-pick {
+    text-align: left;
+  }
+
+  .ca-tree__head-full {
+    display: none;
+  }
+
+  .ca-tree__head-short {
+    display: inline;
+  }
+
+  .ca-tree__cell {
+    padding: 0.3rem 0;
+    font-size: 0.7rem;
+    border-radius: 6px;
+  }
+
+  .ca-tree__season {
+    padding: 0.4rem 0.5rem;
+    border-radius: 6px;
+    gap: 0.1rem 0.4rem;
+  }
+
+  .ca-tree__season.is-none {
+    font-size: 0.72rem;
+  }
+
+  .ca-tree__name {
+    font-size: 0.85rem;
+  }
+
+  .ca-tree__en {
+    display: none;
+  }
+
+  .ca-tree__radio {
+    width: 12px;
+    height: 12px;
+  }
+
+  .ca-tree__note {
+    padding-left: calc(12px + 0.4rem);
+    font-size: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ca-tree__cell,
+  .ca-tree__season {
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .ca-tree {
+    padding: var(--space-4, 1.5rem) 0.75rem;
   }
 }

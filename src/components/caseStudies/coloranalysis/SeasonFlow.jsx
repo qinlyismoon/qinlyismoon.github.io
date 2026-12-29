@@ -1,4 +1,5 @@
 import { useAppSettings } from "../../../context/AppSettingsContext";
+import Arrow from "../moneymap/Arrow";
 import "./color-analysis.css";
 
 const S = "/work/color-analysis/screens/";
@@ -39,7 +40,7 @@ export default function SeasonFlow() {
   return (
     <figure className="ca-flow" aria-label={t.caption}>
       <ol className="ca-flow__rail">
-        {t.steps.map((step) => (
+        {t.steps.map((step, i) => (
           <li key={step.step} className={`ca-flow__node${step.end ? " is-end" : ""}`}>
             <img
               className="ca-shot"
@@ -50,6 +51,8 @@ export default function SeasonFlow() {
             <span className="ca-flow__kicker">{step.step}</span>
             <strong className="ca-flow__title">{step.result}</strong>
             <span className="ca-flow__note">{step.left}</span>
+            {/* The site's shared flow arrow (thin line, open head). */}
+            {i < t.steps.length - 1 ? <Arrow className="ca-flow__arrow" /> : null}
           </li>
         ))}
       </ol>

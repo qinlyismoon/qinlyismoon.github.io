@@ -72,7 +72,7 @@ export const COLOR_ANALYSIS_DETAIL_CHAPTERS = [
     labelZh: "几分钟，而不是一小时",
     lead: "An expert tries dozens of drapes. The phone flow drops options at every step.",
     leadZh: "专家会试几十块色布。手机上的流程，每一步都在减少选项。",
-    sections: ["details", "attributes", "seasons"],
+    sections: ["details", "attributes", "tree", "seasons"],
   },
   {
     id: "chat",
@@ -245,9 +245,24 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
     ],
   },
   {
+    id: "tree",
+    label: "The decision tree",
+    lead: "16 combinations, 12 seasons.",
+    paragraphs: [
+      "Each attribute has two outcomes, so four attributes make 16 combinations, but there are only 12 seasons: 6 combinations have no season, and two pairs of seasons share all four attributes. I wrote the expert's rules as this tree in code, and it drives the flow directly. Read it left to right, one attribute per column; tap a season to see its path.",
+    ],
+    listOrdered: true,
+    list: [
+      "Combinations that don't exist end some paths early. After Warm, High value and High saturation, only Bright Spring is left, so the result can come before clarity.",
+      "Each identical pair is split by one piece of secondary evidence: Soft and Deep Autumn by how deep the value sits within Low; Light Summer and Pale Winter by the three temperature votes.",
+      "Once a season is settled it is locked; later attributes only enrich the report and never overturn it.",
+    ],
+    interactive: "ca-tree",
+  },
+  {
     id: "seasons",
-    label: "How the seasons narrow",
-    lead: "One example path through the four attributes.",
+    label: "One path in the prototype",
+    lead: "The Bright Spring path from the tree, as it runs in the prototype.",
     interactive: "ca-flow",
   },
   {
@@ -457,9 +472,24 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
     ],
   },
   {
+    id: "tree",
+    label: "决策树",
+    lead: "16 种组合，12 个季型。",
+    paragraphs: [
+      "四个属性各有两种结果，组合起来是 16 种，但季型只有 12 个：有 6 种组合不存在，还有两对季型在四个属性上完全相同。我把专家的判断规则在代码里写成这棵树，直接用它驱动流程。从左往右读，每一列是一个属性；点一个季型，可以看到它的路径。",
+    ],
+    listOrdered: true,
+    list: [
+      "不存在的组合，让一些路径提前结束。比如暖、高明度、高彩度之后只剩亮春，不用等清浊就能给出结果。",
+      "完全相同的两对季型，各用一条次要证据区分：柔秋和深秋看明度在「低」里的深浅；浅夏和浅冬看三次冷暖对比的票数。",
+      "季型一旦确定就锁定，后面的属性只用来丰富报告，不会推翻结果。",
+    ],
+    interactive: "ca-tree",
+  },
+  {
     id: "seasons",
-    label: "季型怎样一步步缩小",
-    lead: "一条示例路径，走过四个属性。",
+    label: "在原型里走一遍",
+    lead: "决策树里亮春这条路径，在原型里是这样走的。",
     interactive: "ca-flow",
   },
   {
