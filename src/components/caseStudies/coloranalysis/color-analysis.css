@@ -307,27 +307,52 @@
 /* ---- Narrow screens ---- */
 
 @media (max-width: 860px) {
-  .ca-flow__rail,
   .ca-cap__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: var(--space-4);
   }
 
-  .vibe-detail__main .ca-flow__arrow {
+  /* Phone: one row, swiped in order, arrows kept. */
+  .ca-flow .ca-flow__rail {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(8.5rem, 44%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 0.25rem;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--flow-fade-start), #000 calc(100% - var(--flow-fade-end)), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 var(--flow-fade-start), #000 calc(100% - var(--flow-fade-end)), transparent 100%);
+  }
+
+  .ca-flow .ca-flow__rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ca-flow__node {
+    scroll-snap-align: start;
+  }
+
+  /* Phone: same two-group grid, swiped sideways. */
+  .ca-build__scroll {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--flow-fade-start), #000 calc(100% - var(--flow-fade-end)), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 var(--flow-fade-start), #000 calc(100% - var(--flow-fade-end)), transparent 100%);
+  }
+
+  .ca-build__scroll::-webkit-scrollbar {
     display: none;
   }
 
   .ca-build__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, 8.5rem);
+    width: max-content;
   }
 
-  .ca-build__group,
   .ca-build__shot {
-    grid-row: auto;
-  }
-
-  .ca-build__group {
-    grid-column: 1 / -1 !important;
+    scroll-snap-align: start;
   }
 }
 
@@ -338,9 +363,6 @@
     padding: var(--space-4, 1.5rem) var(--space-3);
   }
 
-  .ca-build__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 .ca-layers {
@@ -1590,4 +1612,36 @@
   .ca-tree {
     padding: var(--space-4, 1.5rem) 0.75rem;
   }
+}
+
+/* Season flow rail wrapper: holds the prev/next nudges and the edge fade
+   (same pattern as the Leaf Note flow track). */
+.ca-flow__wrap {
+  --flow-fade: 2.5rem;
+  --flow-fade-start: 0px;
+  --flow-fade-end: 0px;
+  position: relative;
+}
+
+.ca-flow__wrap.has-more-start {
+  --flow-fade-start: var(--flow-fade);
+}
+
+.ca-flow__wrap.has-more-end {
+  --flow-fade-end: var(--flow-fade);
+}
+
+.ca-build__wrap {
+  --flow-fade: 2.5rem;
+  --flow-fade-start: 0px;
+  --flow-fade-end: 0px;
+  position: relative;
+}
+
+.ca-build__wrap.has-more-start {
+  --flow-fade-start: var(--flow-fade);
+}
+
+.ca-build__wrap.has-more-end {
+  --flow-fade-end: var(--flow-fade);
 }

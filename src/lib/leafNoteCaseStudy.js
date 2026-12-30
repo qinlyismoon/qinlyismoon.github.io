@@ -135,7 +135,7 @@ const EVALUATION_TABLE_ZH = {
 export const LEAF_NOTE_DETAIL_CHAPTERS = [
   { id: "problem", label: "Problem", labelZh: "问题", sections: ["started", "heard"] },
   { id: "priority", label: "Priority", labelZh: "优先级", sections: ["priority"] },
-  { id: "system", label: "Design system", labelZh: "设计系统", sections: ["system"] },
+  { id: "system", label: "Design system", labelZh: "设计系统", sections: ["first-build", "system"] },
   { id: "m1", label: "Milestone 1", labelZh: "里程碑 1", sections: ["m1", "m1-trade"] },
   {
     id: "m2",
@@ -183,15 +183,23 @@ export const LEAF_NOTE_DETAIL_SECTIONS = [
     id: "priority",
     label: "What to solve first",
     paragraphs: [
-      "I sorted everything the research raised by two questions: is it core to a handoff, and does it come up on every check? The top-left corner became the first two milestones.",
+      "I sorted everything the research raised by two questions: is it core to a handoff, and does it come up on every check? The top-right corner became the first two milestones; the numbers are the order I built in.",
     ],
     interactive: "ln-priority",
+  },
+  {
+    id: "first-build",
+    label: "The first build",
+    paragraphs: [
+      "With the priorities set, I had AI build the most basic version first. It worked, but it didn’t feel like a tool you could rely on.",
+    ],
+    interactive: "ln-first-build",
   },
   {
     id: "system",
     label: "Design system",
     paragraphs: [
-      "Looking after someone else’s plants is a small promise, so I wanted Leaf Note to feel like something you can count on, not a cute plant toy. So the system stays plain: a white ground, tighter corners, calm motion, and colour only when something needs you or shows what happened.",
+      "So before going further, I set up a design system to guide every screen after it. Looking after someone else’s plants is a small promise, so Leaf Note should feel like something you can count on, not a cute plant toy: a white ground, tighter corners, calm motion, short labels, and colour only when something needs you or shows what happened. This is the current version; it kept getting refined through the milestones.",
     ],
     image: {
       src: "/work/leaf-note/v2/system-board.jpg",
@@ -264,15 +272,23 @@ export const LEAF_NOTE_DETAIL_SECTIONS_ZH = [
     id: "priority",
     label: "先解决什么",
     paragraphs: [
-      "我用两个问题给研究里提到的东西排序：它是不是交接的核心？是不是每次检查都会用到？左上角的那些，成了前两个里程碑。",
+      "我用两个问题给研究里提到的东西排序：它是不是交接的核心？是不是每次检查都会用到？右上角的那些成了前两个里程碑，数字是我动手的顺序。",
     ],
     interactive: "ln-priority",
+  },
+  {
+    id: "first-build",
+    label: "第一版",
+    paragraphs: [
+      "优先级定下来之后，我先让 AI 搭了一个最基础的版本。功能是通的，但用起来不像一个靠得住的工具。",
+    ],
+    interactive: "ln-first-build",
   },
   {
     id: "system",
     label: "设计系统",
     paragraphs: [
-      "替别人照顾植物，是一个小小的承诺。所以我希望 Leaf Note 用起来像一个靠得住的工具，而不是可爱的植物小玩具。所以整套设计都很克制：白色底、更利落的圆角、安静的动效，颜色只在需要你处理、或者记录发生了什么的时候出现。",
+      "所以在继续之前，我先建了一套设计系统，作为后面每一屏的指导。替别人照顾植物是一个小小的承诺，Leaf Note 应该像一个靠得住的工具，而不是可爱的植物小玩具：白色底、更利落的圆角、安静的动效、简短的文字，颜色只在需要你处理、或者记录发生了什么的时候出现。下面是现在的版本，做里程碑的过程中一直在修。",
     ],
     image: {
       src: "/work/leaf-note/v2/system-board.jpg",

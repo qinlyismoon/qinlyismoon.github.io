@@ -1,3 +1,3 @@
 /** Site release label — keep in sync with package.json version. */
-export const SITE_VERSION = "3.4.5";
+export const SITE_VERSION = "3.4.6";
 export const SITE_YEAR = 2026;

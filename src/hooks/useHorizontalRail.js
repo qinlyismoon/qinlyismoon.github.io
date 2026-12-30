@@ -1,7 +1,7 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 
 const CARD =
-  ".flow-media-rail__card, .ln-track__step, .mm-flow__step";
+  ".flow-media-rail__card, .ln-track__step, .mm-flow__step, .ca-flow__node, .ca-build__shot";
 
 function wheelPixels(event, scroller) {
   const raw =

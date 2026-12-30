@@ -24,7 +24,8 @@ const C={rug:0xe4dac8,rugBand:0x3d3c3a,bauBlue:0x5674a6,bauRed:0xc8604a,bauYello
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
 try{renderer=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(err){if(cb.onError)cb.onError(err);return null}
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+/* phones get their full pixel density (small canvas, thin lines need it); large screens stay at 2x */
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,Math.min(innerWidth,innerHeight)<700?3:2));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
 const scene=new T.Scene();
 const cam=new T.OrthographicCamera(-1,1,1,-1,0.1,100);
@@ -62,7 +63,12 @@ const play=n=>{if(cb.play)cb.play(n)},loopOn=id=>{if(cb.loopOn)cb.loopOn(id)},lo
 
 /* one stroke voice: fat lines (same px width everywhere) + inverted-hull silhouettes */
 const LW=0.8,lineMats=[],hulls=[],meshes=[];let curItem=null;
-function lmat(){const m=new T.LineMaterial({linewidth:LW});m.color.set(0x20201f);lineMats.push(m);return m}
+/* Outlines: smoothed edges (alpha to coverage) and a tiny pull toward the camera, so they are not
+   half-hidden by the surface they trace. polygonOffset alone is unreliable on mobile GPUs and
+   left edges looking broken and dotted on phones. */
+function lmat(){const m=new T.LineMaterial({linewidth:LW,alphaToCoverage:true});m.color.set(0x20201f);
+  m.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('gl_Position = clip;','gl_Position = clip; gl_Position.z -= 0.0004 * gl_Position.w;')};
+  lineMats.push(m);return m}
 function hullMat(){const m=new T.ShaderMaterial({uniforms:{c:{value:new T.Color(0x20201f)},w:{value:0.015}},vertexShader:'uniform float w;void main(){vec3 p=position+normal*w;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}',fragmentShader:'uniform vec3 c;void main(){gl_FragColor=vec4(c,1.0);}',side:T.BackSide});hulls.push(m);return m}
 const fatEdges=(geo,th,m)=>new T.LineSegments2(new T.LineSegmentsGeometry().fromEdgesGeometry(new T.EdgesGeometry(geo,th)),m);
 function fatSegs(a,m){const g=new T.LineSegmentsGeometry();g.setPositions(a);return new T.LineSegments2(g,m)}

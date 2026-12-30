@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLang } from "./shared";
 
 const PLACES = {
@@ -347,6 +347,14 @@ export default function MoneyStatesDemo() {
   const groupIndex = Math.max(0, groups.findIndex((g) => g.cases.some((x) => x.id === c.id)));
   const group = groups[groupIndex];
   const edge = c.edge ? EDGES.find((x) => x.id === c.edge) : null;
+  // small screens: cases sit in one swipeable row; keep the chosen one in view (row only, never the page)
+  const casesRef = useRef(null);
+  useEffect(() => {
+    const row = casesRef.current?.querySelector(".mm-moves__layer.is-on");
+    const btn = row?.querySelector(".mm-moves__case.is-active");
+    if (!row || !btn || row.scrollWidth <= row.clientWidth) return;
+    row.scrollTo({ left: btn.offsetLeft - (row.clientWidth - btn.offsetWidth) / 2, behavior: "smooth" });
+  }, [id]);
   // a second active edge when part of the money goes somewhere else too (e.g. the needed part → the goal)
   const edge2 = edge && c.also ? EDGES.find((x) => x.from === edge.from && x.to === c.also) : null;
   const edgeOn = (e) => edge?.id === e.id || edge2?.id === e.id;
@@ -371,12 +379,11 @@ export default function MoneyStatesDemo() {
             onClick={() => setId(g.cases[0].id)}
           >
             {g.title}
-            <span>{g.cases.length}</span>
           </button>
         ))}
       </div>
       <div className="mm-widget mm-moves">
-      <div className="mm-moves__stack mm-moves__cases-stack">
+      <div className="mm-moves__stack mm-moves__cases-stack" ref={casesRef}>
         {groups.map((g, gi) => (
           <ul
             key={g.title}

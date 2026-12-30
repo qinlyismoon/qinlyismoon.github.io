@@ -64,6 +64,12 @@ export default function MethodLanes() {
   const Head = ({ s }) => (
     <p className="mm-lanes__head"><span>{s.n}</span>{s.t}</p>
   );
+  // On small screens the two lanes collapse into one column, so each step names who does it.
+  const userIcon = <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6" /><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6" /></svg>;
+  const appIcon = <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.6" /><path d="M10.5 18h3" /></svg>;
+  const Actor = ({ who }) => (
+    <p className={`mm-lanes__actor mm-lanes__actor--${who}`}>{who === "user" ? userIcon : appIcon}{who === "user" ? t.user : t.system}</p>
+  );
   return (
     <div className="mm-widget mm-lanes" ref={wrap}>
       <svg className="mm-lanes__wires" aria-hidden="true">
@@ -86,6 +92,7 @@ export default function MethodLanes() {
         {t.user}
       </p>
       <div {...cell(0)} ref={c1}>
+        <Actor who="user" />
         <Head s={t.s1} />
         <div className="mm-lanes__chips">{t.s1.chips.map((c) => <span key={c}>{c}</span>)}</div>
       </div>
@@ -93,6 +100,7 @@ export default function MethodLanes() {
       <div className="mm-lanes__gap mm-lanes__gap--1" aria-hidden="true" />
       <div className="mm-lanes__link mm-lanes__link--b" />
       <div {...cell(2)} ref={c3}>
+        <Actor who="user" />
         <Head s={t.s3} />
         <ul className="mm-lanes__qs">{t.s3.qs.map((q) => <li key={q}>{q}</li>)}</ul>
       </div>
@@ -103,6 +111,7 @@ export default function MethodLanes() {
       </p>
       <div className="mm-lanes__gap mm-lanes__gap--2" aria-hidden="true" />
       <div {...cell(1)} ref={c2}>
+        <Actor who="system" />
         <Head s={t.s2} />
         <ul className="mm-lanes__qs">{t.s2.qs.map((q) => <li key={q}>{q}</li>)}</ul>
         <p className="mm-lanes__sub">{t.s2.limitsLabel}</p>

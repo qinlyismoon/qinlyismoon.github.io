@@ -55,10 +55,13 @@ const LABELS = {
     viewDetails: (title) => `View details for ${title}`,
     technologies: "Technologies",
     visitLive: "Visit live site",
+    visitLiveShort: "Live site",
     projectNotes: "Project notes",
     contents: "Contents",
     nextProject: "Next project",
     prevProject: "Previous project",
+    pager: "Switch project",
+    colon: ": ",
     expand: "Widen panel",
     shrink: "Narrow panel",
     prototype: "Prototype",
@@ -74,10 +77,13 @@ const LABELS = {
     viewDetails: (title) => `查看${title}的详情`,
     technologies: "技术",
     visitLive: "打开体验网站",
+    visitLiveShort: "打开网站",
     projectNotes: "项目笔记",
     contents: "本页内容",
     nextProject: "下一个项目",
     prevProject: "上一个项目",
+    pager: "切换项目",
+    colon: "：",
     expand: "放大面板",
     shrink: "缩小面板",
     prototype: "原型",
@@ -97,12 +103,15 @@ function DetailToolbar({
   onClose,
   onPrev,
   onNext,
-  canPrev,
-  canNext,
+  prevProject,
+  nextProject,
   prototypeUrl,
   prototypeLabel,
+  prototypeLabelShort,
   chromeSide = "right",
 }) {
+  const withTitle = (label, target) =>
+    target ? `${label}${labels.colon}${target.title}` : label;
   const chrome = (
     <div className="vibe-detail__toolbar-group vibe-detail__toolbar-group--chrome">
       {chromeSide === "left" ? (
@@ -158,28 +167,37 @@ function DetailToolbar({
           rel="noreferrer"
           className="vibe-detail__tool vibe-detail__tool--label vibe-detail__tool--link vibe-detail__tool--primary"
         >
-          {prototypeLabel || labels.visitLive}
+          <span className="vibe-detail__label-full">{prototypeLabel}</span>
+          <span className="vibe-detail__label-short">{prototypeLabelShort}</span>
           <span className="external-arrow" aria-hidden="true">↗</span>
         </a>
       ) : null}
-      <button
-        type="button"
-        className="vibe-detail__tool"
-        onClick={onPrev}
-        disabled={!canPrev}
-        aria-label={labels.prevProject}
-      >
-        <PrevIcon className="vibe-detail__tool-icon" />
-      </button>
-      <button
-        type="button"
-        className="vibe-detail__tool"
-        onClick={onNext}
-        disabled={!canNext}
-        aria-label={labels.nextProject}
-      >
-        <NextIcon className="vibe-detail__tool-icon" />
-      </button>
+      {/* One pill: previous and next are a single continuous control, unlike
+          close and expand, which each stand alone. */}
+      {prevProject || nextProject ? (
+        <div className="vibe-detail__pager" role="group" aria-label={labels.pager}>
+          <button
+            type="button"
+            className="vibe-detail__pager-btn"
+            onClick={onPrev}
+            disabled={!prevProject}
+            aria-label={withTitle(labels.prevProject, prevProject)}
+            title={withTitle(labels.prevProject, prevProject)}
+          >
+            <PrevIcon className="vibe-detail__tool-icon" />
+          </button>
+          <button
+            type="button"
+            className="vibe-detail__pager-btn"
+            onClick={onNext}
+            disabled={!nextProject}
+            aria-label={withTitle(labels.nextProject, nextProject)}
+            title={withTitle(labels.nextProject, nextProject)}
+          >
+            <NextIcon className="vibe-detail__tool-icon" />
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 
@@ -1203,6 +1221,10 @@ function ProjectDetailPanel({
   // interaction in the same section slots.
   const liveLabel =
     (isZh ? project.liveLabelZh : project.liveLabel) ?? labels.visitLive;
+  // Phones: the toolbar also holds the pager and the window buttons.
+  const liveLabelShort =
+    (isZh ? project.liveLabelShortZh : project.liveLabelShort) ??
+    (project.liveLabel ? liveLabel : labels.visitLiveShort);
   const role = isZh && project.roleZh ? project.roleZh : project.role;
   // Rich per-project sections (detailSections) when present; otherwise
   // the legacy detail fields in their fixed slots. Both feed the same
@@ -1293,10 +1315,11 @@ function ProjectDetailPanel({
           onClose={onClose}
           onPrev={() => prevProject && onOpenPrev?.(prevProject)}
           onNext={() => nextProject && onOpenNext?.(nextProject)}
-          canPrev={Boolean(prevProject && onOpenPrev)}
-          canNext={Boolean(nextProject && onOpenNext)}
+          prevProject={onOpenPrev ? prevProject : null}
+          nextProject={onOpenNext ? nextProject : null}
           prototypeUrl={project.liveUrl || null}
           prototypeLabel={liveLabel}
+          prototypeLabelShort={liveLabelShort}
           chromeSide={chromeSide}
         />
         <div className="vibe-detail__body">

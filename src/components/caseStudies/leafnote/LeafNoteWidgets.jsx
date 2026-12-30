@@ -2,7 +2,7 @@ import { useAppSettings } from "../../../context/AppSettingsContext";
 import useHorizontalRail from "../../../hooks/useHorizontalRail";
 import RailNudge from "../RailNudge";
 import Phone from "./Phone";
-import { AVATAR, FLOW, FLOW_EDGE, FLOW_NEXT, HOOKS, MILESTONES, QUADRANT, TRADEOFFS, TRADE_LABELS, img } from "./content";
+import { AVATAR, FIRST_BUILD, FLOW, FLOW_EDGE, FLOW_NEXT, HOOKS, MILESTONES, QUADRANT, TRADEOFFS, TRADE_LABELS, img } from "./content";
 
 const useLang = () => (useAppSettings().language === "zh" ? "zh" : "en");
 
@@ -13,26 +13,26 @@ function trackEdgeClass(rail) {
 /** Priority as a 2×2 inside the usual grey panel: rows = how central to the
  *  handoff, columns = how often it comes up. */
 export function LnPriority() {
-  const q = QUADRANT[useLang()];
-  const [now, next, simple, not] = q.cells;
-  const Cell = ({ cell, col, row }) => (
+  const lang = useLang();
+  const q = QUADRANT[lang];
+  const by = Object.fromEntries(q.cells.map((c, i) => [c.key, { ...c, n: i + 1 }]));
+  const Cell = ({ cell }) => (
     <section className={`ln-quad__cell ln-quad__cell--${cell.key}`}>
-      <p className="ln-quad__where">{q.x[col]} · {q.y[row]}</p>
-      <h4>{cell.title}</h4>
+      <h4><b>{cell.n}</b>{cell.title}</h4>
       <ul>{cell.items.map((item) => <li key={item}>{item}</li>)}</ul>
     </section>
   );
+  // Plotted like a chart: up = more core to the handoff, right = used in more checks.
   return (
     <div className="ln-panel ln-quad">
-      <span aria-hidden="true" />
-      <span className="ln-quad__axis">{q.x[0]}</span>
-      <span className="ln-quad__axis">{q.x[1]}</span>
-      <span className="ln-quad__axis ln-quad__axis--row">{q.y[0]}</span>
-      <Cell cell={now} col={0} row={0} />
-      <Cell cell={next} col={1} row={0} />
-      <span className="ln-quad__axis ln-quad__axis--row">{q.y[1]}</span>
-      <Cell cell={simple} col={0} row={1} />
-      <Cell cell={not} col={1} row={1} />
+      <p className={`ln-quad__y${lang === "zh" ? " ln-quad__y--upright" : ""}`}>{q.yAxis}</p>
+      <div className="ln-quad__plot">
+        <Cell cell={by.next} />
+        <Cell cell={by.now} />
+        <Cell cell={by.not} />
+        <Cell cell={by.simple} />
+      </div>
+      <p className="ln-quad__x">{q.xAxis}</p>
     </div>
   );
 }
@@ -126,10 +126,28 @@ function Tradeoff({ id, n, lang }) {
   return (
     <article className="ln-cmp">
       <h4 className="ln-cmp__title"><span>{L.n} {n}</span>{t.title[lang]}</h4>
-      <div className="ln-cmp__pair">
-        {side("before", false)}
-        {side("after", true)}
-      </div>
+      {t.versions ? (
+        <div className="ln-cmp__pair ln-cmp__pair--versions">
+          {t.versions.map((v) => (
+            <figure key={v.tag.en} className={`ln-cmp__card ${v.ok ? "is-after" : "is-before"}`}>
+              <div className="ln-cmp__shots ln-cmp__shots--1">
+                {v.shots.map(([name, marks]) => (
+                  <Phone key={name} src={img(name)} alt="" marks={marks} tone={v.ok ? "after" : "before"} />
+                ))}
+              </div>
+              <figcaption>
+                <span className="ln-cmp__tag"><Mark ok={!!v.ok} />{v.tag[lang]}</span>
+                <p>{v.text[lang]}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <div className="ln-cmp__pair">
+          {side("before", false)}
+          {side("after", true)}
+        </div>
+      )}
       <div className="ln-panel ln-cmp__eval">
         <div className="ln-cmp__row">
           <p className="ln-cmp__k"><i className="is-gain" aria-hidden="true">+</i>{L.gain}</p>
@@ -185,6 +203,23 @@ export function LnHooks() {
           </li>
         ))}
       </ol>
+    </div>
+  );
+}
+
+/** The first AI build, before the design system: two screens and what was wrong. */
+export function LnFirstBuild() {
+  const c = FIRST_BUILD[useLang()];
+  return (
+    <div className="ln-panel ln-first">
+      <div className="ln-first__shots">
+        {FIRST_BUILD.shots.map((name) => <Phone key={name} src={img(name)} alt="" tone="before" />)}
+      </div>
+      <ul className="ln-first__issues">
+        {c.issues.map((it) => (
+          <li key={it.k}><span className="ln-cmp__tag"><Mark ok={false} />{it.k}</span><p>{it.v}</p></li>
+        ))}
+      </ul>
     </div>
   );
 }

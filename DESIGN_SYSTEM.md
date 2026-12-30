@@ -226,7 +226,7 @@ column structure. The Context Column is informational,
 not navigational, and owns the shared contact links.
 
 The home page closes with a single versioned copyright line (`.home-copyright`,
-`© 2026 Longyue Qin · v3.4.5`) after the work index. It is set in the sidebar
+`© 2026 Longyue Qin · v3.4.6`) after the work index. It is set in the sidebar
 label voice (12px/500/secondary) and aligned to the documentation content
 width — a quiet colophon, never a footer bar. It is language-neutral, so
 it lives directly in `HomeIntro.jsx` rather than the localization copy.
@@ -1220,17 +1220,18 @@ Media rules:
 - **Sideways rails work with a mouse.** While the pointer is over an
   overflowing rail, a vertical wheel moves the rail (down is right).
   At either end the page keeps scrolling. Overflowing rails also carry
-  the same round prev/next tools as the case-study toolbar — icons
-  only, no caption. A set that fits shows neither the tools nor the
-  wheel mapping. This applies to `FlowMediaRail`, the Leaf Note tracks,
-  and the Money Map journey row.
+  round prev/next tools — icons only, no caption, white with a lift so
+  they stay readable on the grey edge fade. A set that fits shows neither
+  the tools nor the wheel mapping. This applies to `FlowMediaRail`, the
+  Leaf Note tracks, the Money Map journey row, and the Color Analysis
+  season flow and build lanes.
 - **Keep a readable measure.** A case-study table, matrix, or diagram
   gives up a column when that column would be too narrow for its labels
   to wrap as phrases. On a phone, the Color Analysis split puts the
-  stage on its own line above AI and user; Leaf Note priority becomes
-  one cell per row; Money Map places stack the three zones; an Emotion
-  Garden code row keeps “View code” on one line and drops the title
-  underneath.
+  stage on its own line above AI and user; Leaf Note priority stays a
+  2×2 chart with shorter cells; Money Map places stack the three zones;
+  an Emotion Garden code row keeps “View code” on one line and drops
+  the title underneath.
 - Each screen carries one short caption under it
   (`figcaption`, caption token). Explanation lives in the text and
   captions, never inside the image.
@@ -1589,19 +1590,38 @@ hidden version, **Design Technologist**, opened with `?for=technologist`.
   readable; a short set that fits is centred.
 - Overflowing case-study rails move with a mouse wheel (down is right)
   and carry icon-only prev/next tools. At either end the page keeps
-  scrolling.
+  scrolling. Those tools are white with a lift, so they stay visible on
+  the grey edge fade.
 - On a phone, stacked shelf books stay put when opened, including at the
   top of the page. Narrow case-study tables and diagrams keep a readable
   measure.
 - Toolbar close, expand, prev and next use the dock icon family.
 
+### Home weather, case studies and phone chrome (v3.4.6)
+
+- The Home city card no longer draws a sun or moon. Day and night are
+  the sky; clouds stay opaque and in open sky, clear of the buildings.
+- Color Analysis is told as the AI/user split changing after testing.
+  The season rules are "decision logic", and the case walks FigJam
+  against the final flow. On a narrow panel the season path and the
+  build lanes stay sideways rails.
+- Leaf Note adds the first AI build before the design system. The
+  priority board is a 2×2 chart, and the card trade-off shows three
+  versions.
+- Case-study prev/next sit in one pill. On a phone the live-link label
+  shortens, and the detail panel keeps a square bottom edge while it
+  still scrolls. Money Map method lanes stack as a 1→2→3 timeline,
+  and the edge-case picker keeps every group visible.
+- Desk outlines stay continuous on phones.
+
 ### Version
 
-The site version is v3.4.5 (v3.4.0 added the audience lens, v3.4.1 the dock
+The site version is v3.4.6 (v3.4.0 added the audience lens, v3.4.1 the dock
 scroll behaviour and the desk flower picker, v3.4.2 the picker restyle and
 this document, v3.4.3 the Money Map rewrite, Color Analysis updates and the
 desk Flower Studio, v3.4.4 the desk in Playground and case-study updates,
-v3.4.5 case-study rails, phone reading and Home grids). Bump `package.json` /
+v3.4.5 case-study rails, phone reading and Home grids, v3.4.6 the Home
+weather card, case-study rewrites and phone chrome). Bump `package.json` /
 `package-lock.json`, `src/lib/siteMeta.js`, the Home footer, and sidebar
 `Current version` (`pageContext.js`, EN and ZH) together.
 

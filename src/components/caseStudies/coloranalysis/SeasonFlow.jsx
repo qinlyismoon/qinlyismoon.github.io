@@ -1,5 +1,7 @@
 import { useAppSettings } from "../../../context/AppSettingsContext";
 import Arrow from "../moneymap/Arrow";
+import RailNudge from "../RailNudge";
+import useHorizontalRail from "../../../hooks/useHorizontalRail";
 import "./color-analysis.css";
 
 const S = "/work/color-analysis/screens/";
@@ -36,10 +38,16 @@ const COPY = {
 export default function SeasonFlow() {
   const { language } = useAppSettings();
   const t = COPY[language] ?? COPY.en;
+  // On a phone the five steps stay in one row and swipe sideways, in
+  // order, instead of wrapping into a 2-column grid.
+  const rail = useHorizontalRail();
+  const edge = `${rail.edges.start ? " has-more-start" : ""}${rail.edges.end ? " has-more-end" : ""}`;
 
   return (
     <figure className="ca-flow" aria-label={t.caption}>
-      <ol className="ca-flow__rail">
+      <div ref={rail.wrapRef} className={`ca-flow__wrap${edge}`}>
+      <RailNudge canPrev={rail.canPrev} canNext={rail.canNext} onPrev={rail.stepPrev} onNext={rail.stepNext} />
+      <ol ref={rail.scrollerRef} className="ca-flow__rail">
         {t.steps.map((step, i) => (
           <li key={step.step} className={`ca-flow__node${step.end ? " is-end" : ""}`}>
             <img
@@ -56,6 +64,7 @@ export default function SeasonFlow() {
           </li>
         ))}
       </ol>
+      </div>
       <figcaption>{t.caption}</figcaption>
     </figure>
   );

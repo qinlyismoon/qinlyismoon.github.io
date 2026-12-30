@@ -5,7 +5,7 @@
  *
  * Drawn in the site's own hand (flat shapes, one warm light), not photos.
  * It follows the real place: lit at local night, and the sky carries the
- * live weather (rain, snow, cloud, sun or moon).
+ * live weather (rain, snow or cloud). Day and night are the sky itself.
  */
 
 /* ── Chongqing ─────────────────────────────────────────────────────────
@@ -192,12 +192,10 @@ function Chongqing({ kind, night, placed }) {
 
       {/* Night: a soft dusk behind the cluster, fading out at the top. */}
       {night ? <rect className="cq-dusk" x="-80" y="30" width="480" height="170" /> : null}
-      {kind === "sunny" && !night ? <circle className="cq-sun" cx="40" cy="42" r="8" /> : null}
-      {kind === "sunny" && night ? <path className="cq-moon" d="M44 34 a8 8 0 1 0 6 12 a6.5 6.5 0 1 1 -6 -12 Z" /> : null}
       {kind === "cloudy" || kind === "rainy" || kind === "snowy" ? (
         <g className="city-scene__clouds">
           <path className="cq-cloud" d="M60 52 h30 a7 7 0 0 0 -4 -12 a9 9 0 0 0 -17 1 a6 6 0 0 0 -9 11 Z" />
-          <path className="cq-cloud cq-cloud--far" d="M232 40 h22 a5 5 0 0 0 -3 -9 a7 7 0 0 0 -13 1 a4.5 4.5 0 0 0 -6 8 Z" />
+          <path className="cq-cloud cq-cloud--far" d="M108 34 h22 a5 5 0 0 0 -3 -9 a7 7 0 0 0 -13 1 a4.5 4.5 0 0 0 -6 8 Z" />
         </g>
       ) : null}
 
@@ -472,12 +470,10 @@ function Columbus({ kind, night, placed }) {
       </defs>
 
       {night ? <rect className="cq-dusk" x="-80" y="30" width="480" height="170" /> : null}
-      {kind === "sunny" && !night ? <circle className="cq-sun" cx="40" cy="42" r="8" /> : null}
-      {kind === "sunny" && night ? <path className="cq-moon" d="M44 34 a8 8 0 1 0 6 12 a6.5 6.5 0 1 1 -6 -12 Z" /> : null}
       {kind === "cloudy" || kind === "rainy" || kind === "snowy" ? (
         <g className="city-scene__clouds">
-          <path className="cq-cloud" d="M196 48 h30 a7 7 0 0 0 -4 -12 a9 9 0 0 0 -17 1 a6 6 0 0 0 -9 11 Z" />
-          <path className="cq-cloud cq-cloud--far" d="M18 60 h22 a5 5 0 0 0 -3 -9 a7 7 0 0 0 -13 1 a4.5 4.5 0 0 0 -6 8 Z" />
+          <path className="cq-cloud" d="M96 40 h30 a7 7 0 0 0 -4 -12 a9 9 0 0 0 -17 1 a6 6 0 0 0 -9 11 Z" />
+          <path className="cq-cloud cq-cloud--far" d="M18 48 h22 a5 5 0 0 0 -3 -9 a7 7 0 0 0 -13 1 a4.5 4.5 0 0 0 -6 8 Z" />
         </g>
       ) : null}
 
@@ -566,7 +562,12 @@ function Columbus({ kind, night, placed }) {
 const CARD_VIEW = "0 0 400 300";
 const GROUND = 262;
 
-function CardWeather({ kind, night }) {
+function CardWeather({ kind, night, place }) {
+  // Clouds stay in the open sky of each city, left of the tall landmarks,
+  // so they never sit on a tower or the halls.
+  const clouds = place === "ohio"
+    ? { a: "translate(-148 -22)", b: "translate(-137 -58)" }
+    : { a: "translate(-150 -20)", b: "translate(-142 -56)" };
   return (
     <g className="part-fade" style={{ "--d": "0ms" }}>
       {night ? (
@@ -588,15 +589,10 @@ function CardWeather({ kind, night }) {
           <rect x="0" y="80" width="400" height="220" fill="url(#card-city-glow)" />
         </>
       ) : null}
-      {kind === "sunny" && !night ? <circle className="cq-sun" cx="300" cy="44" r="9" /> : null}
-      {kind === "sunny" && night ? <path className="cq-moon" d="M304 34 a9 9 0 1 0 7 13 a7.5 7.5 0 1 1 -7 -13 Z" /> : null}
       {kind === "cloudy" || kind === "rainy" || kind === "snowy" ? (
-        // Clouds in the open sky right of the text, behind the towers,
-        // each drifting slowly on its own.
         <g>
-          <g className="card-cloud card-cloud--a"><path className="cq-cloud" d="M238 92 h32 a7 7 0 0 0 -4 -13 a10 10 0 0 0 -18 1 a6.5 6.5 0 0 0 -10 12 Z" /></g>
-          <g className="card-cloud card-cloud--b"><path className="cq-cloud cq-cloud--far" d="M292 116 h22 a5 5 0 0 0 -3 -9 a7 7 0 0 0 -13 1 a4.5 4.5 0 0 0 -6 8 Z" /></g>
-          <g className="card-cloud card-cloud--c"><path className="cq-cloud cq-cloud--far" d="M222 128 h16 a4 4 0 0 0 -2.4 -7 a5.5 5.5 0 0 0 -10 0.8 a3.6 3.6 0 0 0 -3.6 6.2 Z" /></g>
+          <g transform={clouds.a}><g className="card-cloud card-cloud--a"><path className="cq-cloud" d="M238 92 h32 a7 7 0 0 0 -4 -13 a10 10 0 0 0 -18 1 a6.5 6.5 0 0 0 -10 12 Z" /></g></g>
+          <g transform={clouds.b}><g className="card-cloud card-cloud--b"><path className="cq-cloud cq-cloud--far" d="M292 116 h22 a5 5 0 0 0 -3 -9 a7 7 0 0 0 -13 1 a4.5 4.5 0 0 0 -6 8 Z" /></g></g>
         </g>
       ) : null}
     </g>
@@ -776,7 +772,7 @@ function ChongqingCard({ kind, night }) {
         ))}
         <clipPath id="cq-card-rail"><rect x="-10" y={deckTop} width="226" height="16" /></clipPath>
       </defs>
-      <CardWeather kind={kind} night={night} />
+      <CardWeather kind={kind} night={night} place="chongqing" />
 
       <g className="layer-far">{CQ_CARD_TOWERS.filter((t) => !t.jfb).map((t, i) => <g key={t.x} className="part-rise" style={{ "--d": `${80 + i * 55}ms` }}><CqTower {...t} i={i} night={night} bottom={GROUND + 1} /></g>)}</g>
       <g className="layer-mid">{CQ_CARD_TOWERS.filter((t) => t.jfb).map((t) => <g key={t.x} className="part-rise part-rise--slow" style={{ "--d": "260ms" }}><Jiefangbei x={t.x} w={t.w} top={t.top} night={night} /></g>)}</g>
@@ -893,7 +889,7 @@ function ColumbusCard({ kind, night }) {
           </linearGradient>
         ))}
       </defs>
-      <CardWeather kind={kind} night={night} />
+      <CardWeather kind={kind} night={night} place="ohio" />
 
       <g className="layer-far">{CB_CARD_TOWERS.map((t, i) => <g key={t.x} className="part-rise" style={{ "--d": `${80 + i * 55}ms` }}><CbTower {...t} i={i} night={night} bottom={GROUND + 1} /></g>)}</g>
       {/* LeVeque Tower, larger, on the right, rising into the corner. */}

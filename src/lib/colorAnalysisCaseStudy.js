@@ -51,35 +51,51 @@ export const COLOR_ANALYSIS_SUMMARY_ZH = [
 export const COLOR_ANALYSIS_DETAIL_CHAPTERS = [
   { id: "challenge", label: "Problem", labelZh: "问题", sections: ["challenge"] },
   {
-    id: "line",
-    label: "Where the line sits",
-    labelZh: "界线在哪里",
-    lead: "Before designing screens, I decided which judgments belong to the model and which stay with the user.",
-    leadZh: "设计界面之前，我先决定哪些判断交给模型，哪些留给用户。",
+    id: "shift",
+    label: "AI vs. user: before and after",
+    labelZh: "AI 与用户的分工：之前与之后",
+    lead: "My first framework gave most judgments to the model. Testing and building version after version changed the split.",
+    leadZh: "最初的框架把大部分判断交给了模型。经过测试和一版版搭建，分工发生了变化。",
     sections: ["ai-role"],
   },
   {
-    id: "credible",
-    label: "Credible without an expert",
-    labelZh: "没有专家，也可信",
-    lead: "No one stands beside the user, so the flow has to show what an expert would point out.",
-    leadZh: "身边没有专家，流程要替专家指出该看什么。",
-    sections: ["guidance", "drapes", "drape-final"],
+    id: "photo",
+    label: "Photo: three shots become one",
+    labelZh: "照片：三张变一张",
+    lead: "One clear front photo is enough, so the work moved to helping people take that one well.",
+    leadZh: "一张清晰的正脸就够了，所以重点变成帮用户拍好这一张。",
+    sections: ["guidance"],
   },
   {
-    id: "minutes",
-    label: "Minutes, not an hour",
-    labelZh: "几分钟，而不是一小时",
-    lead: "An expert tries dozens of drapes. The phone flow drops options at every step.",
-    leadZh: "专家会试几十块色布。手机上的流程，每一步都在减少选项。",
-    sections: ["details", "attributes", "tree", "seasons"],
+    id: "features",
+    label: "Natural features: suggested, then confirmed",
+    labelZh: "原生特征：从全部预填，到逐项确认",
+    lead: "The model misread some features, so it suggests and the user confirms.",
+    leadZh: "模型会读错一些特征，所以它只给建议，由用户逐项确认。",
+    sections: ["details"],
+  },
+  {
+    id: "direction",
+    label: "Season: from a guess to narrowing down",
+    labelZh: "季型：从 AI 先猜，到每一步缩小",
+    lead: "A season guessed up front gave people nothing to check, so every choice now narrows the seasons in view.",
+    leadZh: "AI 先猜的季型，用户无从核对；改成每一次选择都在眼前缩小季型。",
+    sections: ["attributes", "tree", "seasons"],
+  },
+  {
+    id: "drapes-ch",
+    label: "Drapes: the user decides",
+    labelZh: "色布：从 AI 核对，到用户决定",
+    lead: "A hint can help, but every pair is the user's call.",
+    leadZh: "提示可以帮忙，但每一组都由用户自己决定。",
+    sections: ["drapes", "drape-final"],
   },
   {
     id: "chat",
-    label: "Living inside the chat",
-    labelZh: "放进对话里",
-    lead: "The test lives in a chat with the AI stylist, alongside the feed and outfits.",
-    leadZh: "测试放在和 AI 造型师的对话里，旁边还有瀑布流和穿搭。",
+    label: "Interface layers and interaction details",
+    labelZh: "界面层级与交互细节",
+    lead: "The test lives inside a chat with the AI stylist, so the interface is split into layers, with a few details that keep people oriented.",
+    leadZh: "测试放在和 AI 造型师的对话里，所以界面分成几层，再加上几处交互细节，让用户始终知道自己在哪。",
     sections: ["flow"],
   },
   {
@@ -110,14 +126,13 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
   },
   {
     id: "ai-role",
-    label: "AI vs. user",
-    lead: "How the split between AI and the user changed after testing.",
+    label: "From the FigJam board to the final flow",
+    lead: "Why not just return a season from one selfie.",
     paragraphs: [
       "Many color analysis apps take one selfie and return a season directly. I decided against that for two reasons. Accuracy: lighting, white balance, camera processing, and makeup all shift how the model reads temperature or clarity — a direct answer hides that uncertainty. Trust: a season with no visible path to it is hard to believe or dress by.",
-      "My first board in FigJam still gave the model most of the judgments. Testing what it could actually read changed the split at every stage:",
+      "Switch between my first FigJam board and the final version to see exactly what moved. Why each part changed is covered in the sections that follow.",
     ],
     interactive: "ca-line",
-    closingQuote: "Testing decided the model's role.",
   },
   {
     id: "flow",
@@ -168,6 +183,7 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
     label: "Photo guidance",
     lead: "The hardest requirement first, the costliest step last.",
     paragraphs: [
+      "The first plan asked for three guided photos, one front and two at 45°, and had the AI process the portrait. Testing showed one clear front photo was enough to read the features, so the final flow takes one, and the effort goes into getting it right.",
       "Light is the hardest requirement: without daylight, the test can't happen at all. Removing makeup and colored contacts costs the most and can't be undone for the day. If someone took off their makeup and then found it was already dark, that effort would be wasted. So the order is light → top → makeup: by the time people pay the biggest cost, they already know the test can run.",
     ],
     screens: [
@@ -183,8 +199,9 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
     label: "Natural features",
     lead: "Confirming them first narrows the direction.",
     paragraphs: [
+      "At first the model pre-filled every feature, including hair thickness and density. In testing with the model we used at the time, its confidence on hair thickness was only about 0.55, while the other features scored above 0.9. Models keep improving, so this split may change later. One shaky read could make people doubt the whole result, so the final version pre-fills only hair color, eye color and skin depth, drops thickness, and leaves density to the user.",
       "Natural hair color, eye color, and skin depth point toward a few likely seasons, so confirming them first cuts drape comparisons.",
-      "Each card states the model's read as a suggestion — “I detected Medium Brown” — then asks for the natural, undyed color. People see what the AI guessed and know the answer is theirs. Density has no pre-fill; the user picks it. Everything lands on one review card.",
+      "Each card states the model's read as a suggestion — “I detected Medium Brown” — then asks for the natural, undyed color. People see what the AI guessed and know the answer is theirs.",
     ],
     screens: [
       scr("09-analyzing", "The photo is analyzed in the chat"),
@@ -222,7 +239,7 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
     list: [
       "More involvement: people do the comparing themselves, which makes the flow more fun and keeps them engaged to the end.",
       "More credible: the result comes from a change they saw with their own eyes.",
-      "AI as backup: when two drapes are hard to tell apart, or a choice drifts from what to look for, an AI hint labeled as a recommendation appears beside it; the user still picks. The prototype has an early version of it.",
+      "AI as backup: the first plan had the AI check each pick against its own guess and add a third pair when they disagreed. Now, when two drapes are hard to tell apart or a choice drifts from what to look for, an AI hint labeled as a recommendation appears beside it; the user still picks. The prototype has an early version of it.",
     ],
     screens: [
       scr("16-look-guide", "Where to look before comparing", [5.33, 26.04, 89.33, 47.92, 24]),
@@ -236,20 +253,20 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
     lead: "Each attribute ends with its own result.",
     listOrdered: true,
     paragraphs: [
-      "After each attribute, the flow shows its result and the seasons still possible. That helps on three levels:",
+      "The first plan had the AI guess a season up front and pick drape groups to confirm it. The guess was invisible, so people had nothing to check it against. Weighing the technical limits, the clarity of the flow and its accuracy, the final version shows, after each attribute, its result and the seasons still possible. That helps on three levels:",
     ],
     list: [
       "Users: they can see their progress, and how each choice moves them toward a season.",
-      "Logic: it matches how the 12-season decision tree decides — one attribute at a time, dropping the seasons that no longer fit.",
+      "Logic: it matches how the 12-season decision logic works — one attribute at a time, dropping the seasons that no longer fit.",
       "Engineering: each attribute is a self-contained step with its own state, easier to build and test.",
     ],
   },
   {
     id: "tree",
-    label: "The decision tree",
+    label: "The decision logic",
     lead: "16 combinations, 12 seasons.",
     paragraphs: [
-      "Each attribute has two outcomes, so four attributes make 16 combinations, but there are only 12 seasons: 6 combinations have no season, and two pairs of seasons share all four attributes. I wrote the expert's rules as this tree in code, and it drives the flow directly. Read it left to right, one attribute per column; tap a season to see its path.",
+      "Each attribute has two outcomes, so four attributes make 16 combinations, but there are only 12 seasons; 6 combinations don't exist. I wrote the expert's rules as this decision logic in code:",
     ],
     listOrdered: true,
     list: [
@@ -262,7 +279,7 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
   {
     id: "seasons",
     label: "One path in the prototype",
-    lead: "The Bright Spring path from the tree, as it runs in the prototype.",
+    lead: "The Bright Spring path from the decision logic, as it runs in the prototype.",
     interactive: "ca-flow",
   },
   {
@@ -311,11 +328,12 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
     label: "If the work continued",
     listOrdered: true,
     paragraphs: [
-      "Two things would come next:",
+      "Three things would come next:",
     ],
     list: [
       "Test the whole flow with users: whether each step is clear, where people hesitate or get confused, and whether they understand the result.",
       "Test accuracy: run the same people through an in-person session with an expert and through this flow, and compare where the results differ.",
+      "Adjust the split as models change: models improve fast, and this split was set for the model at the time. With today's or later models it may need to shift. The core logic — test what the model can judge and leave the rest to the user — stays; the split moves with the model's ability.",
     ],
   },
 ];
@@ -338,14 +356,13 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
   },
   {
     id: "ai-role",
-    label: "AI 与用户的分工",
-    lead: "测试之后，AI 和用户的分工怎样变化。",
+    label: "从 FigJam 到最终版",
+    lead: "为什么不直接从一张自拍给出季型。",
     paragraphs: [
       "很多色彩测试应用是一张自拍直接出季型。我没有采用这种方式，原因有两个。一是准确性：光线、白平衡、相机处理和妆容都会让模型对冷暖、清浊的判断偏移，直接给答案会把不确定藏起来。二是信任：只拿到一个季型、看不到路径，很难相信它、按它去穿。",
-      "我在 FigJam 里画的第一版框架，仍然把大部分判断交给了模型。测试它实际能读出什么之后，每个阶段的分工都做了调整：",
+      "切换 FigJam 里的第一版和最终版两种视图，可以看到具体哪里变了。每一处为什么这样改，在下面几个部分分别说明。",
     ],
     interactive: "ca-line",
-    closingQuote: "模型的角色，由测试决定。",
   },
   {
     id: "flow",
@@ -395,6 +412,7 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
     label: "拍照指引",
     lead: "最硬的要求先确认，代价最高的放最后。",
     paragraphs: [
+      "最初的方案要按引导拍三张照片（一张正面、两张 45°），再由 AI 处理人像。测试发现一张清晰的正脸就足够读出特征，所以最终只拍一张，精力放在把这一张拍对。",
       "光线是最硬的要求：没有自然光，测试根本做不了。卸妆和取下美瞳代价最高，做了当天就回不去。如果先卸了妆，才发现已经是晚上，妆就白卸了。所以顺序是光线 → 上衣 → 卸妆：等用户付出最大的代价时，已经确认测试能做。",
     ],
     screens: [
@@ -410,8 +428,9 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
     label: "原生特征",
     lead: "先确认它们，缩小方向。",
     paragraphs: [
+      "最初由模型预填所有特征，包括头发粗细和发量。用当时的模型测试，它对头发粗细的置信度只有 0.55 左右，而其他几项都在 0.9 以上。模型还在快速进步，之后这里的分工也可能改变。只要有一项不准，用户就可能连整个结果都不信，所以最终版只预填发色、瞳色和肤色深浅，去掉粗细，发量交给用户自己选。",
       "原生发色、瞳色和肤色深浅能指向几个更可能的季型，先确认它们，色布对比就会更少。",
-      "每张卡片先把模型的判断作为建议说出来（“I detected Medium Brown”），再请用户选择自己天然、未染的颜色。用户能看到 AI 猜了什么，也知道答案由自己决定。发量没有预填，由用户选择。最后汇总在一张核对卡片上。",
+      "每张卡片先把模型的判断作为建议说出来（“I detected Medium Brown”），再请用户选择自己天然、未染的颜色。用户能看到 AI 猜了什么，也知道答案由自己决定。",
     ],
     screens: [
       scr("09-analyzing", "在对话里分析照片"),
@@ -449,7 +468,7 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
     list: [
       "更有参与感：用户亲手对比，过程更有趣，也更愿意投入到最后。",
       "更可信：结果来自自己亲眼看到的变化。",
-      "AI 在旁边接着建议：两块色布拿不准，或者判断偏离了该看的地方时，选择旁会出现标明为建议的 AI 提示，最终仍由用户选择。原型里有它的早期版本。",
+      "AI 在旁边接着建议：最初的方案是 AI 拿用户的选择对照它自己的猜测，不一致就加测一组。现在，两块色布拿不准，或者判断偏离了该看的地方时，选择旁会出现标明为建议的 AI 提示，最终仍由用户选择。原型里有它的早期版本。",
     ],
     screens: [
       scr("16-look-guide", "对比前先看哪里", [5.33, 26.04, 89.33, 47.92, 24]),
@@ -463,20 +482,20 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
     lead: "每个属性测完，都有自己的结果。",
     listOrdered: true,
     paragraphs: [
-      "每个属性测完，流程都会给出结果，并显示还剩哪些季型。这样做有三方面的好处：",
+      "最初的方案让 AI 先猜一个季型，再挑色布组来验证。这个猜测用户看不见，也无从核对。综合考虑技术限制、流程的清晰度和准确度，最终版改成：每个属性测完，流程都会给出结果，并显示还剩哪些季型。这样做有三方面的好处：",
     ],
     list: [
       "对用户：能看到进度，也明白每次选择怎样一步步接近自己的季型。",
-      "对判断逻辑：和 12 季型决策树的实际判断方式一致——一次一个属性，排除不再符合的季型。",
+      "对判断逻辑：和 12 季型决策逻辑的实际判断方式一致——一次一个属性，排除不再符合的季型。",
       "对工程：每个属性是一个独立的步骤，状态清楚，更容易实现和测试。",
     ],
   },
   {
     id: "tree",
-    label: "决策树",
+    label: "决策逻辑",
     lead: "16 种组合，12 个季型。",
     paragraphs: [
-      "四个属性各有两种结果，组合起来是 16 种，但季型只有 12 个：有 6 种组合不存在，还有两对季型在四个属性上完全相同。我把专家的判断规则在代码里写成这棵树，直接用它驱动流程。从左往右读，每一列是一个属性；点一个季型，可以看到它的路径。",
+      "四个属性各有两种结果，组合起来是 16 种，但季型只有 12 个，有 6 种组合不存在。我把专家的判断规则在代码里写成这套决策逻辑，如下图：",
     ],
     listOrdered: true,
     list: [
@@ -489,7 +508,7 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
   {
     id: "seasons",
     label: "在原型里走一遍",
-    lead: "决策树里亮春这条路径，在原型里是这样走的。",
+    lead: "决策逻辑里亮春这条路径，在原型里是这样走的。",
     interactive: "ca-flow",
   },
   {
@@ -538,11 +557,12 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
     label: "如果继续做",
     listOrdered: true,
     paragraphs: [
-      "接下来会做两件事：",
+      "接下来会做三件事：",
     ],
     list: [
       "测试整体流程：每一步用户是否看得懂，在哪里会犹豫或困惑，能否理解最后的结果。",
       "测试准确性：让同一批人分别做线下专家测试和这个流程，对比结果在哪里不一致。",
+      "随模型调整分工：模型进步很快，这套分工基于当时的模型，换成现在或以后的模型，可能还要调整。核心逻辑——用测试决定模型能判断什么、哪些留给用户——不变，分工随模型能力动态调整。",
     ],
   },
 ];

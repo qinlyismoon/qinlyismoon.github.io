@@ -59,32 +59,68 @@
   transform: scale(1.03);
 }
 
-/* ——— Priority 2×2 ——— */
+/* ——— Priority 2×2, drawn as a chart with two axes ——— */
 .vibe-detail__main .ln-quad {
   display: grid;
-  grid-template-columns: 6.5rem repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
-  align-items: stretch;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 0.3rem;
+  row-gap: 0.55rem;
 }
-.vibe-detail__main .ln-quad__axis {
-  align-self: end;
-  padding: 0 0.25rem 0.1rem;
+.vibe-detail__main .ln-quad__y,
+.vibe-detail__main .ln-quad__x {
+  margin: 0;
   font-size: var(--type-label);
   font-weight: 600;
   color: var(--color-text-secondary);
+  white-space: nowrap;
 }
-.vibe-detail__main .ln-quad__axis--row { align-self: center; padding: 0 0.5rem 0 0.25rem; line-height: 1.35; }
+.vibe-detail__main .ln-quad__y { writing-mode: vertical-rl; transform: rotate(180deg); justify-self: end; align-self: start; margin-top: 0.15rem; }
+/* Chinese reads top to bottom, characters upright */
+.vibe-detail__main .ln-quad__y--upright { transform: none; text-orientation: upright; letter-spacing: 0.08em; }
+
+.vibe-detail__main .ln-quad__x { grid-column: 2; justify-self: end; margin-right: -0.2rem; }
+.vibe-detail__main .ln-quad__plot {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  padding: 0.9rem 0.9rem 0.75rem 0.75rem;
+  border-left: 1.5px solid var(--color-text-secondary);
+  border-bottom: 1.5px solid var(--color-text-secondary);
+}
+.vibe-detail__main .ln-quad__plot::before,
+.vibe-detail__main .ln-quad__plot::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  border: 5px solid transparent;
+}
+.vibe-detail__main .ln-quad__plot::before { top: -6px; left: -6px; border-bottom: 7px solid var(--color-text-secondary); border-top: 0; }
+.vibe-detail__main .ln-quad__plot::after { right: -6px; bottom: -6px; border-left: 7px solid var(--color-text-secondary); border-right: 0; }
 .vibe-detail__main .ln-quad__cell {
   display: grid;
   align-content: start;
   gap: 0.75rem;
-  min-height: 8.5rem;
+  min-height: 8rem;
   padding: var(--space-3) var(--space-3) var(--space-4);
   border-radius: 14px;
   background: var(--color-background, #fff);
 }
-.vibe-detail__main .ln-quad__where { display: none; }
-.vibe-detail__main .ln-quad__cell ul { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; list-style: none; }
+.vibe-detail__main .ln-quad__cell h4 { display: flex; align-items: center; gap: 0.5rem; }
+.vibe-detail__main .ln-quad__cell h4 b {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: var(--color-surface);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.vibe-detail__main .ln-quad__cell ul { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; margin: 0; list-style: none; }
 .vibe-detail__main .ln-quad__cell li {
   padding: 0.3rem 0.7rem;
   border-radius: 999px;
@@ -92,10 +128,14 @@
   font-size: var(--type-caption);
   line-height: 1.35;
 }
+.vibe-detail__main .ln-quad__cell--now { box-shadow: inset 0 0 0 1.5px var(--color-text); }
+.vibe-detail__main .ln-quad__cell--now h4 b,
 .vibe-detail__main .ln-quad__cell--now li { background: var(--color-text); color: var(--color-background, #fff); }
+.vibe-detail__main .ln-quad__cell--next,
 .vibe-detail__main .ln-quad__cell--not { background: transparent; box-shadow: inset 0 0 0 1px var(--color-divider); }
-.vibe-detail__main .ln-quad__cell--not :is(h4, li) { color: var(--color-text-secondary); }
+.vibe-detail__main .ln-quad__cell--next li,
 .vibe-detail__main .ln-quad__cell--not li { background: transparent; box-shadow: inset 0 0 0 1px var(--color-divider); }
+.vibe-detail__main .ln-quad__cell--not :is(h4, li) { color: var(--color-text-secondary); }
 
 /* ——— Milestone opener ——— */
 .vibe-detail__main .ln-ms {
@@ -320,24 +360,13 @@
   .vibe-detail__main .ln-ms { grid-template-columns: minmax(0, 1fr); padding: var(--space-4); }
   .vibe-detail__main .ln-cmp__pair { grid-template-columns: minmax(0, 1fr); }
   .vibe-detail__main .ln-cmp__row { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
-  .vibe-detail__main .ln-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .vibe-detail__main .ln-quad > span:first-child,
-  .vibe-detail__main .ln-quad__axis--row { display: none; }
+  .vibe-detail__main .ln-quad { padding: var(--space-3); column-gap: 0.35rem; }
+  .vibe-detail__main .ln-quad__plot { gap: 0.4rem; padding: 0.6rem 0.5rem 0.5rem 0.5rem; }
+  .vibe-detail__main .ln-quad__cell { min-height: 0; padding: 0.75rem 0.7rem 0.9rem; gap: 0.55rem; }
+  .vibe-detail__main .ln-quad__cell h4 { font-size: 0.92rem; }
+  .vibe-detail__main .ln-quad__cell li { padding: 0.25rem 0.5rem; border-radius: 8px; font-size: 0.78rem; }
 }
-/* Phone column: two cells leave each pill about 5rem wide, so phrases
-   wrap into a clump. One cell per row keeps every label on its line. */
-@container (max-width: 28rem) {
-  .vibe-detail__main .ln-quad { grid-template-columns: minmax(0, 1fr); }
-  .vibe-detail__main .ln-quad > .ln-quad__axis { display: none; }
-  .vibe-detail__main .ln-quad__cell { min-height: 0; }
-  .vibe-detail__main .ln-quad__where {
-    display: block;
-    margin: 0;
-    font-size: var(--type-label);
-    font-weight: 600;
-    color: var(--color-text-secondary);
-  }
-}
+
 
 /* Milestone and trade-off sections carry their own titles; the section
    heading stays for the contents nav but isn't repeated on the page. */
@@ -354,3 +383,31 @@
 .vibe-detail__main .ln-cmp__card { display: flex; flex-direction: column; }
 .vibe-detail__main .ln-cmp__card .ln-cmp__shots { flex: 1; align-content: center; }
 .vibe-detail__main .ln-cmp__shots--wide { width: 88%; }
+
+/* Three versions side by side */
+.vibe-detail__main .ln-cmp__pair--versions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vibe-detail__main .ln-cmp__pair--versions .ln-cmp__shots--1 { width: 100%; flex: none; }
+
+/* First AI build */
+.vibe-detail__main .ln-first { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--space-5); align-items: center; padding: var(--space-5); }
+.vibe-detail__main .ln-first__shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.vibe-detail__main .ln-first__issues { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.vibe-detail__main .ln-first__issues li { display: grid; gap: 0.35rem; padding: 0.9rem 0; }
+.vibe-detail__main .ln-first__issues li + li { border-top: 1px solid var(--color-divider); }
+.vibe-detail__main .ln-first__issues .ln-cmp__tag { color: #a5776d; }
+.vibe-detail__main .ln-first__issues p { margin: 0; font-size: var(--type-caption); line-height: 1.55; color: var(--color-text-secondary); }
+
+@container (max-width: 640px) {
+  .vibe-detail__main .ln-cmp__pair--versions { grid-template-columns: minmax(0, 1fr); }
+  .vibe-detail__main .ln-cmp__pair--versions .ln-cmp__shots--1 { width: 62%; }
+  .vibe-detail__main .ln-first { grid-template-columns: minmax(0, 1fr); padding: var(--space-4); }
+}
+
+/* Before and after share rows: screens in one row, captions start on one line */
+.vibe-detail__main .ln-cmp__pair { grid-template-rows: auto auto; row-gap: 0; }
+.vibe-detail__main .ln-cmp__pair > .ln-cmp__card { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+.vibe-detail__main .ln-cmp__pair > .ln-cmp__card .ln-cmp__shots { align-self: center; }
+.vibe-detail__main .ln-cmp__pair > .ln-cmp__card figcaption { align-self: start; }
+@container (max-width: 640px) {
+  .vibe-detail__main .ln-cmp__pair > .ln-cmp__card + .ln-cmp__card { margin-top: 1rem; }
+}

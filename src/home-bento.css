@@ -3933,10 +3933,8 @@ a.site-org-link:focus-visible .site-org-link__mark {
 .cq-stop-water-bottom { stop-color: var(--cq-water-bottom); }
 
 .cq-dusk { fill: #1c2131; opacity: 0.92; mask: linear-gradient(transparent, black 40%); }
-.cq-sun { fill: #ecc65f; }
-.cq-moon { fill: #ece6d4; }
-.cq-cloud { fill: var(--cq-cloud); opacity: 0.95; animation: city-cloud 3.8s linear both; }
-.cq-cloud--far { opacity: 0.6; }
+.cq-cloud { fill: var(--cq-cloud); opacity: 1; animation: city-cloud 3.8s linear both; }
+.cq-cloud--far { opacity: 0.92; }
 
 .cq-tower-shade { fill: var(--cq-tower-shade); }
 .cq-tower-grid { fill: none; stroke: var(--cq-tower-grid); stroke-width: 0.35; }

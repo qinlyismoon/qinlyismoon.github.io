@@ -6,22 +6,22 @@ export const AVATAR = { maya: `${V}maya.svg`, jordan: `${V}jordan.svg` };
 // Priority: how central to the handoff × how often it comes up.
 export const QUADRANT = {
   en: {
-    y: ["Core to the handoff", "Nice to have"],
-    x: ["Every check", "Once in a while"],
+    yAxis: "More core to the handoff",
+    xAxis: "Used in more checks",
     cells: [
       { key: "now", title: "Build well now", items: ["Guided check", "Whose job it is", "What’s due now"] },
-      { key: "next", title: "Next", items: ["Reporting a plant that looks wrong", "AI explanations"] },
       { key: "simple", title: "Keep it simple", items: ["Photo after a check", "One-line reply", "One reminder a day"] },
+      { key: "next", title: "Next", items: ["Reporting a plant that looks wrong", "AI explanations"] },
       { key: "not", title: "Not now", items: ["Long care history", "Accounts and push"] },
     ],
   },
   zh: {
-    y: ["交接的核心", "有更好"],
-    x: ["每次检查都会用到", "偶尔才用到"],
+    yAxis: "越是交接的核心",
+    xAxis: "检查时用得越多",
     cells: [
       { key: "now", title: "现在就做好", items: ["引导检查", "现在归谁负责", "现在该做什么"] },
-      { key: "next", title: "下一步", items: ["植物看着不对时的上报", "AI 解释"] },
       { key: "simple", title: "先做到够用", items: ["检查后拍张照", "一句回复", "每天最多提醒一次"] },
+      { key: "next", title: "下一步", items: ["植物看着不对时的上报", "AI 解释"] },
       { key: "not", title: "暂不做", items: ["完整的长期记录", "账号和推送"] },
     ],
   },
@@ -101,12 +101,16 @@ export const TRADEOFFS = {
     worth: T("The old switch mixed whose plant it is with whose job it is. Sorting by role keeps both clear, without a separate app for caregivers.", "原来的切换把「植物是谁的」和「这事归谁」混在一起。按角色来分，两件事都清楚，也不用给照料者另做一个 app。"),
   },
   once: {
-    title: T("One heading over a mark on every card", "用一个小标题，代替每张卡上的标记"),
-    before: { shots: [["before-seats", [[5.2, 23.6, 89.6, 13.2], [5.2, 38.6, 89.6, 13.3], [5.2, 60.2, 89.6, 13.9]]]],
-      text: T("Every card carried the avatars, with an empty seat while waiting.", "每张卡都带头像，等待时是一个虚线空位。") },
-    after: { shots: [["after-waiting", [[5.1, 19.5, 89.7, 29]]]],
-      text: T("“Waiting for Jordan” once, above cards that are still Maya’s to check.", "「Waiting for Jordan」只出现一次，下面是仍然归 Maya 检查的卡片。") },
-    gain: T("Without a handoff mark on every card, each card puts the weight on the action. Name, label and status step back, and waiting plants sit with Maya’s other checks.", "每张卡不再各带一个交接标记，视觉重点回到行动上，名称、标签和状态都退到次要位置；等待中的植物也和 Maya 其他要检查的放在一起。"),
+    title: T("Putting the action first, over three versions", "把行动放到最前面：三个版本"),
+    versions: [
+      { tag: T("V1 · First build", "V1 · 第一版"), shots: [["before-v1", [[5.2, 27, 89.6, 12.4]]]],
+        text: T("The plant name led, in a big serif. What to do was a grey line under it.", "植物名称最突出，用大号衬线字；要做的事只是下面一行灰字。") },
+      { tag: T("V2 · Handoff added", "V2 · 加入交接"), shots: [["before-seats", [[5.2, 23.6, 89.6, 13.2], [5.2, 38.6, 89.6, 13.3]]]],
+        text: T("Photos and tags came in, but the name still led, and every handed-off card carried the same avatars. The action got lost.", "加了照片和标签，但名字还是最大；交接后每张卡都带着同一对头像，要做的事被淹没了。") },
+      { tag: T("V3 · Now", "V3 · 现在"), ok: true, shots: [["after-waiting", [[5.1, 19.5, 89.7, 29]]]],
+        text: T("The action is the title. Name and label share one small line, and the handoff is said once, in the group heading.", "行动就是标题。名字和标签缩成一行小字，交接关系只在分组标题里说一次。") },
+    ],
+    gain: T("Each card answers one question first: what do I need to do for this plant? Name, label and status step back.", "每张卡先回答一个问题：这棵植物我要做什么？名称、标签和状态都退到次要位置。"),
     cost: T("A plant’s handoff shows on its group, not on its card.", "植物在哪个交接里，要看分组才知道。"),
     worth: T("Plants in one request always move together, so the group is where that answer lives anyway.", "同一个请求里的植物总是一起转移，答案本来就在分组上。"),
   },
@@ -145,5 +149,19 @@ export const HOOKS = {
     { title: "解释为什么", shot: "next-basics", marks: [[5.1, 51, 89.7, 35.2]],
       now: "每个植物页面都有这个品种的照料要点。",
       next: "在它背后接上 AI 解释：为什么黄叶、什么时候换盆。" },
+  ] },
+};
+
+export const FIRST_BUILD = {
+  shots: ["base-home", "base-detail"],
+  en: { issues: [
+    { k: "Yellow everywhere", v: "A warm cream wash on every surface, so nothing stood out as needing you." },
+    { k: "Too many words", v: "Every card and section explained itself in full sentences." },
+    { k: "No first step", v: "Serif titles, small caps labels and long notes all competed. What to do came last." },
+  ] },
+  zh: { issues: [
+    { k: "整体偏黄", v: "每个界面都铺着暖黄色，看不出哪里需要你处理。" },
+    { k: "文字太多", v: "每张卡片、每个区块都用整句话解释自己。" },
+    { k: "看不出第一步", v: "衬线标题、小号大写标签和长段说明抢着被看见，要做的事反而排在最后。" },
   ] },
 };

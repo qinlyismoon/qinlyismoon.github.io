@@ -500,6 +500,7 @@ export const SELECTED_PROJECTS = [
     liveUrl: "https://qinlyismoon.github.io/leaf-note/?user=maya&reset=1",
     liveLabel: "Try the prototype",
     liveLabelZh: "试用原型",
+    liveLabelShort: "Prototype",
     // Detail / contents-bar still; home card uses the video first frame.
     thumbnail: "/work/leaf-note/cover.webp",
     cardPoster: "/work/leaf-note/cover-poster.webp",
@@ -591,6 +592,7 @@ export const SELECTED_PROJECTS = [
     liveUrl: "https://moneymap-destinations.vercel.app/home",
     liveLabel: "Try the prototype",
     liveLabelZh: "试用原型",
+    liveLabelShort: "Prototype",
     // Soft gray wash from the cover so hero and boards share one ground.
     panelBackground: "#eef0f2",
     // Native detail (personas → HMW → three priorities → prototype clips
@@ -645,6 +647,8 @@ export const SELECTED_PROJECTS = [
     liveUrl: "https://www.youtube.com/watch?v=OFN8XVHJ8wQ",
     liveLabel: "Watch the video introduction",
     liveLabelZh: "观看视频介绍",
+    liveLabelShort: "Video",
+    liveLabelShortZh: "视频",
     thumbnail: "/swim-balance/cover.webp",
     // Contents-bar crop: only the cover's sky, so no phone ever leaks
     // into the bar. Sized by height (not width) so the slice stays in

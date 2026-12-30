@@ -7802,6 +7802,68 @@ body[data-project-detail="open"] .app-content-layer {
   font-size: 1.15rem;
 }
 
+/* Project switcher — both arrows in one pill: one continuous control,
+   against the separate window buttons across the bar. */
+.vibe-detail__pager {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: 2.05rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.vibe-detail__pager-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.05rem;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.vibe-detail__pager-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vibe-detail__pager-btn:hover {
+    background: color-mix(in srgb, var(--color-text) 8%, transparent);
+  }
+}
+
+.vibe-detail__pager-btn:active .vibe-detail__tool-icon {
+  transform: scale(0.88);
+}
+
+.vibe-detail__pager-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.vibe-detail__label-short {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .vibe-detail__label-full {
+    display: none;
+  }
+
+  .vibe-detail__label-short {
+    display: inline;
+  }
+}
+
 .vibe-detail__tool--close {
   font-size: 1.35rem;
   line-height: 1;
@@ -8207,8 +8269,10 @@ a.site-org-link:focus-visible {
 }
 
 @media (max-width: 820px) {
-  .vibe-detail {
-    border-radius: 20px;
+  /* Same as desktop: rounded top, open bottom. A rounded bottom reads as
+     the end of the page when it is still scrolling. Fullscreen stays square. */
+  .vibe-detail:not(.vibe-detail--expanded) {
+    border-radius: 20px 20px 0 0;
   }
 
   .vibe-detail__layout {
@@ -9211,29 +9275,45 @@ a.site-org-link:focus-visible {
   outline-offset: -2px;
 }
 
-/* Same round prev/next as the case-study toolbar, sitting in the
-   rail's fade so a mouse can step without a caption. */
+/* Prev/next inside a sideways rail. They sit on the grey edge fade, where
+   a grey button disappears, so both are white with a lift. Same look both
+   ways: it is one action in two directions, not a selected state. The
+   theme color stays with the prototype link. */
 .rail-nudge {
   position: absolute;
   top: 42%;
   z-index: 2;
   transform: translateY(-50%);
-  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  width: 2.4rem;
+  min-width: 2.4rem;
+  height: 2.4rem;
+  background: var(--color-background);
+  box-shadow: var(--elev-1);
+}
+
+/* Dark mode: lighter than the rail, since the page ground is darker. */
+[data-theme="dark"] .rail-nudge,
+[data-theme="dark"] .rail-nudge:hover,
+[data-theme="dark"] .rail-nudge:focus-visible {
+  background: color-mix(in srgb, var(--color-text) 20%, var(--color-surface));
+}
+
+[data-theme="dark"] .rail-nudge:hover {
+  background: color-mix(in srgb, var(--color-text) 28%, var(--color-surface));
 }
 
 .rail-nudge--prev {
-  left: 0.4rem;
+  left: 0.6rem;
 }
 
 .rail-nudge--next {
-  right: 0.4rem;
+  right: 0.6rem;
 }
 
 .rail-nudge:hover,
 .rail-nudge:focus-visible {
   transform: translateY(-50%);
+  background: color-mix(in srgb, var(--color-text) 6%, var(--color-background));
 }
 
 .rail-nudge:active {
@@ -9674,6 +9754,20 @@ a.site-org-link:focus-visible {
 
   .case-study__decision--split .case-study__figure {
     margin-top: var(--space-3);
+  }
+
+  /* Once stacked, the phone clip sits centered under the copy. */
+  .case-study__decision--split > .case-study__figure--video {
+    justify-self: center;
+  }
+
+  .case-study__decision--split .case-study__embed--portrait {
+    margin-inline: auto;
+  }
+
+  .case-study__decision--split .case-study__figure--video figcaption {
+    margin-inline: auto;
+    text-align: center;
   }
 }
 
@@ -11230,7 +11324,7 @@ body:not([data-page="home"]) .editorial-thread {
   }
   .vibe-detail__main .mm-phone {
     justify-self: center;
-    width: min(300px, 80vw);
+    width: min(300px, 100%);
   }
   /* Phone uses the content column — keep 390×844 proportion, no letterbox. */
   .vibe-detail__main .ln-handoff .mm-phone {
@@ -13604,6 +13698,71 @@ body:not([data-page="home"]) .editorial-thread {
   .vibe-detail__main .mm-lanes__cell { opacity: 1; }
 }
 
+/* Small screens: the two lanes become one timeline read top to bottom, 1 → 2 → 3.
+   Each card names who acts (person / app), the app step keeps its lime tint,
+   and a short arrow joins the cards. The side lane labels are not needed. */
+.vibe-detail__main .mm-lanes__actor { display: none; }
+@media (max-width: 860px) {
+  .vibe-detail__main .mm-lanes { gap: 0; padding: var(--space-3); }
+  .vibe-detail__main .mm-lanes__lane,
+  .vibe-detail__main .mm-lanes__gap,
+  .vibe-detail__main .mm-lanes__wires { display: none; }
+  .vibe-detail__main .mm-lanes__cell,
+  .vibe-detail__main .mm-lanes__cell--2 { align-self: stretch; transform: none; }
+  .vibe-detail__main .mm-lanes__cell--1 { order: 1; }
+  .vibe-detail__main .mm-lanes__link--a { order: 2; }
+  .vibe-detail__main .mm-lanes__cell--2 { order: 3; background: color-mix(in srgb, var(--mm-lime) 30%, var(--color-background)); }
+  .vibe-detail__main .mm-lanes__link--b { order: 4; }
+  .vibe-detail__main .mm-lanes__cell--3 { order: 5; }
+  .vibe-detail__main .mm-lanes__link {
+    position: relative;
+    display: block;
+    height: 1.9rem;
+  }
+  .vibe-detail__main .mm-lanes__link::before {
+    content: "";
+    position: absolute;
+    top: 0.35rem;
+    bottom: 0.45rem;
+    left: 50%;
+    width: 1.5px;
+    background: color-mix(in srgb, var(--color-text) 30%, transparent);
+    transform: translateX(-50%);
+  }
+  .vibe-detail__main .mm-lanes__link::after {
+    content: "";
+    position: absolute;
+    bottom: 0.4rem;
+    left: 50%;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 1.5px solid color-mix(in srgb, var(--color-text) 30%, transparent);
+    border-bottom: 1.5px solid color-mix(in srgb, var(--color-text) 30%, transparent);
+    transform: translateX(-50%) rotate(45deg);
+  }
+  .vibe-detail__main .mm-lanes__actor {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0 0 0.55rem;
+    padding: 0.15rem 0.55rem 0.15rem 0.4rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-text) 6%, transparent);
+    font-size: 0.72rem;
+    font-weight: 650;
+    color: var(--color-text-secondary);
+  }
+  .vibe-detail__main .mm-lanes__actor--system { background: color-mix(in srgb, var(--mm-lime) 55%, transparent); color: var(--mm-ink); }
+  .vibe-detail__main .mm-lanes__actor svg {
+    width: 0.95rem;
+    height: 0.95rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+  }
+}
+
 /* legend brackets line up exactly with their bar segments */
 .vibe-detail__main .mm-reveal__leg,
 .vibe-detail__main .mm-reveal__leg--later {
@@ -14165,4 +14324,80 @@ body:not([data-page="home"]) .editorial-thread {
   .vibe-detail__main .case-study {
     margin-top: 2.5rem;
   }
+}
+
+
+/* --------------------------------------------------------------------------
+   Money Map edge cases on small screens.
+   - The four groups are all visible at once as a 2 × 2 set of tabs (nothing
+     hidden off the edge, nothing to discover by swiping).
+   - The cases of a group sit in one swipeable row with soft faded edges, plus
+     a small "‹ 3 / 7 ›" stepper, so the state map and its explanation stay
+     right below the chosen case instead of several screens down.
+   -------------------------------------------------------------------------- */
+.vibe-detail__main .mm-moves__stepper { display: none; }
+@media (max-width: 760px) {
+  .vibe-detail__main .mm-moves__tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
+    margin: 0 0 0.6rem;
+    overflow: visible;
+  }
+  .vibe-detail__main .mm-moves__tab {
+    justify-content: center;
+    min-width: 0;
+    padding: 0.55rem 0.8rem;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--color-surface) 55%, transparent);
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+  .vibe-detail__main .mm-moves__tab.is-active {
+    background: var(--mm-ink, #1c1d1f);
+    color: #fff;
+  }
+  .vibe-detail__main .mm-moves__tab.is-active span { opacity: 0.7; }
+  .vibe-detail__main .mm-moves-wrap > .mm-moves { border-radius: 20px; }
+  .vibe-detail__main .mm-moves__cases {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+    min-height: 0;
+    margin: 0;
+    padding: 0.1rem 1.2rem 0.1rem 0;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 1.6rem), transparent);
+            mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 1.6rem), transparent);
+  }
+  .vibe-detail__main .mm-moves__cases::-webkit-scrollbar { display: none; }
+  .vibe-detail__main .mm-moves__cases > li { flex: none; scroll-snap-align: start; }
+  .vibe-detail__main .mm-moves__cases .mm-moves__case { font-size: 0.82rem; padding: 0.42rem 0.8rem; }
+  .vibe-detail__main .mm-moves__cases-stack { margin-bottom: var(--space-3); }
+  .vibe-detail__main .mm-moves__stepper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    margin: 0.5rem 0 var(--space-3);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-secondary);
+  }
+  .vibe-detail__main .mm-moves__stepper button {
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+    border-radius: 999px;
+    background: var(--color-background);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  .vibe-detail__main .mm-moves__stepper svg { width: 0.85rem; height: 0.85rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 }

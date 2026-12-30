@@ -1,4 +1,6 @@
 import { useAppSettings } from "../../../context/AppSettingsContext";
+import RailNudge from "../RailNudge";
+import useHorizontalRail from "../../../hooks/useHorizontalRail";
 import "./color-analysis.css";
 
 const S = "/work/color-analysis/screens/";
@@ -63,8 +65,15 @@ export default function BuildLanes() {
   // One 6-column grid: group headers on row 1, phones on row 2, so
   // every phone is the same size and both groups line up.
   let col = 1;
+  // Narrow screens keep this same grid and swipe it sideways, so the two
+  // groups and their phones never reflow into a jumbled stack.
+  const rail = useHorizontalRail();
+  const edge = `${rail.edges.start ? " has-more-start" : ""}${rail.edges.end ? " has-more-end" : ""}`;
   return (
     <figure className="ca-build" aria-label={t.lanes.map((l) => l.who).join(" / ")}>
+      <div ref={rail.wrapRef} className={`ca-build__wrap${edge}`}>
+      <RailNudge canPrev={rail.canPrev} canNext={rail.canNext} onPrev={rail.stepPrev} onNext={rail.stepNext} />
+      <div ref={rail.scrollerRef} className="ca-build__scroll">
       <div className="ca-build__grid">
         {t.lanes.map((lane, laneIndex) => {
           const start = col;
@@ -88,6 +97,8 @@ export default function BuildLanes() {
             </div>
           )),
         )}
+      </div>
+      </div>
       </div>
     </figure>
   );

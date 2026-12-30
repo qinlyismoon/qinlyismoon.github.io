@@ -35,7 +35,7 @@ const COPY = {
           user: ["Accepts or revises"],
         },
         final: { ai: ["Pre-fills hair color, eye color, skin depth"], user: ["Confirms each", "Picks hair density"] },
-        why: "Thickness reads were wrong; the model wasn't confident.",
+        why: "With the model at the time, thickness confidence was ~0.55; the rest above 0.9.",
       },
       {
         id: "direction",
@@ -82,7 +82,7 @@ const COPY = {
         name: "原生特征",
         initial: { ai: ["预填发色、发量、粗细、瞳色、肤色"], user: ["接受或修改"] },
         final: { ai: ["预填发色、瞳色、肤色深浅"], user: ["逐项确认", "选择发量"] },
-        why: "粗细会读错，模型也没把握。",
+        why: "当时的模型对粗细的置信度约 0.55，其他几项在 0.9 以上。",
       },
       {
         id: "direction",
