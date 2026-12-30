@@ -1,13 +1,14 @@
 // Native detail view for a vibe coding project.
 // Rendered as a modal overlay; keeps the visitor in the portfolio context
 // while offering a prominent link to the live site.
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useAppSettings } from "../../context/AppSettingsContext";
 import useWindowChromeSide from "../../hooks/useWindowChromeSide";
 import SiteOrgLink from "../shared/SiteOrgLink";
 import { CloseIcon, ExpandIcon, NextIcon, PrevIcon } from "../shared/DockIcons";
 import useQuietScrollbar from "../../hooks/useQuietScrollbar";
+import { INDICATOR_MOTION } from "../../hooks/useSlidingIndicator";
 import CaseStudyVideo from "./CaseStudyVideo";
 import FlowMediaRail from "./FlowMediaRail";
 import ClipRail from "./ClipRail";
@@ -223,81 +224,102 @@ function DetailToolbar({
   );
 }
 
-const CHAPTER_RING = { size: 16, stroke: 1.5 };
-
-function ChapterProgressRing({ progress, active }) {
-  const { size, stroke } = CHAPTER_RING;
-  const radius = (size - stroke) / 2;
-  const circumference = 2 * Math.PI * radius;
-  const clamped = Math.min(1, Math.max(0, progress));
-  const complete = clamped >= 0.995;
-  const offset = circumference * (1 - clamped);
-  return (
-    <svg
-      className="vibe-detail__sidenav-ring"
-      width={size}
-      height={size}
-      viewBox={`0 0 ${size} ${size}`}
-      aria-hidden="true"
-      data-active={active ? "true" : undefined}
-      data-complete={complete ? "true" : undefined}
-    >
-      <circle
-        className="vibe-detail__sidenav-ring-track"
-        cx={size / 2}
-        cy={size / 2}
-        r={radius}
-        fill="none"
-        strokeWidth={stroke}
-      />
-      {complete ? (
-        // Read: just the closed ring — light, no solid disc and no check
-        // (a column of filled dots pulled too much weight).
-        <g className="vibe-detail__sidenav-ring-done">
-          <circle
-            cx={size / 2}
-            cy={size / 2}
-            r={radius}
-            fill="none"
-            strokeWidth={stroke}
-          />
-        </g>
-      ) : (
-        <circle
-          className="vibe-detail__sidenav-ring-value"
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          fill="none"
-          strokeWidth={stroke}
-          strokeDasharray={circumference}
-          strokeLinecap="round"
-          transform={`rotate(-90 ${size / 2} ${size / 2})`}
-          style={{ strokeDashoffset: offset }}
-        />
-      )}
-    </svg>
-  );
-}
+/** How far the tab reaches past the chapter's own text, top and bottom. */
+const TAB_PAD = 7;
 
 /**
- * Left sticky TOC — chapter titles with a per-chapter reading ring,
- * plus nested subsection links (no rings) when a chapter has children.
+ * The page-white tab behind the current chapter. It opens into the reading
+ * column, so the contents and the text read as one sheet. It glides with
+ * the site's one sliding motion: leading edge first, trailing edge after.
  */
+function ContentsTab({ navRef, activeKey, layoutKey }) {
+  const ref = useRef(null);
+  const placed = useRef(null);
+
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    const tab = ref.current;
+    if (!nav || !tab) return undefined;
+    const item = nav.querySelector("[data-active-chapter]");
+    if (!item) return undefined;
+
+    const measure = () => {
+      // The list is the item's positioned parent, inside the padding.
+      const top = item.parentElement.offsetTop + item.offsetTop;
+      return {
+        top: top - TAB_PAD,
+        end: top + item.offsetHeight + TAB_PAD,
+        height: nav.clientHeight,
+      };
+    };
+    const { lead, trail } = INDICATOR_MOTION;
+    const leading = `${lead.duration}ms ${lead.easing}`;
+    const trailing = `${trail.duration}ms ${trail.easing} ${trail.delay}ms`;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const place = ({ top, end, height }, direction) => {
+      tab.style.transition =
+        !direction || still
+          ? "none"
+          : direction === "down"
+            ? `bottom ${leading}, top ${trailing}`
+            : `top ${leading}, bottom ${trailing}`;
+      tab.style.top = `${top}px`;
+      tab.style.bottom = `${height - end}px`;
+    };
+
+    const next = measure();
+    // First placement lands without a glide.
+    const last = placed.current;
+    place(next, last && (next.top > last.top ? "down" : "up"));
+    placed.current = next;
+
+    // A long contents list scrolls on its own; bring the tab into view.
+    const above = next.top - nav.scrollTop < 0;
+    const below = next.end - nav.scrollTop > nav.clientHeight;
+    if (above || below) {
+      nav.scrollTo({
+        top: above ? next.top - TAB_PAD : next.end - nav.clientHeight + TAB_PAD,
+        behavior: still ? "auto" : "smooth",
+      });
+    }
+
+    if (typeof ResizeObserver === "undefined") return undefined;
+    const observer = new ResizeObserver(() => {
+      const now = measure();
+      const before = placed.current;
+      if (
+        Math.abs(now.top - before.top) < 0.5 &&
+        Math.abs(now.end - before.end) < 0.5 &&
+        now.height === before.height
+      ) {
+        return;
+      }
+      place(now);
+      placed.current = now;
+    });
+    observer.observe(nav);
+    observer.observe(item);
+    return () => observer.disconnect();
+  }, [navRef, activeKey, layoutKey]);
+
+  return <span ref={ref} className="vibe-detail__sidenav-tab" aria-hidden="true" />;
+}
+
+/** Contents column: every chapter with its sections, always listed, so
+ *  nothing moves but the tab behind the current chapter. */
 function DetailSideNav({ items, label, panelRef }) {
-  const chapters = items;
+  // A lone section only repeats its chapter's title, so it isn't listed.
+  const chapters = items.map((item) =>
+    item.children?.length > 1 ? item : { ...item, children: [] },
+  );
   const navRef = useRef(null);
   useQuietScrollbar(navRef, { readerOnly: true });
   const [activeId, setActiveId] = useState(chapters[0]?.id);
-  const [chapterProgress, setChapterProgress] = useState(() =>
-    Object.fromEntries(chapters.map((item) => [item.id, 0])),
-  );
   const observeIds = chapters.flatMap((item) => [
     item.id,
     ...(item.children?.map((child) => child.id) ?? []),
   ]);
   const idsKey = observeIds.join(",");
-  const chapterIdsKey = chapters.map((item) => item.id).join(",");
   const childToParent = Object.fromEntries(
     chapters.flatMap((item) =>
       (item.children ?? []).map((child) => [child.id, item.id]),
@@ -307,26 +329,24 @@ function DetailSideNav({ items, label, panelRef }) {
   // After a click in the contents, that entry stays current until the
   // reader scrolls on their own: the last sections can't all be brought up
   // to the reading line, so position alone would pick a different one.
-  const pinnedRef = useRef(false);
+  const pinnedRef = useRef(null);
 
-  // One reading line decides everything (current entry, ring progress).
+  // One reading line decides which entry is current.
   // It sits a third of the way down the screen; over the last stretch of
   // the page it slides to the bottom edge, so short closing sections each
-  // get their turn and the end of the page always means the end is read.
+  // get their turn and the end of the page always lands on the last entry.
   useEffect(() => {
     const panel = panelRef?.current;
     const scroller = panel?.querySelector("[data-detail-scroll]");
     if (!scroller || !idsKey) return undefined;
 
     const LINE = 0.32;
-    const FINISH = 0.78;
     const ids = idsKey.split(",");
-    const chapterIds = chapterIdsKey.split(",");
-    const lastId = chapterIds[chapterIds.length - 1];
     const find = (id) => panel.querySelector(`#${CSS.escape(id)}`);
     let frame = 0;
 
     const update = () => {
+      if (pinnedRef.current) return;
       const { top } = scroller.getBoundingClientRect();
       const viewH = scroller.clientHeight;
       const maxScroll = Math.max(0, scroller.scrollHeight - viewH);
@@ -335,25 +355,6 @@ function DetailSideNav({ items, label, panelRef }) {
       const slide =
         remaining <= 2 ? 1 : 1 - Math.min(1, remaining / Math.max(1, stretch));
       const lineY = top + viewH * (LINE + (1 - LINE) * slide);
-      const finishY = top + viewH * FINISH;
-
-      const next = {};
-      chapterIds.forEach((id) => {
-        const rect = find(id)?.getBoundingClientRect();
-        if (!rect) {
-          next[id] = 0;
-          return;
-        }
-        let raw = (lineY - rect.top) / Math.max(rect.height, 1);
-        // A chapter whose end is comfortably in view counts as read; the
-        // last one waits for the line, so its ring closes with its text.
-        if (id !== lastId && rect.bottom <= finishY) raw = 1;
-        if (id === lastId && slide === 1) raw = 1;
-        next[id] = Math.min(1, Math.max(0, raw));
-      });
-      setChapterProgress(next);
-
-      if (pinnedRef.current) return;
       let current = ids[0];
       ids.forEach((id) => {
         const el = find(id);
@@ -370,7 +371,7 @@ function DetailSideNav({ items, label, panelRef }) {
       });
     };
     const unpin = () => {
-      pinnedRef.current = false;
+      pinnedRef.current = null;
     };
 
     update();
@@ -386,64 +387,76 @@ function DetailSideNav({ items, label, panelRef }) {
       window.removeEventListener("resize", update);
       gestures.forEach((type) => scroller.removeEventListener(type, unpin));
     };
-  }, [panelRef, idsKey, chapterIdsKey]);
+  }, [panelRef, idsKey]);
+
+  // Move the text column only: scrollIntoView also scrolls the sheet
+  // around it, which pushed the toolbar out of view.
+  const scrollToEntry = useCallback(
+    (id) => {
+      const scroller = panelRef?.current?.querySelector("[data-detail-scroll]");
+      const target = scroller?.querySelector(`#${CSS.escape(id)}`);
+      if (!target) return;
+      const inset = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      scroller.scrollTo({
+        top:
+          scroller.scrollTop +
+          target.getBoundingClientRect().top -
+          scroller.getBoundingClientRect().top -
+          inset,
+        behavior: still ? "auto" : "smooth",
+      });
+    },
+    [panelRef],
+  );
 
   const jump = (id) => {
-    pinnedRef.current = true;
+    pinnedRef.current = id;
     setActiveId(id);
-    panelRef?.current
-      ?.querySelector(`#${CSS.escape(id)}`)
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollToEntry(id);
   };
+
+  // Images above the target load on the way and push it down. While the
+  // entry is still pinned, follow it to its new place.
+  useEffect(() => {
+    const main = panelRef?.current?.querySelector("[data-detail-scroll]")?.firstElementChild;
+    if (!main || typeof ResizeObserver === "undefined") return undefined;
+    const observer = new ResizeObserver(() => {
+      if (pinnedRef.current) scrollToEntry(pinnedRef.current);
+    });
+    observer.observe(main);
+    return () => observer.disconnect();
+  }, [panelRef, scrollToEntry]);
 
   if (!chapters.length) return null;
 
-  // Reading order of every entry (chapter, then its subsections), so each
-  // can say whether it's behind you, where you are, or still ahead.
-  const order = chapters.flatMap((item) => [
-    item.id,
-    ...(item.children ?? []).map((child) => child.id),
-  ]);
-  const activeIndex = order.indexOf(activeId);
-  const stateOf = (id) => {
-    const index = order.indexOf(id);
-    if (index === activeIndex) return "current";
-    return index < activeIndex ? "read" : "ahead";
-  };
+  const activeChapterId = childToParent[activeId] ?? activeId;
 
   return (
     <aside ref={navRef} className="vibe-detail__sidenav quiet-scroll" aria-label={label}>
+      <ContentsTab navRef={navRef} activeKey={activeChapterId} layoutKey={idsKey} />
       <ol className="vibe-detail__sidenav-list">
         {chapters.map((item) => {
-          const progress = chapterProgress[item.id] ?? 0;
           const children = item.children ?? [];
-          const activeChapterId = childToParent[activeId] ?? activeId;
           const isChapterActive = item.id === activeChapterId;
           return (
-            <li key={item.id} className="vibe-detail__sidenav-item">
+            <li
+              key={item.id}
+              className="vibe-detail__sidenav-item"
+              data-active-chapter={isChapterActive ? "" : undefined}
+            >
               <button
                 type="button"
                 className="vibe-detail__sidenav-link"
-                data-state={
-                  isChapterActive
-                    ? "current"
-                    : progress >= 0.995
-                      ? "read"
-                      : stateOf(item.id)
-                }
+                data-current={isChapterActive ? "" : undefined}
                 aria-current={
                   isChapterActive && !children.some((c) => c.id === activeId)
                     ? "true"
                     : undefined
                 }
-                aria-label={`${item.label}, ${Math.round(progress * 100)}%`}
                 onClick={() => jump(item.id)}
               >
-                <ChapterProgressRing
-                  progress={progress}
-                  active={isChapterActive}
-                />
-                <span className="vibe-detail__sidenav-text">{item.label}</span>
+                {item.label}
               </button>
               {children.length ? (
                 <ol className="vibe-detail__sidenav-sublist">
@@ -457,7 +470,6 @@ function DetailSideNav({ items, label, panelRef }) {
                         <button
                           type="button"
                           className="vibe-detail__sidenav-sublink"
-                          data-state={stateOf(child.id)}
                           aria-current={isChildActive ? "true" : undefined}
                           onClick={() => jump(child.id)}
                         >

@@ -8,6 +8,12 @@ list what changed; reasons appear only where a commit recorded them.
 
 ## [Unreleased]
 
+### Changed
+- Case-study contents: the current chapter sits on a white tab that joins the text. Sections are always listed, set in under their chapter; the progress rings are gone.
+
+### Fixed
+- Case-study contents: jumping to a chapter lands on its title even while images load, and keeps the toolbar in place.
+
 ## [3.4.6] - 2026-12-30
 
 ### Added

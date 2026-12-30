@@ -1614,6 +1614,17 @@ hidden version, **Design Technologist**, opened with `?for=technologist`.
   and the edge-case picker keeps every group visible.
 - Desk outlines stay continuous on phones.
 
+### Case-study contents
+
+- A closed grey tile beside the text: every chapter with its sections,
+  always listed. Two levels by weight, size and indent. A chapter's only
+  section is not listed; it would repeat the title.
+- The current chapter sits on a page-white tab that opens into the text.
+  It is the only thing that moves, with the shared sliding motion. No
+  progress rings and no read / unread tones.
+- The tab casts one soft shadow downward. An open bottom edge is only for
+  surfaces that keep scrolling, so the text has one and the contents don't.
+
 ### Changelog sheet
 
 - The version number in the colophon opens the changelog
