@@ -11,7 +11,7 @@ list what changed; reasons appear only where a commit recorded them.
 ## [3.4.6] - 2026-12-30
 
 ### Added
-- The version number at the foot of the page opens this changelog in plain words, in English and Chinese.
+- The version number at the foot of the page opens this changelog in plain words, in English and Chinese. ([f96a32c](https://github.com/qinlyismoon/qinlyismoon.github.io/commit/f96a32c))
 - Leaf Note: the first AI build before the design system, and the card trade-off across three versions.
 
 ### Changed
@@ -26,6 +26,7 @@ list what changed; reasons appear only where a commit recorded them.
 ### Fixed
 - Desk outlines looked broken on phones.
 - Projects on phones: opening a project no longer leaves a large gap above it. ([521e91b](https://github.com/qinlyismoon/qinlyismoon.github.io/commit/521e91b))
+- Case-study contents: the scrollbar matches the one beside the text.
 
 ## [3.4.5] - 2026-12-28
 

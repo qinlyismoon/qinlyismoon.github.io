@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
+import useQuietScrollbar from "../../hooks/useQuietScrollbar";
 import useWindowChromeSide from "../../hooks/useWindowChromeSide";
 import { RELEASE_NOTES } from "../../lib/releaseNotes";
 import { CloseIcon } from "./DockIcons";
@@ -31,6 +32,8 @@ function formatDate(iso, isZh) {
 export default function ReleaseNotes({ language, onClose }) {
   const ref = useRef(null);
   const timer = useRef(0);
+  const scrollRef = useRef(null);
+  useQuietScrollbar(scrollRef);
   const [closing, setClosing] = useState(false);
   const chromeSide = useWindowChromeSide();
   const isZh = language === "zh";
@@ -96,7 +99,7 @@ export default function ReleaseNotes({ language, onClose }) {
             </button>
           </div>
         </div>
-        <div className="release-notes__scroll">
+        <div ref={scrollRef} className="release-notes__scroll quiet-scroll">
           <h2 id="release-notes-title" className="release-notes__title">
             {copy.title}
           </h2>

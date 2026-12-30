@@ -7,6 +7,7 @@ import { useAppSettings } from "../../context/AppSettingsContext";
 import useWindowChromeSide from "../../hooks/useWindowChromeSide";
 import SiteOrgLink from "../shared/SiteOrgLink";
 import { CloseIcon, ExpandIcon, NextIcon, PrevIcon } from "../shared/DockIcons";
+import useQuietScrollbar from "../../hooks/useQuietScrollbar";
 import CaseStudyVideo from "./CaseStudyVideo";
 import FlowMediaRail from "./FlowMediaRail";
 import ClipRail from "./ClipRail";
@@ -286,6 +287,7 @@ function ChapterProgressRing({ progress, active }) {
 function DetailSideNav({ items, label, panelRef }) {
   const chapters = items;
   const navRef = useRef(null);
+  useQuietScrollbar(navRef, { readerOnly: true });
   const [activeId, setActiveId] = useState(chapters[0]?.id);
   const [chapterProgress, setChapterProgress] = useState(() =>
     Object.fromEntries(chapters.map((item) => [item.id, 0])),
@@ -410,7 +412,7 @@ function DetailSideNav({ items, label, panelRef }) {
   };
 
   return (
-    <aside ref={navRef} className="vibe-detail__sidenav" aria-label={label}>
+    <aside ref={navRef} className="vibe-detail__sidenav quiet-scroll" aria-label={label}>
       <ol className="vibe-detail__sidenav-list">
         {chapters.map((item) => {
           const progress = chapterProgress[item.id] ?? 0;
