@@ -4,7 +4,13 @@
  * change a visitor would notice, in plain words. Add the reason when it is
  * known; reasons are the author's own, so never make one up.
  * CHANGELOG.md keeps the full list.
+ *
+ * After v3.4.6, each entry also has `commits`: the short hash for each
+ * point, in the same order as `points` and `pointsZh` (null if none).
  */
+export const COMMIT_URL =
+  "https://github.com/qinlyismoon/qinlyismoon.github.io/commit/";
+
 export const RELEASE_NOTES = [
   {
     version: "3.4.6",

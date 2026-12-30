@@ -12,21 +12,21 @@ list what changed; reasons appear only where a commit recorded them.
 
 ### Added
 - The version number at the foot of the page opens this changelog in plain words, in English and Chinese. ([f96a32c](https://github.com/qinlyismoon/qinlyismoon.github.io/commit/f96a32c))
-- Leaf Note: the first AI build before the design system, and the card trade-off across three versions.
+- Leaf Note: the first AI build before the design system, and the card trade-off across three versions. ([9aff0f3](https://github.com/qinlyismoon/qinlyismoon.github.io/commit/9aff0f3))
 
 ### Changed
-- Color Analysis is told as the AI/user split changing after testing, with new cover images.
-- Leaf Note: check priorities are a two-axis chart.
-- Home city card: no sun or moon; day and night are the sky, and clouds stay clear of the buildings.
-- Case studies: previous and next project share one pill, apart from the window buttons.
-- Case studies: scroll buttons on screen rows are white and easier to see.
-- Phones: the case-study panel has an open bottom edge, as on desktop, and the live link has a shorter label.
-- Phones: Money Map method lanes stack as a timeline; Color Analysis and Leaf Note rows swipe in order.
+- Color Analysis is told as the AI/user split changing after testing, with new cover images. ([9aff0f3](https://github.com/qinlyismoon/qinlyismoon.github.io/commit/9aff0f3))
+- Leaf Note: check priorities are a two-axis chart. ([9aff0f3](https://github.com/qinlyismoon/qinlyismoon.github.io/commit/9aff0f3))
+- Home city card: no sun or moon; day and night are the sky, and clouds stay clear of the buildings. ([9aff0f3](https://github.com/qinlyismoon/qinlyismoon.github.io/commit/9aff0f3))
+- Case studies: previous and next project share one pill, apart from the window buttons. ([9aff0f3](https://github.com/qinlyismoon/qinlyismoon.github.io/commit/9aff0f3))
+- Case studies: scroll buttons on screen rows are white and easier to see. ([9aff0f3](https://github.com/qinlyismoon/qinlyismoon.github.io/commit/9aff0f3))
+- Phones: the case-study panel has an open bottom edge, as on desktop, and the live link has a shorter label. ([9aff0f3](https://github.com/qinlyismoon/qinlyismoon.github.io/commit/9aff0f3))
+- Phones: Money Map method lanes stack as a timeline; Color Analysis and Leaf Note rows swipe in order. ([9aff0f3](https://github.com/qinlyismoon/qinlyismoon.github.io/commit/9aff0f3))
 
 ### Fixed
-- Desk outlines looked broken on phones.
+- Desk outlines looked broken on phones. ([9aff0f3](https://github.com/qinlyismoon/qinlyismoon.github.io/commit/9aff0f3))
 - Projects on phones: opening a project no longer leaves a large gap above it. ([521e91b](https://github.com/qinlyismoon/qinlyismoon.github.io/commit/521e91b))
-- Case-study contents: the scrollbar matches the one beside the text.
+- Case-study contents: the scrollbar matches the one beside the text. ([cccfa74](https://github.com/qinlyismoon/qinlyismoon.github.io/commit/cccfa74))
 
 ## [3.4.5] - 2026-12-28
 

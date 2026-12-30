@@ -3,13 +3,13 @@ import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
 import useQuietScrollbar from "../../hooks/useQuietScrollbar";
 import useWindowChromeSide from "../../hooks/useWindowChromeSide";
-import { RELEASE_NOTES } from "../../lib/releaseNotes";
+import { COMMIT_URL, RELEASE_NOTES } from "../../lib/releaseNotes";
 import { CloseIcon } from "./DockIcons";
 import "./release-notes.css";
 
 const COPY = {
-  en: { title: "Changelog", close: "Close" },
-  zh: { title: "更新记录", close: "关闭" },
+  en: { title: "Changelog", close: "Close", commit: "See the code change on GitHub:" },
+  zh: { title: "更新记录", close: "关闭", commit: "在 GitHub 查看代码改动：" },
 };
 
 /** Matches the detail overlay's closing fade. */
@@ -110,9 +110,29 @@ export default function ReleaseNotes({ language, onClose }) {
                 v{note.version} — <time dateTime={note.date}>{formatDate(note.date, isZh)}</time>
               </h3>
               <ul className="release-notes__points">
-                {(isZh ? note.pointsZh : note.points).map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
+                {(isZh ? note.pointsZh : note.points).map((point, index) => {
+                  // Same order in both languages, so one list of commits.
+                  const commit = note.commits?.[index];
+                  return (
+                    <li key={point}>
+                      {point}
+                      {commit ? (
+                        <>
+                          {" "}
+                          <a
+                            className="release-notes__commit"
+                            href={`${COMMIT_URL}${commit}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`${copy.commit} ${commit}`}
+                          >
+                            {commit}
+                          </a>
+                        </>
+                      ) : null}
+                    </li>
+                  );
+                })}
               </ul>
             </section>
           ))}

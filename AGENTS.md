@@ -42,8 +42,9 @@ Design decisions live in `DESIGN_SYSTEM.md` and `DESIGN_LANGUAGE.md`.
    From v3.4.6 on, `CHANGELOG.md` entries end with a link to their commit,
    `([abc1234](https://github.com/qinlyismoon/qinlyismoon.github.io/commit/abc1234))`,
    added by the next commit or the release commit, since a commit can't
-   contain its own hash. No hashes in `releaseNotes.js`, and none added to
-   entries from before v3.4.6.
+   contain its own hash. On the site, `releaseNotes.js` lists
+   them in `commits` for every release after v3.4.6. Don't add hashes to
+   older entries.
 
 ## Safety
 

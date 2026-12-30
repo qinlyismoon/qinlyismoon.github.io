@@ -92,6 +92,22 @@
   color: var(--color-text-description);
 }
 
+/* Commit behind a point: data, so mono, small and quiet. */
+.release-notes__commit {
+  font-family: var(--font-mono);
+  font-size: 0.75em;
+  color: color-mix(in srgb, var(--color-text) 45%, transparent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.release-notes__commit:hover,
+.release-notes__commit:focus-visible {
+  color: var(--color-text);
+  text-decoration: underline 1px var(--link-underline, currentColor);
+  text-underline-offset: 0.25em;
+}
+
 .release-notes__points li::marker {
   color: color-mix(in srgb, var(--color-text) 35%, transparent);
 }
