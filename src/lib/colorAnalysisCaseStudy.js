@@ -49,30 +49,19 @@ export const COLOR_ANALYSIS_SUMMARY_ZH = [
 ];
 
 export const COLOR_ANALYSIS_DETAIL_CHAPTERS = [
-  { id: "challenge", label: "Problem", labelZh: "问题", sections: ["challenge"] },
   {
-    id: "shift",
-    label: "AI vs. user: before and after",
-    labelZh: "AI 与用户的分工：之前与之后",
-    lead: "My first framework gave most judgments to the model. Testing and building version after version changed the split.",
-    leadZh: "最初的框架把大部分判断交给了模型。经过测试和一版版搭建，分工发生了变化。",
-    sections: ["ai-role"],
+    id: "challenge",
+    label: "Problem and approach",
+    labelZh: "问题与思路",
+    sections: ["challenge", "ai-role"],
   },
   {
     id: "photo",
-    label: "Photo: three shots become one",
-    labelZh: "照片：三张变一张",
-    lead: "One clear front photo is enough, so the work moved to helping people take that one well.",
-    leadZh: "一张清晰的正脸就够了，所以重点变成帮用户拍好这一张。",
-    sections: ["guidance"],
-  },
-  {
-    id: "features",
-    label: "Natural features: suggested, then confirmed",
-    labelZh: "原生特征：从全部预填，到逐项确认",
-    lead: "The model misread some features, so it suggests and the user confirms.",
-    leadZh: "模型会读错一些特征，所以它只给建议，由用户逐项确认。",
-    sections: ["details"],
+    label: "Before the test: photo and features",
+    labelZh: "测试前：拍照与确认特征",
+    lead: "One clear front photo is enough. The model suggests what it reads from it, and the user confirms.",
+    leadZh: "一张清晰的正脸就够了。模型从照片里读出特征，只作为建议，由用户逐项确认。",
+    sections: ["guidance", "details"],
   },
   {
     id: "direction",
@@ -126,11 +115,11 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
   },
   {
     id: "ai-role",
-    label: "From the FigJam board to the final flow",
+    label: "AI vs. user: before and after",
     lead: "Why not just return a season from one selfie.",
     paragraphs: [
       "Many color analysis apps take one selfie and return a season directly. I decided against that for two reasons. Accuracy: lighting, white balance, camera processing, and makeup all shift how the model reads temperature or clarity — a direct answer hides that uncertainty. Trust: a season with no visible path to it is hard to believe or dress by.",
-      "Switch between my first FigJam board and the final version to see exactly what moved. Why each part changed is covered in the sections that follow.",
+      "My first framework still gave most judgments to the model, and testing changed that split. Switch between the first FigJam board and the final version to see what moved; the chapters below explain why.",
     ],
     interactive: "ca-line",
   },
@@ -180,7 +169,7 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
   },
   {
     id: "guidance",
-    label: "Photo guidance",
+    label: "Three shots become one",
     lead: "The hardest requirement first, the costliest step last.",
     paragraphs: [
       "The first plan asked for three guided photos, one front and two at 45°, and had the AI process the portrait. Testing showed one clear front photo was enough to read the features, so the final flow takes one, and the effort goes into getting it right.",
@@ -196,7 +185,7 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS = [
   },
   {
     id: "details",
-    label: "Natural features",
+    label: "Features: suggested, then confirmed",
     lead: "Confirming them first narrows the direction.",
     paragraphs: [
       "At first the model pre-filled every feature, including hair thickness and density. In testing with the model we used at the time, its confidence on hair thickness was only about 0.55, while the other features scored above 0.9. Models keep improving, so this split may change later. One shaky read could make people doubt the whole result, so the final version pre-fills only hair color, eye color and skin depth, drops thickness, and leaves density to the user.",
@@ -356,11 +345,11 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
   },
   {
     id: "ai-role",
-    label: "从 FigJam 到最终版",
+    label: "AI 与用户的分工：之前与之后",
     lead: "为什么不直接从一张自拍给出季型。",
     paragraphs: [
       "很多色彩测试应用是一张自拍直接出季型。我没有采用这种方式，原因有两个。一是准确性：光线、白平衡、相机处理和妆容都会让模型对冷暖、清浊的判断偏移，直接给答案会把不确定藏起来。二是信任：只拿到一个季型、看不到路径，很难相信它、按它去穿。",
-      "切换 FigJam 里的第一版和最终版两种视图，可以看到具体哪里变了。每一处为什么这样改，在下面几个部分分别说明。",
+      "不过最初的框架还是把大部分判断交给了模型，测试之后才慢慢调整。切换 FigJam 里的第一版和最终版，可以看到哪里变了；为什么这样改，后面几章会讲。",
     ],
     interactive: "ca-line",
   },
@@ -409,7 +398,7 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
   },
   {
     id: "guidance",
-    label: "拍照指引",
+    label: "照片：三张变一张",
     lead: "最硬的要求先确认，代价最高的放最后。",
     paragraphs: [
       "最初的方案要按引导拍三张照片（一张正面、两张 45°），再由 AI 处理人像。测试发现一张清晰的正脸就足够读出特征，所以最终只拍一张，精力放在把这一张拍对。",
@@ -425,7 +414,7 @@ export const COLOR_ANALYSIS_DETAIL_SECTIONS_ZH = [
   },
   {
     id: "details",
-    label: "原生特征",
+    label: "特征：从全部预填，到逐项确认",
     lead: "先确认它们，缩小方向。",
     paragraphs: [
       "最初由模型预填所有特征，包括头发粗细和发量。用当时的模型测试，它对头发粗细的置信度只有 0.55 左右，而其他几项都在 0.9 以上。模型还在快速进步，之后这里的分工也可能改变。只要有一项不准，用户就可能连整个结果都不信，所以最终版只预填发色、瞳色和肤色深浅，去掉粗细，发量交给用户自己选。",
