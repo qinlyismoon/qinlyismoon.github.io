@@ -1511,9 +1511,9 @@ Major layout frame (Hudson / Dustin pattern):
 - Stacked shelves (≤ 36rem container) use a `--space-2` inset and put tags
   and "Open →" in a footer at the bottom of the card, with Open on the
   right. A row opens on tap or click only (no hover), and the tapped row
-  stays where it is on screen while it opens, including at the top of the
-  page where the list cannot scroll any higher. In that case the space
-  freed above the row stays as a gap until the reader scrolls.
+  stays where it is on screen while it opens. At the top of the page, where
+  the list cannot scroll any higher, the row glides up with the closing
+  book instead. Never pad the list to hold it in place.
 
 ### Round tool buttons
 
@@ -1613,6 +1613,16 @@ hidden version, **Design Technologist**, opened with `?for=technologist`.
   still scrolls. Money Map method lanes stack as a 1→2→3 timeline,
   and the edge-case picker keeps every group visible.
 - Desk outlines stay continuous on phones.
+
+### Changelog sheet
+
+- The version number in the colophon opens the changelog
+  (`ReleaseNotes.jsx`, copy in `src/lib/releaseNotes.js`). It is the
+  case-study sheet at reading width (42rem): same backdrop, round close
+  button, motion, rounded top and open bottom, with the dock floating
+  over it. No separate modal style.
+- Title in the display face; version and date in mono at caption size;
+  one plain bullet per change at body size.
 
 ### Version
 

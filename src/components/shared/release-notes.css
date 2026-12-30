@@ -1,0 +1,97 @@
+/* Version number in the colophon: a dotted accent underline, as on other
+   inline triggers, opens the changelog. */
+.home-copyright__version {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  text-decoration: underline dotted var(--link-underline, currentColor);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: color 0.2s ease;
+}
+
+.home-copyright__version:hover,
+.home-copyright__version:focus-visible {
+  color: var(--color-text);
+  text-decoration-style: solid;
+}
+
+.home-copyright__version:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* The case-study sheet (.vibe-detail) at reading width. The <dialog> is the
+   overlay itself, so undo the browser's own dialog box. */
+.release-notes {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  color: var(--color-text);
+}
+
+.release-notes__panel.vibe-detail {
+  max-width: 42rem;
+}
+
+.release-notes__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* The dock floats over the sheet; the last lines clear it. */
+  padding: 1.5rem clamp(1.25rem, 6vw, 3.5rem) max(4rem, var(--site-dock-clearance));
+}
+
+.release-notes__title {
+  margin: 0 0 2.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.125rem);
+  font-weight: var(--weight-reading-title);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.release-notes__release {
+  margin: 0 0 2.25rem;
+}
+
+/* Version and date are data: mono, caption size, secondary. */
+.release-notes__version {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: var(--type-caption);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+}
+
+.release-notes__icon {
+  margin-right: 0.5em;
+}
+
+/* Same list as in case studies (.case-study__list). */
+.release-notes__points {
+  display: grid;
+  gap: 0.6em;
+  margin: 0;
+  padding-left: 1.15em;
+  font-family: var(--font-reading);
+  font-size: var(--type-body);
+  line-height: var(--reading-line-height, 1.65);
+  letter-spacing: var(--reading-letter-spacing, normal);
+  color: var(--color-text-description);
+}
+
+.release-notes__points li::marker {
+  color: color-mix(in srgb, var(--color-text) 35%, transparent);
+}
