@@ -13,6 +13,21 @@ export const COMMIT_URL =
 
 export const RELEASE_NOTES = [
   {
+    version: "3.4.7",
+    date: "2026-12-30",
+    points: [
+      "In case studies, the chapter you are reading sits on a white tab that joins the text. Darker text alone was hard to spot.",
+      "Color Analysis has seven chapters instead of nine. It was too long.",
+      "Each point here now links to its change in the code.",
+    ],
+    pointsZh: [
+      "案例目录里，正在读的章节变成一块白色标签，和正文连在一起。原来只靠文字变深，不太明显。",
+      "Color Analysis 从 9 章合并成 7 章，原来太长了。",
+      "从这一版开始，每条更新后面都能点开看代码改动。",
+    ],
+    commits: ["6d2035d", "9a703ec", "2c49e1b"],
+  },
+  {
     version: "3.4.6",
     date: "2026-12-30",
     points: [

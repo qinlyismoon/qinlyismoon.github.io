@@ -226,7 +226,7 @@ column structure. The Context Column is informational,
 not navigational, and owns the shared contact links.
 
 The home page closes with a single versioned copyright line (`.home-copyright`,
-`© 2026 Longyue Qin · v3.4.6`) after the work index. It is set in the sidebar
+`© 2026 Longyue Qin · v3.4.7`) after the work index. It is set in the sidebar
 label voice (12px/500/secondary) and aligned to the documentation content
 width — a quiet colophon, never a footer bar. It is language-neutral, so
 it lives directly in `HomeIntro.jsx` rather than the localization copy.
@@ -1637,12 +1637,13 @@ hidden version, **Design Technologist**, opened with `?for=technologist`.
 
 ### Version
 
-The site version is v3.4.6 (v3.4.0 added the audience lens, v3.4.1 the dock
+The site version is v3.4.7 (v3.4.0 added the audience lens, v3.4.1 the dock
 scroll behaviour and the desk flower picker, v3.4.2 the picker restyle and
 this document, v3.4.3 the Money Map rewrite, Color Analysis updates and the
 desk Flower Studio, v3.4.4 the desk in Playground and case-study updates,
 v3.4.5 case-study rails, phone reading and Home grids, v3.4.6 the Home
-weather card, case-study rewrites and phone chrome). Bump `package.json` /
+weather card, case-study rewrites and phone chrome, v3.4.7 the case-study
+contents tab). Bump `package.json` /
 `package-lock.json`, `src/lib/siteMeta.js`, the Home footer, and sidebar
 `Current version` (`pageContext.js`, EN and ZH) together.
 
